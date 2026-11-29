@@ -2,6 +2,9 @@
 
 One line per working day. Detail lives in `docs/session-YYYY-MM-DD-*.md`.
 
+## 2026-11-28
+- Crew: the seven client agents get illustrated animal portraits (owl, pigeon, cat, octopus, elephant, shepherd, open slot), one SVG file each, animated on hover.
+
 ## 2026-11-27
 - Funnels: a third template, the gym free-week funnel (`/funnels/gym-free-week`, made-up gym, sends nothing), on the hub and in the Studio menu.
 - Coach page rebuilt for name search: title and description carry Nathan J. Song and Jiaming Song, a ProfilePage

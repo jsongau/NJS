@@ -2042,3 +2042,14 @@ h1, h2, h3 { text-wrap: balance; }
 .top .mm-all { min-height: 44px; }
 
 .fx-stage .mn-kick { margin: 2px 4px -6px; }
+
+/* Agent portraits (2026-11-28) */
+.ag-face { width: 108px; height: 126px; margin: -2px 0 4px -2px; }
+.mn-face img, .ag-face img, .ag-face svg.agp { width: 100%; height: 100%; display: block; border-radius: 16px; overflow: hidden; }
+.mn-face img { object-fit: cover; object-position: 50% 30%; border-radius: 14px; }
+.mn-yours .mn-face img { border-radius: 18px; }
+.ag .ag-face > * { transition: transform .35s cubic-bezier(.2,.9,.3,1.3), box-shadow .2s; }
+.ag:hover .ag-face > *, .ag:focus-visible .ag-face > * { transform: translateY(-3px) scale(1.04); }
+.ag.on .ag-face > * { box-shadow: 0 0 0 2.5px var(--signal); }
+@media (max-width: 600px) { .ag-face { width: 92px; height: 107px; } }
+@media (prefers-reduced-motion: reduce) { .ag .ag-face > * { transition: none; } }

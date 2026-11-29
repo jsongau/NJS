@@ -17,6 +17,19 @@ export function mountCrew(store) {
     '<b>' + esc(a.name) + '</b><span class="ag-do">' + esc(a.does) + '</span><span class="ag-ex">Example. ' + esc(a.example) + '</span></button>').join('') +
     '<a class="ag ag-own" href="/build?call=1" data-carry><span class="ag-top"><span class="ag-face">' + AGENT_FACES.yours + '</span></span><b>Your agent here</b><span class="ag-do">Tell me the task you repeat every week. I scope an agent for it on the call.</span><span class="ag-ex">Custom, built for your project.</span></a>';
 
+  // Portraits: the cards start as images. Once the grid is near, each image is swapped for the inline drawing
+  // (same box, so nothing shifts) and it acts out its job while the card is hovered, focused or tapped.
+  const inline = () => grid.querySelectorAll('.ag-face img.agp-img').forEach((im) => {
+    fetch(im.getAttribute('src')).then((r) => (r.ok ? r.text() : '')).then((svg) => {
+      if (!svg || !im.isConnected) return; const box = document.createElement('div'); box.innerHTML = svg; const el = box.querySelector('svg.agp');
+      if (el) { el.setAttribute('aria-hidden', 'true'); im.replaceWith(el); }
+    }).catch(() => {});
+  });
+  if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); inline(); } }, { rootMargin: '300px' }); io.observe(grid); } else inline();
+  const act = (e, on) => { const c = e.target.closest && e.target.closest('.ag'); const s = c && c.querySelector('svg.agp'); if (s) s.classList.toggle('go', on); };
+  grid.addEventListener('pointerover', (e) => act(e, true)); grid.addEventListener('pointerout', (e) => { const c = e.target.closest('.ag'); if (c && !c.contains(e.relatedTarget)) act(e, false); });
+  grid.addEventListener('focusin', (e) => act(e, true)); grid.addEventListener('focusout', (e) => act(e, false));
+
   const picks = agentPicks(store);
   grid.addEventListener('click', (e) => {
     const b = e.target.closest('button.ag');

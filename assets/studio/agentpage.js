@@ -3,6 +3,9 @@
 import { $, $$ } from './util.js';
 import { agentPicks } from './picks.js';
 
+// The live chat function sits beside lead-intake in the same Supabase project.
+const CHAT_URL = 'https://cedunmyttprzgslthuyk.supabase.co/functions/v1/agent-chat';
+
 export function mountAgentPage(store) {
   const port = $('[data-ap-port]'); if (!port) return;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -73,6 +76,39 @@ function mountAgentChat(calm) {
     const b = e.target.closest('button'); if (!b || b.disabled) return;
     b.disabled = true; say('ac-u', b.textContent);
     const wait = say('ac-a ac-wait', ''); wait.innerHTML = '<i></i><i></i><i></i>';
-    setTimeout(() => { wait.className = 'ac-m ac-a'; wait.textContent = b.dataset.a; log.scrollTop = log.scrollHeight; }, calm ? 0 : 650);
+    setTimeout(() => { wait.className = 'ac-m ac-a'; wait.textContent = b.dataset.a; log.scrollTop = log.scrollHeight; turns.push({ role: 'user', content: b.textContent }, { role: 'assistant', content: b.dataset.a }); }, calm ? 0 : 650);
+  });
+
+  // Live answers. The panel asks the function once whether a model is switched on. Until it is, the text
+  // box stays hidden and the header keeps saying these are written answers. What a visitor types goes to
+  // the function for one reply and is not stored there or here.
+  const form = $('[data-ac-form]', box); const agent = ((document.body.dataset.page || '').match(/^agent-(.+)$/) || [])[1];
+  const turns = []; let asked = false; let busy = false;
+  const call = (body) => fetch(CHAT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ agent, ...body }) }).then((r) => r.json());
+  fab.addEventListener('click', () => {
+    if (asked || !form || !agent) return; asked = true;
+    call({ ping: true }).then((r) => {
+      if (!r || !r.live) return;
+      form.hidden = false; box.classList.add('ac-live');
+      $('[data-ac-note]', box).textContent = 'Live AI answers. They can be wrong, so Nathan confirms anything that matters.';
+      $('.ac-fab-t small', box).textContent = 'Ask anything';
+    }).catch(() => {});
+  });
+  if (form) form.addEventListener('submit', (e) => {
+    e.preventDefault(); const input = form.elements.q; const q = input.value.trim().slice(0, 400);
+    if (!q || busy) return;
+    busy = true; input.value = ''; form.querySelector('button').disabled = true;
+    say('ac-u', q); turns.push({ role: 'user', content: q });
+    const wait = say('ac-a ac-wait', ''); wait.innerHTML = '<i></i><i></i><i></i>';
+    const done = (text, keep) => {
+      wait.className = 'ac-m ac-a'; wait.textContent = text; log.scrollTop = log.scrollHeight;
+      if (keep) turns.push({ role: 'assistant', content: text }); else turns.pop();
+      busy = false; form.querySelector('button').disabled = false;
+    };
+    call({ messages: turns.slice(-6) }).then((r) => {
+      if (r && r.reply) return done(r.reply, true);
+      if (r && r.capped) { form.hidden = true; return done(r.capped === 'visitor' ? 'That is my limit for today. The questions below still work, or tell Nathan about your business and he will answer himself.' : 'I have answered a lot of people today and need a rest. The questions below still work.', false); }
+      done('I could not answer that one just now. Try a question below, or ask Nathan.', false);
+    }).catch(() => done('I could not answer that one just now. Try a question below, or ask Nathan.', false));
   });
 }

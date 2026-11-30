@@ -90,7 +90,7 @@
 .ac-fab-t b { font: 650 15px/1.1 var(--sans); }
 .ac-fab-t small { font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--signal); }
 .ac.open .ac-fab { display: none; }
-.ac-panel { width: min(380px, calc(100vw - 32px)); max-height: min(620px, calc(100dvh - 110px)); display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; border-radius: 24px; background: var(--surface); border: 1.5px solid #121416; box-shadow: 0 30px 70px -24px rgba(18, 20, 22, .7); overflow: hidden; transform-origin: 100% 100%; animation: ac-in .22s cubic-bezier(.2, .9, .3, 1.1) both; }
+.ac-panel { width: min(380px, calc(100vw - 32px)); max-height: min(620px, calc(100dvh - 110px)); display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto auto; border-radius: 24px; background: var(--surface); border: 1.5px solid #121416; box-shadow: 0 30px 70px -24px rgba(18, 20, 22, .7); overflow: hidden; transform-origin: 100% 100%; animation: ac-in .22s cubic-bezier(.2, .9, .3, 1.1) both; }
 .ac-panel[hidden] { display: none; }
 @keyframes ac-in { from { opacity: 0; transform: translateY(10px) scale(.96); } }
 .ac-hd { display: grid; grid-template-columns: 52px minmax(0, 1fr) 44px; gap: 12px; align-items: center; padding: 12px 10px 12px 14px; background: #121416; color: #F3F1EA; }
@@ -137,3 +137,11 @@
 @media (prefers-reduced-motion: reduce) { .ap-step, .ap-card, .ap-ping { transition: none; } }
 .ap-card { overflow: hidden; }
 @media (max-width: 480px) { .ap-card { padding: 0 7px; } .ap-card b { font-size: 12.5px; } .ap-card small { display: none; } .ap-card i { white-space: normal; overflow-wrap: anywhere; border-radius: 8px; font-size: 9.5px; padding: 3px 5px; } }
+.ac-ask { display: grid; grid-template-columns: minmax(0, 1fr) 48px; gap: 8px; padding: 10px 14px 0; border-top: 1px solid var(--line); }
+.ac-ask[hidden] { display: none; }
+.ac-ask input { min-height: 48px; padding: 0 14px; border-radius: 14px; border: 1.5px solid var(--line-hi); background: var(--surface); color: var(--ink); font: 500 16px/1.2 var(--sans); }
+.ac-ask input:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+.ac-ask button { width: 48px; height: 48px; display: grid; place-items: center; border: 0; border-radius: 14px; background: #121416; color: #F3F1EA; cursor: pointer; }
+.ac-ask button svg { width: 18px; height: 18px; }
+.ac-ask button:disabled { opacity: .4; cursor: default; }
+.ac-live .ac-qs { max-height: 108px; }

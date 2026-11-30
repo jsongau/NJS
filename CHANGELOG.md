@@ -3,6 +3,7 @@
 One line per working day. Detail lives in `docs/session-YYYY-MM-DD-*.md`.
 
 ## 2026-11-30
+- Live chat, built but not switched on: edge function `agent-chat`, migration `agent_chat_usage` (counts only), a text box in the floater that appears only when the function reports a model is on. Not deployed, not applied.
 - Agent pages, second pass: every `/agents/<id>` page gets three sections of its own (a thing to try, samples, the detail) from `partials/studio/agentx/` and `assets/studio/agentx/`, plus a sticky "On this page" menu. All made up and labelled so. Fixed the worked-example card pushing the page sideways at 320px.
 - Agents: nine client agents in three groups (two new: Offer agent, Store agent), a page for each at `/agents/<id>`, a three-row menu, a grouped crew grid, and a scripted "Quick answers" floater on every agent page.
 - New client agent: the Lead agent (sea otter portrait, concept A of three), first card on `/crew` and in the menu, with its own page at `/agents/lead` (template `agent.html`, data `partials/studio/agents.json`, styles `agent.css`, script `agentpage.js`): three jobs, a worked example that plays, rules, related agents, questions and structured data.

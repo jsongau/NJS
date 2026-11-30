@@ -77,7 +77,7 @@ node tools/check-headlines.mjs http://localhost:8765/ http://localhost:8765/fitn
 node tools/audit-mary.mjs http://localhost:8765
 ```
 
-Rebuild pages, check none are stale, check the catalog, run the tests (expect 55 pass, 8 skipped,
+Rebuild pages, check none are stale, check the catalog, run the tests (expect 58 pass, 8 skipped,
 0 fail), build a one-file preview, serve locally at http://localhost:8765, then audit headline line
 breaks (needs the local server and Playwright; pass every page you touched, and any preview file).
 Run the tests before every commit, and the headline audit before any preview goes to Jay. The last command is
@@ -93,6 +93,13 @@ pages are exempt.
 - `studio_events`: funnel events through `event-intake` (`supabase/functions/event-intake/`). No personal
   data, ever. Event names must match in three places, and a test enforces it: `assets/studio/track.js`,
   the edge function, and the latest migration in `supabase/migrations/`.
+- `agent_chat_usage`: counts only (day, hashed address, agent, n) for the live chat in the agent-page floater,
+  through the edge function `agent-chat` (`supabase/functions/agent-chat/`). Nothing a visitor types is stored.
+  The function needs `ANTHROPIC_API_KEY`; without it, it answers `{ live: false }` and the floater keeps its
+  written answers and its "Not a live AI yet" line. Optional settings: `AGENT_CHAT_MODEL` (default
+  `claude-haiku-5-5`), `AGENT_CHAT_VISITOR_CAP` (12 a day), `AGENT_CHAT_SITE_CAP` (300 a day). What the model
+  knows comes from `agents.gen.ts`, written by `tools/build-pages.mjs` from `agents.json`: after changing an
+  agent's facts, rebuild and redeploy the function. Deploy with JWT checks off (it does its own).
 - Schema changes go in a new dated file in `supabase/migrations/`. Never edit an applied one.
 - Secrets (`ANTHROPIC_API_KEY`, Resend keys) are set by Jay in the Supabase dashboard. Never ask for
   them in chat and never commit them.

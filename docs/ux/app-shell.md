@@ -225,7 +225,7 @@ Success, Warning, Error; Capacitor docs v8):
 // shell-only file, loaded before /assets/studio/main.js inside the native app
 import { Haptics, ImpactStyle, NotificationType } from '@capacitor/haptics';
 window.njsNativeHaptic = (kind) => {
-  if (kind === 'tick')   return Haptics.selectionChanged();
+  if (kind === 'tick')   { Haptics.selectionStart(); return Haptics.selectionChanged(); } // selectionChanged alone does nothing (haptics.md)
   if (kind === 'tap')    return Haptics.impact({ style: ImpactStyle.Light });
   if (kind === 'select') return Haptics.impact({ style: ImpactStyle.Medium });
   if (kind === 'done')   return Haptics.notification({ type: NotificationType.Success });

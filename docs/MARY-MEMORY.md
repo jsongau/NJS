@@ -51,6 +51,17 @@ sources. Read the one that matches the work before starting it:
      and never lazy-load the image that is the page's largest paint.
   13. Every demo says it is a demo inside its frame, shows no fake backend, no fake counts, no filled-in stars or
      scarcity; client placeholders are bracketed ("[Your customer's words go here]").
+- 2026-11-30 · **Accessibility on phones, from the axe and WCAG pass** (`docs/ux/accessibility-mobile.md`). Muted text
+  is checked at 4.5 to 1 against the tinted background it really sits on (`--ink-3` moved from #7A6F75, 4.47 to 1, to
+  #73686E). Anything hidden with opacity also gets `visibility: hidden` or `inert`, or Tab and screen readers still
+  land on it (the toast's Undo did). Fixed bottom bars get matching `scroll-padding-bottom` so focus never hides
+  under them. Every slider gets `aria-valuetext` in words and a tap alternative. Footer column titles are `h3`, not
+  `h4` after an `h2`. A loop that runs past five seconds needs a way to pause it (WCAG 2.2.2 has no exemption for
+  decoration). Still open: the memorial "When" tabs, home `#biz-q` and Draft card tabs carry the wrong ARIA; memorial
+  and near-me sliders lack `aria-valuetext`; agent pages have no pause control for their loops.
+- 2026-11-30 · **iPhone gets no web haptics today.** WebKit ignores script clicks on the hidden switch since
+  313638@main (2026-05). `haptics.js` keeps trying as a best effort; copy never promises a tick. A haptic answers a
+  finger, never an animation loop (Breath Lab ticked on every breath phase in Watch mode until fixed).
 - 2026-11-30 · **Haptics go through one helper.** `assets/studio/haptics.js` exports `haptic(kind)` with five kinds:
   tick (a step, a slider stop), tap (a press, a tab), select (a choice that changes the view), done (something the
   visitor asked for finished), warn (a refusal to fix). It fires only on touch screens from a real input, never with

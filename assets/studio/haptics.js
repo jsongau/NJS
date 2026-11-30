@@ -1,8 +1,11 @@
 // One haptic helper for the whole site, so every page feels the same and an app wrapper can swap in native
-// haptics in one place. Android Chrome: the Vibration API. iPhone Safari has no vibration API, so a hidden
-// switch control is clicked instead (Safari 17.4 and later answers a switch flip with a system tick).
+// haptics in one place. Android Chrome: the Vibration API. iPhone Safari has no vibration API; a hidden switch
+// control is clicked as a best effort, but recent WebKit ignores script clicks for haptics, so expect no tick on
+// iPhone in a browser and never promise one in copy. See docs/ux/haptics.md (verified 2026-11-30).
 // Fires only from a real touch on a touch screen, never on its own, never with reduced motion.
 // In an app shell (Capacitor or similar) set window.njsNativeHaptic = (kind) => { ... } and it is used first.
+// Capacitor mapping: tick = selectionStart() once then selectionChanged(); tap = impact Light; select = impact Medium;
+// done = notification Success; warn = notification Warning. Never vibrate() or Heavy.
 //
 // Kinds, lightest to firmest. Use the lightest that fits; decoration gets none.
 //   tick    a step on a scale, a slider stop, the next item
@@ -11,7 +14,7 @@
 //   done    something finished or saved
 //   warn    something refused or needs attention
 
-const PATTERN = { tick: 6, tap: 10, select: [10, 30, 14], done: [14, 40, 22], warn: [30, 60, 30] };
+const PATTERN = { tick: 10, tap: 14, select: [10, 30, 14], done: [14, 40, 22], warn: [30, 60, 30] };
 const IOS_TICKS = { tick: 1, tap: 1, select: 2, done: 2, warn: 3 };
 let sw = null;
 

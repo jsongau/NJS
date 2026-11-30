@@ -87,7 +87,7 @@ function run(root, rig) {
     let g = 0, k = 0;
     if (st.running) {
       st.t += dt; const dur = st.phase === 0 ? E : I;
-      if (st.t >= dur) { st.t -= dur; st.phase = 1 - st.phase; haptic('tick'); if (st.phase === 0) endRep(); }
+      if (st.t >= dur) { st.t -= dur; st.phase = 1 - st.phase; if (st.phase === 0) endRep(); else if (!st.watch && st.moved) haptic('tick'); }
       k = Math.min(1, st.t / (st.phase === 0 ? E : I)); g = st.phase === 0 ? k : 1 - k;
       if (st.watch) st.u = g; else st.u = Math.min(1, Math.max(0, st.u + (st.hold ? dt / E : -dt / I)));
       st.acc += 1 - Math.abs(st.u - g); st.frames++;

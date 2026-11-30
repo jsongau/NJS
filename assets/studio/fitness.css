@@ -204,7 +204,7 @@ body[data-mode="fitness"] footer { margin-top: 0; }
 /* Fitness footer */
 .nf-foot { padding: 40px 0 28px; border-top: 1px solid var(--line); font-size: 14px; }
 .nf-foot .wrap { display: grid; gap: 24px; }
-.nf-foot h4 { margin: 0 0 10px; font: 600 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.nf-foot h3 { margin: 0 0 10px; font: 600 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
 .nf-foot a { display: block; padding: 5px 0; color: var(--ink); text-decoration: none; }
 .nf-foot a:hover { text-decoration: underline; }
 .nf-foot .legal { font-size: 12px; color: var(--ink-3); line-height: 1.5; }

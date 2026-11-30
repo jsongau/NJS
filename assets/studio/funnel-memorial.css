@@ -1,7 +1,7 @@
 /* /funnels/memorial (2026-11-16). Every class is prefixed fm-; tokens follow the NJS Studio palette. */
 
 .fm-root{
-  --bg:#FBF5F6; --paper:#FFFFFF; --ink:#121416; --ink-2:#4E474B; --muted:#7A6F75; --line:#EEDDE2; --line-hi:#D6B9C2;
+  --bg:#FBF5F6; --paper:#FFFFFF; --ink:#121416; --ink-2:#4E474B; --muted:#73686E; --line:#EEDDE2; --line-hi:#D6B9C2;
   --brass:#C2185B; --brass-hi:#FF4F9A; --brass-soft:#F7ECEF; --green:#1C1F22; --green-2:#2A2D31; --sage:#F3EEF0; --rose:#F7ECEF;
   --focus:#7A3CF0; --radius:18px; --shadow:0 24px 60px -28px rgba(18,20,22,.35);
   --fsans:var(--sans);
@@ -242,14 +242,14 @@
 .fm-ad .fm-ad-h i{width:34px;height:34px;border-radius:50%;background:#1C1F22;display:grid;place-items:center}
 .fm-ad .fm-ad-h i svg{width:18px;height:18px}
 .fm-ad .fm-ad-h b{font-size:14px;display:block}
-.fm-ad .fm-ad-h small{font-size:11.5px;color:#7A6F75}
+.fm-ad .fm-ad-h small{font-size:11.5px;color:#73686E}
 .fm-ad .fm-copy{padding:0 14px 12px;font-size:14px}
 .fm-ad .fm-img{aspect-ratio:1.4;background:linear-gradient(160deg,#1C1F22,#3A3E43);display:grid;place-items:center;color:#F6F2F3;font-family:var(--serif);font-size:22px;text-align:center;padding:16px;line-height:1.2}
 .fm-ad .fm-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;background:#F7ECEF;font-size:13px}
 .fm-ad .fm-foot b{display:block}
 .fm-ad .fm-foot span{border:1px solid #D6B9C2;border-radius:8px;padding:6px 10px;font-weight:700;background:#fff;white-space:nowrap}
 .fm-ad dl{padding:12px 14px;font-size:12.5px;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;border-top:1px solid #EEDDE2}
-.fm-ad dt{font-weight:800;color:#7A6F75;text-transform:uppercase;font-size:10.5px;letter-spacing:.1em;padding-top:2px}
+.fm-ad dt{font-weight:800;color:#73686E;text-transform:uppercase;font-size:10.5px;letter-spacing:.1em;padding-top:2px}
 .fm-rule{margin-top:18px;display:flex;gap:12px;align-items:flex-start;background:#17191C;border:1px solid #2E3236;border-radius:14px;padding:14px 16px;font-size:14.5px;color:#D8D3D5}
 .fm-rule svg{width:22px;height:22px;flex:none;color:#FF4F9A}
 .fm-rule a{color:#FFB8D6}
@@ -421,9 +421,9 @@
 .fm-keep::before{content:"";position:absolute;inset:10px;border:1px solid #EEDDE2;border-radius:12px;pointer-events:none}
 .fm-keep svg.fm-lan{width:34px;height:34px;color:#C2185B}
 .fm-keep h3{font-family:var(--serif);font-size:24px;font-weight:600;margin-top:8px}
-.fm-keep .fm-who{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#7A6F75;margin-top:2px}
+.fm-keep .fm-who{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#73686E;margin-top:2px}
 .fm-keep dl{margin-top:16px;display:grid;gap:10px}
-.fm-keep dt{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#7A6F75}
+.fm-keep dt{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#73686E}
 .fm-keep dd{font-family:var(--serif);font-size:17px;min-height:1.4em}
 .fm-keep dd.fm-empty{color:#B9AEB4;font-style:italic}
 .fm-keep .fm-seal{position:absolute;right:20px;bottom:18px;width:64px;height:64px;opacity:.9}

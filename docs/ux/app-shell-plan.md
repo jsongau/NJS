@@ -57,7 +57,7 @@ local server, all four icons load at their stated sizes, CDP `Page.getAppManifes
    own folder with no secrets.
 3. Wire native haptics in one place, before `main.js` runs:
    `window.njsNativeHaptic = (kind) => Haptics.impact({ style: kind === 'tick' ? 'LIGHT' : kind === 'done' ? 'MEDIUM' : 'LIGHT' })`,
-   with `Haptics.notification({ type: 'WARNING' })` for warn and `Haptics.selectionChanged()` for select.
+   with `Haptics.notification({ type: 'WARNING' })` for warn and impact Medium for select (tick needs `selectionStart()` once before `selectionChanged()`; see haptics.md).
    `haptics.js` already prefers `njsNativeHaptic` over the web fallbacks, and the 60 ms guard still applies.
 4. Note that `haptic()` returns early unless `(pointer: coarse)` matches and reduced motion is off. Both hold in a
    phone web view; keep it that way.

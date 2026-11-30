@@ -40,6 +40,10 @@ Read these before drawing or animating, after this file and `GOLDSMITH-MOTION.md
 9. **Pause what cannot be seen.** Inline portraits pause off screen and rest after three loops; a phone runs at most
    two at once (`crew.js`, `agentpage.js`).
 
+10. **A portrait must parse as XML.** It loads as an `<img>`, where one stray `</g>` blanks the whole drawing while the
+   inline copy still renders, so the mistake hides. `tests/studio/portraits.test.mjs` checks every file (the owl
+   shipped blank once on 2026-11-30 and was caught by eye in a preview sheet).
+
 Still open after the second pass: the cat's forelegs grow from the chest like arms, the elephant has human-style
 hands, the penguin is mostly a front view, the octopus's six straight arms keep old sucker dots on top.
 

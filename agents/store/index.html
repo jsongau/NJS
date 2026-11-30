@@ -16,6 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/studio/studio.css">
 <link rel="stylesheet" href="/assets/studio/agent.css">
+<link rel="stylesheet" href="/assets/studio/agentx/store.css">
 <script type="module" src="/assets/studio/main.js"></script>
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Service","name":"Store agent","serviceType":"AI agent for small business","description":"An AI agent for your Shopify shop: cart reminders, back-in-stock notes and answers to where is my order. Refunds and prices stay with you. By Nathan J. Song.","provider":{"@id":"https://nathanjsong.com/#studio"},"areaServed":"Orange County, California","url":"https://nathanjsong.com/agents/store"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can it give a refund?","acceptedAnswer":{"@type":"Answer","text":"No. It never issues a refund or changes a price by itself. It sends you the request with the order attached, and you decide."}},{"@type":"Question","name":"Where do its order answers come from?","acceptedAnswer":{"@type":"Answer","text":"From your store's own order data in Shopify. If the data does not answer the question, it says a person will reply and sends it to you."}},{"@type":"Question","name":"How many cart reminders does it send?","acceptedAnswer":{"@type":"Answer","text":"As many as you set. I suggest starting with one, in wording you approved."}},{"@type":"Question","name":"Will it offer a discount to win the sale?","acceptedAnswer":{"@type":"Answer","text":"Only one you wrote and approved. It never makes up a discount or a deadline."}},{"@type":"Question","name":"Does it work with my Shopify theme?","acceptedAnswer":{"@type":"Answer","text":"Yes. It works with your store's data and messages, not your theme, so your design stays as it is."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NJS Studio","item":"https://nathanjsong.com/"},{"@type":"ListItem","position":2,"name":"The crew","item":"https://nathanjsong.com/crew"},{"@type":"ListItem","position":3,"name":"Store agent","item":"https://nathanjsong.com/agents/store"}]}]</script>
 </head>
@@ -36,6 +37,9 @@
 </header>
 
 <main id="top">
+<nav class="subnav" id="subnav" aria-label="On this page">
+  <div class="wrap"><a href="#ap-jobs">What it does</a><a href="#ap-demo">Watch it work</a><a href="#ax-store-try-h">Try it</a><a href="#ax-store-out-h">Samples</a><a href="#ax-store-hood-h">The detail</a><a href="#ap-rules">Rules</a><a href="#faq">Questions</a><a href="#final">Start</a></div>
+</nav>
 <section class="sec ap-hero" aria-labelledby="ap-h">
   <div class="wrap ap-hero-in">
     <div class="ap-hero-t">
@@ -67,7 +71,161 @@
     </div>
   </div>
 </section>
-<section class="sec ap-rules" aria-labelledby="ap-rules-h">
+<div class="ax" data-ax="store" data-ax-js>
+<section class="sec ax-store-try" id="ax-store-try" aria-labelledby="ax-store-try-h">
+  <div class="wrap">
+    <div class="sec-h"><div><span class="kick">Try it</span><h2 id="ax-store-try-h">Ask where an order is.</h2></div><p>Pick a made-up order and a shopper question. You see the reply, and the exact lines of order data it came from.</p></div>
+    <div class="ax-store-sim" data-ax-store-sim>
+      <div class="ax-store-pick">
+        <p class="ax-store-lab" id="ax-store-lo"><i>1</i>Pick an order</p>
+        <div class="ax-store-opts ax-store-opts-o" role="group" aria-labelledby="ax-store-lo">
+          <button type="button" class="ax-store-opt" aria-pressed="false" data-ax-store-o="0"><b>Order 1038</b><small>Packed</small></button>
+          <button type="button" class="ax-store-opt" aria-pressed="true" data-ax-store-o="1"><b>Order 1041</b><small>On the way</small></button>
+          <button type="button" class="ax-store-opt" aria-pressed="false" data-ax-store-o="2"><b>Order 1044</b><small>Delayed</small></button>
+          <button type="button" class="ax-store-opt" aria-pressed="false" data-ax-store-o="3"><b>Order 1029</b><small>Delivered</small></button>
+        </div>
+        <p class="ax-store-lab" id="ax-store-lq"><i>2</i>Pick what the shopper asks</p>
+        <div class="ax-store-opts" role="group" aria-labelledby="ax-store-lq">
+          <button type="button" class="ax-store-opt" aria-pressed="true" data-ax-store-q="0"><b>Where is my order?</b><small>It answers</small></button>
+          <button type="button" class="ax-store-opt" aria-pressed="false" data-ax-store-q="1"><b>Can I change the address?</b><small>Goes to the owner</small></button>
+          <button type="button" class="ax-store-opt" aria-pressed="false" data-ax-store-q="2"><b>I want a refund.</b><small>Goes to the owner</small></button>
+        </div>
+        <button type="button" class="btn ax-store-reset" data-ax-store-reset>Start over</button>
+      </div>
+      <div class="ax-store-stage">
+        <p class="ax-store-tag">A made-up candle shop. Made-up orders and shoppers.</p>
+        <div class="ax-store-stage-g">
+          <div class="ax-store-chat" aria-live="polite">
+            <div class="ax-store-b ax-store-b-in"><small>Shopper</small><div class="ax-store-stack" data-ax-store-qs><p class="ax-store-on">Where is my order?</p></div></div>
+            <div class="ax-store-b ax-store-b-out"><small>Store agent</small><div class="ax-store-stack" data-ax-store-as><p class="ax-store-on">Hi Theo. Your order shipped and is with the carrier. Their last update was Wednesday at 2:40 pm. The order shows delivery on Friday. Here is your tracking link.</p></div></div>
+            <div class="ax-store-hand" data-ax-store-hand data-h="0"><span class="ax-store-hand-i" aria-hidden="true"></span><div class="ax-store-stack" data-ax-store-hs><p class="ax-store-on">Nothing sent to the owner. The order data had the answer.</p></div></div>
+          </div>
+          <div class="ax-store-rec" data-ax-store-rec data-step="1">
+            <h3>What the agent read</h3>
+            <ol class="ax-store-trk" aria-hidden="true"><li>Packed</li><li>With the carrier</li><li>Delivered</li></ol>
+            <dl>
+              <div data-f="n"><dt>Order</dt><dd>1041, Theo B. One fig candle</dd></div>
+              <div data-f="s" class="ax-store-read"><dt>Status</dt><dd>Shipped</dd></div>
+              <div data-f="u" class="ax-store-read"><dt>Last update</dt><dd>With the carrier Wed 2:40 pm</dd></div>
+              <div data-f="t" class="ax-store-read"><dt>Tracking</dt><dd>Link on file</dd></div>
+              <div data-f="e" class="ax-store-read"><dt>Delivery date</dt><dd>Friday</dd></div>
+            </dl>
+            <p class="ax-store-key">Lit lines are the ones it read for this reply.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec ax-store-out" id="ax-store-out" aria-labelledby="ax-store-out-h">
+  <div class="wrap">
+    <div class="sec-h"><div><span class="kick">Samples</span><h2 id="ax-store-out-h"><span class="ph">Three messages</span> <span class="ph">it sends.</span></h2></div><p>Each one is shown for a made-up shop. Switch the shop and the wording follows. Items have names and nothing else.</p></div>
+    <div class="ax-store-gal" data-ax-store-gal>
+      <div class="ax-store-bar">
+        <div class="ax-store-tabs" role="tablist" aria-label="Message">
+          <button type="button" role="tab" id="ax-store-t0" aria-selected="true" aria-controls="ax-store-p0" class="ax-store-tab">Cart reminder</button>
+          <button type="button" role="tab" id="ax-store-t1" aria-selected="false" aria-controls="ax-store-p1" class="ax-store-tab" tabindex="-1">Back in stock</button>
+          <button type="button" role="tab" id="ax-store-t2" aria-selected="false" aria-controls="ax-store-p2" class="ax-store-tab" tabindex="-1">Order answer</button>
+        </div>
+        <div class="ax-store-shops" role="group" aria-label="Made-up shop">
+          <button type="button" class="ax-store-shop" aria-pressed="true" data-ax-store-shop="0">Candle shop</button>
+          <button type="button" class="ax-store-shop" aria-pressed="false" data-ax-store-shop="1">Plant shop</button>
+          <button type="button" class="ax-store-shop" aria-pressed="false" data-ax-store-shop="2">Print shop</button>
+        </div>
+      </div>
+      <div class="ax-store-gal-g">
+        <div class="ax-store-panes">
+          <div class="ax-store-pane ax-store-on" id="ax-store-p0" role="tabpanel" aria-labelledby="ax-store-t0">
+            <article class="ax-store-mail">
+              <div class="ax-store-hd"><span class="ax-store-av" data-k="av">C</span><div><b data-k="shop">The candle shop</b><small>to <span data-k="person">Dana R.</span> · Sunday 9:10 pm</small></div></div>
+              <h4>Your cart is still here</h4>
+              <p>Hi <span data-k="first">Dana</span>, you left three things in your cart. They are still there.</p>
+              <ul class="ax-store-items"><li><i></i><span data-k="i0">Cedar candle</span></li><li><i></i><span data-k="i1">Fig candle</span></li><li><i></i><span data-k="i2">Linen candle</span></li></ul>
+              <span class="ax-store-cta">Back to my cart</span>
+              <p class="ax-store-ft">This is the only reminder for this cart. <u>Stop these emails</u></p>
+            </article>
+          </div>
+          <div class="ax-store-pane" id="ax-store-p1" role="tabpanel" aria-labelledby="ax-store-t1">
+            <div class="ax-store-phone">
+              <div class="ax-store-hd"><span class="ax-store-av" data-k="av">C</span><b data-k="shop">The candle shop</b><small>Text message</small></div>
+              <p class="ax-store-day">Tuesday 10:02 am</p>
+              <p class="ax-store-sms">Hi <span data-k="first">Dana</span>. The <span data-k="i0">Cedar candle</span> you asked about is back in stock. Here is the link to it. Reply STOP to end these texts.</p>
+              <p class="ax-store-sms ax-store-sms-me">STOP</p>
+              <p class="ax-store-sys">Marked as stopped. No more texts go to this number.</p>
+            </div>
+          </div>
+          <div class="ax-store-pane" id="ax-store-p2" role="tabpanel" aria-labelledby="ax-store-t2">
+            <div class="ax-store-phone">
+              <div class="ax-store-hd"><span class="ax-store-av" data-k="av">C</span><b data-k="shop">The candle shop</b><small>Text message</small></div>
+              <p class="ax-store-day">Thursday 4:18 pm</p>
+              <p class="ax-store-sms ax-store-sms-me">Hi, where is my order?</p>
+              <p class="ax-store-sms">Hi <span data-k="first">Dana</span>. Your order with the <span data-k="i1">Fig candle</span> shipped and is with the carrier. The order shows delivery on Friday. Here is your tracking link.</p>
+              <p class="ax-store-sys">Read from the order: status and delivery date.</p>
+            </div>
+          </div>
+        </div>
+        <aside class="ax-store-why" aria-live="polite">
+          <h3>Why it sent this</h3>
+          <dl>
+            <div><dt>Starts when</dt><dd class="ax-store-stack" data-ax-store-w="0"><span class="ax-store-on">A full cart is left at checkout with an email entered.</span><span>An item's stock count goes back above zero.</span><span>A shopper asks where an order is.</span></dd></div>
+            <div><dt>Reads</dt><dd class="ax-store-stack" data-ax-store-w="1"><span class="ax-store-on">The cart contents in Shopify.</span><span>The stock count, and who asked to hear about the item.</span><span>The order status in the shop's own data.</span></dd></div>
+            <div><dt>Holds back</dt><dd class="ax-store-stack" data-ax-store-w="2"><span class="ax-store-on">One reminder to start, in wording the owner approved. No discount unless the owner wrote it.</span><span>Only shoppers who asked get it. Anyone who said stop gets nothing.</span><span>No invented dates. If the data has no answer, a person replies.</span></dd></div>
+          </dl>
+          <p class="ax-store-fine">Samples only. Your wording is written with you and approved before it goes live.</p>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec ax-store-hood" id="ax-store-hood" aria-labelledby="ax-store-hood-h">
+  <div class="wrap">
+    <div class="sec-h"><div><span class="kick">Under the hood</span><h2 id="ax-store-hood-h"><span class="ph">What it reads.</span> <span class="ph">What it leaves alone.</span></h2></div><p>It reads three things in your Shopify store. Four things it cannot change. Tap one to see who decides.</p></div>
+    <div class="ax-store-two" data-ax-store-hood>
+      <div class="ax-store-col ax-store-col-r">
+        <h3>Shopify data it reads</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h3l2 10h10l2-7H8"/><circle cx="10" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg><div><b>Cart contents</b><span>To send the cart reminder.</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg><div><b>Stock count</b><span>To send the back in stock note.</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg><div><b>Order status</b><span>To answer where an order is.</span></div></li>
+        </ul>
+        <p class="ax-store-fine">It also reads your shipping and returns pages. The store and its data stay in your account.</p>
+      </div>
+      <div class="ax-store-col ax-store-col-n">
+        <h3>What it never touches</h3>
+        <div class="ax-store-nos" role="group" aria-label="What it never touches">
+          <button type="button" class="ax-store-no" aria-pressed="true" data-ax-store-no="0">Prices</button>
+          <button type="button" class="ax-store-no" aria-pressed="false" data-ax-store-no="1">Refunds</button>
+          <button type="button" class="ax-store-no" aria-pressed="false" data-ax-store-no="2">Discounts</button>
+          <button type="button" class="ax-store-no" aria-pressed="false" data-ax-store-no="3">Payment details</button>
+        </div>
+        <div class="ax-store-who" aria-live="polite">
+          <span class="ax-store-who-k">Who decides</span>
+          <div class="ax-store-stack" data-ax-store-who>
+            <p class="ax-store-on"><b>You do.</b> A price question goes to you with the shopper's message attached. The agent cannot change a price.</p>
+            <p><b>You do.</b> The request reaches you with the order attached. You decide, and you reply.</p>
+            <p><b>You do.</b> It can mention a discount you wrote and approved. It never makes one up.</p>
+            <p><b>Nobody here.</b> Card details stay inside Shopify's checkout. The agent is not given them.</p>
+            <p class="ax-store-empty">Tap one above to see who decides.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ax-store-setup" data-ax-store-setup>
+      <div class="ax-store-setup-h"><div><h3>What you provide</h3><p>Five things. Tick what you have ready.</p></div><div class="ax-store-meter"><span class="ax-store-count" aria-live="polite" data-ax-store-count>0 of 5 ready</span><button type="button" class="btn ax-store-clear" data-ax-store-clear>Clear</button></div></div>
+      <ul class="ax-store-checks">
+        <li><button type="button" class="ax-store-ck" aria-pressed="false"><i aria-hidden="true"></i><span><b>Access to your Shopify store</b><small>I connect it. The store stays yours.</small></span></button></li>
+        <li><button type="button" class="ax-store-ck" aria-pressed="false"><i aria-hidden="true"></i><span><b>The cart reminder wording</b><small>You read and approve it first.</small></span></button></li>
+        <li><button type="button" class="ax-store-ck" aria-pressed="false"><i aria-hidden="true"></i><span><b>Your shipping and returns pages</b><small>It answers from these.</small></span></button></li>
+        <li><button type="button" class="ax-store-ck" aria-pressed="false"><i aria-hidden="true"></i><span><b>Where hand-overs go</b><small>A text number or an email for you.</small></span></button></li>
+        <li><button type="button" class="ax-store-ck" aria-pressed="false"><i aria-hidden="true"></i><span><b>How many reminders</b><small>I suggest starting with one.</small></span></button></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</div>
+<section class="sec ap-rules" id="ap-rules" aria-labelledby="ap-rules-h">
   <div class="wrap ap-rules-g">
     <div class="ap-pane"><span class="kick">Connects to</span><h2 id="ap-rules-h">Works with what you already use.</h2><ul class="ap-list ap-yes"><li>Your Shopify store and its order data</li><li>Text and email</li><li>Your shipping and returns pages</li><li>Google Sheets for a simple log</li><li>Zapier for the tools you already use</li></ul><p class="ap-fine">I connect it to the Shopify store you already run. The store, the customers and the data stay in your account.</p></div>
     <div class="ap-pane ap-pane-dark"><span class="kick">Written rules</span><h2>What it never does.</h2><ul class="ap-list ap-no"><li>Never issues a refund. Refund requests go to you.</li><li>Never changes a price or makes up a discount.</li><li>Never invents a delivery date or a stock level. It reads your store's own data.</li><li>Never messages someone who asked it to stop.</li><li>Every message sits in a log, and one switch turns it off.</li></ul></div>

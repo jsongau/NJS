@@ -892,11 +892,19 @@ function renderNear() {
 // connects to, what it never does, how it ships, the agents it works with, and questions.
 function agentBody(id) {
   const pad = (v) => String(v).padStart(2, '0');
+  // Each agent may bring its own sections (widgets and samples): partials/studio/agentx/<id>.html, with its
+  // own styles and script in assets/studio/agentx/. The script is loaded by agentpage.js when the block exists.
+  const axFile = join(P, 'agentx', id + '.html');
+  const ax = existsSync(axFile) ? '<div class="ax" data-ax="' + id + '"' + (existsSync(join(ROOT, 'assets/studio/agentx/' + id + '.js')) ? ' data-ax-js' : '') + '>\n' + readFileSync(axFile, 'utf8').trim() + '\n</div>' : '';
   const a = AGENTS.agents[id]; const has = (x) => !!AGENTS.agents[x]; const href = (x) => (has(x) ? '/agents/' + x : '/crew#agents');
   const i = AGENTS.order.indexOf(id); const n = AGENTS.order.length; const prev = AGENTS.order[(i + n - 1) % n]; const next = AGENTS.order[(i + 1) % n];
   const who = { agent: a.name, ...a.demo.labels };
   const face = (x, cls) => '<img class="agp-img' + (cls ? ' ' + cls : '') + '" src="/assets/studio/agents/' + x + '.svg" alt="" width="240" height="280" loading="lazy" decoding="async">';
-  return ['<section class="sec ap-hero" aria-labelledby="ap-h">', '  <div class="wrap ap-hero-in">',
+  // The page's own menu: the template's sections plus this agent's own three, found by their h2 ids.
+  const axIds = [...ax.matchAll(/<h2 id="([^"]+)"/g)].map((m) => m[1]).slice(0, 3);
+  const sub = [['ap-jobs', 'What it does'], ['ap-demo', 'Watch it work'], ...axIds.map((x, k) => [x, ['Try it', 'Samples', 'The detail'][k]]), ['ap-rules', 'Rules'], ['faq', 'Questions'], ['final', 'Start']];
+  return ['<nav class="subnav" id="subnav" aria-label="On this page">', '  <div class="wrap">' + sub.map(([h, l]) => '<a href="#' + h + '">' + l + '</a>').join('') + '</div>', '</nav>',
+    '<section class="sec ap-hero" aria-labelledby="ap-h">', '  <div class="wrap ap-hero-in">',
     '    <div class="ap-hero-t">',
     '      <nav class="ap-crumb" aria-label="Breadcrumb"><a href="/crew">The crew</a><span aria-hidden="true">/</span><a href="/crew#agents">Agents</a><span aria-hidden="true">/</span><b>' + esc(a.name) + '</b></nav>',
     '      <span class="kick">' + esc(a.name) + '</span>',
@@ -919,7 +927,8 @@ function agentBody(id) {
     '        <div class="ap-board" aria-hidden="true"><p class="ap-board-h">' + esc(a.demo.board) + '</p><div class="ap-cols">' + a.demo.stages.map((s, k) => '<div class="ap-col" data-col="' + k + '"><span>' + esc(s) + '</span><div class="ap-slot"></div></div>').join('') + '</div>' +
       '<div class="ap-card" data-ap-card><b>' + esc(a.demo.card.name) + '</b><small>' + esc(a.demo.card.sub) + '</small><i>' + esc(a.demo.card.tag) + '</i></div><p class="ap-ping" data-ap-ping>' + esc(a.demo.ping) + '</p></div>',
     '      </div>', '    </div>', '  </div>', '</section>',
-    '<section class="sec ap-rules" aria-labelledby="ap-rules-h">', '  <div class="wrap ap-rules-g">',
+    ax,
+    '<section class="sec ap-rules" id="ap-rules" aria-labelledby="ap-rules-h">', '  <div class="wrap ap-rules-g">',
     '    <div class="ap-pane"><span class="kick">Connects to</span><h2 id="ap-rules-h">Works with what you already use.</h2><ul class="ap-list ap-yes">' + a.connects.map((c) => '<li>' + esc(c) + '</li>').join('') + '</ul><p class="ap-fine">' + esc(a.connects_note) + '</p></div>',
     '    <div class="ap-pane ap-pane-dark"><span class="kick">Written rules</span><h2>What it never does.</h2><ul class="ap-list ap-no">' + a.never.map((c) => '<li>' + esc(c) + '</li>').join('') + '</ul></div>',
     '  </div>', '</section>',
@@ -1054,7 +1063,8 @@ export function renderPage(id) {
   const mode = { brand: fit ? 'NJS Fitness' : 'NJS Studio', mode: fit ? 'fitness' : 'business',
     biz_href: fit ? '/' : page.path, fit_href: '/fitness',
     biz_cur: fit ? '' : ' aria-current="true"', fit_cur: fit ? ' aria-current="true"' : '' };
-  const extra = { extra_css: page.css ? '<link rel="stylesheet" href="/assets/studio/' + page.css + '.css">' : fit ? '<link rel="stylesheet" href="/assets/studio/fitness.css">' + (id === 'fit-book' ? '\n<link rel="stylesheet" href="/assets/studio/booker.css">' : '') : '' };
+  const axCss = page.agent && existsSync(join(ROOT, 'assets/studio/agentx/' + page.agent + '.css')) ? '\n<link rel="stylesheet" href="/assets/studio/agentx/' + page.agent + '.css">' : '';
+  const extra = { extra_css: page.css ? '<link rel="stylesheet" href="/assets/studio/' + page.css + '.css">' + axCss : fit ? '<link rel="stylesheet" href="/assets/studio/fitness.css">' + (id === 'fit-book' ? '\n<link rel="stylesheet" href="/assets/studio/booker.css">' : '') : '' };
   const vars = { ...page, ...cur, ...mode, ...extra, ...(page.gymref ? { gym_body: gymBody(...page.gymref) } : {}), ...(page.agent ? { agent_body: agentBody(page.agent) } : {}), ...(page.art ? { hero_art: page.art === 'near' || page.art === 'hub' ? artNear() : artRank(page.art) } : {}), jsonld: page.jsonld ? '<script type="application/ld+json">' + JSON.stringify(page.jsonld).replace(/</g, '\\u003c') + '</script>' : '' };
   let html = expand(read('pages/' + (page.tpl || id)), ['pages/' + id]);
   html = html.replace(/\{\{([a-z_]+)\}\}/g, (_, k) => {

@@ -1,0 +1,117 @@
+<section class="sec ax-frontdesk-try" aria-labelledby="ax-frontdesk-try-h">
+<div class="wrap">
+<div class="sec-h"><div><span class="kick">Try it</span><h2 id="ax-frontdesk-try-h">Ask it something at 11 pm.</h2></div><p>Pick a made-up business and tap a question. Every reply shows where it came from: your answer sheet, your calendar or a person. <span class="fine">A scripted sample. Not a live AI.</span></p></div>
+<div class="ax-frontdesk-rig">
+<div class="ax-frontdesk-desk">
+<div class="ax-frontdesk-bar">
+<div class="ax-frontdesk-pick" role="group" aria-label="Pick a made-up business">
+<button type="button" data-b="dental" aria-pressed="true">Dental office</button><button type="button" data-b="gym" aria-pressed="false">Gym</button><button type="button" data-b="salon" aria-pressed="false">Salon</button>
+</div>
+<p class="ax-frontdesk-clock"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg><span class="sr">Made-up time: </span><b data-clock>11:07 pm</b><i>Closed</i></p>
+</div>
+<div class="ax-frontdesk-chat" data-chat aria-live="polite">
+<p class="ax-frontdesk-note">A made-up dental office. Closed since 5:00 pm.</p>
+<p data-w="v">When are you open?</p>
+<p data-w="a">We are open Monday to Friday, 8:00 am to 5:00 pm. We are closed now, but I can book you a visit.</p>
+<p class="ax-frontdesk-tag" data-r="sheet">From your approved answers</p>
+</div>
+<div class="ax-frontdesk-chips" role="group" aria-label="Questions to ask">
+<button type="button" data-q="0">When are you open?</button>
+<button type="button" data-q="1">Where do I park?</button>
+<button type="button" data-q="2">Are you taking new patients?</button>
+<button type="button" data-q="3">Can I book Thursday?</button>
+<button type="button" data-q="4">Does a filling hurt?</button>
+<button type="button" data-q="5">Can I speak to someone?</button>
+</div>
+</div>
+<div class="ax-frontdesk-why">
+<h3>How it decided</h3>
+<ol>
+<li data-r="sheet" data-on><b>Your answer sheet</b><span>You wrote an answer for this. It is sent word for word.</span><i data-n aria-label="times used">1</i></li>
+<li data-r="cal"><b>Your calendar</b><span>It reads the open times and books the one the visitor picks.</span><i data-n aria-label="times used">0</i></li>
+<li data-r="person"><b>A person</b><span>No approved answer, or it asks for advice. You get the full chat.</span><i data-n aria-label="times used">0</i></li>
+</ol>
+<p class="ax-frontdesk-because" data-because aria-live="polite">The hours are on the answer sheet, so it answered at once.</p>
+<button type="button" class="btn" data-reset>Start the night again</button>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec ax-frontdesk-night" aria-labelledby="ax-frontdesk-night-h">
+<div class="wrap">
+<div class="sec-h"><div><span class="kick">Samples</span><h2 id="ax-frontdesk-night-h">A night at the desk.</h2></div><p>One evening from closing time to opening time. Tap a chat to read it. Every business and every person here is made up.</p></div>
+<div class="ax-frontdesk-tabs" role="group" aria-label="Kind of business">
+<button type="button" data-t="0" aria-pressed="true">Dental office</button><button type="button" data-t="1" aria-pressed="false">Gym</button><button type="button" data-t="2" aria-pressed="false">Law office</button>
+</div>
+<div class="ax-frontdesk-cols">
+<div class="ax-frontdesk-stack">
+<ol class="ax-frontdesk-tl" data-t="0" data-on>
+<li><time>5:00 pm</time> Doors close</li>
+<li><button type="button" data-x="d0" aria-pressed="true"><time>6:42 pm</time><b>Parking question</b><i data-r="sheet">Approved answer</i></button></li>
+<li><button type="button" data-x="d1" aria-pressed="false"><time>10:20 pm</time><b>Check-up booked</b><i data-r="cal">Calendar</i></button></li>
+<li><button type="button" data-x="d2" aria-pressed="false"><time>2:05 am</time><b>Whitening question</b><i data-r="person">Handed over</i></button></li>
+<li><time>8:00 am</time> Doors open</li>
+</ol>
+<ol class="ax-frontdesk-tl" data-t="1">
+<li><time>9:00 pm</time> Doors close</li>
+<li><button type="button" data-x="g0" aria-pressed="false"><time>9:35 pm</time><b>What to bring</b><i data-r="sheet">Approved answer</i></button></li>
+<li><button type="button" data-x="g1" aria-pressed="false"><time>11:48 pm</time><b>Trial class booked</b><i data-r="cal">Calendar</i></button></li>
+<li><button type="button" data-x="g2" aria-pressed="false"><time>5:10 am</time><b>Sore knee question</b><i data-r="person">Handed over</i></button></li>
+<li><time>6:00 am</time> Doors open</li>
+</ol>
+<ol class="ax-frontdesk-tl" data-t="2">
+<li><time>5:30 pm</time> Doors close</li>
+<li><button type="button" data-x="l0" aria-pressed="false"><time>7:15 pm</time><b>Office hours</b><i data-r="sheet">Approved answer</i></button></li>
+<li><button type="button" data-x="l1" aria-pressed="false"><time>10:02 pm</time><b>First meeting booked</b><i data-r="cal">Calendar</i></button></li>
+<li><button type="button" data-x="l2" aria-pressed="false"><time>1:30 am</time><b>Do I have a case</b><i data-r="person">Handed over</i></button></li>
+<li><time>9:00 am</time> Doors open</li>
+</ol>
+</div>
+<div class="ax-frontdesk-stack ax-frontdesk-thread" aria-live="polite">
+<div data-x="d0" data-on><small>Website chat, 6:42 pm. A made-up dental office.</small><p data-w="v"><b>Mina K.</b>Is there parking at your office?</p><p data-w="a">Yes. There is a lot behind the building. Come in through the side door.</p><p class="ax-frontdesk-tag" data-r="sheet">From your approved answers</p></div>
+<div data-x="d1"><small>Website chat, 10:20 pm. A made-up dental office.</small><p data-w="v"><b>Omar D.</b>Can I get a check-up this week?</p><p data-w="a">Thursday 9:30 am or Friday 1:00 pm are open. Which works?</p><p data-w="v">Friday.</p><p data-w="s">Booked: check-up, Omar D., Friday 1:00 pm.</p><p class="ax-frontdesk-tag" data-r="cal">Booked from your calendar</p></div>
+<div data-x="d2"><small>Website chat, 2:05 am. A made-up dental office.</small><p data-w="v"><b>Lena P.</b>Is whitening safe while I am pregnant?</p><p data-w="a">I can't advise on that. I have sent your question to the team and a person will reply. Would you like to book a visit?</p><p data-w="s">Sent to the owner with the full chat.</p><p class="ax-frontdesk-tag" data-r="person">Handed to a person</p></div>
+<div data-x="g0"><small>Website chat, 9:35 pm. A made-up gym.</small><p data-w="v"><b>Theo B.</b>What do I bring to a first class?</p><p data-w="a">Bring water, a towel and clean indoor shoes. We lend gloves for your first class.</p><p class="ax-frontdesk-tag" data-r="sheet">From your approved answers</p></div>
+<div data-x="g1"><small>Website chat, 11:48 pm. A made-up gym.</small><p data-w="v"><b>Priya S.</b>Can I try a class on Saturday?</p><p data-w="a">Saturday 9:00 am and 11:00 am have room. Which works?</p><p data-w="v">The early one.</p><p data-w="s">Booked: trial class, Priya S., Saturday 9:00 am.</p><p class="ax-frontdesk-tag" data-r="cal">Booked from your calendar</p></div>
+<div data-x="g2"><small>Website chat, 5:10 am. A made-up gym.</small><p data-w="v"><b>Cal W.</b>Is it safe to train with a sore knee?</p><p data-w="a">I can't advise on that. I have sent your question to the coaches and a person will reply.</p><p data-w="s">Sent to the owner with the full chat.</p><p class="ax-frontdesk-tag" data-r="person">Handed to a person</p></div>
+<div data-x="l0"><small>Website chat, 7:15 pm. A made-up law office.</small><p data-w="v"><b>Ines M.</b>Are you open on Fridays?</p><p data-w="a">Yes. We are open Monday to Friday, 9:00 am to 5:30 pm.</p><p class="ax-frontdesk-tag" data-r="sheet">From your approved answers</p></div>
+<div data-x="l1"><small>Website chat, 10:02 pm. A made-up law office.</small><p data-w="v"><b>Jonah F.</b>Can I meet someone about a lease?</p><p data-w="a">Yes, we handle leases. Tuesday 11:00 am or Wednesday 3:00 pm are open for a first meeting. Which works?</p><p data-w="v">Tuesday.</p><p data-w="s">Booked: first meeting, Jonah F., Tuesday 11:00 am.</p><p class="ax-frontdesk-tag" data-r="cal">Booked from your calendar</p></div>
+<div data-x="l2"><small>Website chat, 1:30 am. A made-up law office.</small><p data-w="v"><b>Ada R.</b>My landlord kept my deposit. Do I have a case?</p><p data-w="a">I can't advise on that. I have sent your question to the office and a person will reply. Would you like to book a first meeting?</p><p data-w="s">Sent to the owner with the full chat.</p><p class="ax-frontdesk-tag" data-r="person">Handed to a person</p></div>
+</div>
+<div class="ax-frontdesk-stack">
+<div class="ax-frontdesk-mail" data-t="0" data-on><h3>The morning note</h3><dl><dt>From</dt><dd>Front-desk agent</dd><dt>Subject</dt><dd>Last night: three chats and one booking</dd></dl><p><b>Booked.</b> Omar D., check-up, Friday 1:00 pm.</p><p><b>Answered.</b> One parking question.</p><p><b>Waiting for you.</b> Lena P. asked if whitening is safe while pregnant. I did not answer it.</p><small>Full chats are in the log.</small></div>
+<div class="ax-frontdesk-mail" data-t="1"><h3>The morning note</h3><dl><dt>From</dt><dd>Front-desk agent</dd><dt>Subject</dt><dd>Last night: three chats and one booking</dd></dl><p><b>Booked.</b> Priya S., trial class, Saturday 9:00 am.</p><p><b>Answered.</b> One question about what to bring.</p><p><b>Waiting for you.</b> Cal W. asked about training with a sore knee. I did not answer it.</p><small>Full chats are in the log.</small></div>
+<div class="ax-frontdesk-mail" data-t="2"><h3>The morning note</h3><dl><dt>From</dt><dd>Front-desk agent</dd><dt>Subject</dt><dd>Last night: three chats and one booking</dd></dl><p><b>Booked.</b> Jonah F., first meeting, Tuesday 11:00 am.</p><p><b>Answered.</b> One question about office hours.</p><p><b>Waiting for you.</b> Ada R. asked if she has a case over a deposit. I did not answer it.</p><small>Full chats are in the log.</small></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec ax-frontdesk-sheet" aria-labelledby="ax-frontdesk-sheet-h">
+<div class="wrap">
+<div class="sec-h"><div><span class="kick">Guardrails</span><h2 id="ax-frontdesk-sheet-h">The answer sheet you write.</h2></div><p>Everything the agent may say sits in one document. Change the first answer below and watch the reply. On the real thing a change waits for your OK.</p></div>
+<div class="ax-frontdesk-grid">
+<div class="ax-frontdesk-doc">
+<p class="ax-frontdesk-doch"><b>Approved answers</b><span>A made-up dental office</span></p>
+<ul>
+<li data-edit><label for="ax-frontdesk-in">Are you open on Saturday?</label><textarea id="ax-frontdesk-in" rows="3" maxlength="110" data-in>We are open Saturday, 9:00 am to 1:00 pm. We are closed on Sunday.</textarea><small data-when>Last changed Monday. Try editing it.</small></li>
+<li><b>Where do I park?</b><p>There is a lot behind the building. Come in through the side door.</p><small>Last changed in spring</small></li>
+<li><b>Are you taking new patients?</b><p>Yes, we are taking new patients.</p><small>Last changed last week</small></li>
+<li data-lock><b>Does a filling hurt?</b><p>No answer, on purpose. Health questions go to a person.</p><small>Locked by the written rules</small></li>
+</ul>
+</div>
+<div class="ax-frontdesk-proof">
+<p class="ax-frontdesk-note">A visitor asks at 11:20 pm</p>
+<p data-w="v">Are you open on Saturday?</p>
+<div class="ax-frontdesk-two">
+<div><small>Visitors get this now</small><p data-w="a" data-live>We are open Saturday, 9:00 am to 1:00 pm. We are closed on Sunday.</p></div>
+<div><small>After your OK</small><p data-w="a" data-draft>We are open Saturday, 9:00 am to 1:00 pm. We are closed on Sunday.</p></div>
+</div>
+<p class="ax-frontdesk-state" data-state aria-live="polite">No change is waiting.</p>
+<div class="ax-frontdesk-acts"><button type="button" class="btn btn-lime" data-ok aria-disabled="true">Approve the change</button><button type="button" class="btn" data-back>Put it back</button></div>
+<p class="ax-frontdesk-fine">A demo. Nothing you type here is saved or sent.</p>
+</div>
+</div>
+</div>
+</section>

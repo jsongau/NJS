@@ -16,6 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/studio/studio.css">
 <link rel="stylesheet" href="/assets/studio/agent.css">
+<link rel="stylesheet" href="/assets/studio/agentx/offer.css">
 <script type="module" src="/assets/studio/main.js"></script>
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Service","name":"Offer agent","serviceType":"AI agent for small business","description":"An AI agent that runs one limited-time offer: the page, a countdown to the real end date, reminders by text and email, and a close on time. By Nathan J. Song.","provider":{"@id":"https://nathanjsong.com/#studio"},"areaServed":"Orange County, California","url":"https://nathanjsong.com/agents/offer"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the deadline real?","acceptedAnswer":{"@type":"Answer","text":"Yes, always. The countdown shows the end date you set, and the offer closes at that time. The agent never invents scarcity and never restarts a countdown."}},{"@type":"Question","name":"Can it say only a few are left?","acceptedAnswer":{"@type":"Answer","text":"Only when that is true. It shows a count only if it reads a real stock or seat count from your system. If there is no real limit, it says nothing about one."}},{"@type":"Question","name":"What if I want to extend the offer?","acceptedAnswer":{"@type":"Answer","text":"That is your decision, not the agent's. If you move the date, the page and the messages say plainly that it moved. The agent never extends an offer by itself."}},{"@type":"Question","name":"What does the report show?","acceptedAnswer":{"@type":"Answer","text":"Counts only: who saw the page, who signed up, and which message they came from. It does not estimate or predict anything."}},{"@type":"Question","name":"Who writes the offer?","acceptedAnswer":{"@type":"Answer","text":"You decide the offer. I draft the page and the messages with you, and nothing goes out until you approve it."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NJS Studio","item":"https://nathanjsong.com/"},{"@type":"ListItem","position":2,"name":"The crew","item":"https://nathanjsong.com/crew"},{"@type":"ListItem","position":3,"name":"Offer agent","item":"https://nathanjsong.com/agents/offer"}]}]</script>
 </head>
@@ -36,6 +37,9 @@
 </header>
 
 <main id="top">
+<nav class="subnav" id="subnav" aria-label="On this page">
+  <div class="wrap"><a href="#ap-jobs">What it does</a><a href="#ap-demo">Watch it work</a><a href="#ax-offer-try-h">Try it</a><a href="#ax-offer-smp-h">Samples</a><a href="#ax-offer-grd-h">The detail</a><a href="#ap-rules">Rules</a><a href="#faq">Questions</a><a href="#final">Start</a></div>
+</nav>
 <section class="sec ap-hero" aria-labelledby="ap-h">
   <div class="wrap ap-hero-in">
     <div class="ap-hero-t">
@@ -67,7 +71,113 @@
     </div>
   </div>
 </section>
-<section class="sec ap-rules" aria-labelledby="ap-rules-h">
+<div class="ax" data-ax="offer" data-ax-js>
+<section class="sec ax-offer-try" aria-labelledby="ax-offer-try-h">
+<div class="wrap">
+<div class="sec-h"><div><span class="kick">Try it</span><h2 id="ax-offer-try-h">Plan your offer week</h2></div><p>Pick how long it runs and when it closes. The agent lays out every send and counts down to that one moment.</p></div>
+<div class="ax-offer-lab">
+<div class="ax-offer-side">
+<div class="ax-offer-ctl">
+<div class="ax-offer-f" role="group" aria-labelledby="ax-offer-l1"><p id="ax-offer-l1">How long it runs</p><div class="ax-offer-seg ax-offer-seg4">
+<button aria-pressed="false" data-ax-len="3">3 days</button><button aria-pressed="false" data-ax-len="5">5 days</button><button aria-pressed="true" data-ax-len="7">7 days</button><button aria-pressed="false" data-ax-len="14">14 days</button></div></div>
+<div class="ax-offer-f" role="group" aria-labelledby="ax-offer-l2"><p id="ax-offer-l2">Closing day</p><div class="ax-offer-seg ax-offer-seg7">
+<button aria-pressed="false" data-ax-dow="1">Mon</button><button aria-pressed="false" data-ax-dow="2">Tue</button><button aria-pressed="false" data-ax-dow="3">Wed</button><button aria-pressed="false" data-ax-dow="4">Thu</button><button aria-pressed="false" data-ax-dow="5">Fri</button><button aria-pressed="false" data-ax-dow="6">Sat</button><button aria-pressed="true" data-ax-dow="0">Sun</button></div></div>
+<div class="ax-offer-f" role="group" aria-labelledby="ax-offer-l3"><p id="ax-offer-l3">Closing time</p><div class="ax-offer-seg ax-offer-seg4">
+<button aria-pressed="false" data-ax-time="12:0">Noon</button><button aria-pressed="false" data-ax-time="17:0">5:00 pm</button><button aria-pressed="true" data-ax-time="20:0">8:00 pm</button><button aria-pressed="false" data-ax-time="23:59">11:59 pm</button></div></div>
+<button class="ax-offer-sw" aria-pressed="false" data-ax-ext><i aria-hidden="true"></i><span><b>Move the end date two days later</b><small>Only you can do this. See what the agent says.</small></span></button>
+<button class="ax-offer-reset" data-ax-reset>Reset the plan</button>
+</div>
+<div class="ax-offer-cd">
+<p class="ax-offer-cdk"><span>Countdown preview</span><em>Not a live offer</em></p>
+<div class="ax-offer-digits" aria-hidden="true"><span><b data-ax-n>--</b>days</span><span><b data-ax-n>--</b>hrs</span><span><b data-ax-n>--</b>min</span><span><b data-ax-n>--</b>sec</span></div>
+<p class="ax-offer-ends" data-ax-ends>Ends Sunday at 8:00 pm</p>
+<div class="ax-offer-cdf"><p class="ax-offer-moved" data-ax-moved><b>The end date moved.</b> <span>The page says so in plain words.</span></p>
+<p class="ax-offer-fine">It counts to the time you picked. Reload this page and the same end shows.</p></div>
+</div>
+</div>
+<div class="ax-offer-plan">
+<h3>Your send plan</h3>
+<p class="ax-offer-sum" aria-live="polite" data-ax-sum>7 days. 4 sends. Closes Sunday at 8:00 pm.</p>
+<ol class="ax-offer-tl" data-ax-tl>
+<li><span class="ax-offer-when"><b>Monday</b>9:00 am</span><i></i><span class="ax-offer-what"><b>Page goes live</b><em><u>Page</u><u>Email</u><u>Text</u></em><span>The offer page opens with the countdown. The announcement goes out.</span></span></li>
+<li><span class="ax-offer-when"><b>Thursday</b>10:00 am</span><i></i><span class="ax-offer-what"><b>Reminder</b><em><u>Email</u></em><span>A short note. What the offer is and when it ends.</span></span></li>
+<li><span class="ax-offer-when"><b>Saturday</b>10:00 am</span><i></i><span class="ax-offer-what"><b>Ends tomorrow</b><em><u>Text</u></em><span>One line with the closing day and time.</span></span></li>
+<li><span class="ax-offer-when"><b>Sunday</b>9:00 am</span><i></i><span class="ax-offer-what"><b>Last-day message</b><em><u>Email</u><u>Text</u></em><span>Sent in the morning. It says the offer ends today at 8:00 pm.</span></span></li>
+<li class="ax-offer-end"><span class="ax-offer-when"><b>Sunday</b>8:00 pm</span><i></i><span class="ax-offer-what"><b>Closes on time</b><em><u>Page</u></em><span>The page says the offer has ended. The countdown does not restart. The counts go to you.</span></span></li>
+</ol>
+<p class="ax-offer-note">A starting plan. You approve the days and the wording before anything goes out. Messages go only to people who asked to hear from you.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec ax-offer-smp" aria-labelledby="ax-offer-smp-h">
+<div class="wrap">
+<div class="sec-h"><div><span class="kick">Samples</span><h2 id="ax-offer-smp-h">The page and the messages</h2></div><p>Three made-up businesses. Each gets one page, one text and one email that all name the same end time.</p></div>
+<div class="ax-offer-bar2">
+<div class="ax-offer-tabs" role="tablist" aria-label="Sample business">
+<button role="tab" id="ax-offer-t0" aria-selected="true" aria-controls="ax-offer-p0">Yoga studio</button><button role="tab" id="ax-offer-t1" aria-selected="false" aria-controls="ax-offer-p1" tabindex="-1">Cafe</button><button role="tab" id="ax-offer-t2" aria-selected="false" aria-controls="ax-offer-p2" tabindex="-1">Salon</button></div>
+<div class="ax-offer-st" role="group" aria-label="Offer state"><button aria-pressed="true" data-ax-st="0">While it runs</button><button aria-pressed="false" data-ax-st="1">After it closes</button></div>
+</div>
+<div class="ax-offer-panes">
+
+<div class="ax-offer-pane ax-offer-on" role="tabpanel" id="ax-offer-p0" aria-labelledby="ax-offer-t0">
+<div class="ax-offer-pg"><p class="ax-offer-url"><i></i><i></i><i></i><span>A made-up yoga studio</span></p><div class="ax-offer-pgc">
+<div class="ax-offer-open"><p class="ax-offer-pk">Founding-member week</p><p class="ax-offer-ph">Join as a founding member this week</p><p>The founding-member rate for as long as you stay. A welcome class with the owner. One guest pass.</p><p class="ax-offer-terms">New members only. One per person.</p><p class="ax-offer-mini"><b>2</b>days <b>09</b>hrs <b>14</b>min <span>Ends Sunday at 8:00 pm</span></p><span class="ax-offer-fb">Join as a founding member</span></div>
+<div class="ax-offer-shut"><p class="ax-offer-pk">Closed</p><p class="ax-offer-ph">Founding-member week has ended</p><p>It closed Sunday at 8:00 pm. Regular membership is open any time.</p><p class="ax-offer-mini"><b>0</b>days <b>00</b>hrs <b>00</b>min <span>It does not restart</span></p><span class="ax-offer-fb">See regular membership</span></div></div></div>
+<div class="ax-offer-msgs">
+<div class="ax-offer-sms"><p class="ax-offer-mh"><b>Text</b> to Maya R. <span>Thu 10:00 am</span></p><p class="ax-offer-bub">Hi Maya, founding-member week ends Sunday at 8:00 pm. New members only. The details are on the page if you want in.</p></div>
+<div class="ax-offer-em"><p class="ax-offer-mh"><b>Email</b> to Maya R. <span>Sun 9:00 am</span></p><p class="ax-offer-sub">Founding-member week ends tonight at 8:00 pm</p><p>Hi Maya,</p><p>You asked to hear when founding memberships opened. They close tonight at 8:00 pm.</p><p>You get the founding-member rate for as long as you stay, a welcome class and one guest pass. After tonight the page closes and regular membership applies.</p></div>
+<p class="ax-offer-quiet">No reminders go out after the close.</p>
+</div></div>
+
+<div class="ax-offer-pane" role="tabpanel" id="ax-offer-p1" aria-labelledby="ax-offer-t1">
+<div class="ax-offer-pg"><p class="ax-offer-url"><i></i><i></i><i></i><span>A made-up cafe</span></p><div class="ax-offer-pgc">
+<div class="ax-offer-open"><p class="ax-offer-pk">Autumn menu week</p><p class="ax-offer-ph">The autumn menu is here for one week</p><p>Three new plates and two warm drinks. Walk in or book a table. The regular menu stays on too.</p><p class="ax-offer-terms">Served while the kitchen is open.</p><p class="ax-offer-mini"><b>4</b>days <b>02</b>hrs <b>40</b>min <span>Ends Sunday at 3:00 pm</span></p><span class="ax-offer-fb">Book a table</span></div>
+<div class="ax-offer-shut"><p class="ax-offer-pk">Closed</p><p class="ax-offer-ph">Autumn menu week has ended</p><p>It closed Sunday at 3:00 pm. The regular menu is on every day.</p><p class="ax-offer-mini"><b>0</b>days <b>00</b>hrs <b>00</b>min <span>It does not restart</span></p><span class="ax-offer-fb">See the regular menu</span></div></div></div>
+<div class="ax-offer-msgs">
+<div class="ax-offer-sms"><p class="ax-offer-mh"><b>Text</b> to Theo B. <span>Wed 10:00 am</span></p><p class="ax-offer-bub">Hi Theo, the autumn menu runs until Sunday at 3:00 pm. Three new plates and two warm drinks. Book a table on the page if you like.</p></div>
+<div class="ax-offer-em"><p class="ax-offer-mh"><b>Email</b> to Theo B. <span>Sun 9:00 am</span></p><p class="ax-offer-sub">Last day for the autumn menu</p><p>Hi Theo,</p><p>The autumn menu ends today at 3:00 pm. That is the last time the kitchen serves it this season.</p><p>Walk in or book a table on the page. From tomorrow it is the regular menu again.</p></div>
+<p class="ax-offer-quiet">No reminders go out after the close.</p>
+</div></div>
+
+<div class="ax-offer-pane" role="tabpanel" id="ax-offer-p2" aria-labelledby="ax-offer-t2">
+<div class="ax-offer-pg"><p class="ax-offer-url"><i></i><i></i><i></i><span>A made-up salon</span></p><div class="ax-offer-pgc">
+<div class="ax-offer-open"><p class="ax-offer-pk">New-client week</p><p class="ax-offer-ph">Book your first visit this week</p><p>A consult, a cut and a finish at the new-client rate. Pick any stylist with an open time.</p><p class="ax-offer-terms">New clients only. One visit per person. Book by the close and come in later.</p><p class="ax-offer-mini"><b>1</b>day <b>06</b>hrs <b>22</b>min <span>Ends Saturday at 6:00 pm</span></p><span class="ax-offer-fb">Book my first visit</span></div>
+<div class="ax-offer-shut"><p class="ax-offer-pk">Closed</p><p class="ax-offer-ph">New-client week has ended</p><p>It closed Saturday at 6:00 pm. Booking is open at the usual price.</p><p class="ax-offer-mini"><b>0</b>days <b>00</b>hrs <b>00</b>min <span>It does not restart</span></p><span class="ax-offer-fb">See open times</span></div></div></div>
+<div class="ax-offer-msgs">
+<div class="ax-offer-sms"><p class="ax-offer-mh"><b>Text</b> to Priya S. <span>Fri 10:00 am</span></p><p class="ax-offer-bub">Hi Priya, new-client week ends tomorrow at 6:00 pm. New clients only and one visit per person. Open times are on the page.</p></div>
+<div class="ax-offer-em"><p class="ax-offer-mh"><b>Email</b> to Priya S. <span>Sat 9:00 am</span></p><p class="ax-offer-sub">New-client week ends today at 6:00 pm</p><p>Hi Priya,</p><p>You asked about a first visit. New-client week closes today at 6:00 pm.</p><p>Book before then and the visit itself can be on a later day. After 6:00 pm the page closes and the usual price applies.</p></div>
+<p class="ax-offer-quiet">No reminders go out after the close.</p>
+</div></div>
+
+</div>
+<p class="ax-offer-note">Made-up samples. On your offer the wording is the wording you approve.</p>
+</div>
+</section>
+
+<section class="sec ax-offer-grd" aria-labelledby="ax-offer-grd-h">
+<div class="wrap">
+<div class="sec-h"><div><span class="kick">Guardrails</span><h2 id="ax-offer-grd-h">What it will not fake</h2></div><p>Four common pressure patterns. Pick one to see what this agent does in its place.</p></div>
+<div class="ax-offer-gb">
+<div class="ax-offer-gl" role="group" aria-label="Pressure patterns">
+<button aria-pressed="true" data-ax-g="0"><i>01</i>A countdown that restarts</button>
+<button aria-pressed="false" data-ax-g="1"><i>02</i>"Only a few left" with no count</button>
+<button aria-pressed="false" data-ax-g="2"><i>03</i>A deadline that quietly moves</button>
+<button aria-pressed="false" data-ax-g="3"><i>04</i>Conditions hidden until the end</button>
+</div>
+<div class="ax-offer-gps" aria-live="polite">
+<div class="ax-offer-gp ax-offer-on"><div class="ax-offer-no"><p class="ax-offer-gk">The pattern</p><p>The timer starts over for each visitor or on every reload. The deadline on the screen is never the real one.</p></div><div class="ax-offer-yes"><p class="ax-offer-gk">What this agent does</p><p>One end time for everyone. Reload the page and the same time is left. At zero the page says the offer has ended.</p><p class="ax-offer-say"><span>On the page after the close</span>This offer ended Sunday at 8:00 pm.</p></div></div>
+<div class="ax-offer-gp"><div class="ax-offer-no"><p class="ax-offer-gk">The pattern</p><p>A low-stock line shows up with nothing behind it. Nobody counted anything.</p></div><div class="ax-offer-yes"><p class="ax-offer-gk">What this agent does</p><p>It shows a count only when it reads a real stock or seat count from your system. With no real limit it says nothing about one.</p><p class="ax-offer-say"><span>On the page with no real count</span>No line about stock at all.</p></div></div>
+<div class="ax-offer-gp"><div class="ax-offer-no"><p class="ax-offer-gk">The pattern</p><p>The end date slides back and nobody is told. People who hurried find out later.</p></div><div class="ax-offer-yes"><p class="ax-offer-gk">What this agent does</p><p>It never extends an offer by itself. If you move the date, the page and the messages say plainly that it moved.</p><p class="ax-offer-say"><span>On the page after you move it</span>The end date moved. It was Sunday. It is now Tuesday at 8:00 pm.</p></div></div>
+<div class="ax-offer-gp"><div class="ax-offer-no"><p class="ax-offer-gk">The pattern</p><p>The limits appear only after the click. Who it is for and how many each person gets were left off the page.</p></div><div class="ax-offer-yes"><p class="ax-offer-gk">What this agent does</p><p>It uses the page and the messages in the wording you approved. It never changes the offer, the price or the terms.</p><p class="ax-offer-say"><span>On the page above the button</span>New clients only. One visit per person.</p></div></div>
+</div>
+</div>
+<ul class="ax-offer-also"><li>Every message sits in a log you can read.</li><li>One switch turns the agent off.</li><li>It never invents a deadline.</li></ul>
+</div>
+</section>
+</div>
+<section class="sec ap-rules" id="ap-rules" aria-labelledby="ap-rules-h">
   <div class="wrap ap-rules-g">
     <div class="ap-pane"><span class="kick">Connects to</span><h2 id="ap-rules-h">Works with what you already use.</h2><ul class="ap-list ap-yes"><li>Your website and the offer page</li><li>Text and email</li><li>GoHighLevel or the CRM you already use</li><li>Stripe or the payment link you already use</li><li>Google Sheets for the final counts</li></ul><p class="ap-fine">I connect it to the tools you already pay for. You decide the offer and the end date. The agent runs it.</p></div>
     <div class="ap-pane ap-pane-dark"><span class="kick">Written rules</span><h2>What it never does.</h2><ul class="ap-list ap-no"><li>Never invents a deadline. The countdown shows the real end date you set.</li><li>Never restarts a countdown. When the offer ends, it ends.</li><li>Never says "only 3 left" unless the stock count is real.</li><li>Never changes the offer, the price or the terms. Those are yours.</li><li>Every message sits in a log, and one switch turns it off.</li></ul></div>

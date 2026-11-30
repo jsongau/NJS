@@ -16,6 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/studio/studio.css">
 <link rel="stylesheet" href="/assets/studio/agent.css">
+<link rel="stylesheet" href="/assets/studio/agentx/followup.css">
 <script type="module" src="/assets/studio/main.js"></script>
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Service","name":"Follow-up agent","serviceType":"AI agent for small business","description":"An AI agent that sends a reminder before a visit, a rebook after a no-show and a nudge when a regular drifts off. You set the limits. Built by Nathan J. Song.","provider":{"@id":"https://nathanjsong.com/#studio"},"areaServed":"Orange County, California","url":"https://nathanjsong.com/agents/followup"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Will it annoy my customers?","acceptedAnswer":{"@type":"Answer","text":"You set the limit. It sends the number of messages you agreed, at the hours you set, and stops the moment someone asks."}},{"@type":"Question","name":"How does it know a regular has drifted off?","acceptedAnswer":{"@type":"Answer","text":"It reads your calendar or customer list and compares the gap since the last visit with a length you set, for example eight weeks."}},{"@type":"Question","name":"What does it do after a no-show?","acceptedAnswer":{"@type":"Answer","text":"It sends one note in wording you approved and offers a new time from your open ones. Any no-show fee is your decision, not the agent's."}},{"@type":"Question","name":"Can I change what it says?","acceptedAnswer":{"@type":"Answer","text":"Yes. The messages live in a document you can edit. A change goes live after you approve it."}},{"@type":"Question","name":"Will it offer a discount to bring someone back?","acceptedAnswer":{"@type":"Answer","text":"Only one you wrote and approved. It never makes up an offer or a deadline."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NJS Studio","item":"https://nathanjsong.com/"},{"@type":"ListItem","position":2,"name":"The crew","item":"https://nathanjsong.com/crew"},{"@type":"ListItem","position":3,"name":"Follow-up agent","item":"https://nathanjsong.com/agents/followup"}]}]</script>
 </head>
@@ -36,6 +37,9 @@
 </header>
 
 <main id="top">
+<nav class="subnav" id="subnav" aria-label="On this page">
+  <div class="wrap"><a href="#ap-jobs">What it does</a><a href="#ap-demo">Watch it work</a><a href="#ax-followup-try-h">Try it</a><a href="#ax-followup-msg-h">Samples</a><a href="#ax-followup-skip-h">The detail</a><a href="#ap-rules">Rules</a><a href="#faq">Questions</a><a href="#final">Start</a></div>
+</nav>
 <section class="sec ap-hero" aria-labelledby="ap-h">
   <div class="wrap ap-hero-in">
     <div class="ap-hero-t">
@@ -67,7 +71,100 @@
     </div>
   </div>
 </section>
-<section class="sec ap-rules" aria-labelledby="ap-rules-h">
+<div class="ax" data-ax="followup" data-ax-js>
+<section class="sec ax-followup-try" id="ax-followup-try" aria-labelledby="ax-followup-try-h">
+  <div class="wrap">
+    <div class="sec-h"><div><span class="kick">Try it</span><h2 id="ax-followup-try-h"><span class="ph">Set the rhythm.</span> <span class="ph">Watch six weeks.</span></h2></div><p>Move the four limits. The calendar redraws every message one made-up regular would get. Nothing on this page is sent to anyone.</p></div>
+    <div class="ax-followup-rig">
+      <div class="ax-followup-ctl">
+        <p class="ax-followup-who"><b>Dana R.</b> A made-up regular at a made-up studio. She visits on Wednesday of week 1 at 9:30 am. Then she goes quiet.</p>
+        <div class="ax-followup-f" role="group" aria-labelledby="ax-followup-l1"><p id="ax-followup-l1">Reminder goes out</p>
+          <div class="ax-followup-seg"><button type="button" data-k="lead" data-v="0" aria-pressed="false">2 hours before</button><button type="button" data-k="lead" data-v="1" aria-pressed="true">1 day before</button><button type="button" data-k="lead" data-v="2" aria-pressed="false">2 days before</button></div></div>
+        <div class="ax-followup-f"><p><label for="ax-followup-q">Days of quiet before a nudge</label><output for="ax-followup-q" class="ax-followup-qo">14 days</output></p>
+          <input type="range" id="ax-followup-q" data-k="quiet" min="7" max="21" step="1" value="14"></div>
+        <div class="ax-followup-f" role="group" aria-labelledby="ax-followup-l3"><p id="ax-followup-l3">Most nudges anyone gets</p>
+          <div class="ax-followup-seg"><button type="button" data-k="cap" data-v="1" aria-pressed="false">1</button><button type="button" data-k="cap" data-v="2" aria-pressed="true">2</button><button type="button" data-k="cap" data-v="3" aria-pressed="false">3</button></div></div>
+        <div class="ax-followup-f" role="group" aria-labelledby="ax-followup-l4"><p id="ax-followup-l4">Quiet hours</p>
+          <div class="ax-followup-seg"><button type="button" data-k="qh" data-v="0" aria-pressed="false">9 pm to 7 am</button><button type="button" data-k="qh" data-v="1" aria-pressed="true">8 pm to 8 am</button><button type="button" data-k="qh" data-v="2" aria-pressed="false">6 pm to 9 am</button></div></div>
+        <button type="button" class="ax-followup-reset" data-k="reset">Reset the limits</button>
+      </div>
+      <div class="ax-followup-calw">
+        <div class="ax-followup-dow" aria-hidden="true"><i></i><i>M</i><i>T</i><i>W</i><i>T</i><i>F</i><i>S</i><i>S</i></div>
+        <ol class="ax-followup-cal" aria-hidden="true"><li class="ax-followup-wk">W1</li><li></li><li data-k="r"></li><li data-k="v"></li><li data-k="q"></li><li data-k="q"></li><li data-k="q"></li><li data-k="q"></li><li class="ax-followup-wk">W2</li><li data-k="q"></li><li data-k="q"></li><li data-k="q"></li><li data-k="q"></li><li data-k="q"></li><li data-k="q"></li><li data-k="q"></li><li class="ax-followup-wk">W3</li><li data-k="q"></li><li data-k="q"></li><li data-k="n1"></li><li></li><li></li><li></li><li></li><li class="ax-followup-wk">W4</li><li></li><li></li><li data-k="n2"></li><li></li><li></li><li></li><li></li><li class="ax-followup-wk">W5</li><li></li><li></li><li data-k="x3"></li><li></li><li></li><li></li><li></li><li class="ax-followup-wk">W6</li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol>
+        <ul class="ax-followup-key" aria-hidden="true"><li data-k="v">Visit</li><li data-k="r">Reminder</li><li data-k="n1">Nudge</li><li data-k="x2">Not sent</li><li data-k="q">Quiet day</li></ul>
+      </div>
+      <div class="ax-followup-out">
+        <p class="ax-followup-sum" aria-live="polite"><b class="ax-followup-n">3</b><span>messages to Dana in six weeks. <i class="ax-followup-mix">1 reminder and 2 nudges.</i></span></p>
+        <ol class="ax-followup-log">
+          <li><span>Week 1, Tue 9:30 am</span><b>Reminder</b><small>One day before her visit.</small></li>
+          <li><span>Week 3, Wed 10:00 am</span><b>Nudge 1</b><small>14 days with no visit and no booking.</small></li>
+          <li><span>Week 4, Wed 10:00 am</span><b>Nudge 2</b><small>A week after the last nudge. Still no booking.</small></li>
+          <li data-off="1"><span>Week 5, Wed 10:00 am</span><b>Nudge 3</b><small>Not sent. Your cap is 2.</small></li>
+        </ol>
+        <p class="ax-followup-fine">Nudges stay a week apart. A booking or a stop ends them early.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec ax-followup-msg" id="ax-followup-msg" aria-labelledby="ax-followup-msg-h">
+  <div class="wrap">
+    <div class="sec-h"><div><span class="kick">Samples</span><h2 id="ax-followup-msg-h"><span class="ph">Three messages.</span> <span class="ph">Any reply.</span></h2></div><p>Pick a message and a kind of business. Then answer as the customer and see what the agent does with it. Every business and person here is made up.</p></div>
+    <div class="ax-followup-lab">
+      <div class="ax-followup-pick">
+        <p class="ax-followup-cap" id="ax-followup-m1">The message</p>
+        <div class="ax-followup-tabs" role="group" aria-labelledby="ax-followup-m1"><button type="button" data-kind="0" aria-pressed="true"><b>Reminder</b><small>Before a visit</small></button><button type="button" data-kind="1" aria-pressed="false"><b>Rebook</b><small>After a no-show</small></button><button type="button" data-kind="2" aria-pressed="false"><b>Win-back</b><small>A regular gone quiet</small></button></div>
+        <p class="ax-followup-cap" id="ax-followup-m2">The business</p>
+        <div class="ax-followup-seg ax-followup-biz" role="group" aria-labelledby="ax-followup-m2"><button type="button" data-biz="0" aria-pressed="true">Salon</button><button type="button" data-biz="1" aria-pressed="false">Studio</button><button type="button" data-biz="2" aria-pressed="false">Clinic</button></div>
+        <p class="ax-followup-fine">The wording is yours. The agent only sends what you wrote and approved.</p>
+      </div>
+      <div class="ax-followup-ph">
+        <div class="ax-followup-scr">
+          <div class="ax-followup-top"><i aria-hidden="true"></i><p><b class="ax-followup-from">Your salon</b><small class="ax-followup-made">A made-up salon. Text message.</small></p></div>
+          <ol class="ax-followup-th" aria-live="polite"><li class="ax-followup-in">Hi Jo, a reminder of your cut tomorrow at 4:00 pm. Reply YES to confirm, or tell me if you need to move it. Reply STOP to end these texts.</li></ol>
+        </div>
+      </div>
+      <div class="ax-followup-act">
+        <p class="ax-followup-cap" id="ax-followup-m3">Reply as the customer</p>
+        <div class="ax-followup-seg ax-followup-rep" role="group" aria-labelledby="ax-followup-m3"><button type="button" data-rep="y" aria-pressed="false">Yes</button><button type="button" data-rep="m" aria-pressed="false">Move it</button><button type="button" data-rep="s" aria-pressed="false">Stop</button></div>
+        <dl class="ax-followup-rec" data-wait="1">
+          <div><dt>Calendar</dt><dd>Waiting for a reply</dd></div>
+          <div><dt>Message queue</dt><dd>Waiting for a reply</dd></div>
+          <div><dt>Note to you</dt><dd>Waiting for a reply</dd></div>
+          <div><dt>Contact</dt><dd>Waiting for a reply</dd></div>
+        </dl>
+        <button type="button" class="ax-followup-reset" data-rep="">Clear the reply</button>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec ax-followup-skip" id="ax-followup-skip" aria-labelledby="ax-followup-skip-h">
+  <div class="wrap">
+    <div class="sec-h"><div><span class="kick">Guardrails</span><h2 id="ax-followup-skip-h"><span class="ph">Who it skips.</span> <span class="ph">And why.</span></h2></div><p>Before any nudge goes out the agent asks five questions in order. The first yes stops the message. Tap a made-up customer to run the checks.</p></div>
+    <div class="ax-followup-gate">
+      <div class="ax-followup-ppl" role="group" aria-label="Six made-up customers">
+        <button type="button" data-p="0" aria-pressed="true"><b>Lena T.</b><small>Quiet 9 weeks. Replied Stop in March.</small></button>
+        <button type="button" data-p="1" aria-pressed="false"><b>Omar B.</b><small>Quiet 9 weeks. Booked in for Friday.</small></button>
+        <button type="button" data-p="2" aria-pressed="false"><b>Ines V.</b><small>Quiet 12 weeks. Has had 2 nudges.</small></button>
+        <button type="button" data-p="3" aria-pressed="false"><b>Wren A.</b><small>Quiet 8 weeks. Nudged 2 days ago.</small></button>
+        <button type="button" data-p="4" aria-pressed="false"><b>Cal D.</b><small>Quiet 10 weeks. It is 9:40 pm.</small></button>
+        <button type="button" data-p="5" aria-pressed="false"><b>Theo N.</b><small>Quiet 8 weeks. No booking. No nudge yet.</small></button>
+      </div>
+      <div class="ax-followup-chk">
+        <div class="ax-followup-swr"><p><b>The one switch</b><small>Off means nothing goes out to anyone.</small></p><button type="button" class="ax-followup-sw" role="switch" aria-checked="true" aria-label="Agent on"><i></i><span>On</span></button></div>
+        <ol class="ax-followup-qs">
+          <li data-s="no"><b>Asked to stop?</b><small>Stop is for good.</small><em>Yes. Stops here</em></li>
+          <li><b>Already booked?</b><small>A booked visit gets a reminder instead.</small><em>Not reached</em></li>
+          <li><b>At the cap?</b><small>The cap in this example is 2 nudges.</small><em>Not reached</em></li>
+          <li><b>Messaged this week?</b><small>Nudges stay a week apart.</small><em>Not reached</em></li>
+          <li><b>Inside quiet hours?</b><small>In this example 8 pm to 8 am.</small><em>Not reached</em></li>
+        </ol>
+        <p class="ax-followup-ver" data-v="skip" aria-live="polite"><b>Skip</b><span>Lena asked to stop. She is off the list for good unless she asks you to start again.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+<section class="sec ap-rules" id="ap-rules" aria-labelledby="ap-rules-h">
   <div class="wrap ap-rules-g">
     <div class="ap-pane"><span class="kick">Connects to</span><h2 id="ap-rules-h">Works with what you already use.</h2><ul class="ap-list ap-yes"><li>Google Calendar or the booking tool you already use</li><li>Text and email</li><li>GoHighLevel or the CRM you already use</li><li>Your customer list, in Google Sheets if that is where it lives</li></ul><p class="ap-fine">I connect it to the tools you already pay for. You set how many messages a person can get and when.</p></div>
     <div class="ap-pane ap-pane-dark"><span class="kick">Written rules</span><h2>What it never does.</h2><ul class="ap-list ap-no"><li>Never messages someone who asked it to stop.</li><li>Never sends more nudges than the number you set.</li><li>Never invents a discount, a deadline or a promise. It only uses what you wrote.</li><li>Never cancels or moves a booking by itself.</li><li>Every message sits in a log, and one switch turns it off.</li></ul></div>

@@ -1,0 +1,125 @@
+.ax-backoffice-try, .ax-backoffice-logs, .ax-backoffice-guard { --axb-d: #121416; --axb-d2: #1A1C1F; --axb-dl: #2E3237; --axb-t: #F3F1EA; --axb-m: #9A9E96; --axb-a: #FFB84D }
+.ax-backoffice-lab { display: block; margin: 0 0 10px; font: 500 12px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3) }
+.ax-backoffice-jobs button, .ax-backoffice-dayp button, .ax-backoffice-reqs button, .ax-backoffice-reset, .ax-backoffice-clear {
+  min-height: 48px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+  font: 600 15px/1.2 var(--sans); transition: transform var(--t-quick) var(--ease-out) }
+.ax-backoffice-jobs [aria-pressed="true"], .ax-backoffice-dayp [aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #F3F1EA }
+.ax-backoffice-g { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 16px; align-items: start }
+.ax-backoffice-ctl { padding: 24px; border-radius: 22px; border: 1.5px solid var(--line); background: var(--surface) }
+.ax-backoffice-jobs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 22px }
+.ax-backoffice-jobs button { padding: 8px 10px }
+.ax-backoffice-dayp { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-bottom: 22px }
+.ax-backoffice-dayp button { padding: 0; font: 600 12px/1 var(--mono); border-radius: 10px }
+.ax-backoffice-time { width: 100%; min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); font: 600 15px/1 var(--mono); color: var(--ink) }
+.ax-backoffice-swrow { display: grid; gap: 8px; margin-top: 22px; padding-top: 22px; border-top: 1.5px solid var(--line) }
+.ax-backoffice-sw { position: relative; display: grid; align-items: center; min-height: 56px; padding: 0 16px 0 76px; border-radius: 16px; border: 0; background: var(--axb-d); color: var(--axb-t); font: 600 16px/1 var(--sans); text-align: left }
+.ax-backoffice-sw::before { content: ""; position: absolute; left: 12px; top: 50%; width: 52px; height: 30px; margin-top: -15px; border-radius: 99px; background: #3A3F45 }
+.ax-backoffice-sw i { position: absolute; left: 15px; top: 50%; width: 24px; height: 24px; margin-top: -12px; border-radius: 50%; background: #9A9E96; transition: transform var(--t-quick) var(--ease-snap) }
+.ax-backoffice-sw[aria-checked="true"] i { transform: translateX(22px); background: var(--signal) }
+.ax-backoffice-sw span { grid-area: 1 / 1 }
+.ax-backoffice-sw[aria-checked="true"] .ax-backoffice-s0, .ax-backoffice-sw[aria-checked="false"] .ax-backoffice-s1 { visibility: hidden }
+.ax-backoffice-s1::after { content: ". Flip to pause"; font-weight: 400; color: var(--axb-m) }
+.ax-backoffice-s0::after { content: ". Paused by you"; font-weight: 400; color: var(--axb-m) }
+.ax-backoffice-reset, .ax-backoffice-clear { padding: 0 16px; color: var(--ink-2) }
+.ax-backoffice-clear { justify-self: start }
+.ax-backoffice-out { display: grid; gap: 16px; min-width: 0 }
+.ax-backoffice-wk { padding: clamp(18px, 2.4vw, 28px); border-radius: 22px; background: var(--axb-d); color: #C9CCC4 }
+.ax-backoffice-wkh { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin-bottom: 16px; font: 600 16px/1.2 var(--sans); color: var(--axb-t) }
+.ax-backoffice-wkh span { font: 500 12px/1.4 var(--mono); letter-spacing: .06em; color: var(--axb-m) }
+.ax-backoffice-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin-bottom: 8px; font: 500 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--axb-m); text-align: center }
+.ax-backoffice-cells { position: relative; height: 138px; border-radius: 12px; border: 1px solid var(--axb-dl); overflow: hidden;
+  background: linear-gradient(var(--axb-dl), var(--axb-dl)) 0 46px / 100% 1px no-repeat, linear-gradient(var(--axb-dl), var(--axb-dl)) 0 92px / 100% 1px no-repeat,
+  repeating-linear-gradient(90deg, transparent 0 calc(100% / 7 - 1px), var(--axb-dl) calc(100% / 7 - 1px) calc(100% / 7)) var(--axb-d2) }
+.ax-backoffice-cells em { position: absolute; left: 8px; font: 500 10px/1 var(--mono); font-style: normal; letter-spacing: .08em; text-transform: uppercase; color: #6A6F75; pointer-events: none }
+.ax-backoffice-cells em:nth-of-type(1) { top: 6px } .ax-backoffice-cells em:nth-of-type(2) { top: 52px } .ax-backoffice-cells em:nth-of-type(3) { top: 98px }
+.ax-backoffice-run { position: absolute; left: 0; top: 0; width: calc(100% / 7); height: 46px; display: grid; place-items: center; transition: transform var(--t-move) var(--ease-out), opacity var(--t-quick) }
+.ax-backoffice-run svg { box-sizing: content-box; padding: 7px; border-radius: 10px; background: var(--signal); color: var(--on-signal); max-width: none }
+.ax-backoffice-paused { position: absolute; inset: 0; display: grid; place-items: center; padding: 0 16px; text-align: center; font: 500 14px/1.4 var(--sans); color: var(--axb-t); opacity: 0; transition: opacity var(--t-quick) }
+.ax-backoffice-off .ax-backoffice-run { opacity: 0 }
+.ax-backoffice-off .ax-backoffice-paused { opacity: 1 }
+.ax-backoffice-off .ax-backoffice-cells em { opacity: 0 }
+.ax-backoffice-mini { list-style: none; margin: 14px 0 0; padding: 0; height: 76px; display: grid; align-content: start; gap: 6px; overflow: hidden }
+.ax-backoffice-mini li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; font: 500 13px/1.25 var(--mono); color: var(--axb-m); min-height: 22px }
+.ax-backoffice-mini li:last-child { color: var(--axb-t) }
+.ax-backoffice-mini li:last-child time { color: var(--signal) }
+.ax-backoffice-off .ax-backoffice-mini li:last-child time { color: var(--axb-a) }
+.ax-backoffice-panes { display: grid }
+.ax-backoffice-pane { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 12px; visibility: hidden; opacity: 0; transition: opacity var(--t-quick) }
+.ax-backoffice-pane.ax-backoffice-on { visibility: visible; opacity: 1 }
+.ax-backoffice-pane > div { padding: 22px; border-radius: 22px; border: 1.5px solid var(--line); background: var(--surface) }
+.ax-backoffice-pane > div + div { background: var(--surface-2); border-color: transparent }
+.ax-backoffice-pane h3 { font-size: 19px; line-height: 1.15; letter-spacing: -.02em; margin-bottom: 12px }
+.ax-backoffice-pane ol, .ax-backoffice-pane ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 9px; font-size: 15.5px; line-height: 1.4; counter-reset: axb }
+.ax-backoffice-pane li { position: relative; padding-left: 30px }
+.ax-backoffice-pane ol li::before { counter-increment: axb; content: counter(axb); position: absolute; left: 0; top: 0; width: 21px; height: 21px; border-radius: 6px; background: var(--surface-2); font: 600 12px/21px var(--mono); text-align: center; color: var(--ink) }
+.ax-backoffice-pane ul li::before { content: ""; position: absolute; left: 6px; top: 7px; width: 9px; height: 9px; border-radius: 3px; border: 2px solid var(--signal-ink) }
+.ax-backoffice-stop, .ax-backoffice-also { margin-top: 14px; padding-top: 12px; border-top: 1.5px dashed var(--line-hi); font-size: 14.5px; line-height: 1.4 }
+.ax-backoffice-stop b { color: var(--ink) }
+.ax-backoffice-box { border-radius: 28px; background: var(--axb-d); color: #C9CCC4; padding: clamp(16px, 3vw, 36px) }
+.ax-backoffice-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 14px; background: var(--axb-d2); border: 1px solid var(--axb-dl); max-width: 560px }
+.ax-backoffice-tabs button { min-height: 44px; padding: 4px 6px; border: 0; border-radius: 10px; background: transparent; color: #C9CCC4; font: 600 14.5px/1.15 var(--sans) }
+.ax-backoffice-tabs [aria-selected="true"] { background: var(--axb-t); color: var(--axb-d) }
+.ax-backoffice-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 16px 0 18px }
+.ax-backoffice-chips button { min-height: 44px; padding: 0 14px; border-radius: 99px; border: 1px solid #4A4F55; background: transparent; color: var(--axb-t); font: 500 14px/1 var(--sans) }
+.ax-backoffice-chips [aria-pressed="true"] { background: var(--signal); border-color: var(--signal); color: var(--on-signal); font-weight: 600 }
+.ax-backoffice-count { flex: 1 0 150px; text-align: right; font: 500 12px/1.2 var(--mono); letter-spacing: .06em; color: var(--axb-m) }
+.ax-backoffice-box :focus-visible, .ax-backoffice-wk :focus-visible, .ax-backoffice-sw:focus-visible { outline-color: var(--signal) }
+.ax-backoffice-stack { display: grid }
+.ax-backoffice-log { grid-area: 1 / 1; min-width: 0; visibility: hidden; opacity: 0; transition: opacity var(--t-quick) }
+.ax-backoffice-log.ax-backoffice-on { visibility: visible; opacity: 1 }
+.ax-backoffice-cap { margin-bottom: 10px; font: 500 12.5px/1.4 var(--mono); letter-spacing: .04em; color: var(--axb-m) }
+.ax-backoffice-log ol { list-style: none; margin: 0; padding: 0; border-radius: 16px; background: var(--axb-d2); border: 1px solid var(--axb-dl) }
+.ax-backoffice-log li { display: grid; grid-template-columns: 104px 96px minmax(0, 1fr); gap: 6px 14px; align-items: start; padding: 14px 18px; border-top: 1px solid var(--axb-dl); transition: opacity var(--t-quick) }
+.ax-backoffice-log li:first-child { border-top: 0 }
+.ax-backoffice-log time { padding-top: 3px; font: 500 12.5px/1.3 var(--mono); color: var(--axb-m); white-space: nowrap }
+.ax-backoffice-log li b { justify-self: start; padding: 5px 9px; border-radius: 7px; font: 600 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap }
+.ax-backoffice-log [data-k="done"] b { background: color-mix(in srgb, var(--signal) 18%, transparent); color: var(--signal) }
+.ax-backoffice-log [data-k="skip"] b { background: #2E3237; color: #C9CCC4 }
+.ax-backoffice-log [data-k="ask"] b { background: var(--axb-a); color: #121416 }
+.ax-backoffice-log [data-k="ask"] { background: color-mix(in srgb, var(--axb-a) 7%, transparent) }
+.ax-backoffice-log li p { font-size: 15.5px; line-height: 1.45; color: var(--axb-t) }
+.ax-backoffice-log li p span { color: var(--axb-m) }
+.ax-backoffice-log li.ax-backoffice-dim { opacity: .22 }
+.ax-backoffice-fg { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 16px; align-items: stretch }
+.ax-backoffice-tray { display: grid; align-content: start; padding: 24px; border-radius: 22px; border: 1.5px solid var(--line); background: var(--surface) }
+.ax-backoffice-reqs { display: grid; gap: 8px }
+.ax-backoffice-reqs button { position: relative; padding: 8px 86px 8px 16px; text-align: left }
+.ax-backoffice-reqs button::after { position: absolute; inset: 50% 12px auto auto; margin-top: -11px; padding: 5px 8px; border-radius: 7px; font: 600 10.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; content: "Tap"; color: var(--ink-3); background: var(--surface-2) }
+.ax-backoffice-reqs [data-side="in"]::after { content: "Inside"; background: var(--signal); color: var(--on-signal) }
+.ax-backoffice-reqs [data-side="out"]::after { content: "Asks you"; background: var(--ink); color: #F3F1EA }
+.ax-backoffice-reqs [aria-pressed="true"] { background: var(--surface-2); border-color: transparent; color: var(--ink-2) }
+.ax-backoffice-why { min-height: 124px; margin: 16px 0; padding: 16px 18px; border-radius: 16px; background: var(--surface-2) }
+.ax-backoffice-why b { display: block; margin-bottom: 4px; font: 600 16px/1.2 var(--sans); color: var(--ink) }
+.ax-backoffice-why p { font-size: 15px; line-height: 1.45 }
+.ax-backoffice-zones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-radius: 22px; background: var(--surface-2); padding: 14px }
+.ax-backoffice-in, .ax-backoffice-outz { padding: 20px 18px; min-width: 0 }
+.ax-backoffice-in { border-radius: 16px; background: var(--surface); border: 2.5px dashed var(--signal-ink); box-shadow: 0 18px 40px -28px rgba(18, 20, 22, .5) }
+.ax-backoffice-zones h3 { font-size: 20px; line-height: 1.15; letter-spacing: -.02em }
+.ax-backoffice-zones h3 + p { margin: 6px 0 16px; font-size: 14.5px; line-height: 1.4; color: var(--ink-3) }
+.ax-backoffice-zones ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px }
+.ax-backoffice-zones li { padding: 11px 13px; border-radius: 11px; font: 600 14.5px/1.25 var(--sans); transition: opacity var(--t-quick), transform var(--t-move) var(--ease-snap) }
+.ax-backoffice-in li { background: var(--signal); color: var(--on-signal) }
+.ax-backoffice-outz li { background: var(--ink); color: #F3F1EA }
+.ax-backoffice-outz li::after { content: " ?"; color: var(--signal) }
+.ax-backoffice-js .ax-backoffice-zones li { opacity: 0; transform: translateX(-28px) scale(.92) }
+.ax-backoffice-js .ax-backoffice-zones li.ax-backoffice-land { opacity: 1; transform: none }
+.ax-backoffice-zones li.ax-backoffice-hot { box-shadow: 0 0 0 3px var(--surface-2), 0 0 0 5px var(--ink-3) }
+.ax-backoffice-calm * { transition: none !important }
+@media (max-width: 900px) {
+  .ax-backoffice-g, .ax-backoffice-fg { grid-template-columns: minmax(0, 1fr) }
+}
+@media (max-width: 640px) {
+  .ax-backoffice-ctl, .ax-backoffice-tray { padding: 18px 16px }
+  .ax-backoffice-pane { grid-template-columns: minmax(0, 1fr) }
+  .ax-backoffice-pane > div { padding: 18px 16px }
+  .ax-backoffice-log li { grid-template-columns: auto minmax(0, 1fr); padding: 13px 14px }
+  .ax-backoffice-log li b { justify-self: end }
+  .ax-backoffice-log li p { grid-column: 1 / -1 }
+  .ax-backoffice-count { text-align: left; flex-basis: 100% }
+  .ax-backoffice-chips button { padding: 0 12px }
+  .ax-backoffice-zones { padding: 8px }
+  .ax-backoffice-in, .ax-backoffice-outz { padding: 16px 12px }
+  .ax-backoffice-zones h3 { font-size: 17px }
+  .ax-backoffice-zones li { padding: 10px; font-size: 13.5px }
+  .ax-backoffice-mini li { grid-template-columns: 88px minmax(0, 1fr); font-size: 12px }
+}

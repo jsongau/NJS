@@ -135,3 +135,5 @@
   .ap-play { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .ap-step, .ap-card, .ap-ping { transition: none; } }
+.ap-card { overflow: hidden; }
+@media (max-width: 480px) { .ap-card { padding: 0 7px; } .ap-card b { font-size: 12.5px; } .ap-card small { display: none; } .ap-card i { white-space: normal; overflow-wrap: anywhere; border-radius: 8px; font-size: 9.5px; padding: 3px 5px; } }

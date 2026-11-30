@@ -25,6 +25,9 @@ export function mountAgentPage(store) {
   }
 
   mountAgentChat(calm);
+  // This agent's own widgets, if it has any: a small module per agent, loaded only on its page.
+  const ax = $('[data-ax][data-ax-js]');
+  if (ax) import('./agentx/' + ax.dataset.ax + '.js').then((m) => m.mount && m.mount(ax, { calm })).catch(() => {});
 
   // The worked example. Every step is in the page already; the script only reveals them in order.
   const demo = $('[data-ap-demo]'); if (!demo) return;

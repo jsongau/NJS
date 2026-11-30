@@ -16,6 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/studio/studio.css">
 <link rel="stylesheet" href="/assets/studio/agent.css">
+<link rel="stylesheet" href="/assets/studio/agentx/reviews.css">
 <script type="module" src="/assets/studio/main.js"></script>
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Service","name":"Review agent","serviceType":"AI agent for small business","description":"An AI agent that asks every customer for a review at the moment you choose and alerts you when a low one comes in. It never writes a review. By Nathan J. Song.","provider":{"@id":"https://nathanjsong.com/#studio"},"areaServed":"Orange County, California","url":"https://nathanjsong.com/agents/reviews"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does it only ask happy customers?","acceptedAnswer":{"@type":"Answer","text":"No. Everyone who reaches the moment you chose gets the same ask, in the same words. Asking only the happy ones would not be honest."}},{"@type":"Question","name":"Can it reply to reviews for me?","acceptedAnswer":{"@type":"Answer","text":"It drafts a reply in your wording and sends it to you. It goes public only after you approve it."}},{"@type":"Question","name":"What happens when a bad review comes in?","acceptedAnswer":{"@type":"Answer","text":"You get an alert the minute the agent sees it, with the review and a draft reply. You decide what to say, or whether to call the customer first."}},{"@type":"Question","name":"When does it ask?","acceptedAnswer":{"@type":"Answer","text":"At the moment you choose. After a visit, after a job is finished, after a third visit. I set that rule with you during the build and you can change it."}},{"@type":"Question","name":"Will it pester people?","acceptedAnswer":{"@type":"Answer","text":"No. One ask per customer unless you set a second, and anyone who says stop is never asked again."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NJS Studio","item":"https://nathanjsong.com/"},{"@type":"ListItem","position":2,"name":"The crew","item":"https://nathanjsong.com/crew"},{"@type":"ListItem","position":3,"name":"Review agent","item":"https://nathanjsong.com/agents/reviews"}]}]</script>
 </head>
@@ -36,6 +37,9 @@
 </header>
 
 <main id="top">
+<nav class="subnav" id="subnav" aria-label="On this page">
+  <div class="wrap"><a href="#ap-jobs">What it does</a><a href="#ap-demo">Watch it work</a><a href="#ax-reviews-try-h">Try it</a><a href="#ax-reviews-feed-h">Samples</a><a href="#ax-reviews-guard-h">The detail</a><a href="#ap-rules">Rules</a><a href="#faq">Questions</a><a href="#final">Start</a></div>
+</nav>
 <section class="sec ap-hero" aria-labelledby="ap-h">
   <div class="wrap ap-hero-in">
     <div class="ap-hero-t">
@@ -67,7 +71,199 @@
     </div>
   </div>
 </section>
-<section class="sec ap-rules" aria-labelledby="ap-rules-h">
+<div class="ax" data-ax="reviews" data-ax-js>
+<section class="sec ax-reviews-try" aria-labelledby="ax-reviews-try-h">
+  <div class="wrap">
+    <div class="sec-h">
+      <div><span class="kick">Try it</span><h2 id="ax-reviews-try-h">Pick the moment it asks</h2></div>
+      <p>Choose a business, a moment and a channel. You see the message as it would arrive, my honest view of that timing, and who gets it.</p>
+    </div>
+    <div class="ax-reviews-lab">
+      <div class="ax-reviews-ctl">
+        <fieldset class="ax-reviews-fs">
+          <legend>Kind of business</legend>
+          <div class="ax-reviews-opts" data-g="biz">
+            <button type="button" aria-pressed="true" data-v="cafe" data-o="thanks for coming in" data-t="the coffee">Cafe</button>
+            <button type="button" aria-pressed="false" data-v="salon" data-o="thanks for coming in for your appointment" data-t="the cut">Salon</button>
+            <button type="button" aria-pressed="false" data-v="repair" data-o="thanks for bringing your bike in" data-t="the repair">Repair shop</button>
+          </div>
+        </fieldset>
+        <fieldset class="ax-reviews-fs">
+          <legend>When to ask</legend>
+          <div class="ax-reviews-opts ax-reviews-opts-2" data-g="mom">
+            <button type="button" aria-pressed="false" data-v="now" data-mw="today" data-mat="9:11 am, a minute after the visit" data-mpro="The visit is fresh, so the details are easy to recall." data-mcon="They may still be at the counter. It can feel like asking to their face.">Right after the visit</button>
+            <button type="button" aria-pressed="true" data-v="two" data-mw="this morning" data-mat="11:10 am, two hours after the visit" data-mpro="They have had time to enjoy {t}, and it is still the same day." data-mcon="It can land in the middle of a busy afternoon and get skipped.">Two hours later</button>
+            <button type="button" aria-pressed="false" data-v="next" data-mw="yesterday" data-mat="9:00 am, the morning after" data-mpro="By now they know how {t} held up, so the review is about the result." data-mcon="The feeling has cooled. Some people will not bother a day later.">Next morning</button>
+            <button type="button" aria-pressed="false" data-v="third" data-mw="today" data-mat="Two hours after visit three" data-mpro="You ask people who know you well, so each review has more to say." data-mcon="First time visitors wait, so you hear less from new customers for a while.">After the third visit</button>
+          </div>
+        </fieldset>
+        <fieldset class="ax-reviews-fs">
+          <legend>How it arrives</legend>
+          <div class="ax-reviews-opts" data-g="ch">
+            <button type="button" aria-pressed="true" data-v="text">Text</button>
+            <button type="button" aria-pressed="false" data-v="email">Email</button>
+          </div>
+        </fieldset>
+        <div class="ax-reviews-view" aria-live="polite">
+          <p class="ax-reviews-view-h">My view of this timing. A judgement, not a statistic.</p>
+          <p class="ax-reviews-pro"><b>For</b><span data-pro>They have had time to enjoy the coffee, and it is still the same day.</span></p>
+          <p class="ax-reviews-con"><b>Against</b><span data-con>It can land in the middle of a busy afternoon and get skipped.</span></p>
+        </div>
+      </div>
+      <div class="ax-reviews-prev">
+        <p class="ax-reviews-cap" data-cap>A made-up cafe. The ask as Maya R. would see it.</p>
+        <div class="ax-reviews-dev" aria-live="polite">
+          <div class="ax-reviews-msg ax-reviews-on" data-pane="text">
+            <div class="ax-reviews-bar"><b>Text message</b><span data-at>11:10 am, two hours after the visit</span></div>
+            <p class="ax-reviews-bub"><span data-body>Hi Maya, thanks for coming in this morning. If you have a minute, would you tell us how it went? Good or bad, we read every one.</span><i>Link to your review page</i><small>Reply STOP and we will not ask again.</small></p>
+          </div>
+          <div class="ax-reviews-msg" data-pane="email">
+            <div class="ax-reviews-bar"><b>Email</b><span data-at>11:10 am, two hours after the visit</span></div>
+            <div class="ax-reviews-mail">
+              <p class="ax-reviews-row"><b>To</b><span>Maya R.</span></p>
+              <p class="ax-reviews-row"><b>Subject</b><span data-sub>How was your visit this morning?</span></p>
+              <p class="ax-reviews-mb"><span data-body>Hi Maya, thanks for coming in this morning. If you have a minute, would you tell us how it went? Good or bad, we read every one.</span><i>Link to your review page</i><small>Tell us to stop and we will not ask again.</small></p>
+            </div>
+          </div>
+        </div>
+        <ul class="ax-reviews-facts">
+          <li>Same words for everyone</li>
+          <li>No reward offered</li>
+          <li>One ask each</li>
+        </ul>
+      </div>
+      <div class="ax-reviews-strip">
+        <div class="ax-reviews-strip-h">
+          <div>
+            <h3>Who gets this message</h3>
+            <p class="ax-reviews-sum" data-sum aria-live="polite">Everyone who reaches the moment you chose gets the same words, happy or not. Run a day to watch it.</p>
+          </div>
+          <div class="ax-reviews-acts">
+            <button type="button" class="btn btn-lime" data-run>Run a made-up day</button>
+            <button type="button" class="btn" data-reset>Reset</button>
+          </div>
+        </div>
+        <ul class="ax-reviews-dots" data-dots></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec ax-reviews-feed" aria-labelledby="ax-reviews-feed-h">
+  <div class="wrap">
+    <div class="ax-reviews-box">
+      <div class="sec-h">
+        <div><span class="kick">Samples</span><h2 id="ax-reviews-feed-h">When a low one comes in</h2></div>
+        <p>Three made-up businesses. Tap a review to see what reaches you, the reply it drafts in private, and the step that only you can take.</p>
+      </div>
+      <div class="ax-reviews-tabs" role="group" aria-label="Kind of business">
+        <button type="button" aria-pressed="true" data-biz="cafe">Cafe</button>
+        <button type="button" aria-pressed="false" data-biz="salon">Salon</button>
+        <button type="button" aria-pressed="false" data-biz="repair">Repair shop</button>
+      </div>
+      <div class="ax-reviews-fg">
+        <div class="ax-reviews-col">
+          <p class="ax-reviews-lbl" data-lbl>A made-up cafe. Four reviews in one day.</p>
+          <ul class="ax-reviews-list" data-list>
+            <li><button type="button" aria-pressed="false"><span class="ax-reviews-rh"><b>Leo M.</b><span class="ax-reviews-st" role="img" aria-label="5 of 5 stars"><b>★★★★★</b></span></span><span class="ax-reviews-rt">Best flat white on the street and they remember my order.</span><small>8:05 am</small></button></li>
+            <li><button type="button" aria-pressed="true" class="ax-reviews-low"><span class="ax-reviews-rh"><b>Dana K.</b><span class="ax-reviews-st" role="img" aria-label="2 of 5 stars"><b>★★</b>★★★</span></span><span class="ax-reviews-rt">Waited a long time for a takeaway coffee and it was lukewarm.</span><small>12:41 pm · Low</small></button></li>
+            <li><button type="button" aria-pressed="false"><span class="ax-reviews-rh"><b>Aisha B.</b><span class="ax-reviews-st" role="img" aria-label="4 of 5 stars"><b>★★★★</b>★</span></span><span class="ax-reviews-rt">Lovely staff. It gets crowded at lunch so come early.</span><small>2:20 pm</small></button></li>
+            <li><button type="button" aria-pressed="false" class="ax-reviews-low"><span class="ax-reviews-rh"><b>Tom W.</b><span class="ax-reviews-st" role="img" aria-label="1 of 5 stars"><b>★</b>★★★★</span></span><span class="ax-reviews-rt">My order was wrong twice and nobody said sorry.</span><small>5:47 pm · Low</small></button></li>
+          </ul>
+          <p class="ax-reviews-note">In this demo a low review is three stars or fewer. The stars are shapes in a sample. They are not real results.</p>
+        </div>
+        <ol class="ax-reviews-flow" aria-live="polite">
+          <li class="ax-reviews-step">
+            <span class="ax-reviews-n">1</span>
+            <div>
+              <p class="ax-reviews-sh"><b>You are told</b><span data-when>12:41 pm, the minute it arrived</span></p>
+              <div class="ax-reviews-alert" data-alert>
+                <b data-al-t>Low review. 2 of 5 stars from Dana K.</b>
+                <p data-al-b>Waited a long time for a takeaway coffee and it was lukewarm.</p>
+              </div>
+            </div>
+          </li>
+          <li class="ax-reviews-step">
+            <span class="ax-reviews-n">2</span>
+            <div>
+              <p class="ax-reviews-sh"><b>A reply is drafted</b><span>Private. Only you see it.</span></p>
+              <p class="ax-reviews-draft" data-dr>Hi Dana, I am sorry about the wait and the cold coffee. That is not how we want it to go. I would like to put it right. Would you reply here or ask for me next time you are in?</p>
+            </div>
+          </li>
+          <li class="ax-reviews-step">
+            <span class="ax-reviews-n">3</span>
+            <div>
+              <p class="ax-reviews-sh"><b>You decide</b><span>Nothing is public without your OK.</span></p>
+              <p class="ax-reviews-state" data-state>Waiting for you. Nothing is public yet.</p>
+              <div class="ax-reviews-acts">
+                <button type="button" class="btn btn-lime" data-ok>Approve this reply</button>
+                <button type="button" class="btn ax-reviews-ghost" data-call>I will call first</button>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec ax-reviews-guard" aria-labelledby="ax-reviews-guard-h">
+  <div class="wrap">
+    <div class="sec-h">
+      <div><span class="kick">Guardrails</span><h2 id="ax-reviews-guard-h">Four things it never does</h2></div>
+      <p>Each card is something an owner might ask for on a slow week. Ask it and see the answer, then what it does instead.</p>
+    </div>
+    <div class="ax-reviews-cards">
+      <article class="ax-reviews-card">
+        <h3>Never writes a review</h3>
+        <div class="ax-reviews-faces">
+          <p class="ax-reviews-q">Could it write a few five star reviews to get us started?</p>
+          <div class="ax-reviews-a"><b>No. Every review is the customer's own words.</b><p><span>Instead</span>It sends the ask and the link. The customer writes the rest.</p></div>
+        </div>
+        <button type="button" class="btn" aria-expanded="false">Ask it</button>
+      </article>
+      <article class="ax-reviews-card">
+        <h3>Never pays for a review</h3>
+        <div class="ax-reviews-faces">
+          <p class="ax-reviews-q">Could it offer a free coffee to anyone who leaves one?</p>
+          <div class="ax-reviews-a"><b>No. No discount, no gift, no reward of any kind.</b><p><span>Instead</span>It asks plainly, once, and the answer is up to them.</p></div>
+        </div>
+        <button type="button" class="btn" aria-expanded="false">Ask it</button>
+      </article>
+      <article class="ax-reviews-card">
+        <h3>Never picks the happy ones</h3>
+        <div class="ax-reviews-faces">
+          <p class="ax-reviews-q">Could it skip the people who looked unhappy at the counter?</p>
+          <div class="ax-reviews-a"><b>No. Asking only the happy ones would not be honest.</b><p><span>Instead</span>Everyone who reaches your moment gets the same ask in the same words.</p></div>
+        </div>
+        <button type="button" class="btn" aria-expanded="false">Ask it</button>
+      </article>
+      <article class="ax-reviews-card">
+        <h3>Never replies in public unasked</h3>
+        <div class="ax-reviews-faces">
+          <p class="ax-reviews-q">Could it just answer the bad ones so I do not have to?</p>
+          <div class="ax-reviews-a"><b>Not without your OK. Your name is on the reply.</b><p><span>Instead</span>It drafts the reply in your wording and waits for you to approve it.</p></div>
+        </div>
+        <button type="button" class="btn" aria-expanded="false">Ask it</button>
+      </article>
+    </div>
+    <div class="ax-reviews-log">
+      <div class="ax-reviews-log-h">
+        <div><h3>The log and the off switch</h3><p>Every ask sits in a log you can read. One switch turns the agent off. Try it.</p></div>
+        <button type="button" class="ax-reviews-sw" role="switch" aria-checked="true" data-sw><i></i><span data-sw-l>Agent is on</span></button>
+      </div>
+      <ul class="ax-reviews-lines" aria-live="polite">
+        <li><span>11:10 am</span>Ask sent to Maya R. by text. Usual wording. No reward.</li>
+        <li><span>12:41 pm</span>Low review seen. Alert sent to you. Draft waiting.</li>
+        <li><span>12:58 pm</span>You approved the reply. Posted with your OK.</li>
+        <li class="ax-reviews-off"><span>Now</span>Paused by you. No asks go out until you turn it back on.</li>
+      </ul>
+      <p class="ax-reviews-fine">A made-up log for a made-up cafe.</p>
+    </div>
+  </div>
+</section>
+</div>
+<section class="sec ap-rules" id="ap-rules" aria-labelledby="ap-rules-h">
   <div class="wrap ap-rules-g">
     <div class="ap-pane"><span class="kick">Connects to</span><h2 id="ap-rules-h">Works with what you already use.</h2><ul class="ap-list ap-yes"><li>Google Business Profile reviews</li><li>Text and email</li><li>The booking or till system you already use</li><li>GoHighLevel or the CRM you already use</li><li>Google Sheets, if that is where your customer list lives</li></ul><p class="ap-fine">I connect it to the tools you already pay for. It needs one thing to work from: a record of who visited and when.</p></div>
     <div class="ap-pane ap-pane-dark"><span class="kick">Written rules</span><h2>What it never does.</h2><ul class="ap-list ap-no"><li>Never writes or posts a review. Every review is the customer's own words.</li><li>Never offers a discount, a gift or any reward for a review.</li><li>Never picks only the happy customers. Everyone gets the same ask.</li><li>Never replies in public without your OK.</li><li>Every ask sits in a log, and one switch turns it off.</li></ul></div>

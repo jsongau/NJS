@@ -16,6 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/studio/studio.css">
 <link rel="stylesheet" href="/assets/studio/agent.css">
+<link rel="stylesheet" href="/assets/studio/agentx/numbers.css">
 <script type="module" src="/assets/studio/main.js"></script>
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Service","name":"Numbers agent","serviceType":"AI agent for small business","description":"An AI agent that puts your week on one screen and in one short Monday email: sales, top items and who came back. It never guesses a number. By Nathan J. Song.","provider":{"@id":"https://nathanjsong.com/#studio"},"areaServed":"Orange County, California","url":"https://nathanjsong.com/agents/numbers"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which numbers does it show?","acceptedAnswer":{"@type":"Answer","text":"Sales, top items and who came back are the starting three. During the build we pick the handful you would check every Monday, and it reports only those."}},{"@type":"Question","name":"Where do the numbers come from?","acceptedAnswer":{"@type":"Answer","text":"From your own tools, such as Shopify, Stripe, your CRM or a Google Sheet. It does not estimate and it does not use outside data."}},{"@type":"Question","name":"What if a number is wrong?","acceptedAnswer":{"@type":"Answer","text":"Every line names its source, so you can check it in a minute. If the source was wrong, fix it there and the next report follows."}},{"@type":"Question","name":"Can it tell me why sales went up or down?","acceptedAnswer":{"@type":"Answer","text":"It tells you what changed, such as which items or days moved. It does not make up a reason."}},{"@type":"Question","name":"Does it replace my bookkeeper?","acceptedAnswer":{"@type":"Answer","text":"No. It is a weekly view for running the business. Your books and your tax stay with your bookkeeper."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NJS Studio","item":"https://nathanjsong.com/"},{"@type":"ListItem","position":2,"name":"The crew","item":"https://nathanjsong.com/crew"},{"@type":"ListItem","position":3,"name":"Numbers agent","item":"https://nathanjsong.com/agents/numbers"}]}]</script>
 </head>
@@ -36,6 +37,9 @@
 </header>
 
 <main id="top">
+<nav class="subnav" id="subnav" aria-label="On this page">
+  <div class="wrap"><a href="#ap-jobs">What it does</a><a href="#ap-demo">Watch it work</a><a href="#ax-numbers-try-h">Try it</a><a href="#ax-numbers-samples-h">Samples</a><a href="#ax-numbers-src-h">The detail</a><a href="#ap-rules">Rules</a><a href="#faq">Questions</a><a href="#final">Start</a></div>
+</nav>
 <section class="sec ap-hero" aria-labelledby="ap-h">
   <div class="wrap ap-hero-in">
     <div class="ap-hero-t">
@@ -67,7 +71,133 @@
     </div>
   </div>
 </section>
-<section class="sec ap-rules" aria-labelledby="ap-rules-h">
+<div class="ax" data-ax="numbers" data-ax-js>
+<section class="sec ax-numbers-try" id="ax-numbers-try" aria-labelledby="ax-numbers-try-h">
+  <div class="wrap">
+    <div class="sec-h"><div><span class="kick">Try it</span><h2 id="ax-numbers-try-h"><span class="ph">Build your</span> <span class="ph">Monday screen.</span></h2></div><p>Pick a kind of business and the numbers you would check each Monday. The screen and the email build themselves. One number is missing on purpose, so you can see what the agent does when it cannot find one.</p></div>
+    <div class="ax-numbers-lab" data-axn-lab>
+      <div class="ax-numbers-ctl">
+        <div class="ax-numbers-grp" role="group" aria-label="Kind of business">
+          <span class="ax-numbers-cap">Business</span>
+          <button type="button" class="ax-numbers-seg" data-axn-biz="bike" aria-pressed="true">Bike shop</button>
+          <button type="button" class="ax-numbers-seg" data-axn-biz="studio" aria-pressed="false">Yoga studio</button>
+          <button type="button" class="ax-numbers-seg" data-axn-biz="cafe" aria-pressed="false">Cafe</button>
+        </div>
+        <div class="ax-numbers-grp" role="group" aria-label="Numbers on your screen">
+          <span class="ax-numbers-cap">On your screen</span>
+          <button type="button" class="ax-numbers-chip" data-axn-key="sales" aria-pressed="true">Sales</button>
+          <button type="button" class="ax-numbers-chip" data-axn-key="items" aria-pressed="true">Top items</button>
+          <button type="button" class="ax-numbers-chip" data-axn-key="back" aria-pressed="true">Came back</button>
+          <button type="button" class="ax-numbers-chip" data-axn-key="new" aria-pressed="true">New customers</button>
+          <button type="button" class="ax-numbers-chip" data-axn-key="book" aria-pressed="true">Bookings</button>
+          <button type="button" class="ax-numbers-chip" data-axn-key="rev" aria-pressed="true">New reviews</button>
+          <button type="button" class="ax-numbers-reset" data-axn-reset>Reset the screen</button>
+        </div>
+      </div>
+      <div class="ax-numbers-out">
+        <div class="ax-numbers-dash">
+          <div class="ax-numbers-dh"><div><span class="ax-numbers-eye">Last week on one screen</span><b data-axn-name>A made-up bike shop</b></div><span class="ax-numbers-fake">Every count here is made up</span></div>
+          <div class="ax-numbers-grid" data-axn-grid>
+            <div class="ax-numbers-tile"><span class="ax-numbers-tl">Sales</span><b class="ax-numbers-tn">214</b><span class="ax-numbers-td">Up on last week (198)</span></div>
+            <div class="ax-numbers-tile"><span class="ax-numbers-tl">Top items</span><span class="ax-numbers-td">Inner tubes, 31 sold</span><span class="ax-numbers-td">Brake pads, 18 sold</span><span class="ax-numbers-td">Chain lube, 12 sold</span></div>
+            <div class="ax-numbers-tile"><span class="ax-numbers-tl">Came back</span><b class="ax-numbers-tn">60</b><span class="ax-numbers-td">About the same as last week (61)</span></div>
+            <div class="ax-numbers-tile"><span class="ax-numbers-tl">New customers</span><b class="ax-numbers-tn">21</b><span class="ax-numbers-td">Up on last week (15)</span></div>
+            <div class="ax-numbers-tile ax-numbers-na"><span class="ax-numbers-tl">Bookings</span><b class="ax-numbers-tx">Not available</b><span class="ax-numbers-td">Nothing to read in Google Calendar</span></div>
+            <div class="ax-numbers-tile"><span class="ax-numbers-tl">New reviews</span><b class="ax-numbers-tn">3</b><span class="ax-numbers-td">About the same as last week (3)</span></div>
+          </div>
+          <p class="ax-numbers-note" data-axn-note aria-live="polite"><b>Bookings is not available.</b> It would have to come from Google Calendar. The workshop diary is on paper, so there is nothing to read. The agent leaves the number out and says so.</p>
+        </div>
+        <div class="ax-numbers-mail" aria-live="polite">
+          <div class="ax-numbers-mh"><span>From</span><b>Numbers agent</b><span>To</span><b data-axn-to>Dana K.</b><span>Subject</span><b data-axn-subj>Your Monday report: 6 lines, 1 not available</b></div>
+          <ul class="ax-numbers-ml" data-axn-lines>
+            <li>Sales: 214. Up on last week (198).</li>
+            <li>Top item: Inner tubes, 31 sold.</li>
+            <li>Came back: 60. About the same as last week (61).</li>
+            <li>New customers: 21. Up on last week (15).</li>
+            <li class="ax-numbers-mna">Bookings: not available. Nothing to read in Google Calendar.</li>
+            <li>New reviews: 3. About the same as last week (3).</li>
+          </ul>
+          <p class="ax-numbers-mf">A made-up email. Yours is written once we agree the lines.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec ax-numbers-samples" id="ax-numbers-samples" aria-labelledby="ax-numbers-samples-h">
+  <div class="wrap">
+    <div class="sec-h"><div><span class="kick">Samples</span><h2 id="ax-numbers-samples-h"><span class="ph">Read a</span> <span class="ph">Monday email.</span></h2></div><p>Five short lines and one thing to look at. Each line names the tool it was read from. All three businesses are made up, and so is every count.</p></div>
+    <div class="ax-numbers-sg" data-axn-samples>
+      <div class="ax-numbers-side">
+        <div class="ax-numbers-tabs" role="group" aria-label="Sample business">
+          <button type="button" class="ax-numbers-tab" data-axn-tab="bike" aria-pressed="true"><b>Bike shop</b><small>Bookings cannot be read</small></button>
+          <button type="button" class="ax-numbers-tab" data-axn-tab="studio" aria-pressed="false"><b>Yoga studio</b><small>Reviews cannot be read</small></button>
+          <button type="button" class="ax-numbers-tab" data-axn-tab="cafe" aria-pressed="false"><b>Cafe</b><small>Returning customers cannot be read</small></button>
+        </div>
+        <div class="ax-numbers-view" role="group" aria-label="How to show the email">
+          <button type="button" class="ax-numbers-seg" data-axn-view="rich" aria-pressed="true">Email view</button>
+          <button type="button" class="ax-numbers-seg" data-axn-view="text" aria-pressed="false">Plain text</button>
+        </div>
+        <p class="ax-numbers-fine">The email says what changed. It does not say why, because the reason is not in your tools.</p>
+      </div>
+      <div class="ax-numbers-stack" data-axn-stack aria-live="polite">
+        <article class="ax-numbers-em">
+          <header class="ax-numbers-eh"><span class="ax-numbers-av" aria-hidden="true">N</span><div><b>Numbers agent</b><small>to Dana K. · Monday, 6:05 am</small></div><span class="ax-numbers-tag">A made-up bike shop</span></header>
+          <h3>Sales up and 1 line not available</h3>
+          <p>Morning Dana. Here is last week, read from your own tools.</p>
+          <ul class="ax-numbers-el">
+            <li><b>Sales</b><span>214. Up on last week (198).</span><i>Shopify</i></li>
+            <li><b>Top item</b><span>Inner tubes, 31 sold.</span><i>Shopify</i></li>
+            <li><b>Came back</b><span>60. About the same as last week (61).</span><i>Google Sheets</i></li>
+            <li class="ax-numbers-ena"><b>Bookings</b><span>Not available. The workshop diary is on paper, so there is nothing to read.</span><i>Google Calendar</i></li>
+            <li><b>New reviews</b><span>3. About the same as last week (3).</span><i>Google Business Profile</i></li>
+          </ul>
+          <div class="ax-numbers-look"><span>One thing to look at</span><p>Saturday carried the week with 52 of the 214 sales. Sunday had 19.</p></div>
+          <p class="ax-numbers-sign">Nothing above was estimated. The same lines sit on your screen with each day beside them.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec ax-numbers-src" id="ax-numbers-src" aria-labelledby="ax-numbers-src-h">
+  <div class="wrap">
+    <div class="sec-h"><div><span class="kick">Under the hood</span><h2 id="ax-numbers-src-h"><span class="ph">Where each</span> <span class="ph">number comes from.</span></h2></div><p>Every line on the screen is tied to one tool you already use. Tap a number or a tool to follow the line between them.</p></div>
+    <div class="ax-numbers-mg">
+      <div class="ax-numbers-map" data-axn-map>
+        <svg class="ax-numbers-wires" aria-hidden="true" focusable="false"></svg>
+        <div class="ax-numbers-col" role="group" aria-label="Numbers on the screen">
+          <span class="ax-numbers-cap">On the screen</span>
+          <button type="button" class="ax-numbers-node" data-t="sales" aria-pressed="false">Sales</button>
+          <button type="button" class="ax-numbers-node" data-t="items" aria-pressed="false">Top items</button>
+          <button type="button" class="ax-numbers-node" data-t="back" aria-pressed="false">Came back</button>
+          <button type="button" class="ax-numbers-node" data-t="new" aria-pressed="false">New customers</button>
+          <button type="button" class="ax-numbers-node" data-t="book" aria-pressed="false">Bookings</button>
+          <button type="button" class="ax-numbers-node" data-t="rev" aria-pressed="false">New reviews</button>
+        </div>
+        <div class="ax-numbers-col ax-numbers-col-s" role="group" aria-label="Tools it reads">
+          <span class="ax-numbers-cap">Read from</span>
+          <button type="button" class="ax-numbers-node" data-s="Shopify" aria-pressed="false">Shopify</button>
+          <button type="button" class="ax-numbers-node" data-s="Google Sheets" aria-pressed="false">Google Sheets</button>
+          <button type="button" class="ax-numbers-node" data-s="website forms" aria-pressed="false">Website forms</button>
+          <button type="button" class="ax-numbers-node" data-s="Google Calendar" aria-pressed="false">Google Calendar</button>
+          <button type="button" class="ax-numbers-node" data-s="Google Business Profile" aria-pressed="false">Google Business Profile</button>
+        </div>
+      </div>
+      <div class="ax-numbers-info">
+        <span class="ax-numbers-lock"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>Read only: it never edits your data</span>
+        <div data-axn-info aria-live="polite">
+          <h3>Six numbers from five tools</h3>
+          <p>Sales and top items come from Shopify. Returning customers come from a customer list in Google Sheets. New customers come from website forms. Bookings come from Google Calendar. New reviews come from Google Business Profile.</p>
+          <p class="ax-numbers-fine">This is one example setup. Yours is mapped to the tools you use, and written down before the build.</p>
+        </div>
+        <button type="button" class="ax-numbers-reset" data-axn-clear>Show the whole map</button>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+<section class="sec ap-rules" id="ap-rules" aria-labelledby="ap-rules-h">
   <div class="wrap ap-rules-g">
     <div class="ap-pane"><span class="kick">Connects to</span><h2 id="ap-rules-h">Works with what you already use.</h2><ul class="ap-list ap-yes"><li>Shopify</li><li>Stripe</li><li>Google Sheets</li><li>GoHighLevel or the CRM you already use</li><li>The till or booking system you already use</li><li>Email, for the Monday summary</li></ul><p class="ap-fine">I connect it to the tools you already pay for. It reads from them and changes nothing in them.</p></div>
     <div class="ap-pane ap-pane-dark"><span class="kick">Written rules</span><h2>What it never does.</h2><ul class="ap-list ap-no"><li>Never guesses a number. If it cannot find one, the line says not available.</li><li>Never reports anything that is not in your own tools.</li><li>Never edits, moves or deletes a record. It only reads.</li><li>Never shares your numbers with anyone but the people you name.</li><li>Every run sits in a log, and one switch turns it off.</li></ul></div>

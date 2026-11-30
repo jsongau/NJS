@@ -1,0 +1,148 @@
+<section class="sec ax-backoffice-try" aria-labelledby="ax-backoffice-h1">
+<div class="wrap">
+<div class="sec-h"><div><span class="kick">Try it</span><h2 id="ax-backoffice-h1">Pick one job and set its day</h2></div><p>Choose the job, the day and the time. You will see the week it would keep, the steps it would follow and what it needs from you once. Then flip the switch.</p></div>
+<div class="ax-backoffice-g">
+<div class="ax-backoffice-ctl">
+<p class="ax-backoffice-lab" id="ax-backoffice-lj">1. The job</p>
+<div class="ax-backoffice-jobs" role="group" aria-labelledby="ax-backoffice-lj">
+<button type="button" data-job="0" aria-pressed="true">Weekly roster</button>
+<button type="button" data-job="1" aria-pressed="false">Stock count</button>
+<button type="button" data-job="2" aria-pressed="false">Invoice reminders</button>
+<button type="button" data-job="3" aria-pressed="false">Waitlist</button>
+</div>
+<p class="ax-backoffice-lab" id="ax-backoffice-ld">2. The day</p>
+<div class="ax-backoffice-dayp" role="group" aria-labelledby="ax-backoffice-ld">
+<button type="button" data-day="0" aria-pressed="true" aria-label="Monday">Mon</button>
+<button type="button" data-day="1" aria-pressed="false" aria-label="Tuesday">Tue</button>
+<button type="button" data-day="2" aria-pressed="false" aria-label="Wednesday">Wed</button>
+<button type="button" data-day="3" aria-pressed="false" aria-label="Thursday">Thu</button>
+<button type="button" data-day="4" aria-pressed="false" aria-label="Friday">Fri</button>
+<button type="button" data-day="5" aria-pressed="false" aria-label="Saturday">Sat</button>
+<button type="button" data-day="6" aria-pressed="false" aria-label="Sunday">Sun</button>
+</div>
+<label class="ax-backoffice-lab" for="ax-backoffice-time">3. The time</label>
+<select id="ax-backoffice-time" class="ax-backoffice-time">
+<option value="0">6:00 am</option><option value="0" selected>8:00 am</option><option value="0">10:00 am</option><option value="1">12:00 pm</option><option value="1">3:00 pm</option><option value="2">6:00 pm</option><option value="2">9:00 pm</option>
+</select>
+<div class="ax-backoffice-swrow">
+<button type="button" class="ax-backoffice-sw" role="switch" aria-checked="true" aria-label="The agent is switched on"><i></i><span class="ax-backoffice-s1">On</span><span class="ax-backoffice-s0">Off</span></button>
+<button type="button" class="ax-backoffice-reset">Reset</button>
+</div>
+</div>
+<div class="ax-backoffice-out">
+<div class="ax-backoffice-wk">
+<p class="ax-backoffice-wkh">The week it keeps <span>A made-up week</span></p>
+<div class="ax-backoffice-days" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+<div class="ax-backoffice-cells" aria-hidden="true">
+<i class="ax-backoffice-run"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></i>
+<p class="ax-backoffice-paused">Nothing on the week. The job is back with you.</p>
+<em>Morning</em><em>Midday</em><em>Evening</em>
+</div>
+<ol class="ax-backoffice-mini" aria-live="polite">
+<li><time>Mon 8:00 am</time><span>Next run: the weekly roster</span></li>
+</ol>
+</div>
+<div class="ax-backoffice-panes">
+<div class="ax-backoffice-pane ax-backoffice-on" data-pane="0">
+<div><h3>The steps it follows</h3><ol><li>Reads next week's shifts from your roster sheet.</li><li>Checks every shift has a name beside it.</li><li>Sends each person their shifts in the wording you approved.</li><li>Sends you one line: who was sent what.</li></ol><p class="ax-backoffice-stop"><b>Stops and asks:</b> a shift with no name. It does not pick someone.</p></div>
+<div><h3>What it needs from you once</h3><ul><li>The roster, in Google Sheets or the roster system you use</li><li>Your team's names and numbers</li><li>The message wording</li></ul></div>
+</div>
+<div class="ax-backoffice-pane" data-pane="1">
+<div><h3>The steps it follows</h3><ol><li>Texts the count list to whoever does the count.</li><li>Records the numbers they send back in your count sheet.</li><li>Marks any item under the low level you set.</li><li>Sends you the short list of what is low.</li></ol><p class="ax-backoffice-stop"><b>Stops and asks:</b> an item that is not on your list. It never places an order.</p></div>
+<div><h3>What it needs from you once</h3><ul><li>Your item list, with a low level for each</li><li>Who counts, and on which day</li><li>The count sheet, in Google Sheets or Shopify</li></ul></div>
+</div>
+<div class="ax-backoffice-pane" data-pane="2">
+<div><h3>The steps it follows</h3><ol><li>Finds invoices still unpaid past the day you set.</li><li>Drafts a reminder for each in your wording.</li><li>Shows you the batch and waits for your OK.</li><li>Sends only the ones you approved and logs each.</li></ol><p class="ax-backoffice-stop"><b>Stops and asks:</b> every batch. Nothing about money leaves without your OK.</p></div>
+<div><h3>What it needs from you once</h3><ul><li>Where invoices live: Stripe or a sheet</li><li>How many days late counts as late</li><li>The reminder wording</li></ul></div>
+</div>
+<div class="ax-backoffice-pane" data-pane="3">
+<div><h3>The steps it follows</h3><ol><li>Checks the waitlist is in joining order and sends you one line.</li><li>When a spot opens, texts the first in line with a reply-by time.</li><li>No reply by then: offers the next person.</li><li>Books the first YES and logs it.</li></ol><p class="ax-backoffice-stop"><b>Stops and asks:</b> two people tied for a place. It never skips the order.</p></div>
+<div><h3>What it needs from you once</h3><ul><li>Access to your booking system or waitlist sheet</li><li>The offer wording</li><li>How long each person has to reply</li></ul><p class="ax-backoffice-also">This job also starts the moment a spot opens.</p></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec ax-backoffice-logs" aria-labelledby="ax-backoffice-h2">
+<div class="wrap">
+<div class="sec-h"><div><span class="kick">Samples</span><h2 id="ax-backoffice-h2">Read the log it keeps</h2></div><p>Three made-up businesses, one job each. Every line says what it did, what it skipped and why, and where it stopped to ask.</p></div>
+<div class="ax-backoffice-box">
+<div class="ax-backoffice-tabs" role="tablist" aria-label="Sample logs">
+<button type="button" role="tab" id="ax-backoffice-t0" aria-selected="true" aria-controls="ax-backoffice-p0">Pilates studio</button>
+<button type="button" role="tab" id="ax-backoffice-t1" aria-selected="false" aria-controls="ax-backoffice-p1" tabindex="-1">Cafe</button>
+<button type="button" role="tab" id="ax-backoffice-t2" aria-selected="false" aria-controls="ax-backoffice-p2" tabindex="-1">Trades business</button>
+</div>
+<div class="ax-backoffice-chips" role="group" aria-label="Show lines">
+<button type="button" data-f="all" aria-pressed="true">All</button>
+<button type="button" data-f="done" aria-pressed="false">Done</button>
+<button type="button" data-f="skip" aria-pressed="false">Skipped</button>
+<button type="button" data-f="ask" aria-pressed="false">Asked you</button>
+<p class="ax-backoffice-count" aria-live="polite">6 of 6 lines</p>
+</div>
+<div class="ax-backoffice-stack">
+<div class="ax-backoffice-log ax-backoffice-on" role="tabpanel" id="ax-backoffice-p0" aria-labelledby="ax-backoffice-t0">
+<p class="ax-backoffice-cap">A made-up pilates studio. Job: the waitlist. Switch: on.</p>
+<ol>
+<li data-k="done"><time>Mon 4:05 pm</time><b>Done</b><p>Offered the open 6:00 pm spot to Priya S., first in line. Reply by 4:25 pm.</p></li>
+<li data-k="skip"><time>Mon 4:25 pm</time><b>Skipped</b><p>Priya S. passed over. <span>Why: no reply by the time she was given. She keeps her place for next time.</span></p></li>
+<li data-k="done"><time>Mon 4:27 pm</time><b>Done</b><p>Dana W. replied YES. Booked in. One line sent to you: 6:00 pm is full again.</p></li>
+<li data-k="skip"><time>Wed 9:10 am</time><b>Skipped</b><p>A spot opened in the 9:30 am class. No offer sent. <span>Why: your steps say no offers that close to class.</span></p></li>
+<li data-k="ask"><time>Thu 2:40 pm</time><b>Asked you</b><p>Two people joined Friday's list in the same minute. Your steps do not say who goes first. Waiting for your answer.</p></li>
+<li data-k="done"><time>Fri 8:00 am</time><b>Done</b><p>Checked the list is in joining order. Sent you the week's line.</p></li>
+</ol>
+</div>
+<div class="ax-backoffice-log" role="tabpanel" id="ax-backoffice-p1" aria-labelledby="ax-backoffice-t1">
+<p class="ax-backoffice-cap">A made-up cafe. Job: the Sunday stock count. Switch: on.</p>
+<ol>
+<li data-k="done"><time>Sun 9:00 pm</time><b>Done</b><p>Texted the count list to Mika R., who closes on Sundays.</p></li>
+<li data-k="done"><time>Sun 9:40 pm</time><b>Done</b><p>Recorded the numbers Mika R. sent back in the count sheet.</p></li>
+<li data-k="skip"><time>Sun 9:41 pm</time><b>Skipped</b><p>Oat milk left empty. <span>Why: no number came back. Marked as not counted, never guessed.</span></p></li>
+<li data-k="done"><time>Sun 9:42 pm</time><b>Done</b><p>Marked what is under your low level: espresso beans and large lids. Short list sent to you.</p></li>
+<li data-k="ask"><time>Sun 9:42 pm</time><b>Asked you</b><p>"Cold brew filters" came back on the count. It is not on your list. Add it to the sheet or leave it out?</p></li>
+<li data-k="skip"><time>Mon 6:30 am</time><b>Skipped</b><p>No order placed. <span>Why: buying stock is yours. The short list is in your inbox.</span></p></li>
+</ol>
+</div>
+<div class="ax-backoffice-log" role="tabpanel" id="ax-backoffice-p2" aria-labelledby="ax-backoffice-t2">
+<p class="ax-backoffice-cap">A made-up plumbing business. Job: invoice reminders. Switch: on.</p>
+<ol>
+<li data-k="done"><time>Tue 8:00 am</time><b>Done</b><p>Found four invoices unpaid past the day you set: 1042, 1047, 1051 and 1053.</p></li>
+<li data-k="done"><time>Tue 8:01 am</time><b>Done</b><p>Drafted four reminders in your wording. Each one says "the amount on file" and links the invoice.</p></li>
+<li data-k="ask"><time>Tue 8:01 am</time><b>Asked you</b><p>The batch is ready to read. Nothing sends until you OK it.</p></li>
+<li data-k="done"><time>Tue 8:36 am</time><b>Done</b><p>You approved three. Sent 1042, 1047 and 1053 by email.</p></li>
+<li data-k="skip"><time>Tue 8:36 am</time><b>Skipped</b><p>Invoice 1051 not sent. <span>Why: you held it. The record is unchanged.</span></p></li>
+<li data-k="skip"><time>Wed 8:00 am</time><b>Skipped</b><p>No second reminder for 1047. <span>Why: Stripe shows it paid overnight.</span></p></li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec ax-backoffice-guard" aria-labelledby="ax-backoffice-h3">
+<div class="wrap">
+<div class="sec-h"><div><span class="kick">Guardrails</span><h2 id="ax-backoffice-h3">One job means one job</h2></div><p>The steps you wrote are the fence. Say the job is the weekly roster at a made-up cafe. Tap a request and see which side it lands on.</p></div>
+<div class="ax-backoffice-fg">
+<div class="ax-backoffice-tray">
+<p class="ax-backoffice-lab">Someone asks the agent to</p>
+<div class="ax-backoffice-reqs">
+<button type="button" data-r="0" aria-pressed="false">Send Friday's shifts again</button>
+<button type="button" data-r="1" aria-pressed="false">Also email the supplier</button>
+<button type="button" data-r="2" aria-pressed="false">Change next week's roster</button>
+<button type="button" data-r="3" aria-pressed="false">Log who was sent what</button>
+<button type="button" data-r="4" aria-pressed="false">Delete last month's roster</button>
+<button type="button" data-r="5" aria-pressed="false">Order more cups</button>
+</div>
+<div class="ax-backoffice-why" aria-live="polite"><b>Nothing sorted yet</b><p>Tap any request. Each one lands inside the fence or goes to you.</p></div>
+<button type="button" class="ax-backoffice-clear">Start again</button>
+</div>
+<div class="ax-backoffice-zones">
+<div class="ax-backoffice-in"><h3>Inside the fence</h3><p>The agreed steps. It does these.</p>
+<ul><li data-t="0" data-w="Sending the roster is step 3. It sends the same roster again and logs it.">Send Friday's shifts again</li><li data-t="3" data-w="Every run writes a line: what it did, when and for whom.">Log who was sent what</li></ul></div>
+<div class="ax-backoffice-outz"><h3>Outside the fence</h3><p>Comes to you as a question.</p>
+<ul><li data-t="1" data-w="Not in the steps you wrote. It asks you, and a second job is a second build.">Also email the supplier</li><li data-t="2" data-w="It sends the roster you made. It does not decide who works.">Change next week's roster</li><li data-t="4" data-w="It never deletes a record. It adds and updates only.">Delete last month's roster</li><li data-t="5" data-w="It never spends money without your OK.">Order more cups</li></ul></div>
+</div>
+</div>
+</div>
+</section>

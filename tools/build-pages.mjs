@@ -173,6 +173,15 @@ export const PAGES = {
     skip_href: '#crew', skip_text: 'Skip to the crew',
     jsonld: ld('AboutPage', { name: 'The crew', mainEntity: { '@type': 'Person', name: 'Nathan J. Song', url: SITE + '/resume', worksFor: { '@id': ORG['@id'] } } }),
   },
+  showcase: {
+    out: 'showcase/index.html', path: '/showcase', nav: null, css: 'showcase', showcase: ['portal', 'crm', 'funnel'],
+    title: 'Showcase · Portals, pipelines and funnels · NJS Studio',
+    description: 'Three working demos of what NJS Studio builds for small businesses: a client portal, a CRM pipeline with automations and a funnel with its pages. Try each one.',
+    og_title: 'NJS Studio showcase: portals, pipelines and funnels',
+    og_description: 'Try a client portal builder, a CRM pipeline and a funnel canvas. The real versions are built on your own tools.',
+    skip_href: '#sc-jump', skip_text: 'Skip to the demos',
+    jsonld: ld('CollectionPage', { name: 'Showcase', description: 'Working demos of client portals, CRM pipelines and funnels built by NJS Studio.', url: SITE + '/showcase' }),
+  },
   ...Object.fromEntries(Object.entries(AGENTS.agents).map(([id, a]) => ['agent-' + id, {
     out: 'agents/' + id + '/index.html', path: '/agents/' + id, nav: null, tpl: 'agent', css: 'agent', agent: id,
     title: a.title, description: a.description, og_title: a.name + ': ' + a.h1[0], og_description: a.description,
@@ -1061,6 +1070,25 @@ function widow(seg) {
 const widows = (inner) => (/class="ph"/.test(inner) ? inner.replace(/(<span class="ph">)([\s\S]*?)(<\/span>)(?=\s|<br|$)/g, (_, a, b, c) => a + widow(b) + c) : widow(inner));
 const phraseHeadings = (html) => html.replace(/(<h([1-3])\b[^>]*>)([\s\S]*?)(<\/h\2>)/g, (_, open, _l, inner, close) => open + widows(phraseWrap(inner)) + close);
 
+// The browser bar colour (<meta name="theme-color">) matches the top of each page: an agent page takes its
+// theme's --j1 from agent-themes.css, a fitness page the fitness --bg, every other page the studio --bg.
+const THEME = { studio: '#FBF5F6', fitness: '#FAF6F2' };
+let agentJ1 = null;
+function themeColor(page) {
+  if (page.agent) {
+    if (!agentJ1) {
+      agentJ1 = {};
+      const css = readFileSync(join(ROOT, 'assets/studio/agent-themes.css'), 'utf8');
+      for (const m of css.matchAll(/body\[data-page="agent-([a-z]+)"\]\s*\{([^}]*)\}/g)) {
+        const j = m[2].match(/--j1:\s*(#[0-9A-Fa-f]{3,8})/);
+        if (j) agentJ1[m[1]] = j[1];
+      }
+    }
+    return agentJ1[page.agent] || THEME.studio;
+  }
+  return page.mode === 'fitness' ? THEME.fitness : THEME.studio;
+}
+
 export function renderPage(id) {
   const page = PAGES[id];
   const cur = Object.fromEntries(['plans', 'build', 'work', 'care', 'crew'].map((t) => ['cur_' + t, page.nav === t ? ' aria-current="page"' : '']));
@@ -1069,8 +1097,8 @@ export function renderPage(id) {
     biz_href: fit ? '/' : page.path, fit_href: '/fitness',
     biz_cur: fit ? '' : ' aria-current="true"', fit_cur: fit ? ' aria-current="true"' : '' };
   const axCss = (page.agent && existsSync(join(ROOT, 'assets/studio/agentx/' + page.agent + '.css')) ? '\n<link rel="stylesheet" href="/assets/studio/agentx/' + page.agent + '.css">' : '') + (page.agent && existsSync(join(ROOT, 'assets/studio/agentx/' + page.agent + '.deep.css')) ? '\n<link rel="stylesheet" href="/assets/studio/agentx/' + page.agent + '.deep.css">' : '');
-  const extra = { extra_css: page.css ? '<link rel="stylesheet" href="/assets/studio/' + page.css + '.css">' + (page.agent ? '\n<link rel="stylesheet" href="/assets/studio/agent-themes.css">' : '') + axCss : fit ? '<link rel="stylesheet" href="/assets/studio/fitness.css">' + (id === 'fit-book' ? '\n<link rel="stylesheet" href="/assets/studio/booker.css">' : '') : '' };
-  const vars = { ...page, ...cur, ...mode, ...extra, ...(page.gymref ? { gym_body: gymBody(...page.gymref) } : {}), ...(page.agent ? { agent_body: agentBody(page.agent) } : {}), ...(page.art ? { hero_art: page.art === 'near' || page.art === 'hub' ? artNear() : artRank(page.art) } : {}), jsonld: page.jsonld ? '<script type="application/ld+json">' + JSON.stringify(page.jsonld).replace(/</g, '\\u003c') + '</script>' : '' };
+  const extra = { extra_css: page.css ? '<link rel="stylesheet" href="/assets/studio/' + page.css + '.css">' + (page.showcase ? page.showcase.filter((n) => existsSync(join(ROOT, 'assets/studio/showcase/' + n + '.css'))).map((n) => '\n<link rel="stylesheet" href="/assets/studio/showcase/' + n + '.css">').join('') : '') + (page.agent ? '\n<link rel="stylesheet" href="/assets/studio/agent-themes.css">' : '') + axCss : fit ? '<link rel="stylesheet" href="/assets/studio/fitness.css">' + (id === 'fit-book' ? '\n<link rel="stylesheet" href="/assets/studio/booker.css">' : '') : '' };
+  const vars = { theme_color: themeColor(page), ...page, ...cur, ...mode, ...extra,...(page.gymref ? { gym_body: gymBody(...page.gymref) } : {}), ...(page.agent ? { agent_body: agentBody(page.agent) } : {}), ...(page.showcase ? { showcase_body: showcaseBody(page.showcase) } : {}), ...(page.art ? { hero_art: page.art === 'near' || page.art === 'hub' ? artNear() : artRank(page.art) } : {}), jsonld: page.jsonld ? '<script type="application/ld+json">' + JSON.stringify(page.jsonld).replace(/</g, '\\u003c') + '</script>' : '' };
   let html = expand(read('pages/' + (page.tpl || id)), ['pages/' + id]);
   html = html.replace(/\{\{([a-z_]+)\}\}/g, (_, k) => {
     if (!(k in vars)) throw new Error(id + ': no value for {{' + k + '}}');
@@ -1085,6 +1113,31 @@ export function renderPage(id) {
   html = phraseHeadings(html);
   // An empty {{jsonld}} line leaves no blank line behind.
   return html.replace(/\n\n<\/head>/, '\n</head>').replace(/\n\n<script type="module"/, '\n<script type="module"') + '\n';
+}
+
+// /showcase: a hero, a jump row, each demo in its own wrapper (loaded by main.js only on this page), then
+// a plain statement of what the studio is and is not, so the demos never pass for a product you sign up for.
+function showcaseBody(names) {
+  const META = { portal: ['A client portal', 'Blocks, order, theme, live preview'], crm: ['A CRM pipeline', 'Stages, a contact drawer, automations'], funnel: ['A funnel and its pages', 'Steps, versions, a page editor'] };
+  const parts = names.filter((n) => existsSync(join(P, 'showcase', n + '.html')));
+  const anchor = (n) => (readFileSync(join(P, 'showcase', n + '.html'), 'utf8').match(/<h2[^>]*\sid="([^"]+)"/) || [])[1] || 'sc-' + n;
+  return [
+    '<section class="sec sc-hero" aria-labelledby="sc-h">', '  <div class="wrap">',
+    '    <span class="kick">Showcase</span>',
+    '    <h1 id="sc-h"><span class="ph">Try what I build</span> <span class="sc-hl"><span class="ph">for your business.</span></span></h1>',
+    '    <p class="sc-lede">Three working demos of what I build for small businesses. Click, drag and change them. Everything in them is made up, and nothing you do is stored or sent. The real version runs on your own accounts.</p>',
+    '    <nav class="sc-jump" id="sc-jump" aria-label="The demos">' + parts.map((n) => '<a href="#' + anchor(n) + '" data-haptic="tap"><b>' + esc(META[n][0]) + '</b><span>' + esc(META[n][1]) + '</span></a>').join('') + '</nav>',
+    '  </div>', '</section>',
+    ...parts.map((n) => '<div class="sc" data-sc="' + n + '"' + (existsSync(join(ROOT, 'assets/studio/showcase/' + n + '.js')) ? ' data-sc-js' : '') + '>\n' + readFileSync(join(P, 'showcase', n + '.html'), 'utf8').trim() + '\n</div>'),
+    '<section class="sc-honest" aria-labelledby="sc-honest-h">', '  <div class="wrap"><div class="sc-honest-g">',
+    '    <div><span class="kick">Plainly</span><h2 id="sc-honest-h"><span class="ph">A studio.</span> <span class="ph">Not an app</span> <span class="ph">you sign up for.</span></h2></div>',
+    '    <div><ul>',
+    '      <li><b>I build it on your accounts.</b> GoHighLevel or the CRM you have, Stripe, Google Calendar and Sheets, joined with Zapier where needed. You own every login.</li>',
+    '      <li><b>These demos are made up.</b> The businesses, people and steps are invented to show the shape of the work, not results.</li>',
+    '      <li><b>Scoped in writing first.</b> What it does, what it never does and what you approve before anything goes live.</li>',
+    '    </ul><p class="sc-links">See the <a href="/agents/lead">AI agents</a>, the <a href="/funnels">funnel templates</a> or <a href="/build">how a build runs</a>.</p></div>',
+    '  </div></div>', '</section>',
+  ].join('\n');
 }
 
 // What the live chat function knows about each agent: the same words the pages show, nothing more.

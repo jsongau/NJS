@@ -4,6 +4,7 @@
 // moves a booking card appears. The figures and the moves live in breathrigs.js.
 // Classes are prefixed bl- and every element is found inside its own section, so nothing else on the page is touched.
 import { RIGS } from './breathrigs.js';
+import { haptic } from './haptics.js';
 
 export function mountBreathLab() {
   document.querySelectorAll('section[data-bl]').forEach((root) => {
@@ -23,11 +24,7 @@ function run(root, rig) {
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ done: [...st.done] })); } catch (e) { /* fine */ } };
   const mv = () => MOVES[st.i];
 
-  // Haptics: Android vibrates; iOS Safari 17.4+ ticks when a hidden switch is toggled.
-  let tick = null;
-  const buzz = (ms) => { if (calm) return; try { if (navigator.vibrate) { navigator.vibrate(ms); return; }
-    if (!tick) { tick = document.createElement('label'); tick.setAttribute('aria-hidden', 'true'); tick.style.cssText = 'position:fixed;left:-99px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none'; tick.innerHTML = '<input type="checkbox" switch tabindex="-1">'; document.body.appendChild(tick); }
-    tick.click(); } catch (e) { /* not supported */ } };
+  // Haptics come from haptics.js (one helper for the site and any app shell).
 
   // Breath sound: soft filtered noise that falls on the exhale and rises on the inhale. Off until asked for.
   let audio = null;
@@ -56,10 +53,10 @@ function run(root, rig) {
     if (st.watch) { st.acc = 0; st.frames = 0; return; }
     if (!st.moved) { say('Hold on the exhale, let go on the inhale'); st.acc = 0; st.frames = 0; return; }
     const q = sync >= 0.84 ? 'perfect' : sync >= 0.62 ? 'good' : '';
-    if (q) { st.reps.push(q); st.streak++; say(q === 'perfect' ? 'On the breath' : 'Good. Stay with the ring', q); buzz(q === 'perfect' ? [10, 40, 14] : 10); } else { st.streak = 0; say('Off the breath. Follow the ring'); buzz(4); }
+    if (q) { st.reps.push(q); st.streak++; say(q === 'perfect' ? 'On the breath' : 'Good. Stay with the ring', q); haptic(q === 'perfect' ? 'select' : 'tap'); } else { st.streak = 0; say('Off the breath. Follow the ring'); haptic('warn'); }
     st.acc = 0; st.frames = 0; st.moved = false; paintReps();
     if (st.reps.length >= 6) {
-      st.done.add(mv().id); save(); buzz([16, 50, 16, 50, 30]); $('live').textContent = mv().name + ' complete. ' + st.done.size + ' of ' + MOVES.length + ' moves done.';
+      st.done.add(mv().id); save(); haptic('done'); $('live').textContent = mv().name + ' complete. ' + st.done.size + ' of ' + MOVES.length + ' moves done.';
       const next = MOVES.findIndex((m) => !st.done.has(m.id)); say(next < 0 ? 'Every move done. Beautiful work' : 'Done. Next: ' + MOVES[next].name, 'perfect');
       st.running = false; setHold(false);
       setTimeout(() => { if (next >= 0) st.i = next; reset(); paintMove(true); }, 1500);
@@ -67,8 +64,8 @@ function run(root, rig) {
   };
 
   const setHold = (on) => { st.hold = on; pad.classList.toggle('bl-holding', on); scene.classList.toggle('bl-holding', on); $('pad-b').textContent = on ? 'Exhaling' : 'Hold to exhale'; };
-  const press = (e) => { if (e && e.cancelable) e.preventDefault(); if (st.watch || st.hold) return; if (!st.running) { st.running = true; st.t = 0; st.phase = 0; st.acc = 0; st.frames = 0; if (st.sound) soundOn(); } st.moved = true; setHold(true); buzz(6); };
-  const release = () => { if (!st.hold) return; setHold(false); buzz(4); };
+  const press = (e) => { if (e && e.cancelable) e.preventDefault(); if (st.watch || st.hold) return; if (!st.running) { st.running = true; st.t = 0; st.phase = 0; st.acc = 0; st.frames = 0; if (st.sound) soundOn(); } st.moved = true; setHold(true); haptic('tap'); };
+  const release = () => { if (!st.hold) return; setHold(false); haptic('tick'); };
   for (const el of [pad, scene]) {
     el.addEventListener('pointerdown', (e) => { if (e.button > 0) return; if (el === pad) { try { el.setPointerCapture(e.pointerId); } catch (x) { /* fine */ } } press(el === pad ? e : null); });
     el.addEventListener('pointerup', release); el.addEventListener('pointercancel', release); el.addEventListener('pointerleave', (e) => { if (el === scene) release(e); });
@@ -78,9 +75,9 @@ function run(root, rig) {
   // The space bar works only while focus is inside the lab, so it never takes over page scrolling.
   root.addEventListener('keydown', (e) => { if (e.code !== 'Space' && e.key !== ' ') return; if (e.target.closest('.bl-moves, .bl-tog, a')) return; e.preventDefault(); if (!e.repeat) press(); });
   root.addEventListener('keyup', (e) => { if (e.code === 'Space' || e.key === ' ') release(); });
-  list.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; st.i = Number(b.dataset.i); buzz(8); setHold(false); reset(); paintMove(true); });
-  $('t-watch').addEventListener('click', (e) => { st.watch = !st.watch; e.currentTarget.setAttribute('aria-pressed', String(st.watch)); buzz(8); setHold(false); reset(); if (st.watch) { st.running = true; if (st.sound) soundOn(); } pad.hidden = st.watch; });
-  $('t-sound').addEventListener('click', (e) => { st.sound = !st.sound; e.currentTarget.setAttribute('aria-pressed', String(st.sound)); buzz(8); if (st.sound) { soundOn(); if (audio && audio.ctx.state === 'suspended') audio.ctx.resume(); } else soundSet(0, 0); });
+  list.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; st.i = Number(b.dataset.i); haptic('tap'); setHold(false); reset(); paintMove(true); });
+  $('t-watch').addEventListener('click', (e) => { st.watch = !st.watch; e.currentTarget.setAttribute('aria-pressed', String(st.watch)); haptic('tap'); setHold(false); reset(); if (st.watch) { st.running = true; if (st.sound) soundOn(); } pad.hidden = st.watch; });
+  $('t-sound').addEventListener('click', (e) => { st.sound = !st.sound; e.currentTarget.setAttribute('aria-pressed', String(st.sound)); haptic('tap'); if (st.sound) { soundOn(); if (audio && audio.ctx.state === 'suspended') audio.ctx.resume(); } else soundSet(0, 0); });
 
   // ---- The loop. The guide (g) is the breath; u is the visitor. It runs only while the lab is on screen.
   let seen = false, rafId = 0, last = 0;
@@ -90,7 +87,7 @@ function run(root, rig) {
     let g = 0, k = 0;
     if (st.running) {
       st.t += dt; const dur = st.phase === 0 ? E : I;
-      if (st.t >= dur) { st.t -= dur; st.phase = 1 - st.phase; buzz(5); if (st.phase === 0) endRep(); }
+      if (st.t >= dur) { st.t -= dur; st.phase = 1 - st.phase; haptic('tick'); if (st.phase === 0) endRep(); }
       k = Math.min(1, st.t / (st.phase === 0 ? E : I)); g = st.phase === 0 ? k : 1 - k;
       if (st.watch) st.u = g; else st.u = Math.min(1, Math.max(0, st.u + (st.hold ? dt / E : -dt / I)));
       st.acc += 1 - Math.abs(st.u - g); st.frames++;

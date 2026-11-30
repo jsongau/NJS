@@ -11,7 +11,13 @@
 <meta property="og:url" content="https://nathanjsong.com/fitness/book">
 <meta property="og:title" content="Book a Personal Training Session">
 <meta property="og:description" content="Start the 12-pack: pick a time in Brea, Rancho Santa Margarita or Corona, or request in-home or online training. Nathan confirms every booking by email.">
-<meta name="theme-color" content="#FBF5F6">
+<meta name="theme-color" content="#FAF6F2">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/studio/app/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NJS">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/studio/studio.css">
@@ -77,7 +83,7 @@
 <div class="wrap"><div class="bk" data-booker>
 <div class="book">
     <section class="bk-panel" aria-label="Booking">
-      <div class="bk-steps" role="tablist">
+      <div class="bk-steps" role="group" aria-label="Steps">
         <button type="button" data-go="0" aria-current="step"><span>1</span>Day and place</button>
         <button type="button" data-go="1" disabled><span>2</span>Pack and focus</button>
         <button type="button" data-go="2" disabled><span>3</span>Your details</button>
@@ -129,7 +135,7 @@
           </div>
         </div>
         <div class="pane" data-pane="1">
-          <h2 style="font-size:24px"><span class="ph">Your time is held.</span> <span class="ph">Now pick your focus.</span></h2>
+          <h2 style="font-size:24px"><span class="ph">Your time is requested.</span> <span class="ph">Now pick your focus.</span></h2>
           <p style="margin-top:6px">Twelve private sessions. Your first one is the time you just picked.</p>
           <fieldset class="bk-pace" id="bk-pace" data-pace="1">
             <legend>How often?</legend>

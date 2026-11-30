@@ -1,3 +1,4 @@
+import { haptic } from '../haptics.js';
 const P = 'ax-reviews-';
 const $ = (r, s) => r.querySelector(s);
 const $$ = (r, s) => [...r.querySelectorAll(s)];
@@ -25,13 +26,14 @@ function tryIt(root, calm) {
     $$(sec, '[data-g]').forEach((g) => press($$(g, 'button'), $(g, `[data-v="${s[g.dataset.g]}"]`)));
   };
   const clear = () => { timers.forEach(clearTimeout); timers = []; lis.forEach((li) => { li.className = ''; $(li, 'small').textContent = 'Waiting'; }); };
-  const run = () => {
+  const run = (e) => {
     clear(); ran = true; let n = 0;
     FOLK.forEach((f, i) => {
       const [t, c] = status(f); if (c === 'on') n += 1;
       const set = () => { lis[i].className = P + c; $(lis[i], 'small').textContent = t; };
       if (calm) set(); else timers.push(setTimeout(set, 90 * i + 60));
     });
+    if (!calm && e) timers.push(setTimeout(() => haptic('done'), 90 * FOLK.length + 80));
     const by = s.ch === 'text' ? 'text' : 'email';
     sum.textContent = `${n} of 10 reached the moment. All ${n} got the same ${by}, whatever mood they left in. ` + (s.mom === 'third' ? 'The rest are asked after their own third visit. ' : '') + 'Sam T. asked not to be messaged, so he is skipped.';
   };

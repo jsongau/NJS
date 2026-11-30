@@ -6,7 +6,6 @@
   font: 500 15px/1.2 var(--sans); border-radius: 12px; padding: 10px 16px;
   transition: transform var(--t-quick) var(--ease-out), opacity var(--t-instant);
 }
-.ax-numbers-seg:active, .ax-numbers-chip:active, .ax-numbers-node:active, .ax-numbers-tab:active { transform: scale(.97); }
 .ax-numbers-seg[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--cream); }
 .ax-numbers-chip { border-radius: 999px; display: inline-flex; align-items: center; gap: 8px; padding-left: 12px; color: var(--ink-3); }
 .ax-numbers-chip::before { content: ''; width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--line-hi); flex: none; }

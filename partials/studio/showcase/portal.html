@@ -1,0 +1,82 @@
+<section class="sec sc-portal" id="sc-portal" aria-labelledby="sc-portal-h">
+  <div class="wrap">
+    <div class="sec-h">
+      <div><span class="kick">Showcase · Client portal</span><h2 id="sc-portal-h"><span class="ph">Build a client portal.</span></h2></div>
+      <div><p>Pick what your members see, put it in order and choose a look. The preview updates as you go.</p><p class="fine">The business and everything in it are made up. Nothing you do here is stored or sent.</p></div>
+    </div>
+
+    <div class="sc-portal-app" data-sc-portal>
+      <p class="sc-portal-demo"><b>A demo.</b> We build the real one on your tools: GoHighLevel, Google Calendar, Stripe, Google Sheets and Zapier.</p>
+
+      <div class="sc-portal-tabs" role="tablist" aria-label="Portal builder views">
+        <button type="button" role="tab" id="sc-portal-tab-build" aria-controls="sc-portal-pane-build" aria-selected="true">Build</button>
+        <button type="button" role="tab" id="sc-portal-tab-view" aria-controls="sc-portal-pane-view" aria-selected="false" tabindex="-1">Preview <span class="sc-portal-count" data-count>5 blocks</span></button>
+      </div>
+
+      <div class="sc-portal-panes">
+        <div class="sc-portal-pane sc-portal-build" id="sc-portal-pane-build" role="tabpanel" aria-labelledby="sc-portal-tab-build">
+          <fieldset class="sc-portal-set">
+            <legend>Made-up business</legend>
+            <div class="sc-portal-chips" data-biz>
+              <label><input type="radio" name="sc-portal-biz" value="yoga" checked><span>Yoga studio</span></label>
+              <label><input type="radio" name="sc-portal-biz" value="tutor"><span>Tutor</span></label>
+              <label><input type="radio" name="sc-portal-biz" value="pets"><span>Pet care</span></label>
+            </div>
+          </fieldset>
+
+          <div class="sc-portal-set">
+            <h3 class="sc-portal-legend" id="sc-portal-blocks-h">Blocks</h3>
+            <p class="sc-portal-hint" id="sc-portal-hint">Tap a block to show or hide it. Drag the grip or use the arrows to change the order.</p>
+            <ol class="sc-portal-list" data-list aria-labelledby="sc-portal-blocks-h" aria-describedby="sc-portal-hint">
+              <li class="sc-portal-row" data-id="welcome"><span class="sc-portal-grip" aria-hidden="true"></span><button type="button" class="sc-portal-tog" aria-pressed="true"><span class="sc-portal-txt"><b>Welcome</b><small>GoHighLevel member area</small></span><span class="sc-portal-sw" aria-hidden="true"></span></button><button type="button" class="sc-portal-mv" data-up aria-label="Move Welcome up"></button><button type="button" class="sc-portal-mv" data-dn aria-label="Move Welcome down"></button></li>
+              <li class="sc-portal-row" data-id="bookings"><span class="sc-portal-grip" aria-hidden="true"></span><button type="button" class="sc-portal-tog" aria-pressed="true"><span class="sc-portal-txt"><b>Bookings</b><small>Google Calendar</small></span><span class="sc-portal-sw" aria-hidden="true"></span></button><button type="button" class="sc-portal-mv" data-up aria-label="Move Bookings up"></button><button type="button" class="sc-portal-mv" data-dn aria-label="Move Bookings down"></button></li>
+              <li class="sc-portal-row" data-id="invoices"><span class="sc-portal-grip" aria-hidden="true"></span><button type="button" class="sc-portal-tog" aria-pressed="true"><span class="sc-portal-txt"><b>Invoices</b><small>Stripe</small></span><span class="sc-portal-sw" aria-hidden="true"></span></button><button type="button" class="sc-portal-mv" data-up aria-label="Move Invoices up"></button><button type="button" class="sc-portal-mv" data-dn aria-label="Move Invoices down"></button></li>
+              <li class="sc-portal-row" data-id="messages"><span class="sc-portal-grip" aria-hidden="true"></span><button type="button" class="sc-portal-tog" aria-pressed="true"><span class="sc-portal-txt"><b>Messages</b><small>GoHighLevel conversations</small></span><span class="sc-portal-sw" aria-hidden="true"></span></button><button type="button" class="sc-portal-mv" data-up aria-label="Move Messages up"></button><button type="button" class="sc-portal-mv" data-dn aria-label="Move Messages down"></button></li>
+              <li class="sc-portal-row" data-id="files"><span class="sc-portal-grip" aria-hidden="true"></span><button type="button" class="sc-portal-tog" aria-pressed="false"><span class="sc-portal-txt"><b>Files</b><small>GoHighLevel</small></span><span class="sc-portal-sw" aria-hidden="true"></span></button><button type="button" class="sc-portal-mv" data-up aria-label="Move Files up"></button><button type="button" class="sc-portal-mv" data-dn aria-label="Move Files down"></button></li>
+              <li class="sc-portal-row" data-id="course"><span class="sc-portal-grip" aria-hidden="true"></span><button type="button" class="sc-portal-tog" aria-pressed="true"><span class="sc-portal-txt"><b>Course</b><small>GoHighLevel courses</small></span><span class="sc-portal-sw" aria-hidden="true"></span></button><button type="button" class="sc-portal-mv" data-up aria-label="Move Course up"></button><button type="button" class="sc-portal-mv" data-dn aria-label="Move Course down"></button></li>
+              <li class="sc-portal-row" data-id="progress"><span class="sc-portal-grip" aria-hidden="true"></span><button type="button" class="sc-portal-tog" aria-pressed="false"><span class="sc-portal-txt"><b>Progress</b><small>Google Sheets, filled by Zapier</small></span><span class="sc-portal-sw" aria-hidden="true"></span></button><button type="button" class="sc-portal-mv" data-up aria-label="Move Progress up"></button><button type="button" class="sc-portal-mv" data-dn aria-label="Move Progress down"></button></li>
+            </ol>
+          </div>
+
+          <fieldset class="sc-portal-set">
+            <legend>Theme</legend>
+            <div class="sc-portal-chips" data-theme>
+              <label><input type="radio" name="sc-portal-theme" value="clean" checked><span>Clean</span></label>
+              <label><input type="radio" name="sc-portal-theme" value="night"><span>Night</span></label>
+              <label><input type="radio" name="sc-portal-theme" value="paper"><span>Paper</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="sc-portal-set">
+            <legend>Brand colour <span class="sc-portal-cname" data-cname>Ocean</span></legend>
+            <div class="sc-portal-swatches" data-color><label><input type="radio" name="sc-portal-color" value="0" checked aria-label="Ocean"><span style="--c:#2F6FED"></span></label><label><input type="radio" name="sc-portal-color" value="1" aria-label="Fern"><span style="--c:#178A5E"></span></label><label><input type="radio" name="sc-portal-color" value="2" aria-label="Coral"><span style="--c:#F0623E"></span></label><label><input type="radio" name="sc-portal-color" value="3" aria-label="Plum"><span style="--c:#7A3CF0"></span></label><label><input type="radio" name="sc-portal-color" value="4" aria-label="Gold"><span style="--c:#E2A80B"></span></label><label><input type="radio" name="sc-portal-color" value="5" aria-label="Graphite"><span style="--c:#3A4048"></span></label></div>
+          </fieldset>
+
+          <div class="sc-portal-bar">
+            <button type="button" class="sc-portal-btn" data-undo disabled>Undo</button>
+            <button type="button" class="sc-portal-btn" data-reset>Reset</button>
+            <p class="sc-portal-save" data-save><i aria-hidden="true"></i><span>Draft kept in this tab only</span></p>
+          </div>
+        </div>
+
+        <div class="sc-portal-pane sc-portal-view" id="sc-portal-pane-view" role="tabpanel" aria-labelledby="sc-portal-tab-view">
+          <div class="sc-portal-dev" role="radiogroup" aria-label="Preview size">
+            <button type="button" role="radio" aria-checked="true" data-dev="phone">Phone</button>
+            <button type="button" role="radio" aria-checked="false" data-dev="desk">Desktop</button>
+          </div>
+          <div class="sc-portal-stage" data-stage>
+            <div class="sc-portal-frame" data-frame data-dev="phone">
+              <div class="sc-portal-clip" data-clip><div class="sc-portal-screen" data-screen tabindex="0" role="region" aria-label="Live preview of the portal"></div></div>
+            </div>
+          </div>
+          <div class="sc-portal-real">
+            <h3>What the real build runs on</h3>
+            <ul data-real><li data-r="welcome"><b>Welcome</b><span>GoHighLevel member area</span></li><li data-r="bookings"><b>Bookings</b><span>Google Calendar</span></li><li data-r="invoices"><b>Invoices</b><span>Stripe</span></li><li data-r="messages"><b>Messages</b><span>GoHighLevel conversations</span></li><li data-r="files"><b>Files</b><span>GoHighLevel</span></li><li data-r="course"><b>Course</b><span>GoHighLevel courses</span></li><li data-r="progress"><b>Progress</b><span>Google Sheets, filled by Zapier</span></li></ul>
+          </div>
+        </div>
+      </div>
+      <p class="sc-portal-sr" aria-live="polite" data-live></p>
+      <script type="application/json" data-biz-json>{"yoga":{"n":"Sample Yoga Studio","who":"Sam","go":"Book a class","s":[["Thu","6:30 PM","Morning flow"],["Sat","9:00 AM","Slow stretch"]],"c":"Six week flow programme","l":["Breath and posture","Sun salutes","Balance"],"f":["Welcome pack","Studio waiver"],"m":["Mats are back in the cubbies. See you Thursday.","Thanks. Can I bring a friend?"],"p":"Classes each week"},"tutor":{"n":"Sample Tutoring","who":"Ava","go":"Book a lesson","s":[["Mon","4:00 PM","Algebra"],["Wed","4:00 PM","Essay review"]],"c":"Algebra foundations course","l":["Equations","Graphs","Word problems"],"f":["Homework set 4","Reading list"],"m":["Great work on the graphs this week.","Can we go over question 6 on Monday?"],"p":"Lessons each week"},"pets":{"n":"Sample Pet Care","who":"Jo","go":"Book a walk","s":[["Tue","8:00 AM","Group walk"],["Fri","8:00 AM","Group walk"]],"c":"Puppy basics course","l":["Sit and stay","Loose lead","Recall"],"f":["Vaccine record","Care plan"],"m":["Biscuit did great on the trail today.","So glad. Same time Friday?"],"p":"Walks each week"}}</script>
+    </div>
+  </div>
+</section>

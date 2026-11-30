@@ -1,0 +1,61 @@
+<section class="sec sc-crm" aria-labelledby="sc-crm-h">
+<div class="wrap">
+<div class="sec-h"><div><span class="kick">CRM and automation</span><h2 id="sc-crm-h"><span class="ph">Leads on one board.</span> <span class="ph">Follow-up runs itself.</span></h2></div><p>Drag a card to the next stage, or use Move to. Each stage has one rule, and you can watch it fire. Open a card to see its history, tags and note.</p></div>
+
+<div class="sc-crm-app">
+<div class="sc-crm-bar">
+<p class="sc-crm-title"><span class="sc-crm-dot" aria-hidden="true"></span>Free week pipeline</p>
+<p class="sc-crm-made">A demo with made-up contacts. We build yours in GoHighLevel or the CRM you use</p>
+</div>
+
+<div class="sc-crm-tools">
+<label class="sc-crm-find"><span class="sr">Search the made-up names</span><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg><input type="search" id="sc-crm-q" placeholder="Search" autocomplete="off" spellcheck="false" enterkeyhint="search"></label>
+<div class="sc-crm-tags" role="group" aria-label="Filter by tag">
+<button type="button" data-tag="" aria-pressed="true">All</button><button type="button" data-tag="Free week" aria-pressed="false">Free week</button><button type="button" data-tag="Kids" aria-pressed="false">Kids</button><button type="button" data-tag="Mornings" aria-pressed="false">Mornings</button><button type="button" data-tag="Evenings" aria-pressed="false">Evenings</button>
+</div>
+<div class="sc-crm-acts">
+<button type="button" class="sc-crm-undo" aria-label="Undo the last move" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5L3 9l4 4"/><path d="M3 9h8a4 4 0 010 8H8"/></svg><span>Undo</span></button>
+<button type="button" class="sc-crm-reset">Reset</button>
+</div>
+</div>
+
+<div class="sc-crm-auto" aria-label="Automation">
+<span class="sc-crm-bolt" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M11 2L4 11h5l-1 7 7-9h-5z"/></svg></span>
+<div class="sc-crm-rule"><div class="sc-crm-rh"><small class="sc-crm-rk">Rule for Booked</small><p class="sc-crm-state" data-s="idle"><span class="sc-crm-sd" aria-hidden="true"></span><span class="sc-crm-sw">Ready</span></p></div><p class="sc-crm-rt">When someone books: send the reminder the day before</p></div>
+<span class="sc-crm-run" aria-hidden="true"><i></i></span>
+</div>
+
+<div class="sc-crm-switch" role="group" aria-label="Show stage">
+<button type="button" data-go="0" aria-pressed="true"><b>New</b><span>0</span></button><button type="button" data-go="1" aria-pressed="false"><b>Replied</b><span>0</span></button><button type="button" data-go="2" aria-pressed="false"><b>Booked</b><span>0</span></button><button type="button" data-go="3" aria-pressed="false"><b>Came in</b><span>0</span></button><button type="button" data-go="4" aria-pressed="false"><b>Regular</b><span>0</span></button>
+</div>
+
+<div class="sc-crm-board">
+<section class="sc-crm-col" data-stage="0" aria-labelledby="sc-crm-c0"><header><h3 id="sc-crm-c0">New</h3><span class="sc-crm-n">0</span><small>Auto: welcome text</small></header><ul class="sc-crm-list"></ul><p class="sc-crm-empty"></p></section>
+<section class="sc-crm-col" data-stage="1" aria-labelledby="sc-crm-c1"><header><h3 id="sc-crm-c1">Replied</h3><span class="sc-crm-n">0</span><small>Auto: tell the desk</small></header><ul class="sc-crm-list"></ul><p class="sc-crm-empty"></p></section>
+<section class="sc-crm-col" data-stage="2" aria-labelledby="sc-crm-c2"><header><h3 id="sc-crm-c2">Booked</h3><span class="sc-crm-n">0</span><small>Auto: day-before reminder</small></header><ul class="sc-crm-list"></ul><p class="sc-crm-empty"></p></section>
+<section class="sc-crm-col" data-stage="3" aria-labelledby="sc-crm-c3"><header><h3 id="sc-crm-c3">Came in</h3><span class="sc-crm-n">0</span><small>Auto: next-morning check-in</small></header><ul class="sc-crm-list"></ul><p class="sc-crm-empty"></p></section>
+<section class="sc-crm-col" data-stage="4" aria-labelledby="sc-crm-c4"><header><h3 id="sc-crm-c4">Regular</h3><span class="sc-crm-n">0</span><small>Auto: members list</small></header><ul class="sc-crm-list"></ul><p class="sc-crm-empty"></p></section>
+</div>
+
+<p class="sc-crm-hint">Drag with a mouse, or press and hold a card on a phone. Move to does the same from the keyboard. Nothing you type leaves this page.</p>
+
+<script type="application/json" class="sc-crm-data">{"stages":[["New","When someone new comes in: send the welcome text","Welcome text sent to {n}"],["Replied","When someone replies: tell the front desk","Front desk told that {n} replied"],["Booked","When someone books: send the reminder the day before","Reminder set for {n}, the day before the class"],["Came in","When someone comes in: check in the next morning","Check-in text set for {n}, the next morning"],["Regular","When someone turns regular: add them to members","{n} added to members, trial texts stopped"]],"tags":["Free week","Kids","Mornings","Evenings"],"people":[["Maya R.","the website form",0,"03","Asked if gloves are provided."],["Leo T.","a missed call",0,"1","Calling about a class for his son."],["Priya S.","a Meta ad",1,"02","Prefers texts to calls."],["Sam K.","the website form",1,"3","Works late on Thursdays."],["Ana M.","a Meta ad",2,"02","First class booked for Saturday."],["Owen B.","a walk in",2,"13","Bringing two children."],["Jules P.","the website form",3,"03","Liked the bag work."],["Kai N.","a missed call",3,"2","Wants to try the early class."]],"steps":["Welcome text sent","Replied to the welcome text","Booked a first class","Came to the first class"]}</script>
+<div class="sc-crm-menu" role="menu" aria-label="Move to" hidden></div>
+<div class="sc-crm-toast" role="status" aria-live="polite"></div>
+</div>
+
+<dialog class="sc-crm-drawer" aria-labelledby="sc-crm-dn">
+<div class="sc-crm-dh">
+<span class="sc-crm-av sc-crm-dav" aria-hidden="true"></span>
+<div><h3 id="sc-crm-dn"></h3><p class="sc-crm-dsrc"></p></div>
+<button type="button" class="sc-crm-x" aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+</div>
+<div class="sc-crm-db">
+<label class="sc-crm-dst"><span>Stage</span><select></select></label>
+<div><p class="sc-crm-lbl" id="sc-crm-tl">Tags</p><div class="sc-crm-dtags" role="group" aria-labelledby="sc-crm-tl"></div></div>
+<div><p class="sc-crm-lbl">Timeline</p><ol class="sc-crm-tline"></ol></div>
+<label class="sc-crm-note"><span class="sc-crm-lbl">Note</span><textarea rows="3" maxlength="240"></textarea><small>Stays in this page and clears when you leave.</small></label>
+</div>
+</dialog>
+</div>
+</section>

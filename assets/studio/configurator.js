@@ -1,6 +1,7 @@
 // Configurator steps 01 to 06: business, package tabs, features, pages, style, extras (Ross 3.3).
 import { $, $$, esc, radioGroup, stepper, toast, weeksText } from './util.js';
 import { icon } from './icons.js';
+import { haptic } from './haptics.js';
 import { quote, bandIndexForPages, resolveBusiness } from './engine.js';
 
 // Slider stops: equal track per band instead of a linear 1 to 200 scale.
@@ -29,7 +30,7 @@ export function mountConfigurator(store) {
 
   // 01 Business: industry, then the kind within it, or free text. Each kind maps to a profile.
   const inds = catalog.industries || [];
-  const updInd = radioGroup($('#cfg-ind'), inds.map((i) => ({ id: i.id, cls: 'ind-tile', html: '<span class="gic">' + icon(i.id) + '</span><span>' + esc(i.label) + '</span>' })).concat({ id: 'other', cls: 'ind-tile ghost', html: '<span class="gic">' + icon('other') + '</span><span>Something else</span>' }), (id) => {
+  const updInd = radioGroup($('#cfg-ind'), inds.map((i) => ({ id: i.id, cls: 'ind-tile', html: '<span class="gic">' + icon(i.id) + '</span><span>' + esc(i.label) + '</span>' })).concat({ id: 'other', cls: 'ind-tile ghost', html: '<span class="gic">' + icon('other') + '</span><span>Something else</span>' }), (id) => { haptic('select');
     actions.setIndustry(id);
     if (id === 'other') { const q = $('#biz-q'); q.focus(); }
   });
@@ -46,6 +47,7 @@ export function mountConfigurator(store) {
     const b = e.target.closest('[data-sec]');
     if (!b) return;
     if (b.dataset.sec === '__own') { const q = $('#biz-q'); q.focus(); q.placeholder = 'Type your kind of ' + inds.find((i) => i.id === secFor).label.toLowerCase().split(' ')[0] + ' business'; return; }
+    haptic('select');
     actions.setSector(secFor, b.dataset.sec);
   });
 
@@ -91,6 +93,7 @@ export function mountConfigurator(store) {
   tabsEl.addEventListener('click', (e) => {
     const b = e.target.closest('.tab');
     if (!b) return;
+    haptic('select');
     actions.setTab(b.dataset.t);
     toast('Loaded the ' + b.textContent + ' starting set.', () => actions.undo());
   });
@@ -129,7 +132,7 @@ export function mountConfigurator(store) {
         (proj ? '<a class="proofl" href="#p-' + proj.id + '">Shipped before in ' + esc(proj.name) + '</a>' : '') + '</div>';
     }).join('');
   }
-  featEl.addEventListener('click', (e) => { const b = e.target.closest('.card-hit'); if (b) actions.toggleFeature(b.closest('.card').dataset.id); });
+  featEl.addEventListener('click', (e) => { const b = e.target.closest('.card-hit'); if (b) haptic('tap'); if (b) actions.toggleFeature(b.closest('.card').dataset.id); });
 
   // 04 Pages slider
   const range = $('#pages');
@@ -153,7 +156,7 @@ export function mountConfigurator(store) {
   stylesEl.innerHTML = catalog.styles.map((s) => '<button type="button" class="style-opt" data-s="' + s.id + '" aria-pressed="false">' +
     (s.swatch && s.swatch.length ? '<span class="sw" aria-hidden="true">' + s.swatch.map((c) => '<i style="background:' + c + '"></i>').join('') + '</span>' : '<span class="sw none" aria-hidden="true">on the call</span>') +
     '<b>' + esc(s.label) + '</b><span>' + esc(s.line) + '</span></button>').join('');
-  stylesEl.addEventListener('click', (e) => { const b = e.target.closest('.style-opt'); if (b) actions.setStyle(b.dataset.s); });
+  stylesEl.addEventListener('click', (e) => { const b = e.target.closest('.style-opt'); if (b) haptic('tap'); if (b) actions.setStyle(b.dataset.s); });
 
   // 06 Extras
   const addEl = $('#addons');
@@ -180,7 +183,7 @@ export function mountConfigurator(store) {
     fitStep = fs ? stepper(fs, { min: 1, max: 10, labelId: 'fit-l', onChange: (v, dir) => { actions.setFitSessions(v); fitDir = dir; } }) : null;
   }
   let fitDir = 0;
-  addEl.addEventListener('click', (e) => { const b = e.target.closest('.card-hit'); if (b && !b.disabled) actions.toggleAddon(b.closest('.card').dataset.a); });
+  addEl.addEventListener('click', (e) => { const b = e.target.closest('.card-hit'); if (b && !b.disabled) haptic('tap'); if (b && !b.disabled) actions.toggleAddon(b.closest('.card').dataset.a); });
 
   let lastBiz = null;
   function setCard(card, on) {

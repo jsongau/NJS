@@ -1,0 +1,23 @@
+/* /showcase: the page around the three demos. Each demo styles itself in showcase/<name>.css. */
+.sc-hero { padding: 64px 0 40px; }
+.sc-hero h1 { margin-top: 12px; font-size: clamp(34px, 5vw, 72px); line-height: 1; letter-spacing: -.045em; max-width: 15ch; }
+.sc-hero h1 .sc-hl { display: block; color: var(--signal-ink); }
+.sc-hero .sc-lede { margin-top: 20px; max-width: 60ch; font-size: clamp(16px, 1.4vw, 19px); line-height: 1.55; color: var(--ink-2); }
+.sc-jump { margin-top: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.sc-jump a { display: grid; gap: 4px; min-height: 44px; padding: 18px 20px; border: 1.5px solid var(--line); border-radius: var(--r-lg); background: var(--surface); color: var(--ink); text-decoration: none; transition: transform var(--t-instant) var(--ease-out), border-color var(--t-quick); }
+.sc-jump a:hover { border-color: var(--line-hi); }
+.sc-jump a:active { transform: scale(.98); }
+.sc-jump a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.sc-jump b { font: 600 17px/1.2 var(--sans); }
+.sc-jump span { font-size: 14px; line-height: 1.4; color: var(--ink-3); }
+.sc-honest { padding: 72px 0; }
+.sc-honest-g { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px 48px; padding: clamp(24px, 3.4vw, 44px); border-radius: 26px; background: #121416; color: #C9CCC4; }
+.sc-honest h2 { margin-top: 10px; color: #F3F1EA; font-size: clamp(26px, 3vw, 40px); line-height: 1.04; letter-spacing: -.035em; }
+.sc-honest .kick { color: var(--signal); }
+.sc-honest ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+.sc-honest li { padding-top: 14px; border-top: 1px solid #2E3237; font-size: 15.5px; line-height: 1.5; }
+.sc-honest li:first-child { border-top: 0; padding-top: 0; }
+.sc-honest li b { color: #F3F1EA; font-weight: 600; }
+.sc-honest p.sc-links { margin-top: 18px; font-size: 15px; }
+.sc-honest p.sc-links a { color: #F3F1EA; text-underline-offset: 3px; display: inline-block; padding: 12px 0; }
+@media (max-width: 860px) { .sc-jump { grid-template-columns: 1fr; } .sc-honest-g { grid-template-columns: 1fr; } .sc-hero { padding-top: 40px; } }

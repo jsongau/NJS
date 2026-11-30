@@ -1083,6 +1083,30 @@
     .dl-btn,.theme-toggle,.dock-project{position:relative}
     .dl-btn::after,.theme-toggle::after,.dock-project::after,.twin-fab::after{content:'';position:absolute;inset:-8px 0}
   }
+  /* Way back to the studio home (the installed app has no back button), 2026-11-30 */
+  .topnav-left{display:flex;align-items:center;gap:12px;min-width:0}
+  .topnav-sep{width:1px;height:18px;background:rgba(255,255,255,.12)}
+  .njs-home{position:relative;display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 12px 0 9px;border-radius:10px;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);color:var(--muted);text-decoration:none;
+    font-family:'Inter',sans-serif;font-size:12.5px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;
+    transition:background .18s,color .18s;touch-action:manipulation}
+  .njs-home:hover{background:rgba(255,255,255,.1);color:var(--ink)}
+  .njs-home:active{transform:scale(.96)}
+  .njs-home:focus-visible,.dl-btn:focus-visible,.theme-toggle:focus-visible,.dock-cta:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+  body.light .njs-home{background:rgba(0,0,0,.06);border-color:rgba(0,0,0,.1)}
+  body.light .njs-home:hover{background:rgba(0,0,0,.1);color:var(--ink)}
+  body.light .topnav-sep{background:rgba(0,0,0,.12)}
+  .dl-btn,.theme-toggle{white-space:nowrap}
+  @media (max-width:560px){
+    .topnav-sep,.topnav-brand{display:none} /* the name sits large right below in the hero */
+    .njs-home{height:30px;font-size:11.5px}
+  }
+  @media (max-width:400px){ .dl-word{display:none} }
+  @media (max-width:1023px){
+    .njs-home::after{content:'';position:absolute;inset:-8px 0}
+    .dock-cta{height:44px} /* Mary: a full thumb target */
+  }
+  @media print{.njs-home{display:none!important}}
 </style>
 
 <style id="elpick-css">
@@ -1364,6 +1388,7 @@
   .twin-input{flex:1;resize:none;max-height:96px;min-height:22px;border:none;outline:none;background:transparent;
     color:var(--ink);font-family:'Inter',sans-serif;font-size:13.5px;line-height:1.4;padding:8px 4px}
   .twin-input::placeholder{color:#5a6577}
+  @media (max-width:1023px),(pointer:coarse){.twin-input{font-size:16px}.twin-send{width:44px;height:44px}} /* no focus zoom on iOS, thumb-size send */
   .twin-send{width:34px;height:34px;flex:none;border-radius:10px;border:none;cursor:pointer;display:grid;place-items:center;
     background:linear-gradient(120deg,#2f7bff,#22d3ee);color:#04101f;transition:.2s}
   .twin-send:disabled{opacity:.4;cursor:default}
@@ -1539,11 +1564,12 @@
 
 <!-- ─── TOP NAV ─── -->
 <header class="topnav" id="topnav">
-  <div class="topnav-brand">Nathan J<span class="dot">.</span> Song</div>
+  <div class="topnav-left"><a class="njs-home" href="/"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>NJS Studio</a><span class="topnav-sep" aria-hidden="true"></span>
+  <div class="topnav-brand">Nathan J<span class="dot">.</span> Song</div></div>
   <div class="topnav-right">
     <button class="dl-btn" id="dlBtn" aria-label="Download as PDF">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-      Download PDF
+      <span class="dl-word">Download</span>PDF
     </button>
     <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark mode">
       <!-- moon icon (dark mode) -->

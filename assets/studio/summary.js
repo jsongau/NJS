@@ -2,6 +2,7 @@
 // plus the phone bar and bottom sheet (Mary B.6.9). Meter mode when prices are hidden.
 import { $, $$, esc, odometer, typer, plural, weeksText, moneyRange, reduced } from './util.js';
 import { resolveBusiness } from './engine.js';
+import { haptic } from './haptics.js';
 
 export function nsLine(q, catalog) {
   if (!q.tier) return q.addons.length ? "Just the extras? That works. I'll set those up on a quick call." : 'Pick a feature to see the size.';
@@ -148,7 +149,7 @@ const bar = (() => {
     paint();
   }
   function init() {
-    $('#pb-review').addEventListener('click', () => setOpen(true));
+    $('#pb-review').addEventListener('click', () => { haptic('tap'); setOpen(true); });
     $('#sheet-close').addEventListener('click', () => setOpen(false));
     $('#scrim').addEventListener('click', () => setOpen(false));
     document.addEventListener('keydown', (e) => {

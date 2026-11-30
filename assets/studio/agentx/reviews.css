@@ -9,7 +9,6 @@
 .ax-reviews-opts-2{display:grid;grid-template-columns:1fr 1fr}
 .ax-reviews-opts button,.ax-reviews-tabs button{min-height:46px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line-hi);background:var(--surface);color:var(--ink);font:600 15px/1.15 var(--sans);transition:transform var(--t-instant)}
 .ax-reviews-opts-2 button{border-radius:14px;padding:8px 10px}
-.ax-reviews-opts button:active,.ax-reviews-tabs button:active,.ax-reviews-list button:active{transform:scale(.97)}
 .ax-reviews-opts button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--cream)}
 .ax-reviews-view{padding-top:18px;border-top:1px solid var(--line)}
 .ax-reviews-pro,.ax-reviews-con{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;align-items:start;margin-top:10px;font-size:16px;line-height:1.45;color:var(--ink);min-height:48px}

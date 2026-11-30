@@ -2360,6 +2360,19 @@ body.entered .jwrap{max-width:296px}
 }
 @media(max-width:400px){.cdwrap{gap:5px}.cdw{padding:8px 1px}.cdw b{font-size:17px}.cdw span{font-size:9.5px;letter-spacing:.06em}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* 2026-11-30: way back to the studio home (an installed app has no back button), and a touch pass */
+.njs-home{position:relative;display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;font:900 9px/1 var(--font);letter-spacing:.16em;text-transform:uppercase;color:#DCEBFB;
+  border:1px solid rgba(127,169,216,.6);padding:4px 8px 4px 6px;border-radius:5px;text-decoration:none;touch-action:manipulation;transition:background .15s,transform .15s}
+.njs-home svg{width:10px;height:10px}
+.njs-home:hover{background:rgba(127,169,216,.16)}
+.njs-home:active{transform:scale(.96)}
+.njs-home:focus-visible{outline:2px solid #7FA9D8;outline-offset:2px}
+@media (max-width:1023px){
+  .njs-home::after{content:'';position:absolute;inset:-13px -4px}
+  .stkyb,.brandlk,.vsw button,.distb,.acct,.sfxb,.pkwait,.lnk,.btn-o.sm,#dskip{min-height:44px}
+  .distb,.acct{min-width:44px}
+}
+@media (max-width:360px){.stkyt b{white-space:normal;overflow:visible}}
 </style>
 </head>
 <body>
@@ -2671,7 +2684,7 @@ body.entered .jwrap{max-width:296px}
   <span class="stkyt"><b>Win a $5,000 Gatlinburg weekend</b><em>Closes in <i id="stkyD">6 days</i> &middot; free &middot; 21+</em></span>
   <button class="stkyb" id="stkyBtn">Enter free</button>
 </div>
-<div class="concept"><span class="cflag"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#0B0F16" stroke-width="3" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Work sample</span><span>Campaign concept built by <b>Nathan J. Song</b> for the Ole Smoky Distillery <b>CRM Director</b> role. Not a live promotion.</span></div>
+<div class="concept"><a class="njs-home" href="/"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>NJS Studio</a><span class="cflag"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#0B0F16" stroke-width="3" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Work sample</span><span>Campaign concept built by <b>Nathan J. Song</b> for the Ole Smoky Distillery <b>CRM Director</b> role. Not a live promotion.</span></div>
 
 <header class="hd"><div class="in">
   <a class="brandlk" href="#" onclick="return false" aria-label="Ole Smoky Distillery, The Jar Club">

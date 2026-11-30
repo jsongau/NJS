@@ -3,7 +3,70 @@
 Mary owns layout, motion and accessibility on nathanjsong.com. Read this before touching any
 interactive part of the studio pages. Newest rules first.
 
+## Research library (2026-11-30)
+
+Eight researched docs in `docs/ux/`, each with numbered testable rules, recipes, findings on this site and dated
+sources. Read the one that matches the work before starting it:
+
+| Doc | Read before |
+|---|---|
+| `touch-and-forms.md` | any tap target, sticky bar, form, input or press state |
+| `motion-and-gestures.md` | any sheet, menu, dialog, swipe, drag or transition |
+| `haptics.md` | adding or changing a haptic (the kind table and the native mapping live here) |
+| `app-shell.md` and `app-shell-plan.md` | the manifest, safe areas, theme colour, viewport units, anything about the future app |
+| `performance.md` | adding scripts, animations, long lists, fonts or hidden UI |
+| `accessibility-mobile.md` | landmarks, headings, custom widgets, live regions, contrast, focus |
+| `builder-and-saas-patterns.md` | editors, boards, drawers, demos that show what the studio builds |
+
 ## Rules
+
+- 2026-11-30 · **The phone rules, short form.** (20-agent mobile wave; Jay: "strong and optimized for mobile with
+  haptic features that can easily translate to an app".) Each line points to its doc.
+  1. Targets 44px on touch widths; neighbours keep 8px between hit areas; grow the hit area with a pseudo-element, not
+     the drawing (touch-and-forms 1 to 4).
+  2. No fixed or sticky layer covers a target at any scroll position. Test with `elementFromPoint` at every scroll
+     stop. The agent-page chat floater covered the hero's main button until it learned to step aside.
+  3. Every press answers on touch down: one shared `:active` (scale .96 to .97 or a darker fill). Hover lives inside
+     `@media (hover: hover)`. Remove the tap flash only where a press state replaces it.
+  4. Forms: a visible label, 16px text including selects (iPhone zooms below that), the right type, autocomplete and
+     inputmode, `enterkeyhint` next then send, errors on submit under their own field with `aria-invalid`, focus to
+     the first bad one.
+  5. Every full-screen overlay is a `<dialog>` with `showModal()` (or an equal focus trap), the page behind is locked,
+     a grabber really drags (closes past 30 percent or on a flick, else springs back), and Back closes the top
+     overlay first (`pushState` on open, close on `popstate`).
+  6. Swipes are scroll-snap first, pointer events second, never hijack vertical scroll (`touch-action: pan-y`,
+     handle `pointercancel`). Every drag has a single-tap twin, focus stays on the moved item, and one live region
+     says the old and new place (WCAG 2.5.7).
+  7. Safe areas: every fixed or sticky edge element pads by its own `env(safe-area-inset-*)`. Screen-sized things use
+     `svh` (or `dvh` for sheets), never `100vh`. `overscroll-behavior: contain` on sheets only.
+  8. iOS 26 Safari ignores `theme-color` and tints its bars from the page background: keep body and header
+     backgrounds equal to the page's theme colour. Each generated page sets its own (agent pages use their `--j1`).
+  9. No service worker until there is a written cache plan and a kill switch: asset names carry no hash and the site
+     deploys often, so a worker would serve stale pages. The manifest alone makes the site installable.
+  10. Every page reachable from the installed app has a way back to `/` (the portfolio pages now carry an
+     "NJS Studio" link).
+  11. Nothing animates forever off screen: loops pause outside the viewport and rest after a few loops. Inside an SVG
+     even transform and opacity redraw on the main thread; a phone runs at most two live portraits at once.
+  12. Build hidden UI on first open, load only the scripts a page mounts, keep first paint under about 1,500 nodes,
+     and never lazy-load the image that is the page's largest paint.
+  13. Every demo says it is a demo inside its frame, shows no fake backend, no fake counts, no filled-in stars or
+     scarcity; client placeholders are bracketed ("[Your customer's words go here]").
+- 2026-11-30 · **Haptics go through one helper.** `assets/studio/haptics.js` exports `haptic(kind)` with five kinds:
+  tick (a step, a slider stop), tap (a press, a tab), select (a choice that changes the view), done (something the
+  visitor asked for finished), warn (a refusal to fix). It fires only on touch screens from a real input, never with
+  reduced motion, drops a second call within 60ms, and calls `window.njsNativeHaptic` first when an app shell sets
+  it. Elements can say `data-haptic="tap"` instead of calling it. Never call `navigator.vibrate` directly, never
+  promise iPhone haptics in copy, and every haptic has a visible twin. The old `buzz()` in `fitness.js` is gone.
+- 2026-11-30 · **A sticky element that turns `position: relative` at a breakpoint also resets `top`.** (Memorial
+  funnel.) Otherwise the leftover offset pushes it down over the next section and hid the form's main button.
+- 2026-11-30 · **A chip whose pressed state adds a check mark reserves that space when unpressed**, or picking one
+  slides its neighbours.
+- 2026-11-30 · **Text a script swaps in must fit before the swap.** The homepage scrolled 22px sideways at 320 and
+  390 only when it loaded slowly: the hero's starting words could not wrap until `madlib.js` replaced them. Start
+  with the same words the script uses, and give grid columns `minmax(0, 1fr)`.
+- 2026-11-30 · **Never say a time is held or reserved on a request flow.** The booking step said "Your time is
+  held"; it now says "requested". A spam-trap field (`#bk-hp`) must stay hidden on every width, or real requests
+  are thrown away as spam.
 
 - 2026-11-24 · **A class name belongs to one component.** (Found by the site audit.) The map's filter buttons
   reused `.nf-tile`, already the class of the "what a session covers" cards on twelve pages, and its unscoped phone
@@ -25,9 +88,7 @@ interactive part of the studio pages. Newest rules first.
   (`pointer-events: none` on anything decorative), and 36 to 42px buttons that looked big enough.
 - 2026-11-24 · **Haptics are a whisper, and tied to meaning.** One light tick for a step (a ruler stop, next
   place), a firmer double tick when something changes kind (the ruler crossing from single miles to fives, a
-  search applied), nothing for decoration. Only from a real touch, never when reduced motion is on. Android uses
-  the Vibration API; iPhone has none, so `buzz()` in `fitness.js` flips a hidden switch control, which Safari 17.4
-  and later answers with a system tick. Every tappable thing also gets press feedback (scale .95 on `:active`).
+  search applied), nothing for decoration. Only from a real touch, never when reduced motion is on. (Since 2026-11-30 this lives in `haptics.js`; see the haptics rule above.) Every tappable thing also gets press feedback (scale .95 on `:active`).
 
 - 2026-11-14 · **A form never opens inside a sticky rail.** (Jay: the name field was cut off and could not scroll.)
   A rail has no spare height, so a form goes in a `<dialog>` opened with `showModal()`: centered on desktop, a bottom

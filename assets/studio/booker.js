@@ -5,6 +5,7 @@
 // (Brea) and Tuesday and Saturday (Corona) and a part of the day by request otherwise. 9Round is Mon, Tue,
 // Wed and Fri only. Private in person is every day but Thursday; online is Mon, Tue, Wed and Fri. Markup: partials/fitness/nf-booker.html. Styles: booker.css (scoped to .bk).
 import { track } from './track.js';
+import { haptic } from './haptics.js';
 import { GYMS, PARTS, gymMode } from './places.js';
 
 const ENDPOINT = 'https://cedunmyttprzgslthuyk.supabase.co/functions/v1/lead-intake';
@@ -98,11 +99,11 @@ export function mountBooker() {
     set('#s-bonus', 'AI session, 30 min', '');
     $('#bonus-pick').hidden = false;
     $('#s-title').textContent = st.hour !== null ? packName : 'Nothing picked yet';
-    $('#held').textContent = st.hour === null ? '' : typeof st.hour === 'string' ? 'Requested: ' + DOW[x.getDay()] + ' ' + MON[x.getMonth()] + ' ' + x.getDate() + ', ' + st.hour.toLowerCase() + ', ' + p.name + '. I reply with an exact time.' : 'Held for you: ' + DOW[x.getDay()] + ' ' + MON[x.getMonth()] + ' ' + x.getDate() + ' at ' + fmt(st.hour) + ' in ' + p.name + '.';
+    $('#held').textContent = st.hour === null ? '' : typeof st.hour === 'string' ? 'Requested: ' + DOW[x.getDay()] + ' ' + MON[x.getMonth()] + ' ' + x.getDate() + ', ' + st.hour.toLowerCase() + ', ' + p.name + '. I reply with an exact time.' : 'Requested: ' + DOW[x.getDay()] + ' ' + MON[x.getMonth()] + ' ' + x.getDate() + ' at ' + fmt(st.hour) + ' in ' + p.name + '. I confirm by email.';
     $('#bk-where').hidden = st.loc !== 'home';
-    $('#next').disabled = st.step === 0 ? (st.hour === null || (st.loc === 'home' && !st.city)) : false;
+    $('#next').disabled = st.step === 0 ? (st.hour === null || (st.loc === 'home' && !st.city)) : st.step === 2 && root.dataset.sent === '1';
     const phone = matchMedia('(max-width:760px)').matches;
-    $('#next').textContent = st.step === 2 ? (phone ? 'Send request' : 'Send my request') : phone ? 'Continue' : st.step === 0 ? 'Continue to your focus' : 'Continue to your details';
+    $('#next').textContent = st.step === 2 ? (root.dataset.sent === '1' ? 'Sent' : phone ? 'Send request' : 'Send my request') : phone ? 'Continue' : st.step === 0 ? 'Continue to your focus' : 'Continue to your details';
     $('#back').textContent = phone ? '‹' : 'Back';
     $('#next').className = 'bk-btn ' + (st.step === 2 ? 'coral' : 'ink');
     $('#back').hidden = st.step === 0;
@@ -114,19 +115,30 @@ export function mountBooker() {
     $$('.bk-steps button').forEach((b, i) => { b.toggleAttribute('aria-current', false); if (i === st.step) b.setAttribute('aria-current', 'step'); b.classList.toggle('bk-done', i < st.step); b.disabled = i > 0 && st.hour === null; });
     $$('.pane').forEach((p, i) => p.classList.toggle('bk-on', i === st.step));
     const when = st.hour === null ? '' : DOW[x.getDay()] + ' ' + MON[x.getMonth()] + ' ' + x.getDate() + ' · ' + (typeof st.hour === 'string' ? st.hour : fmt(st.hour));
-    $('#barline').innerHTML = st.hour === null ? (st.loc === 'home' && !st.city ? '<b>Add your ZIP</b> or city' : '<b>Pick a time</b> to start') : '<b>' + when + '</b><span>' + (st.loc === 'home' ? (st.city || 'Add your ZIP') : p.name) + ' · ' + '12-pack' + (st.step && st.focus.length ? ' · ' + st.focus.join(' + ') : '') + '</span>';
+    $('#barline').innerHTML = st.hour === null ? (st.loc === 'home' && !st.city ? '<b>Add your ZIP</b> or city' : '<b>Pick a time</b> to start') : '<b>' + DOW[x.getDay()] + ' ' + MON[x.getMonth()] + ' ' + x.getDate() + '</b><span>' + (typeof st.hour === 'string' ? st.hour : fmt(st.hour)) + ' · ' + (st.loc === 'home' ? (st.city || 'Add your ZIP') : { brea: 'Brea', rsm: '9Round RSM', corona: 'Corona', online: 'Online' }[st.loc] || p.name) + ' · ' + '12-pack' + (st.step && st.focus.length ? ' · ' + st.focus.join(' + ') : '') + '</span>';
     $('#review').innerHTML = st.hour === null ? '' : '<dl><div><dt>When</dt><dd>' + when + '</dd></div><div><dt>Where</dt><dd>' + (st.loc === 'home' ? 'Private, in person · ' + (st.city || '') : p.name) + '</dd></div><div><dt>Session</dt><dd>' + 'The 12-pack + AI session' + '</dd></div><div><dt>Focus</dt><dd>' + (st.focus.join(' + ') || 'We pick together') + '</dd></div></dl><button type="button" class="linkish" data-edit>Change</button>';
     root.dataset.step = st.step;
     $$('[data-pin]').forEach((a) => a.classList.toggle('bk-on', a.dataset.pin === st.loc));
   }
-  document.addEventListener('click', (e) => { if (e.target.closest('[data-edit]')) { st.step = 0; summary(); $('.bk-panel').scrollIntoView({ block: 'start' }); } });
-  $('.area svg').addEventListener('click', (e) => { const a = e.target.closest('[data-pin]'); if (!a) return; e.preventDefault(); { let i = st.date; while (!avail(a.dataset.pin, dates[i].getDay())) i = (i + 1) % dates.length; if (i !== st.date) { st.date = i; buildDates(); setLocs(); } } st.loc = a.dataset.pin; st.hour = null; setLocs(); $$('.locs button.loc').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.loc === st.loc))); buildDay(); summary(); if (a.dataset.city) setCity(a.dataset.city, a.dataset.city); const land = a.dataset.pin === 'home' ? $('#bk-where') : $('.cal'); land.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
-  $('.locs').addEventListener('click', (e) => { const b = e.target.closest('button.loc'); if (!b) return; st.loc = b.dataset.loc; st.hour = null; $$('.locs button.loc').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); buildDay(); summary(); });
-  $('#dates').addEventListener('click', (e) => { const b = e.target.closest('.date'); if (!b) return; st.date = +b.dataset.i; st.hour = null; buildDates(); setLocs(); buildDay(); summary(); const c = $('#dates .date[aria-pressed="true"]'); if (c) c.scrollIntoView({ block: 'nearest', inline: 'nearest' }); });
+  // One way to change step: move, scroll the panel top into view if it is above the screen, and put focus
+  // on the new step's heading so a screen reader and the keyboard start there (no scroll from the focus).
+  const calmNow = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function goStep(n) {
+    if (n === st.step) return;
+    st.step = n; summary();
+    const panel = $('.bk-panel');
+    if (panel.getBoundingClientRect().top < 0) panel.scrollIntoView({ block: 'start', behavior: calmNow() ? 'auto' : 'smooth' });
+    const pane = $$('.pane')[n], h = pane && pane.querySelector('h2, .sub-h');
+    if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+  }
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-edit]')) { haptic('tap'); goStep(0); } });
+  $('.area svg').addEventListener('click', (e) => { const a = e.target.closest('[data-pin]'); if (!a) return; e.preventDefault(); haptic('tap'); { let i = st.date; while (!avail(a.dataset.pin, dates[i].getDay())) i = (i + 1) % dates.length; if (i !== st.date) { st.date = i; buildDates(); setLocs(); } } st.loc = a.dataset.pin; st.hour = null; setLocs(); $$('.locs button.loc').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.loc === st.loc))); buildDay(); summary(); if (a.dataset.city) setCity(a.dataset.city, a.dataset.city); const land = a.dataset.pin === 'home' ? $('#bk-where') : $('.cal'); land.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+  $('.locs').addEventListener('click', (e) => { const b = e.target.closest('button.loc'); if (!b) return; haptic('tap'); st.loc = b.dataset.loc; st.hour = null; $$('.locs button.loc').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); buildDay(); summary(); });
+  $('#dates').addEventListener('click', (e) => { const b = e.target.closest('.date'); if (!b) return; haptic('tap'); st.date = +b.dataset.i; st.hour = null; buildDates(); setLocs(); buildDay(); summary(); const c = $('#dates .date[aria-pressed="true"]'); if (c) c.scrollIntoView({ block: 'nearest', inline: 'nearest' }); });
   let opener = null;
   function slotClick(e) {
     const b = e.target.closest('button.bk-open'); if (!b) return;
-    st.hour = b.dataset.part || +b.dataset.h; buildDay(); summary();
+    haptic('tap'); st.hour = b.dataset.part || +b.dataset.h; buildDay(); summary();
   }
   $('#rows').addEventListener('click', slotClick);
   $('#tiles').addEventListener('click', slotClick);
@@ -152,7 +164,7 @@ export function mountBooker() {
     $('#sug').innerHTML = hits.map((h, i) => '<li role="option" id="sg' + i + '" aria-selected="' + (i === act) + '" data-i="' + i + '"><b>' + esc(h.text) + '</b><span>' + (h.k === 'zip' ? esc(h.city) + ' · ' : '') + esc(h.area) + '</span></li>').join('');
     if (act > -1) { $('#q').setAttribute('aria-activedescendant', 'sg' + act); $('#sg' + act).scrollIntoView({ block: 'nearest' }); } else $('#q').removeAttribute('aria-activedescendant');
   }
-  function pick(h) { setCity(h.city, h.k === 'zip' ? h.text + ' · ' + h.city : h.city); closeSug(); }
+  function pick(h) { haptic('tap'); setCity(h.city, h.k === 'zip' ? h.text + ' · ' + h.city : h.city); closeSug(); }
   $('#q').addEventListener('input', (e) => {
     const v = e.target.value.trim(), low = v.toLowerCase();
     $('#qx').hidden = !v;
@@ -181,18 +193,41 @@ export function mountBooker() {
   $('#q').addEventListener('blur', () => setTimeout(closeSug, 120));
   $('#qx').addEventListener('click', () => { setCity(null, ''); closeSug(); $('#q').focus(); });
   $('#chips').innerHTML = FOCUS.map((f) => '<label><input type="checkbox" value="' + f + '"><span>' + f + '</span></label>').join('');
-  $('#chips').addEventListener('change', (e) => { const v = e.target.value; if (e.target.checked) { st.focus.push(v); if (st.focus.length > 2) { const old = st.focus.shift(); $$('#chips input').find((i) => i.value === old).checked = false; } } else st.focus = st.focus.filter((x) => x !== v); summary(); });
+  $('#chips').addEventListener('change', (e) => { haptic('tap'); const v = e.target.value; if (e.target.checked) { st.focus.push(v); if (st.focus.length > 2) { const old = st.focus.shift(); $$('#chips input').find((i) => i.value === old).checked = false; } } else st.focus = st.focus.filter((x) => x !== v); summary(); });
   if ($('#sum-next')) $('#sum-next').addEventListener('click', () => $('#next').click());
-  $('#next').addEventListener('click', () => { if (st.step === 2) { send(); return; } if (st.step < 2) { track('book_step', { detail: 'step' + (st.step + 2) }); st.step++; summary(); $('.bk-panel').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } });
-  $('#back').addEventListener('click', () => { if (st.step > 0) { st.step--; summary(); } });
-  $('.bk-steps').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || b.disabled) return; st.step = +b.dataset.go; summary(); });
+  $('#next').addEventListener('click', () => { if (st.step === 2) { send(); return; } if (st.step < 2) { track('book_step', { detail: 'step' + (st.step + 2) }); haptic('select'); goStep(st.step + 1); } });
+  $('#back').addEventListener('click', () => { if (st.step > 0) { haptic('tap'); goStep(st.step - 1); } });
+  $('.bk-steps').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || b.disabled || +b.dataset.go === st.step) return; haptic('tap'); goStep(+b.dataset.go); });
+
+  // The details form: the Enter key names what it does (next, then send), each required field has its own
+  // error line inside its label (reserved height, so nothing moves when one appears), and Enter on a "next"
+  // field moves on instead of sending a half-filled request.
+  const FIELDS = [['bk-name', 'next'], ['bk-email', 'next'], ['bk-phone', 'next'], ['bk-note', 'send']];
+  FIELDS.forEach(([id, ekh]) => {
+    const f = $('#' + id); f.setAttribute('enterkeyhint', ekh);
+    if (id === 'bk-name') { f.setAttribute('autocapitalize', 'words'); f.setAttribute('spellcheck', 'false'); }
+    if (id === 'bk-name' || id === 'bk-email') {
+      const e = document.createElement('span'); e.className = 'bk-err'; e.id = id + '-e'; e.setAttribute('aria-hidden', 'true');
+      f.after(e); f.setAttribute('aria-describedby', e.id); f.setAttribute('aria-required', 'true');
+    }
+  });
+  const sayErr = (f, m) => { const e = $('#' + f.id + '-e'); if (e) e.textContent = m; if (m) f.setAttribute('aria-invalid', 'true'); else f.removeAttribute('aria-invalid'); };
+  const nameOk = () => !!$('#bk-name').value.trim(), emailOk = () => EMAIL.test($('#bk-email').value.trim());
+  $('#bk-name').addEventListener('input', () => { if ($('#bk-name').hasAttribute('aria-invalid') && nameOk()) sayErr($('#bk-name'), ''); });
+  $('#bk-email').addEventListener('input', () => { if ($('#bk-email').hasAttribute('aria-invalid') && emailOk()) sayErr($('#bk-email'), ''); });
+  $('.bk-form').addEventListener('keydown', (e) => {
+    const t = e.target; if (e.key !== 'Enter' || !t.matches('input') || e.isComposing) return;
+    const i = FIELDS.findIndex(([id]) => id === t.id); if (i < 0) return;
+    e.preventDefault();
+    if (FIELDS[i][1] === 'next') $('#' + FIELDS[i + 1][0]).focus(); else $('#next').click();
+  });
   buildDates(); setLocs(); buildDay(); summary();
   matchMedia('(max-width:760px)').addEventListener('change', summary);
 
   // URL entry: ?focus=muscle,boxing (and ?slot= from the home calendar) from the CTAs on every fitness page.
   const q = new URLSearchParams(location.search);
   if (q.get('pace') === '2') { st.pace = '2'; $('#bk-pace input[value="2"]').checked = true; }
-  $('#bk-pace').addEventListener('change', (e) => { st.pace = e.target.value; track('fit_tab', { detail: 'pace_' + st.pace + 'x' }); summary(); });
+  $('#bk-pace').addEventListener('change', (e) => { haptic('tap'); st.pace = e.target.value; track('fit_tab', { detail: 'pace_' + st.pace + 'x' }); summary(); });
   // A time picked in the calendar on the Fitness home (?loc=corona&slot=2026-11-24T16, half hours as
   // T07:30) is picked on arrival. No loc means Brea. The date strip grows to reach a slot further out.
   const want = { brea: 'brea', 'rancho-santa-margarita': 'rsm', corona: 'corona', 'in-home': 'home', online: 'online' }[q.get('loc')];
@@ -236,9 +271,12 @@ export function mountBooker() {
   }
   async function send() {
     const name = $('#bk-name').value.trim(), email = $('#bk-email').value.trim(), msg = $('#bk-msg');
-    msg.className = 'bk-msg';
-    if (!name) { msg.textContent = 'Add your name.'; $('#bk-name').focus(); return; }
-    if (!EMAIL.test(email)) { msg.textContent = 'Add an email I can reply to.'; $('#bk-email').focus(); return; }
+    msg.className = 'bk-msg'; msg.textContent = '';
+    if (root.dataset.sent === '1') return;
+    sayErr($('#bk-name'), name ? '' : 'Add your name.');
+    sayErr($('#bk-email'), EMAIL.test(email) ? '' : 'Add an email I can reply to.');
+    const bad = !name ? $('#bk-name') : !EMAIL.test(email) ? $('#bk-email') : null;
+    if (bad) { haptic('warn'); bad.focus(); return; }
     const x = dates[st.date], day = x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
     const hour = typeof st.hour === 'number' ? day + 'T' + String(Math.floor(st.hour)).padStart(2, '0') + (st.hour % 1 ? ':30' : '') : undefined;
     const part = typeof st.hour === 'string' ? day + ':' + st.hour.toLowerCase() : undefined;
@@ -258,7 +296,10 @@ export function mountBooker() {
       track('lead_sent', { business_type: 'train', detail: body.meta.pack + ':' + body.location });
       msg.classList.add('bk-ok');
       msg.textContent = 'Got it, ' + name.split(/\s+/)[0] + '. Your 12-pack request is in. Look for an email from me to confirm your time. If it doesn\'t show up, check spam.';
-      $('#next').textContent = 'Sent'; root.dataset.sent = '1';
-    } else { msg.textContent = r.msg; summary(); }
+      root.dataset.sent = '1'; summary();
+      haptic('done');
+      msg.setAttribute('tabindex', '-1'); msg.focus({ preventScroll: true });
+      msg.scrollIntoView({ block: 'center', behavior: calmNow() ? 'auto' : 'smooth' });
+    } else { haptic('warn'); msg.textContent = r.msg; summary(); }
   }
 }

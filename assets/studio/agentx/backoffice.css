@@ -123,3 +123,8 @@
   .ax-backoffice-zones li { padding: 10px; font-size: 13.5px }
   .ax-backoffice-mini li { grid-template-columns: 88px minmax(0, 1fr); font-size: 12px }
 }
+/* Seven days in one row leave each under 44px wide, on a phone and in the narrow desktop column alike: four, then three. */
+.ax-backoffice-dayp { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px }
+.ax-backoffice-dayp button { font-size: 13px }
+/* On a phone the longest answer runs up to two lines longer: the box keeps that height for every answer. */
+@media (max-width: 439px) { .ax-backoffice-why { min-height: 164px } }

@@ -21,6 +21,7 @@ import { mountBooker } from './booker.js';
 import { mountSwingLab } from './swinglab.js';
 import { mountComboLab } from './combolab.js';
 import { mountBreathLab } from './breathlab.js';
+import { mountHapticAttr } from './haptics.js';
 
 const BASE = '/assets/studio/data/';
 
@@ -99,8 +100,8 @@ function subNav() {
     links.forEach((a, i) => { if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
     nav.classList.toggle('stuck', nav.getBoundingClientRect().top <= ($('#top-bar') || {}).offsetHeight + 1);
     const on = links[cur];
-    if (on && nav.scrollWidth > nav.clientWidth) {
-      const w = nav.querySelector('.wrap');
+    const w = nav.querySelector('.wrap');
+    if (on && w && w.scrollWidth > w.clientWidth) {
       const l = on.offsetLeft - 16;
       if (l < w.scrollLeft || on.offsetLeft + on.offsetWidth > w.scrollLeft + w.clientWidth) w.scrollTo({ left: l, behavior: 'smooth' });
     }
@@ -122,6 +123,8 @@ function modeSwitch() {
 
 async function boot() {
   if (redirectOldHash()) return;
+  // window.njsHaptic exists from here on, and any [data-haptic] element buzzes on tap.
+  mountHapticAttr();
   modeSwitch();
   phoneMenu();
   subNav();
@@ -139,6 +142,10 @@ async function boot() {
   mountCrew(store);
   mountMegaNav(store);
   mountAgentPage(store);
+  // /showcase: each demo is a small module loaded only on that page.
+  document.querySelectorAll('[data-sc][data-sc-js]').forEach((el) => {
+    import('./showcase/' + el.dataset.sc + '.js').then((m) => m.mount && m.mount(el, { calm: matchMedia('(prefers-reduced-motion: reduce)').matches })).catch(() => {});
+  });
   mountPlans(store);
   if (on('#s-business')) mountConfigurator(store);
   if (on('#s-care')) mountCare(store);

@@ -3,6 +3,7 @@
 One line per working day. Detail lives in `docs/session-YYYY-MM-DD-*.md`.
 
 ## 2026-11-30
+- Mobile wave (20 agents): one haptics helper and an installable manifest; phone fixes across the Studio, Fitness, agent, funnel and portfolio pages (Mary's audit now passes all 265 checks); Goldsmith redrew the ten portraits from new anatomy, appeal and motion research; a new `/showcase` page with a portal builder, a CRM pipeline and a funnel canvas; research in `docs/ux/` and `docs/goldsmith/`, folded into Mary's and Goldsmith's memory.
 - Agent pages take their colours from their portraits (`agent-themes.css`): a page background that travels through the animal's world, tinted dark panels, an accent per agent and a small trail motif between sections.
 - Agent data: each agent in `agents.json` gained `settings` (starting defaults such as quiet hours and reminder timing), shown under the rules on its page and fed to the live chat's facts, so the samples, the page and the chat agree.
 - Agent pages, third pass: three more sections per agent (`agentx/<id>.deep.*`): a day with it, working with the others (with body links between the nine pages), and an honest fit check with a hand-over checklist.

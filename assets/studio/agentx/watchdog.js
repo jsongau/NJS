@@ -1,4 +1,5 @@
 // Watchdog page widgets: the nightly check, the morning note tabs, the drift picker. Everything is scripted and made up.
+import { haptic } from '../haptics.js';
 const P = 'ax-watchdog-';
 const ST = { wait: 'Waiting', read: 'Reading', clear: 'All clear', flag: 'One thing to look at' };
 
@@ -26,6 +27,7 @@ export function mount(root, { calm } = {}) {
       const a = +cur.dataset.agent;
       rows.forEach((r, i) => setRow(r, i === a ? 'flag' : 'clear'));
       run.disabled = false; run.textContent = 'Run another night';
+      if (!still) haptic('done');
       if (a < 0) {
         state('quiet'); show(cur); back.disabled = true;
         say('A quiet night. Nothing was found and nothing was changed.');

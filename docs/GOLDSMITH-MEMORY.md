@@ -3,6 +3,46 @@
 Goldsmith draws the SVG art and icons. How things move is in `docs/GOLDSMITH-MOTION.md`: read it before animating. Read this before drawing or changing any animal portrait in
 `assets/studio/agents/`. First entry: 2026-11-29, the Watchdog (German Shepherd).
 
+## Research library (2026-11-30)
+
+Read these before drawing or animating, after this file and `GOLDSMITH-MOTION.md`:
+
+| Doc | What it holds |
+|---|---|
+| `docs/goldsmith/anatomy.md` | sourced anatomy for all nine animals, landmark rules, common mistakes, drills |
+| `docs/goldsmith/appeal-and-construction.md` | appeal, value, shape language, SVG construction, the 50-point rubric and scores |
+| `docs/goldsmith/motion-advanced.md` | species-true timing, chains, blinks, the action state, phone performance budgets |
+
+## The rules that lifted every portrait (2026-11-30, second pass)
+
+1. **Write three tells per animal before drawing**, and check each survives at 48px and in the 48 by 57px round
+   chat-button crop (`.ac-fab-f`, cropped per agent with `--fz`, `--fx`, `--fy` in `agent.css`).
+2. **Head at least 40 percent of the tile width; each eye at least 9px in the 240 viewBox with a catchlight; both
+   eyes show or the one eye faces the viewer.** The pigeon went from 27 to 41 on the rubric mostly from this.
+3. **Three-value read:** the head sits on a different grey from what is behind it. One light, stated in a comment,
+   and a rim light where the figure meets a dark background. Gradients for contact shadows, never blur filters.
+4. **Grips cross over the object,** and a dark hand never sits on a dark body (the otter's paws are now light tan).
+5. **Species, not a mix.** Gentoo penguin: a white band over the crown joining the eye patches, a thin eye ring, a
+   narrow orange bill with a black ridge, stiff paddle flippers that never bend at an elbow. Hermit crab: the soft
+   abdomen stays in the shell, the body comes out of the opening, two walking-leg pairs a side, one big claw; no
+   eyelids, so it "blinks" by dipping its eye stalks. Pigeon: wing bars on the inner wing, white patch on the lower
+   back, dark tail band, the head stays level while the body moves. Barn owl: eyes never move in the head, the head
+   turns; folded wings have no feather fingers; blinks with the upper lid. Octopus: suckers underneath in two rows on
+   the inside of each curl, eyes on the head below the mantle, mouth at the arm hub, bar pupils. Cat: vertical slit
+   pupils, the slow blink narrows then closes. African elephant: two finger tips on the trunk, mouth below the trunk.
+6. **Palette as 12 to 20 tokens declared once; three stroke widths; one decimal; under 28 KB raw.** The second pass
+   cut colours from 85 to 94 per file to 18 to 20.
+7. **The action state (`.go`) animates only wrapper groups the idle loop never touches,** so nothing snaps when hover
+   starts (the hermit crab used to jump 22.9 percent of its pixels).
+8. **Breath from the real animal at its calm end** (a calm elephant breathes every 12 to 15 seconds; the old one
+   breathed every 4.4). Character beats share one 12 second clock, scenery loops on prime numbers of seconds, blinks
+   fall at uneven gaps, no `stroke-dashoffset` or `fill` in idle loops.
+9. **Pause what cannot be seen.** Inline portraits pause off screen and rest after three loops; a phone runs at most
+   two at once (`crew.js`, `agentpage.js`).
+
+Still open after the second pass: the cat's forelegs grow from the chest like arms, the elephant has human-style
+hands, the penguin is mostly a front view, the octopus's six straight arms keep old sucker dots on top.
+
 ## The test every portrait has to pass
 
 1. Shrink it to 48 px. Can a stranger still name the animal? The mega nav shows it at about 64 px.

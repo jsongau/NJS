@@ -11,7 +11,6 @@
   border: 1px solid var(--line-hi); background: var(--surface); color: var(--ink);
   font: 600 14.5px/1.15 var(--sans); transition: transform .12s;
 }
-.axd-followup-nav button:active { transform: scale(.97); }
 .axd-followup-nav button:disabled { opacity: .4; cursor: default; }
 
 .axd-followup-board {

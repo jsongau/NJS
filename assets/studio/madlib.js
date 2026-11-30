@@ -5,6 +5,7 @@ import { $, $$, esc, reduced } from './util.js';
 import { icon } from './icons.js';
 import { resolveBusiness } from './engine.js';
 import { track } from './track.js';
+import { haptic } from './haptics.js';
 
 export function mountMadlib(store) {
   const { catalog, actions } = store;
@@ -65,14 +66,15 @@ export function mountMadlib(store) {
     if (!silent) opener.focus({ preventScroll: true });
     openPop = null;
   }
-  slotBiz.addEventListener('click', () => open(popBiz, slotBiz));
-  slotPlan.addEventListener('click', () => open(popPlan, slotPlan));
+  slotBiz.addEventListener('click', () => { haptic('tap'); open(popBiz, slotBiz); });
+  slotPlan.addEventListener('click', () => { haptic('tap'); open(popPlan, slotPlan); });
   document.addEventListener('click', (e) => { if (openPop && !e.target.closest('.ml-pop') && !e.target.closest('.slot')) close(true); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && openPop) close(); });
 
   tiles.addEventListener('click', (e) => {
     const b = e.target.closest('.ml-tile');
     if (!b) return;
+    haptic('tap');
     if (b.dataset.ind === 'other') { renderKinds('other'); $('#ml-own-q').focus(); return; }
     actions.setIndustry(b.dataset.ind);
     renderKinds(b.dataset.ind, store.get().sel.sector);
@@ -80,6 +82,7 @@ export function mountMadlib(store) {
   kinds.addEventListener('click', (e) => {
     const b = e.target.closest('[data-sec]');
     if (!b) return;
+    haptic('select');
     actions.setSector(viewInd, b.dataset.sec);
     close();
   });
@@ -92,6 +95,7 @@ export function mountMadlib(store) {
   $('#ml-plans').addEventListener('click', (e) => {
     const b = e.target.closest('.ml-plan');
     if (!b) return;
+    haptic('select');
     if (b.dataset.g) { actions.setGoal(b.dataset.g); close(); return; }
     actions.setTab(b.dataset.t);
     const care = { launch: 'keep', grow: 'tend', run: 'run' }[b.dataset.t];

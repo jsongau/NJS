@@ -11,7 +11,13 @@
 <meta property="og:url" content="https://nathanjsong.com/agents/followup">
 <meta property="og:title" content="Follow-up agent: Every visit followed up.">
 <meta property="og:description" content="An AI agent that sends a reminder before a visit, a rebook after a no-show and a nudge when a regular drifts off. You set the limits. Built by Nathan J. Song.">
-<meta name="theme-color" content="#FBF5F6">
+<meta name="theme-color" content="#F6F8FC">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/studio/app/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NJS">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/studio/studio.css">
@@ -160,7 +166,7 @@
           <li><b>Messaged this week?</b><small>Nudges stay a week apart.</small><em>Not reached</em></li>
           <li><b>Inside quiet hours?</b><small>In this example 8 pm to 8 am.</small><em>Not reached</em></li>
         </ol>
-        <p class="ax-followup-ver" data-v="skip" aria-live="polite"><b>Skip</b><span>Lena asked to stop. She is off the list for good unless she asks you to start again.</span></p>
+        <p class="ax-followup-ver" data-v="skip" aria-live="polite" data-hx-verdict><b>Skip</b><span>Lena asked to stop. She is off the list for good unless she asks you to start again.</span></p>
       </div>
     </div>
   </div>
@@ -262,7 +268,7 @@
 <li><p><b>Do no-shows or drifting regulars hurt?</b><small>Empty slots you notice each week.</small></p><span role="group"><button type="button" aria-pressed="false">Yes</button><button type="button" aria-pressed="false">No</button></span></li>
 <li><p><b>Does your booking tool send reminders already?</b><small>A text or email before each visit.</small></p><span role="group"><button type="button" aria-pressed="false">Yes</button><button type="button" aria-pressed="false">No</button></span></li>
 </ol>
-<div class="axd-followup-ver" aria-live="polite">
+<div class="axd-followup-ver" aria-live="polite" data-hx-verdict>
 <div data-on><b>No verdict yet</b><p><span class="axd-followup-cnt">Answer all five.</span> The verdict shows here.</p></div>
 <div data-v="go"><b>A good first agent</b><p>You have visits on a calendar, people you may message and gaps to close. It can start with reminders.</p></div>
 <div data-v="go"><b>A good first agent</b><p>Leave reminders with your booking tool so nobody gets two. Start this one on rebooks and nudges.</p></div>

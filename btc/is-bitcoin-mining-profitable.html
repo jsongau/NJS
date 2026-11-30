@@ -423,6 +423,34 @@ footer.foot .blurb{font-size:12.5px;line-height:1.6;color:var(--ink-4);max-width
 .skip{position:absolute;left:-9999px;top:0;z-index:200;background:var(--ink-1);color:var(--paper);
   padding:10px 16px;border-radius:0 0 var(--r-ctl) 0}
 .skip:focus{left:0}
+/* 2026-11-30: way back to the studio home (an installed app has no back button), and a phone pass */
+.njs-home{flex:none;align-self:center;min-height:34px;display:inline-flex;align-items:center;gap:5px;padding-right:16px;margin-right:-4px;border-right:1px solid var(--rule);
+  font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);text-decoration:none;white-space:nowrap;touch-action:manipulation}
+.njs-home:hover{color:var(--accent)}
+.njs-home:active{opacity:.7}
+#tel .shell{align-items:center}
+@media (max-width:1023px){
+  #tel{height:44px}
+  .njs-home{min-height:44px}
+  .ctl button,.tbtn,.wordmark,.skip{min-height:44px}
+  .ctl button{min-width:46px}
+  #nav{height:auto}
+  #nav .shell{height:auto;flex-wrap:wrap;row-gap:0}
+  .navi>a,.navi>button{min-height:44px}
+  footer.foot a{padding:12px 0}
+}
+@media (max-width:1023px),(pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px!important}}
+@media (max-width:700px){
+  [style*="grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)"],[style*="grid-template-columns:repeat(2,minmax(0,1fr))"]{grid-template-columns:minmax(0,1fr)!important}
+  [style*="grid-template-columns:repeat(3,minmax(0,1fr))"],[style*="grid-template-columns:repeat(5,minmax(0,1fr))"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  [style*="grid-template-columns:repeat(2,minmax(0,1fr))"]>*,[style*="grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)"]>*{overflow-x:auto}
+  #mast .shell{gap:12px}
+  .mast-right{gap:8px}
+  .wordmark{font-size:16px}
+  .ctl button{padding:6px 9px}
+  .tbtn{padding:6px 9px}
+}
+@media (max-width:400px){#themeBtn .tl{display:none}#themeBtn{min-width:44px;justify-content:center}.wordmark{font-size:15px}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://hashratedesk.example/#site","name":"The Hashrate Desk","description":"Bitcoin mining economics, with the arithmetic shown.","author":{"@id":"https://hashratedesk.example/#author"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://hashratedesk.example/#author","name":"Nathan J. Song","knowsAbout":["Bitcoin mining economics","Dimensional modelling","Kimball star schema","Data warehousing","ASIC hardware economics"]}</script>
@@ -437,6 +465,7 @@ footer.foot .blurb{font-size:12.5px;line-height:1.6;color:var(--ink-4);max-width
 <a class="skip" href="#main">Skip to content</a>
 <header id="stack">
   <div id="tel"><div class="shell">
+    <a class="njs-home" href="/"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>NJS Studio</a>
     <span class="t">BTC <b>$63,050</b></span>
     <span class="t">DIFFICULTY <b>127.48 T</b></span>
     <span class="t">HASHRATE <b>912.5 EH/s</b></span>
@@ -452,7 +481,7 @@ footer.foot .blurb{font-size:12.5px;line-height:1.6;color:var(--ink-4);max-width
       <div class="ctl" id="denom" role="group" aria-label="Denomination">
         <button id="btnUSD" aria-pressed="true">USD</button><button id="btnBTC" aria-pressed="false">BTC</button>
       </div>
-      <button class="tbtn" id="themeBtn" type="button" aria-pressed="false"><i></i><span class="tl">Dark</span></button>
+      <button class="tbtn" id="themeBtn" type="button" aria-pressed="false" aria-label="Switch to the dark view"><i></i><span class="tl">Dark</span></button>
     </div>
   </div></div>
   <nav id="nav" aria-label="Primary"><div class="shell"><div class="navi"><a href="index.html">Calculator</a></div><div class="navi" data-panel>

@@ -92,8 +92,29 @@ function careFit(g){
 
 /* validation */
 var emailOk=function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())};
-function need(input,ok){var f=input.closest('.fm-field');var good=ok(input.value);f.classList.toggle('fm-bad',!good);if(!good){input.focus();if(window.fmHaptic)window.fmHaptic('warn')}return good}
-function needPick(form,group){var g=$('[data-group="'+group+'"]',form);var good=!!picked(form,group);g.classList.toggle('fm-bad',!good);if(!good&&window.fmHaptic)window.fmHaptic('warn');return good}
+/* Each error sits under its own field, is tied to it with aria-describedby, and the field gets aria-invalid.
+   On a failed step or submit, focus goes to the first bad field and it is scrolled to the middle of the screen,
+   so the phone keyboard never hides the message. */
+$$('.fm-flow .fm-err').forEach(function(err,i){var f=err.closest('.fm-field,[data-group]');if(!f)return;var el=f.matches('[data-group]')?f:$('.fm-inp',f);if(!el)return;err.id=err.id||((el.id||'fm-g'+i)+'-err');var d=(el.getAttribute('aria-describedby')||'').split(' ').filter(Boolean);if(d.indexOf(err.id)<0)d.push(err.id);el.setAttribute('aria-describedby',d.join(' '))});
+function flag(el,good){if(good)el.removeAttribute('aria-invalid');else el.setAttribute('aria-invalid','true')}
+function goBad(el){try{el.focus({preventScroll:true})}catch(e){el.focus()}el.scrollIntoView({block:'center',behavior:reduceMotion?'auto':'smooth'});if(window.fmHaptic)window.fmHaptic('warn')}
+function need(input,ok,quiet){var f=input.closest('.fm-field');var good=ok(input.value);f.classList.toggle('fm-bad',!good);flag(input,good);if(!good&&!quiet)goBad(input);return good}
+function needPick(form,group,quiet){var g=$('[data-group="'+group+'"]',form);var good=!!picked(form,group);g.classList.toggle('fm-bad',!good);if(!good&&!quiet){var b=$('.fm-chip-btn',g);if(b)goBad(b)}return good}
+/* check every field, then send focus to the first bad one */
+function needAll(list){var first=null;list.forEach(function(c){var good=c[0](true);if(!good&&!first)first=c[1]});if(first)goBad(first);return !first}
+$$('.fm-inp').forEach(function(inp){inp.addEventListener('input',function(){var f=inp.closest('.fm-field');if(f&&f.classList.contains('fm-bad')){f.classList.remove('fm-bad');flag(inp,true)}})});
+/* Phone keyboards: Next moves to the next field, the last field says Send (or Done outside a form), and Enter does the same */
+function stepOf(inp){return inp.closest('.fm-fs')||inp.closest('form')||inp.closest('.fm-tool')}
+function textIn(box){return $$('.fm-inp',box).filter(function(x){return x.getClientRects().length||x.closest('.fm-fs')})}
+$$('.fm-inp').forEach(function(inp){var box=stepOf(inp);if(!box)return;var list=textIn(box),last=list[list.length-1]===inp;var form=inp.closest('form');inp.setAttribute('enterkeyhint',!last?'next':form?($('[type="submit"]',box)?'send':'next'):'done')});
+document.addEventListener('keydown',function(e){
+  var inp=e.target;if(e.key!=='Enter'||e.isComposing||!inp.matches||!inp.matches('.fm-inp'))return;var box=stepOf(inp);if(!box)return;
+  var list=textIn(box),i=list.indexOf(inp);e.preventDefault();
+  if(i>-1&&i<list.length-1){list[i+1].focus();return}
+  var nx=$('[data-next]',box);if(nx&&inp.closest('form')){nx.click();return}
+  var form=inp.closest('form');if(form){if(form.requestSubmit)form.requestSubmit();else{var sb=$('[type="submit"]',form);if(sb)sb.click()}return}
+  inp.blur();
+});
 
 /* multi-step flows */
 $$('.fm-flow').forEach(function(form){
@@ -102,19 +123,18 @@ $$('.fm-flow').forEach(function(form){
   form.dataset.at=1;
   $$('[data-next]',form).forEach(function(b){b.addEventListener('click',function(){
     var at=+form.dataset.at,ok=true;
-    if(form.id==='f-plan'){if(at===1)ok=need($('#p-email'),emailOk);if(at===2)ok=need($('#p-name'),function(v){return v.trim().length>0})&&needPick(form,'for')}
+    if(form.id==='f-plan'){if(at===1)ok=need($('#p-email'),emailOk);if(at===2)ok=needAll([[function(q){return need($('#p-name'),function(v){return v.trim().length>0},q)},$('#p-name')],[function(q){return needPick(form,'for',q)},$('#f-plan [data-group="for"] .fm-chip-btn')]])}
     if(form.id==='f-care'){if(at===1)ok=needPick(form,'who')}
     if(ok)go(at+1);
   })});
   $$('[data-back]',form).forEach(function(b){b.addEventListener('click',function(){go(Math.max(1,+form.dataset.at-1))})});
   form._go=go;
 });
-$('#p-email').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('#f-plan [data-next]').click()}});
 
 /* submit -> confirmation (demo only: nothing leaves the page) */
 $('#f-plan').addEventListener('submit',function(e){e.preventDefault();finish($('#p-name').value.trim()||'friend',{email:$('#p-email').value.trim(),sms:$('#p-sms').checked})});
-$('#f-need').addEventListener('submit',function(e){e.preventDefault();var f=e.target;if(!need($('#n-name'),function(v){return v.trim().length>0}))return;if(!need($('#n-phone'),function(v){return v.replace(/\D/g,'').length>=10}))return;finish($('#n-name').value.trim().split(' ')[0],{where:picked(f,'where')})});
-$('#f-care').addEventListener('submit',function(e){e.preventDefault();if(!need($('#c-name'),function(v){return v.trim().length>0}))return;if(!need($('#c-email'),emailOk))return;finish($('#c-name').value.trim(),{sms:$('#c-sms').checked})});
+$('#f-need').addEventListener('submit',function(e){e.preventDefault();var f=e.target;if(!needAll([[function(q){return need($('#n-name'),function(v){return v.trim().length>0},q)},$('#n-name')],[function(q){return need($('#n-phone'),function(v){return v.replace(/\D/g,'').length>=10},q)},$('#n-phone')]]))return;finish($('#n-name').value.trim().split(' ')[0],{where:picked(f,'where')})});
+$('#f-care').addEventListener('submit',function(e){e.preventDefault();if(!needAll([[function(q){return need($('#c-name'),function(v){return v.trim().length>0},q)},$('#c-name')],[function(q){return need($('#c-email'),emailOk,q)},$('#c-email')]]))return;finish($('#c-name').value.trim(),{sms:$('#c-sms').checked})});
 
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function slotsHtml(kind){
@@ -143,7 +163,7 @@ function finish(name,extra){if(window.fmHaptic)window.fmHaptic('done');
   $('#next').innerHTML=next;
   body.classList.add('fm-done');window.scrollTo({top:0,behavior:'auto'});$('#done').focus({preventScroll:true});
   $$('#next .fm-slot').forEach(function(b){b.addEventListener('click',function(){$$('#next .fm-slot').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});var bk=b.closest('.fm-box').querySelector('.fm-booked');bk.textContent='Booked for '+b.dataset.slot+'. A confirmation is on its way. (Demo: nothing was booked.)';bk.classList.add('fm-on');track('booked',state.aud)})});
-  var cb=$('#copyBtn');if(cb)cb.addEventListener('click',function(){var i=cb.previousElementSibling;i.select();try{navigator.clipboard.writeText(i.value)}catch(e){}cb.textContent='Copied'});
+  var cb=$('#copyBtn');if(cb)cb.addEventListener('click',function(){var i=cb.previousElementSibling;i.select();var ok=function(){cb.textContent='Copied'},no=function(){cb.textContent='Select and copy'};try{navigator.clipboard.writeText(i.value).then(ok,no)}catch(e){no()}});
   bindWhy();track('submitted',state.aud);if(state.cm)showNote(currentKey());
 }
 var restart=function(keep){body.classList.remove('fm-done');$$('form').forEach(function(f){f.reset();if(f._go)f._go(1);$$('.fm-chip-btn',f).forEach(function(b){b.setAttribute('aria-pressed','false')});$$('.fm-field',f).forEach(function(x){x.classList.remove('fm-bad')})});$('#fit').classList.remove('fm-on');state.data={};if(!keep)window.scrollTo({top:0,behavior:'smooth'})};
@@ -328,7 +348,7 @@ $$('[data-w]').forEach(function(g){pressGroup(g,g.hasAttribute('data-multi'),fun
 ['#wName','#wSong','#wWho'].forEach(function(s){$(s).addEventListener('input',drawWish)});
 $('#kDate').textContent=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
 $('#kPrint').addEventListener('click',function(){window.print()});
-$('#kCopy').addEventListener('click',function(){var t=$('#kName').textContent+'\n'+$$('#keep dl div').map(function(d){return $('dt',d).textContent+': '+$('dd',d).textContent}).join('\n');try{navigator.clipboard.writeText(t)}catch(e){}this.textContent='Copied'});
+$('#kCopy').addEventListener('click',function(){var t=$('#kName').textContent+'\n'+$$('#keep dl div').map(function(d){return $('dt',d).textContent+': '+$('dd',d).textContent}).join('\n');var me=this;try{navigator.clipboard.writeText(t).then(function(){me.textContent='Copied'},function(){me.textContent='Copy failed'})}catch(e){me.textContent='Copy failed'}});
 
 /* 8. trend */
 (function(){

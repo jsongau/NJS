@@ -1,6 +1,7 @@
 // Step 07: care plan cards, updates-per-month stepper, monthly or annual toggle (Ross 3.3 item 7).
 // Reply-time lines stay hidden until email alerts are live (flag alerts_on).
 import { $, $$, esc, radioGroup, stepper, money, moneyRange } from './util.js';
+import { haptic } from './haptics.js';
 
 export function mountCare(store) {
   const { catalog, actions } = store;
@@ -9,9 +10,9 @@ export function mountCare(store) {
   const months = catalog.billing.annual_months_billed;
 
   let dir = 0;
-  const updStep = stepper($('#upd'), { min: 0, max: maxUpdates, labelId: 'upd-l', onChange: (v, d) => { dir = d; actions.setUpdates(v); } });
+  const updStep = stepper($('#upd'), { min: 0, max: maxUpdates, labelId: 'upd-l', onChange: (v, d) => { dir = d; haptic('tick'); actions.setUpdates(v); } });
 
-  const updBill = radioGroup($('#bill'), [{ id: 'monthly', html: 'Monthly', cls: 'b' }, { id: 'annual', html: 'Annual', cls: 'b' }], (id) => actions.setBilling(id));
+  const updBill = radioGroup($('#bill'), [{ id: 'monthly', html: 'Monthly', cls: 'b' }, { id: 'annual', html: 'Annual', cls: 'b' }], (id) => { haptic('tap'); actions.setBilling(id); });
 
   // Cards stay short (name, who it fits, updates, one line); the detail lives in one comparison
   // table underneath with the same rows for every plan, so plans compare side by side.
@@ -23,7 +24,7 @@ export function mountCare(store) {
       '<span class="upn"><span class="upn-n num">' + p.updates_per_month + '</span><span class="upn-t">' + (p.updates_per_month === 1 ? 'update' : 'updates') + '<br>a month</span></span>' +
       '<span class="pline">' + esc(p.line) + '</span>' +
       '<span class="pl-price priced-only" data-plan="' + p.id + '"></span>',
-  })), (id) => actions.setCarePlan(id));
+  })), (id) => { haptic('select'); actions.setCarePlan(id); });
 
   const cmp = $('#care-cmp');
   if (cmp) {

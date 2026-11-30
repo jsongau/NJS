@@ -616,12 +616,43 @@ footer{padding:36px 0 60px;color:var(--ink3);font-size:11px;line-height:18px}
   *{transition-duration:0ms!important;animation-duration:0ms!important}
   html{scroll-behavior:auto}
 }
+/* 2026-11-30: way back to the studio home (an installed app has no back button), and a phone pass */
+.njs-home{flex:none;align-self:stretch;display:inline-flex;align-items:center;gap:5px;padding-right:16px;margin-right:-4px;border-right:1px solid var(--bd);
+  font-family:inherit;font-size:10px;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:var(--ink1);text-decoration:none;white-space:nowrap;touch-action:manipulation}
+.njs-home:hover{color:var(--accent)}
+.njs-home:active{opacity:.7}
+#rail .njs-home{min-height:36px}
+
+@media (max-width:1200px){
+  .console,.schema,.g2{grid-template-columns:minmax(0,1fr)}
+  .console>*,.schema>*,.g2>*{min-width:0}
+  .ecard,#exitBox,#netassume .g2>*{overflow-x:auto}
+}
+@media (max-width:760px){
+  [style*="grid-template-columns:5fr 7fr"],[style*="grid-template-columns:1fr 1fr"]{grid-template-columns:minmax(0,1fr)!important}
+  [style*="grid-template-columns:repeat(5,1fr)"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media (max-width:1023px){
+  #driftctl{flex-wrap:wrap}
+  #driftctl input[type=range]{width:auto!important;flex:1 1 140px;min-width:0}
+  #driftv{width:auto!important}
+  button:not(.rst):not(.belink):not(.lossbtn):not(#mclear),select,summary,input:not([type=range]):not([type=checkbox]):not([type=radio]){min-height:44px}
+  button:not(.rst):not(.belink):not(.lossbtn):not(#mclear){min-width:44px}
+  .rst,.belink,.lossbtn,#mclear{position:relative}
+  .rst::after,.belink::after,.lossbtn::after,#mclear::after{content:'';position:absolute;inset:-14px -6px}
+  #rail{height:44px}
+  #rail .njs-home{min-height:44px}
+  #subnav{height:44px}
+  #subnav a{display:inline-flex;align-items:center;min-height:44px;padding:0}
+}
+@media (max-width:1023px),(pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px!important}}
 </style>
 </head>
 <body data-palette="#3987E5,#199E70,#C98500,#D55181,#9085E9,#E66767">
 
 <header id="stack">
 <div id="rail"><div class="shell">
+  <a class="njs-home" href="/"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>NJS Studio</a>
   <span class="tel lbl">BTC <b class="num" style="color:var(--ink1);font-size:12px">$63,050</b></span>
   <span class="tel lbl"><span class="g" data-g="difficulty" tabindex="0">DIFFICULTY</span> <b class="num" style="color:var(--ink1);font-size:12px">127.48T</b></span>
   <span class="tel lbl"><span class="g" data-g="hashrate" tabindex="0">HASHRATE</span> <b class="num" style="color:var(--ink1);font-size:12px">895 EH/s</b></span>
@@ -634,7 +665,7 @@ footer{padding:36px 0 60px;color:var(--ink3);font-size:11px;line-height:18px}
 
 <div id="mast"><div class="shell">
   <div class="brand">THE HASHRATE <span>DESK</span></div>
-  <div class="sw3"><a href="desk.html" aria-current="page">Calculator</a><a href="globe.html">Globe</a><a href="methodology.html">Methodology</a></div>
+  <div class="sw3"><a href="index.html" aria-current="page">Calculator</a><a href="globe.html">Globe</a><a href="methodology.html">Methodology</a></div>
   <div class="switch" style="gap:8px">
     <span class="lbl">Denominate in</span>
     <div class="sw" id="dsw"><span class="knob"></span>

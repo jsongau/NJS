@@ -90,7 +90,7 @@ export function mount(root, { calm } = {}) {
       const v = verdict(); show(outs, outs.find((o) => o.dataset.v === v));
     };
     btns.forEach((b) => b.addEventListener('click', () => { ans[+b.dataset.axdQ] = +b.dataset.a; paint(); }));
-    $('[data-axd-clr]', quiz).addEventListener('click', () => { ans = [null, null, null, null]; paint(); btns[0].focus(); });
+    $('[data-axd-clr]', quiz).addEventListener('click', () => { ans = [null, null, null, null]; paint(); btns[0].focus({ preventScroll: true }); });
   }
 
   if (calm) root.querySelectorAll('.axd-offer-peb').forEach((e) => { e.style.transition = 'none'; });

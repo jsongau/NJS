@@ -4,6 +4,7 @@
 // request: Jay confirms each one by email. The request goes to lead-intake as a "train" lead.
 import { $, $$ } from './util.js';
 import { track } from './track.js';
+import { haptic } from './haptics.js';
 import { GYMS, PARTS, gymMode, daySched, slotMinutes, fmtHour, slotValue } from './places.js';
 
 const ENDPOINT = 'https://cedunmyttprzgslthuyk.supabase.co/functions/v1/lead-intake';
@@ -446,6 +447,26 @@ const REGION_BOX = { LA: [[33.7, -118.7], [34.3, -117.75]], OC: [[33.4, -118.1],
 const RINGS = [2, 5, 10];
 const PLACE_NAMES = [['Los Angeles', 34.06, -118.25], ['Orange County', 33.72, -117.83], ['Inland Empire', 33.98, -117.4], ['San Fernando Valley', 34.22, -118.47], ['Temecula Valley', 33.5, -117.1], ['Pacific Ocean', 33.55, -118.35]];
 
+// A bottom sheet on a phone closes with a downward swipe from its handle, like a native sheet. Only the CSS
+// translate property moves (never layout), it follows the finger, and it snaps back unless pulled far or fast.
+function swipeClose(sheetEl, grip, onClose, ok = () => true) {
+  let y0 = 0, t0 = 0, dy = 0, id = null;
+  const end = (e) => {
+    if (id === null || (e && e.pointerId !== id)) return; id = null;
+    const fast = dy > 30 && dy / Math.max(1, Date.now() - t0) > 0.5;
+    sheetEl.classList.remove('nf-dragging');
+    if (dy > sheetEl.offsetHeight * 0.3 || fast) { haptic('tick'); onClose(); }
+    sheetEl.style.translate = '';
+  };
+  sheetEl.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' || !e.target.closest(grip) || e.target.closest('button, a, input, select') || !ok()) return;
+    id = e.pointerId; y0 = e.clientY; t0 = Date.now(); dy = 0; sheetEl.classList.add('nf-dragging');
+    try { sheetEl.setPointerCapture(id); } catch (err) { /* fine */ }
+  });
+  sheetEl.addEventListener('pointermove', (e) => { if (e.pointerId !== id) return; dy = Math.max(0, e.clientY - y0); sheetEl.style.translate = '0 ' + dy + 'px'; });
+  sheetEl.addEventListener('pointerup', end); sheetEl.addEventListener('pointercancel', end);
+}
+
 function mountNear() {
   const box = $('[data-nf-near]'); if (!box) return;
   const list = $('[data-nr-list]', box); const rows = $$('li', list); const status = $('[data-nr-status]', box);
@@ -497,14 +518,19 @@ function mountNear() {
   const distBox = $('[data-nr-distbox]', box); const tilesBox = $('.nf-nr-tiles', box); const fullBar = $('[data-nr-fullbar]', box);
   const distHome = document.createComment('distance'); const tilesHome = document.createComment('tiles');
   const deck = (open) => { box.classList.toggle('mini', !open); const bt = $('[data-nr-deck]', box); if (bt) bt.setAttribute('aria-expanded', String(open)); };
-  const full = (on) => {
+  // Back folds the expanded map instead of leaving the page, as an app would.
+  window.addEventListener('popstate', () => { if (box.classList.contains('full')) full(false, true); });
+  const full = (on, fromBack) => {
+    if (!fromBack) { try { if (on && !(history.state && history.state.nfFull)) history.pushState({ nfFull: true }, ''); else if (!on && history.state && history.state.nfFull) { history.back(); } } catch (e) { /* fine */ } }
     box.classList.toggle('full', on); document.documentElement.classList.toggle('nf-lock', on);
+    // A home gym's popup pans clear of the search and the From dock on top when the map is expanded.
+    mine.forEach((g) => { const pp = g.pin && g.pin.getPopup(); if (pp) pp.options.autoPanPaddingTopLeft = on ? [24, 150] : null; });
     $$('[data-nr-full]', box).forEach((bt) => { bt.setAttribute('aria-pressed', String(on)); $('span', bt).textContent = on ? 'Close' : 'Expand'; });
     if (on) { distBox.before(distHome); tilesBox.before(tilesHome); fullBar.append(tilesBox, distBox); if (!wide()) setView('map', false); }
     else { if (distHome.parentNode) distHome.replaceWith(distBox); if (tilesHome.parentNode) tilesHome.replaceWith(tilesBox); deck(true); }
     startMap().then(() => { if (st.map) {
       // Adaptive: the controls fold to one line while the visitor drags the map, and come back on a tap.
-      if (!st.deckHook) { st.deckHook = true; st.map.on('dragstart', () => { if (box.classList.contains('full') && !box.classList.contains('mini')) { buzz(4); deck(false); } }); } st.map.invalidateSize(); if (on) st.map.scrollWheelZoom.enable(); syncMap(true); } });
+      if (!st.deckHook) { st.deckHook = true; st.map.on('dragstart', () => { if (box.classList.contains('full') && !box.classList.contains('mini')) { haptic('tick'); deck(false); } }); } st.map.invalidateSize(); if (on) st.map.scrollWheelZoom.enable(); syncMap(true); } });
   };
   const setHome = (g) => {
     st.home = g === st.home ? null : g; st.spot = st.home ? 'home' : null;
@@ -515,19 +541,7 @@ function mountNear() {
   };
   const wide = () => matchMedia('(min-width: 1024px)').matches;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // A short tap you can feel, on phones that support it (Android; iPhones ignore it).
-  // Haptics. Android: the Vibration API. iPhone has no such API, so a hidden switch control is tapped instead (Safari
-  // 17.4 and later gives a system tick when a switch flips). Both only fire from a real touch, never on their own,
-  // and not at all for visitors who ask for reduced motion.
-  let tick = null;
-  const buzz = (ms) => {
-    if (calm) return;
-    try {
-      if (navigator.vibrate) { navigator.vibrate(ms || 8); return; }
-      if (!tick) { tick = document.createElement('label'); tick.setAttribute('aria-hidden', 'true'); tick.style.cssText = 'position:fixed;left:-99px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none'; tick.innerHTML = '<input type="checkbox" switch tabindex="-1">'; document.body.appendChild(tick); }
-      tick.click();
-    } catch (e) { /* not supported */ }
-  };
+  // Haptics come from haptics.js (one helper for the site and any app shell).
   const rad = (d) => (d * Math.PI) / 180;
   const miles = (p1, p2) => {
     const dLat = rad(p2[0] - p1[0]); const dLng = rad(p2[1] - p1[1]);
@@ -603,7 +617,7 @@ function mountNear() {
     const known = $('.nf-nr-known', r); const tags = $('.nf-nr-tags', r); const sub = $('.nf-nr-cat span', r).textContent;
     const links = $$('.nf-rk-links a:not([data-nr-nav])', r).map((a) => '<a href="' + a.getAttribute('href') + '"' + (a.target ? ' target="_blank" rel="noopener"' : '') + '>' + a.childNodes[0].textContent.trim() + '</a>').join('');
     placeEl.className = 'nf-nr-place nf-top-' + top;
-    placeEl.innerHTML = '<div class="nf-pl-hero"><svg class="nf-pl-wm" viewBox="0 0 48 48" aria-hidden="true"><use href="#kx-' + top + '"/></svg><span class="nf-kx nf-top-' + top + '" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#kx-' + top + '"/></svg></span>' +
+    placeEl.innerHTML = '<span class="nf-pl-grab" aria-hidden="true"></span><div class="nf-pl-hero"><svg class="nf-pl-wm" viewBox="0 0 48 48" aria-hidden="true"><use href="#kx-' + top + '"/></svg><span class="nf-kx nf-top-' + top + '" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#kx-' + top + '"/></svg></span>' +
       '<div class="nf-pl-t"><p class="nf-pl-k"><b>' + $('.nf-nr-kind', r).textContent + '</b>' + (sub ? '<span>' + sub + '</span>' : '') + '</p><h3 tabindex="-1">' + nameOf(r) + '</h3><p class="nf-pl-w">' + $('.nf-nr-where', r).textContent + '</p></div>' +
       '<button type="button" class="nf-pl-x" data-nr-place-x aria-label="Close this place">' + X_SVG + '</button></div>' +
       '<div class="nf-pl-body">' + (tags && tags.innerHTML ? '<p class="nf-nr-tags">' + tags.innerHTML + '</p>' : '') +
@@ -616,12 +630,13 @@ function mountNear() {
         : fromHome ? '<p class="nf-pl-pair" style="--hg:' + st.home.dataset.hg + '"><i></i><span>Pair it with a session at ' + st.home.dataset.name + '.</span><a href="/fitness/book">Book</a></p>' : '') + '</div>' +
       (list.length > 1 && at >= 0 ? '<div class="nf-pl-nav"><button type="button" data-nr-place-step="-1" aria-label="Previous place">' + ARROW(-1) + '</button><span>' + (at + 1) + ' of ' + list.length + '</span><button type="button" data-nr-place-step="1" aria-label="Next place">' + ARROW(1) + '</button></div>' : '');
     placeEl.innerHTML = placeEl.innerHTML.replace(/(\d\.\d)00\b/g, (m, a) => a);
-    const was = !placeEl.hidden; if (!was) buzz(10); placeEl.hidden = false; box.classList.add('placed'); st.place = r;
+    const was = !placeEl.hidden; if (!was) haptic('select'); placeEl.hidden = false; box.classList.add('placed'); st.place = r;
     placeEl.classList.remove('in', 'swap'); void placeEl.offsetWidth; placeEl.classList.add(was ? 'swap' : 'in');
     if (box.classList.contains('full') && wide() && window.innerWidth < 1560) deck(false);
     if (!flying) keepSeen(r);
   };
   const closePlace = (keep) => { if (!placeEl || placeEl.hidden) return; placeEl.hidden = true; box.classList.remove('placed'); st.place = null; if (!keep) select(null, false); };
+  if (placeEl) swipeClose(placeEl, '.nf-pl-grab, .nf-nr.full .nf-pl-t', () => closePlace(), () => !wide());
   // Expanded: keep what was asked for clear of the search on top and the deck at the bottom.
   const deckPad = (n) => { if (!box.classList.contains('full')) return { padding: [n, n] }; const fb = $('[data-nr-fullbar]', box); return { paddingTopLeft: [n, 140], paddingBottomRight: [n, (fb ? fb.offsetHeight : 0) + 40] }; };
   const syncMap = (fit) => {
@@ -666,7 +681,7 @@ function mountNear() {
       map.on('click', (e) => {
         map.scrollWheelZoom.enable();
         if (!st.dropping) { closePlace(); return; }
-        arm(false); buzz(14); track('fit_tab', { detail: 'near_pin_drop' }); located([e.latlng.lat, e.latlng.lng], 'your pin', 'pin');
+        arm(false); haptic('tap'); track('fit_tab', { detail: 'near_pin_drop' }); located([e.latlng.lat, e.latlng.lng], 'your pin', 'pin');
       });
       map.on('moveend zoomend', inView);
       map.on('popupclose', () => select(null, false));
@@ -677,7 +692,7 @@ function mountNear() {
           : { className: 'nf-pin nf-pin-' + r.dataset.top + (r.dataset.pick ? ' pick' : ''), html: '<span><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#kx-' + r.dataset.top + '"/></svg></span>', iconSize: [34, 34], iconAnchor: [17, 17], popupAnchor: [0, -16] }) });
         r.pin.bindTooltip(nameOf(r), { direction: 'top', offset: [0, -20], className: 'nf-tip' });
         r.pin.on('click', () => {
-          buzz(10); select(r, true); track('fit_tab', { detail: 'near_pin' });
+          haptic('select'); select(r, true); track('fit_tab', { detail: 'near_pin' });
           if (wide() || box.classList.contains('full')) { r.pin.closeTooltip(); openPlace(r); }
           else cardTo(r);
         });
@@ -688,8 +703,8 @@ function mountNear() {
         // The pin carries the same emblem as the card (with its own clip id, so the two never collide).
         const art = $('.nf-gx', g); const id = art ? art.dataset.gx : ''; const face = art ? art.outerHTML.split(id).join(id + '-pin') : '';
         g.pin = L.marker(minePos(g), { title: 'Home gym: ' + g.dataset.name, zIndexOffset: 800, riseOnHover: true, icon: L.divIcon({ className: 'nf-pin nf-pin-coach', html: '<i style="border-color:' + g.dataset.hg + '"></i><span>' + face + '</span><em style="--hg:' + g.dataset.hg + '">' + g.dataset.name + '</em>', iconSize: [64, 64], iconAnchor: [32, 32], popupAnchor: [0, -32] }) }).addTo(map);
-        g.pin.bindPopup('<div class="nf-pop nf-pop-coach">' + mineHtml(g) + '</div>', { maxWidth: 270, minWidth: 210, autoPanPadding: [24, 70] });
-        g.pin.on('click', () => { buzz(10); track('fit_tab', { detail: 'near_home_pin' }); });
+        g.pin.bindPopup('<div class="nf-pop nf-pop-coach">' + mineHtml(g) + '</div>', { maxWidth: 270, minWidth: 210, autoPanPadding: [24, 70], autoPanPaddingTopLeft: box.classList.contains('full') ? [24, 150] : null });
+        g.pin.on('click', () => { haptic('tap'); track('fit_tab', { detail: 'near_home_pin' }); });
       });
       st.map = map; syncMap(true);
     }).catch(() => { mapEl.innerHTML = '<p class="nf-nr-maperr">The map could not load. The list below still works.</p>'; });
@@ -745,73 +760,84 @@ function mountNear() {
     if (v === 'map') startMap().then(() => { if (st.map) { st.map.invalidateSize(); syncMap(fit !== false); } });
   };
   const sheet = (open) => {
-    panel.classList.toggle('open', open); shade.hidden = !open; $('[data-nr-sheet]', box).setAttribute('aria-expanded', String(open));
+    panel.classList.toggle('open', open); shade.hidden = !open; document.documentElement.classList.toggle('nf-sheet', open && !wide());
+    if (open && !wide()) { panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-modal', 'true'); } else { panel.removeAttribute('role'); panel.removeAttribute('aria-modal'); } $('[data-nr-sheet]', box).setAttribute('aria-expanded', String(open));
     if (open) { const f = $('button:not([hidden]), input', panel); if (f) f.focus({ preventScroll: true }); } else if (!wide()) $('[data-nr-sheet]', box).focus({ preventScroll: true });
   };
+  swipeClose(panel, '.nf-nr-grab, .nf-nr-ptitle', () => sheet(false), () => !wide() && panel.classList.contains('open'));
+  // On a phone the open sheet is modal: Tab and Shift+Tab stay inside it.
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab' || wide() || !panel.classList.contains('open')) return;
+    const f = $$('button, a[href], input, select, [tabindex]:not([tabindex="-1"])', panel).filter((x) => !x.disabled && x.getClientRects().length);
+    if (!f.length) return; const a = f[0], z = f[f.length - 1];
+    if (!panel.contains(document.activeElement)) { e.preventDefault(); a.focus(); }
+    else if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+    else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+  });
   const located = (at, from, kind) => {
     st.home = null; st.spot = kind || 'you'; st.at = at; st.from = from; distIn.disabled = false; const note = $('[data-nr-distnote]', box); if (note) note.textContent = 'Measured from ' + from + ', in a straight line.';
-    buzz(14); draw();
+    haptic('done'); draw();
   };
 
   box.addEventListener('click', (e) => {
     const hit = (sel) => e.target.closest(sel);
     const top = hit('[data-nr-top]');
-    if (top) { buzz(); setTop(top.dataset.nrTop); track('fit_tab', { detail: 'near_' + st.top }); draw(); return; }
+    if (top) { haptic('select'); setTop(top.dataset.nrTop); track('fit_tab', { detail: 'near_' + st.top }); draw(); return; }
     const kind = hit('[data-nr-kind]');
-    if (kind) { buzz(); const k = kind.dataset.nrKind; if (st.kinds.has(k)) st.kinds.delete(k); else st.kinds.add(k); kind.setAttribute('aria-pressed', String(st.kinds.has(k))); track('fit_tab', { detail: 'near_kind_' + k }); draw(); return; }
+    if (kind) { haptic('select'); const k = kind.dataset.nrKind; if (st.kinds.has(k)) st.kinds.delete(k); else st.kinds.add(k); kind.setAttribute('aria-pressed', String(st.kinds.has(k))); track('fit_tab', { detail: 'near_kind_' + k }); draw(); return; }
     const brand = hit('[data-nr-brand]');
-    if (brand) { buzz(); const k = brand.dataset.nrBrand; if (st.brands.has(k)) st.brands.delete(k); else st.brands.add(k); brand.setAttribute('aria-pressed', String(st.brands.has(k))); track('fit_tab', { detail: 'near_brand_' + k }); draw(); return; }
+    if (brand) { haptic('select'); const k = brand.dataset.nrBrand; if (st.brands.has(k)) st.brands.delete(k); else st.brands.add(k); brand.setAttribute('aria-pressed', String(st.brands.has(k))); track('fit_tab', { detail: 'near_brand_' + k }); draw(); return; }
     const reg = hit('[data-nr-reg]');
-    if (reg) { buzz(); const k = reg.dataset.nrReg; if (st.regs.has(k)) st.regs.delete(k); else st.regs.add(k); reg.setAttribute('aria-pressed', String(st.regs.has(k))); draw(); return; }
-    if (hit('[data-nr-clear]')) { buzz(); st.kinds.clear(); st.regs.clear(); st.brands.clear(); st.max = null; distIn.value = 0; $$('[data-nr-kind], [data-nr-reg], [data-nr-brand]', box).forEach((bt) => bt.setAttribute('aria-pressed', 'false')); draw(); return; }
-    if (hit('[data-nr-sheet]')) { buzz(); sheet(!panel.classList.contains('open')); return; }
+    if (reg) { haptic('select'); const k = reg.dataset.nrReg; if (st.regs.has(k)) st.regs.delete(k); else st.regs.add(k); reg.setAttribute('aria-pressed', String(st.regs.has(k))); draw(); return; }
+    if (hit('[data-nr-clear]')) { haptic('tap'); st.kinds.clear(); st.regs.clear(); st.brands.clear(); st.max = null; distIn.value = 0; $$('[data-nr-kind], [data-nr-reg], [data-nr-brand]', box).forEach((bt) => bt.setAttribute('aria-pressed', 'false')); draw(); return; }
+    if (hit('[data-nr-sheet]')) { haptic('tap'); sheet(!panel.classList.contains('open')); return; }
     if (hit('[data-nr-done]') || hit('[data-nr-shade]')) { sheet(false); return; }
     const view = hit('[data-nr-view]');
-    if (view) { buzz(); setView(view.dataset.nrView); if (!wide()) split.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' }); return; }
-    if (hit('[data-nr-more]')) { buzz(); st.limit += STEP; track('fit_tab', { detail: 'near_more' }); draw(false, true); return; }
+    if (view) { haptic('tap'); setView(view.dataset.nrView); if (!wide()) split.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' }); return; }
+    if (hit('[data-nr-more]')) { haptic('tap'); st.limit += STEP; track('fit_tab', { detail: 'near_more' }); draw(false, true); return; }
     const mi = hit('[data-nr-mi]');
     if (mi) { distIn.value = mi.dataset.nrMi; distIn.dispatchEvent(new Event('input')); return; }
-    if (hit('[data-nr-deck]')) { buzz(6); deck(box.classList.contains('mini')); return; }
-    if (hit('[data-nr-full]')) { buzz(10); full(!box.classList.contains('full')); track('fit_tab', { detail: 'near_expand' }); return; }
+    if (hit('[data-nr-deck]')) { haptic('tick'); deck(box.classList.contains('mini')); return; }
+    if (hit('[data-nr-full]')) { haptic('tap'); full(!box.classList.contains('full')); track('fit_tab', { detail: 'near_expand' }); return; }
     if (hit('[data-nr-drop]')) {
-      buzz(); const on = !st.dropping; if (on && !wide()) { setView('map', false); split.scrollIntoView({ block: 'start' }); }
+      haptic('tap'); const on = !st.dropping; if (on && !wide()) { setView('map', false); split.scrollIntoView({ block: 'start' }); }
       startMap().then(() => { arm(on); if (on) status.textContent = 'Now click the map where you want to measure from.'; });
       return;
     }
     const tryIt = hit('[data-nr-try]');
     if (tryIt) {
-      buzz(12); const g = mine.find((x) => x.dataset.slug === tryIt.dataset.slug); if (!g) return;
+      haptic('select'); const g = mine.find((x) => x.dataset.slug === tryIt.dataset.slug); if (!g) return;
       if (st.home !== g) setHome(g); setTop(tryIt.dataset.top); st.max = MILES[Number(tryIt.dataset.mi)];
       track('fit_tab', { detail: 'near_try_' + g.dataset.slug }); draw();
       if (wide() || split.dataset.view === 'map') startMap(); else list.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
       return;
     }
     const homePin = hit('[data-nr-home-pin]');
-    if (homePin) { buzz(12); const g = mine.find((x) => x.dataset.slug === homePin.dataset.nrHomePin); if (g) { if (st.home !== g) setHome(g); st.map.closePopup(); draw(); } return; }
+    if (homePin) { haptic('select'); const g = mine.find((x) => x.dataset.slug === homePin.dataset.nrHomePin); if (g) { if (st.home !== g) setHome(g); st.map.closePopup(); draw(); } return; }
     const home = hit('[data-nr-home]');
     if (home) {
-      buzz(12); const g = home.closest('.nf-nr-home'); setHome(g); track('fit_tab', { detail: 'near_home_' + g.dataset.slug }); draw();
+      haptic('select'); const g = home.closest('.nf-nr-home'); setHome(g); track('fit_tab', { detail: 'near_home_' + g.dataset.slug }); draw();
       // Phones start the map only on the Map tab, when it has a size; starting it hidden breaks its maths.
       if (st.home && (wide() || split.dataset.view === 'map')) startMap().then(() => { if (st.map && wide()) st.map.once('moveend', () => g.pin && g.pin.openPopup()); });
       return;
     }
-    if (hit('[data-nr-place-x]')) { buzz(6); closePlace(); return; }
+    if (hit('[data-nr-place-x]')) { haptic('tick'); closePlace(); return; }
     const stepBt = hit('[data-nr-place-step]');
-    if (stepBt && st.place) { buzz(8); const list = shownRows(); const n = list[(list.indexOf(st.place) + Number(stepBt.dataset.nrPlaceStep) + list.length) % list.length]; if (n) { flyToRow(n, true); track('fit_tab', { detail: 'near_place_step' }); } return; }
-    if (hit('[data-nr-place-from]') && st.place) { buzz(12); const r = st.place; closePlace(); track('fit_tab', { detail: 'near_from_place' }); located(pos(r), nameOf(r), 'addr'); return; }
+    if (stepBt && st.place) { haptic('tick'); const list = shownRows(); const n = list[(list.indexOf(st.place) + Number(stepBt.dataset.nrPlaceStep) + list.length) % list.length]; if (n) { flyToRow(n, true); track('fit_tab', { detail: 'near_place_step' }); } return; }
+    if (hit('[data-nr-place-from]') && st.place) { haptic('select'); const r = st.place; closePlace(); track('fit_tab', { detail: 'near_from_place' }); located(pos(r), nameOf(r), 'addr'); return; }
     const show = hit('[data-nr-show]');
     if (show) {
-      buzz(10); const r = show.closest('li'); if (!wide()) { setView('map', false); mapEl.scrollIntoView({ block: 'center' }); }
+      haptic('select'); const r = show.closest('li'); if (!wide()) { setView('map', false); mapEl.scrollIntoView({ block: 'center' }); }
       startMap().then(() => { flyToRow(r, true); if (!wide()) cardTo(r); }); return;
     }
     const fly = hit('[data-nr-fly]');
     if (fly) {
-      buzz(); const to = fly.dataset.nrFly;
+      haptic('tap'); const to = fly.dataset.nrFly;
       startMap().then(() => {
         if (!st.map) return; const L = st.L; const vis = shown().filter((r) => r.pin);
         if (to === 'me') { if (st.at) st.map.flyTo(st.at, 12, { duration: 0.8 }); else status.textContent = 'Tap Use my location or pick an area first, then Me brings the map back to you.'; }
         else if (to === 'all') { if (vis.length) st.map.flyToBounds(L.latLngBounds(vis.map(pos)), { padding: [40, 40], duration: 0.9 }); }
-        else if (to === 'lucky') { const pool = st.at ? vis.slice().sort((x, y) => x.dist - y.dist).slice(0, 12) : vis; const r = pool[Math.floor(Math.random() * pool.length)]; if (r) { buzz([8, 40, 14]); flyToRow(r, true); cardTo(r); } }
+        else if (to === 'lucky') { const pool = st.at ? vis.slice().sort((x, y) => x.dist - y.dist).slice(0, 12) : vis; const r = pool[Math.floor(Math.random() * pool.length)]; if (r) { haptic('select'); flyToRow(r, true); cardTo(r); } }
         else if (REGION_BOX[to]) st.map.flyToBounds(L.latLngBounds(REGION_BOX[to]), { duration: 0.9 });
         track('fit_tab', { detail: 'near_fly_' + to.toLowerCase() });
       });
@@ -830,11 +856,11 @@ function mountNear() {
   const city = $('[data-nr-city]', box);
   const pickCity = () => { if (!city.value) return; track('fit_tab', { detail: 'near_area' }); located(city.value.split(',').map(Number), city.options[city.selectedIndex].textContent); };
   if (city) city.addEventListener('change', pickCity);
-  sortSel.addEventListener('change', () => { st.sort = sortSel.value; buzz(); track('fit_tab', { detail: 'near_sort_' + st.sort }); draw(false); });
+  sortSel.addEventListener('change', () => { st.sort = sortSel.value; haptic('select'); track('fit_tab', { detail: 'near_sort_' + st.sort }); draw(false); });
   distIn.addEventListener('input', () => {
     const was = st.max; st.max = MILES[Number(distIn.value)];
     // A light tick per stop; a firmer one when the scale turns from single miles to fives.
-    if (was !== st.max) buzz((was === null ? 0 : was) <= 5 !== (st.max === null ? 0 : st.max) <= 5 ? [14, 30, 14] : 5);
+    if (was !== st.max) haptic((was === null ? 0 : was) <= 5 !== (st.max === null ? 0 : st.max) <= 5 ? 'select' : 'tick');
     draw();
     if (!st.at && st.max !== null) status.textContent = 'Pick a spot first: one of my gyms, your location, an address or a pin. Then the distance applies.';
   });
@@ -886,7 +912,7 @@ function mountNear() {
       if (p.brand) { const b = $('[data-nr-brand="' + p.brand + '"]', box); if (b && !b.hidden) { st.brands.clear(); $$('[data-nr-brand]', box).forEach((x) => x.setAttribute('aria-pressed', 'false')); st.brands.add(p.brand); b.setAttribute('aria-pressed', 'true'); } }
       if (p.home) { if (st.home !== p.home) setHome(p.home); } else if (p.area) { city.value = p.area.value; located(p.area.value.split(',').map(Number), p.area.name, 'area'); } else if (p.me) { const geo = $('[data-nr-geo]', box); if (geo) geo.click(); }
       if (p.max) { st.max = p.max; distIn.value = MILES.indexOf(p.max); }
-      buzz([8, 40, 12]); track('fit_tab', { detail: 'near_search' }); draw(); startMap();
+      haptic('select'); track('fit_tab', { detail: 'near_search' }); draw(); startMap();
       if (p.max && !st.at && !p.me) status.textContent = 'Pick a spot to measure from: one of my gyms, an area, your location or a pin.';
     };
     let items = []; let act = -1;
@@ -925,7 +951,7 @@ function mountNear() {
     qIn.addEventListener('input', build); qIn.addEventListener('focus', build);
     qIn.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== qIn) close(); }, 120));
     sug.addEventListener('pointerdown', (e) => e.preventDefault());
-    sug.addEventListener('click', (e) => { const o = e.target.closest('[data-nr-opt]'); if (o) { e.stopPropagation(); buzz(10); items[Number(o.dataset.nrOpt)].fn(); } });
+    sug.addEventListener('click', (e) => { const o = e.target.closest('[data-nr-opt]'); if (o) { e.stopPropagation(); haptic('tap'); items[Number(o.dataset.nrOpt)].fn(); } });
     qx.addEventListener('click', (e) => { e.stopPropagation(); qIn.value = ''; qIn.focus(); build(); });
     qIn.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (sug.hidden) return build(); act = (act + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length; paint(); const o = $('#nr-o-' + act, sug); if (o) o.scrollIntoView({ block: 'nearest' }); }
@@ -946,7 +972,7 @@ function mountNear() {
       timer = setTimeout(() => {
         const mid = cards.scrollLeft + cards.clientWidth / 2; let best = null; let gap = Infinity;
         [...cards.children].forEach((el) => { const g = Math.abs(el.offsetLeft + el.offsetWidth / 2 - mid); if (g < gap) { gap = g; best = el; } });
-        const r = best && cards.rows[Number(best.dataset.i)]; if (r && r !== st.sel) { buzz(6); flyToRow(r, false); }
+        const r = best && cards.rows[Number(best.dataset.i)]; if (r && r !== st.sel) { haptic('tick'); flyToRow(r, false); }
       }, 140);
     }, { passive: true });
   }

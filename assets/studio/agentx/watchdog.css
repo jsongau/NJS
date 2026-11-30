@@ -133,3 +133,7 @@
 @media (prefers-reduced-motion: reduce) {
   .ax-watchdog-beam::before, .ax-watchdog-row[data-s="read"] .ax-watchdog-st::before { animation: none; }
 }
+/* The check's status line changes length as it runs: it keeps room for its longest line count, so the button
+   under it never moves (three lines, four on a phone). */
+.ax-watchdog-msg { min-height: 4.5em; }
+@media (max-width: 480px) { .ax-watchdog-msg { min-height: 6em; } }

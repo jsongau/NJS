@@ -2,6 +2,7 @@
 // tap. Poses are joint positions tweened between keyframes. /fitness/boxing shows hands only; /fitness/kickboxing
 // starts with kicks included.
 import { SFX } from './labsfx.js';
+import { haptic } from './haptics.js';
 
 export function mountComboLab() {
   if (!document.getElementById('cl-stage')) return;
@@ -222,7 +223,7 @@ export function mountComboLab() {
     el('cue').textContent = sh.cue;
     const steps = sh.st.map(([pose, dur, e, hit], i) => ({ pose, dur, ease: e, hit, last: !!hit && lastOne,
       begin: i === 0 ? () => { setBreath('out'); if (sh.def) incoming(sh.def, sh.hitMe); if (SFX && touched && !sh.def) SFX.play('exhale', { dur: .2, intensity: .55 }); } : null,
-      end: hit ? () => { if (SFX && touched) SFX.play(sh.sfx, { intensity: .75 }); if (byUser && navigator.vibrate) navigator.vibrate(12); if (lastOne) complete(byUser); }
+      end: hit ? () => { if (SFX && touched) SFX.play(sh.sfx, { intensity: .75 }); if (byUser) haptic('tap'); if (lastOne) complete(byUser); }
         : (!sh.st.some((x) => x[3]) && i === 0 ? () => { if (SFX && touched) SFX.play(sh.sfx, { intensity: .35 }); } : null) }));
     // A user tap cuts the recovery short so fast taps chain like a real combination.
     if (byUser && (seg || queue.length)) { queue = queue.filter((q) => q.hit); }

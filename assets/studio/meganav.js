@@ -9,6 +9,7 @@ import { ticketTier } from './delivered.js';
 import { agentPicks } from './picks.js';
 import { kindJewel } from './places.js';
 import { RIGS } from './breathrigs.js';
+import { haptic } from './haptics.js';
 
 const PLAN = {
   launch: { kick: 'A website, hosted', care: 'keep', line: 'Found nearby, takes bookings.' },
@@ -273,7 +274,7 @@ export function mountMegaNav(store) {
     if (!$('.mn-panel', li)) return;
     li.addEventListener('mouseenter', () => { if (!fine.matches) return; clearTimeout(tClose); clearTimeout(tOpen); tOpen = setTimeout(() => set(li), open ? 0 : 90); });
     li.addEventListener('mouseleave', () => { if (!fine.matches) return; clearTimeout(tOpen); tClose = setTimeout(() => { if (open === li) set(null); }, 180); });
-    $('.mn-caret', li).addEventListener('click', () => set(open === li ? null : li));
+    $('.mn-caret', li).addEventListener('click', () => { set(open === li ? null : li); haptic('tap'); });
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) { const c = $('.mn-caret', open); set(null); c.focus(); } });
   document.addEventListener('click', (e) => { if (open && !e.target.closest('#mn-list')) set(null); });
@@ -294,10 +295,11 @@ export function mountMegaNav(store) {
   };
   document.addEventListener('click', (e) => {
     const ag = e.target.closest('button.mn-ag');
-    if (ag) { picks.toggle(ag.dataset.ag); return; }
+    if (ag) { picks.toggle(ag.dataset.ag); haptic('select'); return; }
     const pl = e.target.closest('[data-plan]');
     if (pl) {
       const id = pl.dataset.plan;
+      haptic('select');
       actions.setTab(id);
       actions.setCarePlan(PLAN[id].care);
       picks.reapply();
@@ -334,6 +336,8 @@ export function mountMegaNav(store) {
   picks.subscribe(paint);
   paint();
   mountPhoneMap(fill, fit);
+  trackUrl(store);
+  if (!fit) mountThumbBar();
   if (fit) mountFitFx(list);
 }
 
@@ -353,4 +357,102 @@ function mountPhoneMap(fill, fit) {
   menu.addEventListener('toggle', (e) => {
     if (e.target.open) $$('details.mm-g', menu).forEach((d) => { if (d !== e.target) d.open = false; });
   }, true);
+  menu.addEventListener('click', (e) => { if (e.target.closest('summary')) haptic('tick'); });
+  phoneSheet(menu);
+}
+
+// The drawer behaves as a sheet (2026-11-30). main.js opens and closes it by flipping `hidden`; this watches that
+// flip and adds what a sheet needs: the page behind stops scrolling and goes inert, Tab and Shift+Tab stay
+// inside the sheet and its Menu button, and opening it gives a light tap. Closing is still Esc, the button, an
+// outside tap, or widening past 860px (all in main.js).
+function phoneSheet(menu) {
+  const btn = $('#menu-btn');
+  const root = document.documentElement;
+  const header = menu.closest('header');
+  let behind = [];
+  const focusables = () => [btn, ...$$('summary, a[href], button:not([disabled]), input:not([type="hidden"]), select, textarea', menu)]
+    .filter((el) => el && el.getClientRects().length && !el.closest('[inert]'));
+  const open = () => {
+    root.classList.add('mm-lock');
+    behind = [...document.body.children].filter((el) => el !== header && !el.contains(menu) && !/^(SCRIPT|STYLE|DIALOG|TEMPLATE)$/.test(el.tagName) && !el.inert);
+    behind.forEach((el) => { el.inert = true; });
+    menu.scrollTop = 0;
+    haptic('tap');
+    overlayOpened('menu', () => btn.click());
+  };
+  const close = () => {
+    overlayClosed('menu');
+    root.classList.remove('mm-lock');
+    behind.forEach((el) => { el.inert = false; });
+    behind = [];
+  };
+  new MutationObserver(() => (menu.hidden ? close() : open())).observe(menu, { attributes: true, attributeFilter: ['hidden'] });
+  document.addEventListener('keydown', (e) => {
+    if (menu.hidden || e.key !== 'Tab') return;
+    const f = focusables();
+    if (!f.length) return;
+    const i = f.indexOf(document.activeElement);
+    if (i === -1) { e.preventDefault(); f[0].focus(); return; }
+    if (e.shiftKey && i === 0) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+  });
+}
+
+// Back closes the top overlay first (2026-11-30), as it does in a native app. Opening an overlay pushes a history
+// entry with the same URL; Back pops it and closes only the overlay on top. Closing any other way (Esc, the
+// button, a tap outside) steps back over that entry itself. The plan selection lives in the hash and the store
+// rewrites it with replaceState, so the latest URL is carried over after the step back and no pick is lost.
+const overlays = [];
+let liveUrl = null;
+let ownBack = 0;
+function fixUrl() { if (liveUrl && liveUrl !== location.href) { try { history.replaceState(history.state, '', liveUrl); } catch (_) { /* file:// */ } } }
+if (typeof window !== 'undefined') {
+  addEventListener('popstate', () => {
+    if (ownBack) { ownBack--; fixUrl(); return; }
+    const top = overlays.pop();
+    if (!top) return;
+    fixUrl();
+    top.close();
+  });
+}
+export function overlayOpened(id, close) {
+  if (overlays.some((o) => o.id === id)) return;
+  liveUrl = location.href;
+  try { history.pushState({ njsOverlay: id }, '', location.href); } catch (_) { return; }
+  overlays.push({ id, close });
+}
+export function overlayClosed(id) {
+  const i = overlays.findIndex((o) => o.id === id);
+  if (i === -1) return;
+  overlays.splice(i, 1);
+  liveUrl = location.href;
+  ownBack++;
+  history.back();
+}
+export function trackUrl(store) { if (store && store.subscribe) store.subscribe(() => queueMicrotask(() => { liveUrl = location.href; })); }
+
+// Thumb bar on phones (partials/studio/thumb.html, thumb-route.html). Shows once the first screen is behind the
+// visitor; hides while the plan bar, the final section, the menu or a dialog is up. Transform only, no layout.
+export function mountThumbBar() {
+  const tb = document.querySelector('[data-tb]');
+  if (!tb) return;
+  tb.hidden = false;
+  const fin = document.getElementById('final');
+  let finIn = false;
+  if (fin && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => { finIn = e.isIntersecting; paint(); }).observe(fin);
+  const paint = () => {
+    const pb = document.getElementById('pbar');
+    const busy = (pb && pb.classList.contains('show')) || document.body.classList.contains('menu-open') || document.querySelector('dialog[open]');
+    const on = scrollY > innerHeight * 0.9 && !finIn && !busy;
+    tb.classList.toggle('on', on);
+    tb.inert = !on;
+  };
+  let tick = false;
+  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; paint(); }); } }, { passive: true });
+  const mo = new MutationObserver(paint);
+  mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  const pb = document.getElementById('pbar');
+  if (pb) mo.observe(pb, { attributes: true, attributeFilter: ['class'] });
+  document.querySelectorAll('dialog').forEach((d) => mo.observe(d, { attributes: true, attributeFilter: ['open'] }));
+  paint();
 }

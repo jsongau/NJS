@@ -48,7 +48,7 @@
 .bk .blk.booked{background:repeating-linear-gradient(-45deg,var(--surface-2) 0 6px,transparent 6px 12px);color:var(--ink-3);border:1px dashed var(--line)}
 .bk .blk.bk-off{color:var(--line-hi)}
 .bk button.blk.bk-open{width:100%;border:1.5px solid var(--line-hi);background:var(--surface);color:var(--ink);font:600 14px/1 var(--sans);cursor:pointer}
-.bk button.blk.bk-open:hover{border-color:var(--ink)}
+@media (hover:hover){.bk button.blk.bk-open:hover{border-color:var(--ink)}}
 .bk button.blk.bk-open[aria-pressed="true"]{background:var(--coral);border-color:var(--ink)}
 .bk .blk em{font:600 10px/1 var(--mono);font-style:normal;letter-spacing:.08em;text-transform:uppercase}
 .bk .blk.bk-open em{color:var(--acc)}
@@ -129,7 +129,7 @@
 .bk .loc.gymloc[aria-pressed="true"]{border-color:var(--teal-ink);background:var(--teal-soft)}
 .bk button.blk.bk-open.gym{background:var(--teal-soft);border-color:var(--teal-ink);color:var(--teal-ink)}
 .bk button.blk.bk-open.gym em{color:var(--teal-ink)}
-.bk button.blk.bk-open.gym:hover{background:var(--teal)}
+@media (hover:hover){.bk button.blk.bk-open.gym:hover{background:var(--teal)}}
 .bk .bk-btn.teal{background:var(--teal);border-color:var(--teal);color:var(--ink)}
 .bk .modal{border-top:6px solid var(--teal)}
 .bk .perks.gym li::before{background:var(--teal)}
@@ -309,7 +309,8 @@
 .bk .sug li{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;padding:8px 12px;border-radius:10px;cursor:pointer}
 .bk .sug li b{color:var(--ink);font-size:15px}
 .bk .sug li span{font-size:12px;color:var(--ink-3);text-align:right}
-.bk .sug li[aria-selected="true"],.bk .sug li:hover{background:#FFF4EF}
+.bk .sug li[aria-selected="true"]{background:#FFF4EF}
+@media (hover:hover){.bk .sug li:hover{background:#FFF4EF}}
 .bk h1,.bk h2,.bk h3{text-wrap:balance}
 .bk .nw{white-space:nowrap}
 .bk .day-h{display:grid;gap:4px;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--bg)}
@@ -354,7 +355,7 @@
 .bk .bk-pace{position:relative;display:grid;grid-template-columns:1fr 1fr;margin:14px 0 0;padding:4px;border:1px solid var(--line-hi);border-radius:999px;background:var(--bg);min-inline-size:0}
 .bk .bk-pace legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .bk .bk-pace::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--ink);transition:transform .38s cubic-bezier(.3,1.3,.5,1)}
-.bk .bk-pace[data-pace="1"]::before{transform:translateX(100%)}
+.bk .bk-pace[data-pace="2"]::before{transform:translateX(100%)}
 .bk .bk-pace label{position:relative;display:block;cursor:pointer}
 .bk .bk-pace input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
 .bk .bk-pace span{display:grid;gap:2px;justify-items:center;padding:9px 8px;border-radius:999px;color:var(--ink-2);transition:color .25s}
@@ -372,3 +373,44 @@
 .bk .sum-go .bk-btn:disabled{opacity:.45;background:transparent;border-color:rgba(255,255,255,.3);color:#C9CCC4}
 .bk .sum-go p{font-size:13px;line-height:1.4;color:#8E938A;text-align:center}
 @media (max-width:960px){.bk .sum-go{display:none}}
+
+/* Phone pass (2026-11-30, booking-flow): 44px targets, press states, per-field errors, a hidden honeypot,
+   date cards that fit their label, and fields that stay clear of the sticky header and the bottom bar. */
+.bk .bk-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.bk button,.bk .chips label,.bk .bk-pace label,.bk [data-pin]{touch-action:manipulation}
+.bk .bk-btn,.bk .loc,.bk .date,.bk .tile.bk-open,.bk .blk.bk-open,.bk .chips span,.bk .bk-pace span,.bk .bk-steps button,.bk .q-x,.bk .linkish{-webkit-tap-highlight-color:transparent;transition:transform .1s var(--ease),background-color .15s,border-color .15s,color .15s}
+.bk .bk-btn:not(:disabled):active,.bk .loc:not(:disabled):active,.bk .date:active,.bk .tile.bk-open:active,.bk .blk.bk-open:active,.bk .q-x:active{transform:scale(.96)}
+.bk .chips label:active span,.bk .bk-pace label:active span{transform:scale(.96)}
+.bk .bk-steps button:not(:disabled):active{background:var(--surface-2)}
+.bk .linkish:active{opacity:.6}
+.bk .chips span{min-height:44px}
+.bk .chips input:focus-visible+span{outline:3px solid var(--iris,#5B4BDB);outline-offset:2px}
+.bk .bk-pace span{min-height:44px;align-content:center;text-align:center}
+.bk .bk-pace small{line-height:1.25}
+.bk .chk{position:relative;min-height:44px}
+.bk .chk input{flex:none;width:22px;min-height:22px;height:22px;margin:0;padding:0;accent-color:var(--ink)}
+.bk .review .linkish{display:inline-flex;align-items:center;min-height:44px;margin-top:0}
+.bk .bk-form input,.bk .bk-form textarea,.bk .combo input{scroll-margin-block:110px 130px}
+.bk .bk-form input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(255,138,107,.35)}
+.bk .bk-err{display:block;min-height:18px;margin-top:-3px;font:500 13px/1.35 var(--sans);color:#B42318}
+.bk .bk-form input[aria-invalid="true"]{border-color:#B42318;box-shadow:0 0 0 3px rgba(180,35,24,.14)}
+.bk .bk-msg{min-height:1.4em;margin-top:12px;font-size:14px;color:#B42318}
+.bk .bk-msg:empty{margin-top:0}
+.bk .bk-msg.bk-ok{padding:12px 14px;border-radius:14px;background:var(--teal-soft);color:var(--teal-ink);font-weight:600}
+.bk .bk-msg:focus{outline:none}
+.bk .pane h2:focus,.bk .pane .sub-h:focus{outline:none}
+.bk .pane h2:focus-visible,.bk .pane .sub-h:focus-visible{outline:3px solid var(--iris,#5B4BDB);outline-offset:4px;border-radius:6px}
+@media (max-width:760px){
+  .bk #dates{grid-auto-columns:94px;scroll-padding-inline:16px}
+  .bk #dates .date small{font-size:10px;letter-spacing:.04em}
+  .bk .nav{gap:10px}
+  .bk .nav #next{min-width:136px}
+  .bk .barline b{font-size:15px}
+}
+@media (max-width:360px){
+  .bk .nav #next{min-width:0;padding:0 16px}
+  .bk .barline b{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .bk .bk-btn:not(:disabled):active,.bk .loc:not(:disabled):active,.bk .date:active,.bk .tile.bk-open:active,.bk .blk.bk-open:active,.bk .q-x:active,.bk .chips label:active span,.bk .bk-pace label:active span{transform:none;filter:brightness(.92)}
+}

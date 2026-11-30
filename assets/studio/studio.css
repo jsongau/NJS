@@ -205,7 +205,7 @@ img, svg { display: block; max-width: 100%; }
 
 @media (max-width: 1023px) {
   .hero { padding-top: 40px; }
-  .hero-grid { grid-template-columns: 1fr; gap: 0; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .hero-copy { display: contents; }
   .hero-copy > * { order: 1; }
   .stage { order: 2; margin-bottom: 26px; }
@@ -1128,7 +1128,8 @@ body[data-mode="fitness"] .subnav { background: rgba(250, 246, 242, .92); }
 .ml-end .slot-t { min-width: 0; text-wrap: balance; }
 @media (max-width: 600px) {
   .ml-line { font-size: min(22px, 5vw); }
-  .ml-end .slot-t { white-space: nowrap; }
+  /* Wraps only when a long choice cannot fit; nowrap here pushed the whole hero 22px past a 320 screen. */
+  .ml-end .slot-t { white-space: normal; }
 }
 .ml-end .slot-c { flex: none; margin-bottom: .42em; margin-left: 0; }
 
@@ -2077,3 +2078,120 @@ h1, h2, h3 { text-wrap: balance; }
 .ag-grp { grid-column: 1 / -1; margin: 18px 0 2px; font: 500 12px/1.3 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #9A9E96; }
 .ag-grp:first-child { margin-top: 0; }
 @media (min-width: 900px) { .agents-grid.ag-grouped { grid-template-columns: repeat(3, minmax(0, 1fr)); } .agents-grid.ag-grouped .ag-own { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 18px; } }
+
+/* ===== Phones, studio chrome (2026-11-30). Safe areas for notched phones and app shells, the Menu drawer as a
+   full-height sheet with its main button in thumb reach, press feedback on every chrome control, and the last
+   touch targets under 44px. env() is 0 in a normal browser tab, so nothing moves there. ===== */
+:root { --gutter: max(24px, env(safe-area-inset-left), env(safe-area-inset-right)); }
+@media (max-width: 600px) { :root { --gutter: max(16px, env(safe-area-inset-left), env(safe-area-inset-right)); } }
+.top { padding-top: env(safe-area-inset-top); height: calc(72px + env(safe-area-inset-top)); }
+.subnav { top: calc(72px + env(safe-area-inset-top)); }
+footer { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
+@media (max-width: 859px) {
+  .top { height: calc(60px + env(safe-area-inset-top)); }
+  .subnav { top: calc(60px + env(safe-area-inset-top)); }
+  html.mm-lock, html.mm-lock body { overflow: hidden; overscroll-behavior: none; }
+  .top .m-menu {
+    top: calc(60px + env(safe-area-inset-top)); height: calc(100dvh - 60px - env(safe-area-inset-top)); max-height: none;
+    display: flex; flex-direction: column; align-items: stretch; gap: 0;
+    padding: 8px max(16px, env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    border-bottom: 0; box-shadow: none;
+  }
+  .top .m-menu > * { flex: none; }
+  /* The main button rides the bottom edge, where a thumb is, and stays there while the list scrolls under it. */
+  .top .m-menu > .btn { min-height: 52px; font-size: 16px; position: sticky; bottom: 0; margin-top: auto; padding-top: 14px; box-shadow: 0 0 0 10px var(--bg), 0 -26px 22px -2px var(--bg); }
+  body[data-mode="fitness"] .top .m-menu > .btn { box-shadow: 0 0 0 10px var(--bg), 0 -26px 22px -2px var(--bg); }
+  .top .m-menu > a:not(.btn), .mm-g summary { border-radius: 12px; -webkit-tap-highlight-color: transparent; transition: background var(--t-instant); }
+  .top .m-menu > a:not(.btn):active, .mm-g summary:active { background: var(--surface-2); }
+  .menu-btn { -webkit-tap-highlight-color: transparent; transition: transform var(--t-quick) var(--ease-out); }
+  .menu-btn:active { transform: scale(.92); }
+}
+@media (max-width: 859px) and (prefers-reduced-motion: no-preference) {
+  .top .m-menu:not([hidden]) { animation: mm-in 240ms var(--ease-out); }
+}
+@keyframes mm-in { from { opacity: 0; transform: translateY(-10px); } }
+
+/* Press feedback: a click is felt before the page answers. Transform only, so nothing around it moves. */
+.btn:active:not([disabled]):not([aria-disabled="true"]) { transform: scale(.97); }
+.subnav a { -webkit-tap-highlight-color: transparent; }
+.subnav a:active { transform: scale(.96); }
+footer a { -webkit-tap-highlight-color: transparent; transition: color var(--t-instant), opacity var(--t-instant); }
+footer a:active { color: var(--ink); opacity: .6; }
+.cb-day, .cb-time { -webkit-tap-highlight-color: transparent; transition: transform var(--t-quick) var(--ease-out), background var(--t-instant), border-color var(--t-instant); }
+.cb-day:active, .cb-time:active { transform: scale(.95); }
+.lead-dlg-x:active, .sheet-close:active { transform: scale(.95); }
+@media (prefers-reduced-motion: reduce) { .btn:active, .subnav a:active, .cb-day:active, .cb-time:active, .menu-btn:active { transform: none; } }
+
+/* Last small targets on touch widths: the dialog and sheet close buttons, and the widget button in the hero
+   preview ("Search again" was 40px tall at 390). */
+@media (max-width: 1023px) {
+  .lead-dlg-x, .sheet-close { min-height: 44px; }
+  .wg-btn { min-height: max(13cqw, 44px); }
+}
+/* Under 350px the header used a 16px margin plus a 12px padding, so the row overflowed and the Build button
+   touched the Business | Fitness switch. One 12px gutter instead, and even gaps. */
+@media (max-width: 349px) {
+  .top .wrap { width: calc(100% - 2 * max(12px, env(safe-area-inset-left), env(safe-area-inset-right))); padding-left: 0; padding-right: 0; gap: 8px; }
+  .top nav.mn { gap: 8px; }
+}
+
+/* Call dialog: the page behind stops scrolling, and the sheet leaves with a short slide (callbook.js adds
+   .closing, then closes). Back closes it first (meganav.js overlayOpened). */
+html:has(dialog.lead-dlg[open]) { overflow: hidden; }
+@keyframes dlg-out { to { opacity: 0; transform: translateY(18px) scale(.98); } }
+@keyframes dlg-fade-out { to { opacity: 0; } }
+.lead-dlg.closing { animation: dlg-out 180ms ease-in forwards; }
+.lead-dlg.closing::backdrop { animation: dlg-fade-out 180ms ease-in forwards; }
+@media (max-width: 560px) {
+  @keyframes dlg-up { from { transform: translateY(100%); } to { transform: none; } }
+  @keyframes dlg-down { to { transform: translateY(100%); } }
+  .lead-dlg[open] { animation: dlg-up 280ms var(--ease-out); }
+  .lead-dlg.closing { animation: dlg-down 180ms ease-in forwards; }
+}
+@media (prefers-reduced-motion: reduce) { .lead-dlg.closing, .lead-dlg.closing::backdrop { animation: none; } }
+
+/* Proof links under the feature cards: a real 44px row on touch screens, below the card button, never over it
+   (the grown hit area overlapped .card-hit by 4px). */
+@media (max-width: 1023px) {
+  .card .proofl { display: flex; align-items: center; width: fit-content; min-height: 44px; margin: 0 16px 4px 70px; }
+  .card .proofl::before { content: none; }
+}
+
+/* Touch screens keep a hover look after a tap (sticky hover). Lifts and shadows that mean "you can press me"
+   stay for a mouse; on touch the press state does that job. */
+@media (hover: none) {
+  .pl:hover, .ml-tile:hover, .ind-tile:hover, .mate:hover, .ag:hover, .wg-btn:hover, .wg-stars button:hover, .bt:hover,
+  .mn-ag:hover, .mn-plan:hover, .top .mn-mini:hover, .top .mn-tcard:hover, .pl-x:hover { transform: none; }
+  .top .fx-lab:hover { translate: none; }
+  a:hover > .mn-arr, button:hover .mn-arr { transform: none; }
+  .ag:hover .ag-face > * { transform: none; }
+  .btn:not(.btn-lime):hover { background: transparent; color: var(--ink); }
+  .btn-lime:hover { background: var(--signal); border-color: var(--signal); }
+  .pl, .ml-tile, .ind-tile, .mate, .ag, .bt, .mn-ag, .mn-plan, .card-hit, .ml-plan, .kind, button.tab, .style-opt, [role="radio"] { -webkit-tap-highlight-color: transparent; }
+  :is(.pl, .ml-tile, .ind-tile, .mate, .ag, .mn-ag, .mn-plan, .ml-plan, .style-opt, .kind, [role="radio"]):active { transform: scale(.97); }
+  .card-hit:active { opacity: .8; }
+}
+@media (hover: none) and (prefers-reduced-motion: reduce) {
+  :is(.pl, .ml-tile, .ind-tile, .mate, .ag, .mn-ag, .mn-plan, .ml-plan, .style-opt, .kind, [role="radio"]):active { transform: none; }
+}
+button, a, summary { -webkit-tap-highlight-color: rgba(18, 20, 22, .06); }
+
+/* Thumb bar (phones, 2026-11-30): the page's main action rides the bottom edge once the first screen has
+   scrolled away, and steps aside while another bottom bar, the final section, a menu or a dialog is up.
+   Shown and hidden with transform only (meganav.js mountThumbBar). Desktop never shows it. */
+.tb { display: none; }
+@media (max-width: 859px) {
+  .tb { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 48; padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom)); background: linear-gradient(to top, var(--bg) 62%, color-mix(in srgb, var(--bg) 0%, transparent)); transform: translateY(110%); opacity: 0; pointer-events: none; transition: transform 260ms var(--ease-out), opacity 200ms; }
+  .tb[hidden] { display: block; visibility: hidden; }
+  .tb.on { transform: none; opacity: 1; pointer-events: auto; visibility: visible; }
+  .tb .btn { min-height: 52px; box-shadow: 0 14px 30px -16px rgba(18, 20, 22, .55); }
+  body:has(.tb) footer { padding-bottom: calc(40px + 76px + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) { .tb { transition: none; } }
+@media (max-width: 1023px) { .toast button { min-height: 44px; } }
+/* Agent portraits pause while off screen, and on phones all but the two most in view pause (crew.js). */
+svg.agp.agp-off, svg.agp.agp-off * { animation-play-state: paused !important; }
+
+/* Link from /build to /showcase: a full 44px tap height on a one-line text link. */
+.sc-try { margin-top: 6px; }
+.sc-try a { display: inline-block; padding: 12px 0; color: var(--ink); text-underline-offset: 3px; }

@@ -44,7 +44,6 @@
   min-height: 46px; padding: 0 14px; border-radius: 12px; border: 1.5px solid #454A51; background: none; color: var(--axd-offer-p);
   font: 600 14.5px/1.1 var(--sans); white-space: nowrap; transition: transform var(--t-instant);
 }
-.axd-offer-box button:active, .axd-offer-ctl button:active, .axd-offer-quiz button:active { transform: scale(.96); }
 .axd-offer-box button:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; box-shadow: none; }
 .axd-offer-box [aria-pressed="true"] { background: var(--signal); border-color: var(--signal); color: var(--on-signal); }
 .axd-offer-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }

@@ -1,7 +1,6 @@
 /* Front-desk agent: its own three sections. Every rule is scoped to an ax-frontdesk- root. */
 .ax-frontdesk-desk, .ax-frontdesk-thread, .ax-frontdesk-proof { background: var(--night); color: var(--cream-2); border-radius: 24px; padding: clamp(16px, 2.4vw, 28px); min-width: 0; }
 :is(.ax-frontdesk-try, .ax-frontdesk-night, .ax-frontdesk-sheet) button { -webkit-tap-highlight-color: transparent; }
-:is(.ax-frontdesk-try, .ax-frontdesk-night, .ax-frontdesk-sheet) button:active { transform: scale(.97); }
 
 /* chat bubbles, shared by the three dark panels */
 :is(.ax-frontdesk-chat, .ax-frontdesk-thread, .ax-frontdesk-proof) [data-w] { max-width: 88%; padding: 10px 14px; border-radius: 16px; font-size: 15px; line-height: 1.45; overflow-wrap: anywhere; }

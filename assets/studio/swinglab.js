@@ -2,6 +2,7 @@
 // keyframes for the grip and the weight's angle; the elbows are solved from the hands (two-bone IK). Drag
 // scrubs the swing, a tap throws one rep, and a breathing guide follows the phase.
 import { SFX } from './labsfx.js';
+import { haptic } from './haptics.js';
 
 export function mountSwingLab() {
   if (!document.getElementById('sl-stage')) return;
@@ -216,7 +217,7 @@ export function mountSwingLab() {
   }
   function rep(byUser) {
     reps += 1; if (!byUser) return; userReps += 1; el('repn').textContent = userReps; const r = el('reps'); r.classList.remove('tk'); void r.offsetWidth; r.classList.add('tk');
-    if (SFX) SFX.play('rep', { intensity: .6 }); if (navigator.vibrate) navigator.vibrate(14);
+    if (SFX) SFX.play('rep', { intensity: .6 }); haptic('tick');
     if (userReps >= 6 && !asked) { asked = true; setTimeout(() => { el('r-n').textContent = userReps; el('ready').classList.add('on'); setTimeout(() => el('ready').classList.add('armed'), 800); el('r-go').focus({ preventScroll: true }); if (SFX) SFX.play('pop'); }, 500); }
   }
   let last = 0;

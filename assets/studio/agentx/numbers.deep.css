@@ -8,7 +8,6 @@
   background: var(--surface); color: var(--ink); font: 500 15px/1.2 var(--sans);
   transition: transform var(--t-quick) var(--ease-out), opacity var(--t-instant);
 }
-.axd-numbers-nav button:active, .axd-numbers-days button:active, .axd-numbers-reply button:active, .axd-numbers-steps button:active, .axd-numbers-q button:active { transform: scale(.96); }
 .axd-numbers-nav button[disabled] { opacity: .4; cursor: not-allowed; }
 .axd-numbers-nav .axd-numbers-next { background: var(--signal); border-color: var(--signal); color: var(--on-signal); font-weight: 600; }
 .axd-numbers-link { background: none; border-color: transparent; text-decoration: underline; text-underline-offset: 4px; padding-inline: 8px; }

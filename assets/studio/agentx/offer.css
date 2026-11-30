@@ -19,7 +19,6 @@
 }
 .ax-offer-seg7 button{font-size:13.5px;padding:0}
 .ax-offer-seg button:hover, .ax-offer-st button:hover, .ax-offer-tabs button:hover{border-color:var(--ink)}
-.ax-offer-seg button:active, .ax-offer-st button:active, .ax-offer-tabs button:active, .ax-offer-gl button:active{transform:scale(.96)}
 .ax-offer-seg [aria-pressed="true"], .ax-offer-st [aria-pressed="true"], .ax-offer-tabs [aria-selected="true"]{background:var(--ax-offer-d);border-color:var(--ax-offer-d);color:var(--ax-offer-p)}
 .ax-offer-sw{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;width:100%;min-height:64px;padding:10px 14px;border-radius:16px;border:1.5px dashed var(--line-hi);background:var(--surface-2);text-align:left}
 .ax-offer-sw i{position:relative;width:52px;height:30px;border-radius:999px;background:var(--line-hi)}
@@ -148,3 +147,5 @@
 @media (max-width: 360px) {
   .ax-offer-sum{min-height:4.35em}
 }
+/* A week of seven 44px days does not fit a phone card in one row: four, then three, each a full thumb wide. */
+@media (max-width: 480px) { .ax-offer-seg7{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px} .ax-offer-seg7 button{font-size:14px} }

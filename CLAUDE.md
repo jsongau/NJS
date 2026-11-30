@@ -18,6 +18,7 @@ public on purpose: see the 12-pack in `partials/fitness/nf-packs.html`.)
 | `/funnels/gym-free-week` | Example lead funnel for a kickboxing studio (free week, booking, thank-you). The gym is made up: never name a real gym, its address or its phone here. `noindex`, and the form sends nothing | `funnels/gym-free-week/index.html`, self-contained, hand edited |
 | `/funnels/memorial/behind` | Behind the page: the stack (Meta ads, Zapier, GoHighLevel), add-ons, ads/CRM/automation tabs; the funnel links to it and old `#stack`/`#addons`/`#behind` links forward here | `partials/studio/pages/funnel-behind.html`, styles in `funnel-memorial.css`, scripts `assets/funnels/stack.js`, `addons.js`, `behind.js` |
 | `/funnels/memorial/builder` | Landing page builder: nine starting pages, wording angles with sources, live preview | `partials/studio/pages/funnel-builder.html`, styles `assets/studio/funnel-builder.css`; data, renderer and UI in `assets/funnels/builder/` (wording lives in `data.js`) |
+| `/showcase` | Three working demos of what the studio builds: a client portal builder, a CRM pipeline with automations, a funnel canvas with a page editor. Linked from `/build` and `/funnels`, not the top menu. Each demo says it is a demo; made-up businesses and people only; nothing typed is stored or sent | `PAGES.showcase` and `showcaseBody` in `tools/build-pages.mjs`, template `partials/studio/pages/showcase.html`, page styles `assets/studio/showcase.css`; each demo is `partials/studio/showcase/<name>.html` + `assets/studio/showcase/<name>.css` + `<name>.js` (`mount(root, { calm })`, loaded by `main.js` only on that page, classes prefixed `sc-<name>-`) |
 | `/resume` | Jay's interactive CV (the old homepage) | `resume/index.html`, hand edited |
 | `/galaxy` `/olesmoky` `/molsoncoors` `/btc` … | Portfolio demos, each self-contained | their own folder, hand edited |
 
@@ -61,6 +62,8 @@ The Studio and Fitness pages are **generated**. Never edit `index.html`, `plans/
 | A new fitness page | copy a `fit-*.html` page, add a `fitPage(...)` line to `PAGES` in `tools/build-pages.mjs`, link it from `focus.json` or the footer | rebuild pages |
 | Delivered projects, proof, logos | `assets/studio/data/projects.json`, logos in `assets/studio/brand/delivered/` | none |
 | Industries, kinds, plans, care tiers, links (booking URL, lead form) | `docs/nathan-j-song/studio-catalog.source.json` (**private, gitignored, only on Jay's Mac**) | `node tools/build-studio-catalog.mjs` |
+| Haptics, the app manifest and icons | `assets/studio/haptics.js` is the only haptic helper (`haptic(kind)`: tick, tap, select, done, warn; or `data-haptic="tap"` on an element); never call `navigator.vibrate` directly, never promise iPhone haptics in copy. `manifest.webmanifest` and `assets/studio/app/` make the site installable; keep `id`, `start_url` and `scope` at `/` forever; no service worker until a written cache plan exists (`docs/ux/app-shell.md`). Each generated page's `theme-color` comes from `themeColor()` in `tools/build-pages.mjs` | rebuild pages |
+| Phone UX research (read before UI work, alongside Mary's memory) | `docs/ux/*.md`; Goldsmith's research is `docs/goldsmith/*.md` | none |
 | Styles | `assets/studio/studio.css` (tokens on `:root`; fitness colors under `body[data-mode="fitness"]`) | none |
 | Behaviour | `assets/studio/*.js` (ES modules; `main.js` mounts everything) | add new modules to `ORDER` in `tools/build-preview.mjs` |
 
@@ -84,8 +87,8 @@ Rebuild pages, check none are stale, check the catalog, run the tests (expect 58
 breaks (needs the local server and Playwright; pass every page you touched, and any preview file).
 Run the tests before every commit, and the headline audit before any preview goes to Jay. The last command is
 Mary's layout audit (sideways scroll, cut-off text, things off screen, touch targets under 44px) over every page
-in `sitemap.xml` at five widths; run it after any change to shared CSS, the header or the footer. Two known
-exceptions remain: the "Search again" button in a home page widget and "Get in touch" on `/resume`. The
+in `sitemap.xml` at five widths; run it after any change to shared CSS, the header or the footer. Since 2026-11-30 every
+check passes; keep it that way. The
 copy-lint test fails on any `$` followed by a digit on Studio pages: no Studio prices on the site. Fitness
 pages are exempt.
 

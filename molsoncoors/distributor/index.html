@@ -21,8 +21,29 @@
     <script type="module" crossorigin src="/molsoncoors/assets/index-C9lPFT-H.js"></script>
     <link rel="modulepreload" crossorigin href="/molsoncoors/assets/leaflet-B5AWMo-N.js">
     <link rel="stylesheet" crossorigin href="/molsoncoors/assets/index-D7QnrgkF.css">
+    <style id="njs-shell">
+      /* 2026-11-30: way back to the studio home (an installed app has no back button), and a phone pass */
+      .njs-strip{display:flex;align-items:center;height:36px;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));background:#191c1a;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+      .njs-home{position:relative;display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;letter-spacing:.01em;color:#f7f7f4;text-decoration:none;opacity:.88;touch-action:manipulation;transition:opacity .15s}
+      .njs-home:hover{opacity:1}
+      .njs-home:active{opacity:.7}
+      .njs-home:focus-visible{outline:2px solid #f7f7f4;outline-offset:3px;border-radius:3px}
+      .njs-home::after{content:'';position:absolute;inset:-6px -8px}
+      #root>[class*="_shell_"]{height:calc(100vh - 36px);height:calc(100dvh - 36px)}
+      @media (max-width:1120px){#root [class*="_body_io8ks_"]{grid-auto-rows:max-content}#root [class*="_whoSub_"],#root [class*="_rungName_"]{white-space:normal}}
+      #root .visually-hidden{left:0} /* no positioned ancestor, so these sat far right and scrolled the page sideways */
+      @media (max-width:1023px){
+        #root a[class*="_brand_"],#root a[class*="_link_"],#root a[class*="_evidence_"]{min-height:44px}
+        #root a[class*="_mapLink_"],#root a[class*="_primary_"],#root a[class*="_ghost_"],#root a[class*="_previewLink_"],#root a[class*="_emptyCta_"]{min-height:44px;display:grid;align-content:center}
+        #root button{min-width:44px}
+        #root input:not([type=checkbox]):not([type=radio]):not([type=range]){min-height:44px}
+      }
+      @media (max-width:1023px),(pointer:coarse){#root input:not([type=checkbox]):not([type=radio]):not([type=range]),#root select,#root textarea{font-size:16px}}
+      @media print{.njs-strip{display:none}#root>[class*="_shell_"]{height:auto}}
+    </style>
   </head>
   <body>
+    <nav class="njs-strip" aria-label="Site"><a class="njs-home" href="/"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>NJS Studio</a></nav>
     <div id="root"></div>
     <noscript>
       Nathan's Territory Planning is an interactive prototype and needs JavaScript

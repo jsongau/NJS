@@ -12,6 +12,12 @@
 <meta property="og:title" content="NJS Studio · Websites, portals and AI agents">
 <meta property="og:description" content="Tell me what you run. I'll show you what to build. Websites, customer portals and AI agents for local businesses, by Nathan J. Song in Orange County.">
 <meta name="theme-color" content="#FBF5F6">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/studio/app/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NJS">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/studio/studio.css">
@@ -41,7 +47,7 @@
       <p class="eyebrow" id="eyebrow">Websites, portals and AI agents · Orange County</p>
       <h1 id="h1"><span class="ln ln-a">Tell me what you run.</span><span class="ln ln-b">I'll show you what to build.</span></h1>
       <div class="madlib" id="madlib">
-        <p class="ml-line">I run <button type="button" class="slot" id="slot-biz" aria-haspopup="dialog" aria-expanded="false" aria-controls="pop-biz"><span class="slot-ic" id="slot-biz-ic"></span><span class="slot-t" id="slot-biz-t">a gym</span><span class="slot-c" aria-hidden="true"></span></button> and I want <span class="ml-end"><button type="button" class="slot" id="slot-plan" aria-haspopup="dialog" aria-expanded="false" aria-controls="pop-plan"><span class="slot-ic" id="slot-plan-ic"></span><span class="slot-t" id="slot-plan-t">customers who book and pay online</span><span class="slot-c" aria-hidden="true"></span></button>.</span></p>
+        <p class="ml-line">I run <button type="button" class="slot" id="slot-biz" aria-haspopup="dialog" aria-expanded="false" aria-controls="pop-biz"><span class="slot-ic" id="slot-biz-ic"></span><span class="slot-t" id="slot-biz-t">a gym</span><span class="slot-c" aria-hidden="true"></span></button> and I want <span class="ml-end"><button type="button" class="slot" id="slot-plan" aria-haspopup="dialog" aria-expanded="false" aria-controls="pop-plan"><span class="slot-ic" id="slot-plan-ic"></span><span class="slot-t" id="slot-plan-t">online booking and payments</span><span class="slot-c" aria-hidden="true"></span></button>.</span></p>
         <div class="ml-pop" id="pop-biz" role="dialog" aria-label="What do you run?" hidden>
           <div class="ml-tiles" id="ml-tiles"></div>
           <div class="ml-kinds" id="ml-kinds"></div>
@@ -69,7 +75,7 @@
   <div class="wrap">
     <div class="sec-h">
       <div><span class="kick">Configurator</span><h2 id="b-h">Build your project.</h2></div>
-      <div><p>Pick what it should do. Watch the plan fill in. Then book a 20-minute call or send me your plan.</p><p class="fine">Everything here is an estimate. The audit sets the exact scope and the final price, in writing, before any build starts.</p></div>
+      <div><p>Pick what it should do. Watch the plan fill in. Then book a 20-minute call or send me your plan.</p><p class="fine">Everything here is an estimate. The audit sets the exact scope and the final price, in writing, before any build starts.</p><p class="sc-try">Want to see one working first? <a href="/showcase" data-haptic="tap">Try the portal, CRM and funnel demos</a>.</p></div>
     </div>
 
     <div class="cfg-grid">
@@ -327,6 +333,7 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-t"></span><button type="button" id="toast-undo">Undo</button></div>
 <p class="sr" id="sr-live" aria-live="polite"></p>
+<div class="tb" id="tb" data-tb hidden><div class="tb-in"><button type="button" class="btn btn-lime btn-block" data-call="bar" data-haptic="tap">Book a 20-minute call</button></div></div>
 
 <footer>
   <div class="wrap">

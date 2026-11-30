@@ -8,6 +8,7 @@ import { icon } from './icons.js';
 import { marqRow, MARQ_SPEED } from './marquee.js';
 import { renderWidget, playWidget, actWidget } from './widgets.js';
 import { track } from './track.js';
+import { haptic } from './haptics.js';
 
 const KEY = 'njs-bp-played-v1';
 const HERO_LINE = {
@@ -189,11 +190,11 @@ export function mountBlueprint(store) {
   });
   stage.addEventListener('click', (e) => {
     const tab = e.target.closest('#bp-tabs [role="tab"]');
-    if (tab) { hold(); showWidget(current, tab.dataset.f, { play: true }); return; }
+    if (tab) { hold(); haptic('tap'); showWidget(current, tab.dataset.f, { play: true }); return; }
     const use = e.target.closest('[data-act="use"]');
-    if (use) { hold(); actions.setTab('grow'); track('plan_picked', { detail: 'preview' }); return; }
+    if (use) { hold(); haptic('select'); actions.setTab('grow'); track('plan_picked', { detail: 'preview' }); return; }
     const btn = e.target.closest('.bp-wg [data-act]');
-    if (btn) { hold(); actWidget(btn.closest('.wg'), btn); }
+    if (btn) { hold(); haptic('tap'); actWidget(btn.closest('.wg'), btn); }
   });
   // Swipe the phone: a horizontal drag of 40px or more moves one slide; a tap stays a tap.
   let sx = null, sy = null;
@@ -202,7 +203,7 @@ export function mountBlueprint(store) {
     if (sx === null) return;
     const dx = e.clientX - sx, dy = e.clientY - sy;
     sx = null;
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4) { hold(); next(dx < 0 ? 1 : -1); }
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4) { hold(); haptic('tick'); next(dx < 0 ? 1 : -1); }
   }, { passive: true });
   $('#bp-tabs').addEventListener('keydown', (e) => {
     if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;

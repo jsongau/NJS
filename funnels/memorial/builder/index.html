@@ -12,6 +12,12 @@
 <meta property="og:title" content="Memorial landing page builder">
 <meta property="og:description" content="Nine starting pages, researched wording angles with sources, live preview.">
 <meta name="theme-color" content="#FBF5F6">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/studio/app/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NJS">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/studio/studio.css">
@@ -47,7 +53,7 @@
 
 <section class="fb-app" id="builder" aria-label="Landing page builder" data-view="preview">
   <div class="fb-bar">
-    <div class="fb-bar-l"><span class="fb-cur" id="fbCur">Gift to your family</span></div>
+    <div class="fb-bar-l"><span class="fb-cur" id="fbCur">Gift to your family</span><small class="fb-saved" id="fbSaved">Saved in this browser</small></div>
     <div class="fb-bar-r">
       <button type="button" class="fb-tb" id="fbShare"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 12a3.5 3.5 0 0 0 5 0l3-3a3.5 3.5 0 0 0-5-5l-1 1M12 8a3.5 3.5 0 0 0-5 0l-3 3a3.5 3.5 0 0 0 5 5l1-1"/></svg>Share link</button>
       <button type="button" class="fb-tb fb-tb-p" id="fbDown"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10M6 9l4 4 4-4M4 16h12"/></svg>Download<span class="fb-tl"> page</span></button>
@@ -60,7 +66,8 @@
     </div>
   </div>
   <div class="fb-grid">
-    <aside class="fb-left" aria-label="Page sections">
+    <aside class="fb-left fb-sheet" id="fbLeft" aria-label="Page sections" tabindex="-1">
+      <div class="fb-sh-h"><b>Blocks</b><button type="button" class="fb-grab" data-grab aria-pressed="false" aria-label="Taller panel"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 12.5l5-5 5 5"/></svg></button><button type="button" class="fb-done" data-close>See preview</button></div>
       <div class="fb-ph"><b>Your page</b><small>Click to edit. Drag or use the arrows to move.</small></div>
       <ol class="fb-outline" id="fbOutline"></ol>
       <div class="fb-ph fb-ph2"><b>Add a section</b><small>It goes under the one you have selected.</small></div>
@@ -69,7 +76,8 @@
     <div class="fb-stage" id="fbStage">
       <div class="fb-frame" id="fbFrameWrap" data-dev="desktop"><iframe id="fbFrame" title="Landing page preview"></iframe></div>
     </div>
-    <aside class="fb-right" aria-label="Edit, ad and checks">
+    <aside class="fb-right fb-sheet" id="fbRight" aria-label="Edit, ad and checks" tabindex="-1">
+      <div class="fb-sh-h"><b>Edit</b><button type="button" class="fb-grab" data-grab aria-pressed="false" aria-label="Taller panel"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 12.5l5-5 5 5"/></svg></button><button type="button" class="fb-done" data-close>See preview</button></div>
       <div class="fb-rtabs" role="tablist" aria-label="Panel">
         <button type="button" role="tab" id="fbT-edit" data-pane="edit" aria-selected="true">Edit</button>
         <button type="button" role="tab" id="fbT-ad" data-pane="ad" aria-selected="false" tabindex="-1">Meta ad</button>
@@ -80,12 +88,17 @@
       <div id="fbCheck" role="tabpanel" aria-labelledby="fbT-check" hidden></div>
     </aside>
   </div>
-  <nav class="fb-mtabs" aria-label="Builder views">
-    <button type="button" data-view="page" aria-pressed="false">Sections</button>
-    <button type="button" data-view="preview" aria-pressed="true">Preview</button>
-    <button type="button" data-view="edit" aria-pressed="false">Edit</button>
-  </nav>
+  <div class="fb-dock" id="fbDock">
+    <div class="fb-strip" id="fbStrip"></div>
+    <nav class="fb-mtabs" aria-label="Builder views">
+      <button type="button" data-view="page" aria-pressed="false" aria-controls="fbLeft"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="4" rx="1.2"/><rect x="3" y="9.5" width="14" height="4" rx="1.2"/><path d="M10 15.5v3M8.5 17h3"/></svg>Blocks</button>
+      <button type="button" data-view="preview" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1.5 10S4.5 4 10 4s8.5 6 8.5 6-3 6-8.5 6-8.5-6-8.5-6z"/><circle cx="10" cy="10" r="2.6"/></svg>Preview</button>
+      <button type="button" data-view="edit" aria-pressed="false" aria-controls="fbRight"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13.5 3.5l3 3L7 16H4v-3z"/></svg>Edit<span class="fb-badge" id="fbBadgeM"></span></button>
+      <button type="button" class="fb-mundo" id="fbUndoM" aria-label="Undo" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5L3 9l4 4M3.5 9H12a5 5 0 0 1 0 10h-2"/></svg></button>
+    </nav>
+  </div>
   <div class="fb-toast" id="fbToast" role="status" aria-live="polite"></div>
+  <p class="fb-sr" id="fbLive" aria-live="polite"></p>
 </section>
 
 <section class="fb-notes">

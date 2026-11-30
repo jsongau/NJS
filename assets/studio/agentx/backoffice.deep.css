@@ -19,9 +19,6 @@
   font: 600 15px/1 var(--sans);
   transition: transform var(--t-quick) var(--ease-out);
 }
-.axd-backoffice-b:active {
-  transform: scale(.96);
-}
 .axd-backoffice-b:disabled {
   opacity: .4;
 }
@@ -614,7 +611,7 @@
   }
   .axd-backoffice-ctl {
     position: sticky;
-    bottom: calc(var(--bar-h) + 8px);
+    bottom: calc(var(--bar-h) + 8px + env(safe-area-inset-bottom));
     z-index: 2;
     margin: 0 -8px;
     padding: 8px;

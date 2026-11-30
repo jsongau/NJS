@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const A = join(ROOT, 'assets/studio');
-const ORDER = ['engine', 'util', 'track', 'places', 'fitness', 'booker', 'icons', 'widgets', 'marquee', 'store', 'configurator', 'care', 'summary', 'callbook', 'endings', 'delivered', 'blueprint', 'plans', 'madlib', 'crewart', 'picks', 'crew', 'agentpage', 'breathrigs', 'meganav', 'labsfx', 'swinglab', 'combolab', 'breathlab', 'main'];
+const ORDER = ['engine', 'util', 'track', 'places', 'haptics', 'fitness', 'booker', 'icons', 'widgets', 'marquee', 'store', 'configurator', 'care', 'summary', 'delivered', 'blueprint', 'plans', 'madlib', 'crewart', 'picks', 'crew', 'agentpage', 'breathrigs', 'meganav', 'callbook', 'endings', 'labsfx', 'swinglab', 'combolab', 'breathlab', 'main'];
 
 function wrap(name, src) {
   const exported = [];

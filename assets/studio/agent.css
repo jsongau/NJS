@@ -42,7 +42,7 @@
 .ap-who-sys .ap-bub { background: transparent; border-style: dashed; }
 .ap-js .ap-step { opacity: 0; transform: translateY(10px); }
 .ap-js .ap-step.on { opacity: 1; transform: none; }
-.ap-board { position: sticky; top: 96px; padding: 18px; border-radius: 20px; background: var(--night-2); border: 1px solid var(--night-line); }
+.ap-board { position: sticky; top: 147px; padding: 18px; border-radius: 20px; background: var(--night-2); border: 1px solid var(--night-line); }
 .ap-board-h { margin: 0 0 12px; font: 500 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--cream-3); }
 .ap-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .ap-col { display: grid; gap: 8px; }
@@ -81,16 +81,22 @@
 .ap-pn a { display: inline-flex; align-items: center; min-height: 44px; font: 600 15px/1.2 var(--sans); color: var(--ink); text-decoration: underline; text-decoration-color: var(--signal); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
 /* The floater: talk to this agent. */
-.ac { position: fixed; right: 20px; bottom: 20px; z-index: 48; display: grid; justify-items: end; gap: 10px; }
-.ac-fab { display: inline-flex; align-items: center; gap: 12px; min-height: 60px; padding: 6px 20px 6px 6px; border-radius: 999px; border: 1.5px solid var(--night); background: var(--night); color: var(--cream); font: inherit; cursor: pointer; box-shadow: 0 16px 34px -14px rgba(18, 20, 22, .7); transition: transform .15s; }
-.ac-fab:hover { transform: translateY(-2px); }
+.ac { position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 48; display: grid; justify-items: end; gap: 10px; }
+.ac-fab { display: inline-flex; align-items: center; gap: 12px; min-height: 60px; padding: 6px 20px 6px 6px; border-radius: 999px; border: 1.5px solid var(--night); background: var(--night); color: var(--cream); font: inherit; cursor: pointer; box-shadow: 0 16px 34px -14px rgba(18, 20, 22, .7); transition: transform .22s cubic-bezier(.2, .9, .3, 1), opacity .22s; }
+@media (hover: hover) { .ac-fab:hover { transform: translateY(-2px); } }
+.ac-fab:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
+/* It steps aside while a control of the page is under it (agentpage.js sets .ac-tuck), and on a phone it shrinks
+   to its portrait once the hero is behind (.ac-mini). The name stays readable to screen readers. */
+.ac.ac-tuck .ac-fab { opacity: 0; transform: translateY(24px) scale(.9); pointer-events: none; }
+.ac.ac-mini .ac-fab { gap: 0; padding: 6px; }
+.ac.ac-mini .ac-fab-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ac-fab-f { width: 48px; height: 48px; flex: none; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 2px var(--signal); }
 .ac-fab-f img { width: 100%; height: 118%; object-fit: cover; object-position: 50% 12%; display: block; }
 .ac-fab-t { display: grid; gap: 2px; text-align: left; }
 .ac-fab-t b { font: 650 15px/1.1 var(--sans); }
 .ac-fab-t small { font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--signal); }
 .ac.open .ac-fab { display: none; }
-.ac-panel { width: min(380px, calc(100vw - 32px)); max-height: min(620px, calc(100dvh - 110px)); display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto auto; border-radius: 24px; background: var(--surface); border: 1.5px solid var(--night); box-shadow: 0 30px 70px -24px rgba(18, 20, 22, .7); overflow: hidden; transform-origin: 100% 100%; animation: ac-in .22s cubic-bezier(.2, .9, .3, 1.1) both; }
+.ac-panel { width: min(380px, calc(100vw - 32px)); max-height: min(620px, calc(100dvh - 110px - env(safe-area-inset-top) - env(safe-area-inset-bottom))); display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto auto; border-radius: 24px; background: var(--surface); border: 1.5px solid var(--night); box-shadow: 0 30px 70px -24px rgba(18, 20, 22, .7); overflow: hidden; transform-origin: 100% 100%; animation: ac-in .22s cubic-bezier(.2, .9, .3, 1.1) both; }
 .ac-panel[hidden] { display: none; }
 @keyframes ac-in { from { opacity: 0; transform: translateY(10px) scale(.96); } }
 .ac-hd { display: grid; grid-template-columns: 52px minmax(0, 1fr) 44px; gap: 12px; align-items: center; padding: 12px 10px 12px 14px; background: var(--night); color: var(--cream); }
@@ -117,11 +123,13 @@
 .ac-ft .btn { width: 100%; justify-content: center; }
 [data-page^="agent-"] body > footer, body[data-page^="agent-"] > footer { padding-bottom: 96px; }
 @media (max-width: 599px) {
-  .ac { right: 12px; bottom: 12px; left: 12px; }
+  /* Closed, the box is only as wide as the button, so no empty strip sits over the page and eats taps. */
+  .ac { right: max(12px, env(safe-area-inset-right)); bottom: calc(12px + env(safe-area-inset-bottom)); }
+  .ac.open { left: max(12px, env(safe-area-inset-left)); }
   .ac-fab { justify-self: end; }
-  .ac-panel { width: 100%; max-height: calc(100dvh - 84px); }
+  .ac-panel { width: 100%; max-height: calc(100dvh - 84px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
 }
-@media (prefers-reduced-motion: reduce) { .ac-panel, .ac-wait i { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .ac-panel, .ac-wait i { animation: none; } .ac-fab { transition: opacity .15s; } .ac.ac-tuck .ac-fab { transform: none; } }
 
 @media (max-width: 899px) {
   .ap-hero { padding-top: 32px; }
@@ -153,3 +161,60 @@
 .ap-set-l dt { font: 600 14.5px/1.35 var(--sans); color: var(--ink); }
 .ap-set-l dd { margin: 0; font: 400 14.5px/1.45 var(--sans); color: var(--ink-2); }
 @media (max-width: 860px) { .ap-set { grid-template-columns: 1fr; } .ap-set-l > div { grid-template-columns: 1fr; } }
+
+/* ===== One feel for every widget. The nine pages carry about a dozen widgets each, built by different hands;
+   these rules make them answer a finger the same way. Each page keeps its own colours and shapes. ===== */
+body[data-page^="agent-"] :is(.ax, .axd, .ac, .ap-demo-box, .ap-hero) :is(button, a, label, input, select, summary, [role="tab"]) { touch-action: manipulation; }
+/* The grey tap flash goes only where a press state below replaces it. */
+body[data-page^="agent-"] :is(.ax, .axd, .ac, .ap-demo-box, .ap-hero) :is(button, .btn, [role="tab"], label:has(> input[type="checkbox"]), input[type="range"]) { -webkit-tap-highlight-color: transparent; }
+body[data-page^="agent-"] :is(.ax, .axd, .ac, .ap-demo-box) button { -webkit-user-select: none; user-select: none; }
+/* Press: every button gives a little under the finger, at once, like a native control. It uses `scale`, not
+   `transform`, so a button that is placed or animated by a transform keeps its place; the fill darkens a little too. */
+body[data-page^="agent-"] :is(.ax, .axd, .ac, .ap-demo-box, .ap-hero) :is(button, .btn, [role="tab"], label:has(> input[type="checkbox"])):active:not(:disabled) { scale: .97; filter: brightness(.93); }
+body[data-page^="agent-"] :is(.ax, .axd) :is(button, [role="tab"]):disabled { cursor: default; }
+/* Sliders: one shape on every page. A 44px tall hit strip, a 6px track in the panel's own text colour, and a
+   28px thumb (32px on touch) filled with the page's signal and ringed in that text colour, so it reads on light
+   and dark panels alike. The offer page's day strip keeps its own tall window thumb. */
+body[data-page^="agent-"] :is(.ax, .axd) input[type="range"]:not(.axd-offer-strip input) { -webkit-appearance: none; appearance: none; height: 44px; margin: 0; background: transparent; cursor: pointer; touch-action: pan-y; --ap-th: 28px; }
+@media (pointer: coarse) { body[data-page^="agent-"] :is(.ax, .axd) input[type="range"]:not(.axd-offer-strip input) { --ap-th: 32px; } }
+body[data-page^="agent-"] :is(.ax, .axd) input[type="range"]:not(.axd-offer-strip input)::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: color-mix(in srgb, currentColor 24%, transparent); }
+body[data-page^="agent-"] :is(.ax, .axd) input[type="range"]:not(.axd-offer-strip input)::-moz-range-track { height: 6px; border-radius: 3px; background: color-mix(in srgb, currentColor 24%, transparent); }
+body[data-page^="agent-"] :is(.ax, .axd) input[type="range"]:not(.axd-offer-strip input)::-webkit-slider-thumb { -webkit-appearance: none; box-sizing: border-box; width: var(--ap-th); height: var(--ap-th); margin-top: calc((6px - var(--ap-th)) / 2); border-radius: 50%; background: var(--signal); border: 2.5px solid currentColor; box-shadow: 0 3px 10px -3px rgba(0, 0, 0, .45); transition: transform .12s; }
+body[data-page^="agent-"] :is(.ax, .axd) input[type="range"]:not(.axd-offer-strip input)::-moz-range-thumb { box-sizing: border-box; width: var(--ap-th); height: var(--ap-th); border-radius: 50%; background: var(--signal); border: 2.5px solid currentColor; box-shadow: 0 3px 10px -3px rgba(0, 0, 0, .45); transition: transform .12s; }
+body[data-page^="agent-"] :is(.ax, .axd) input[type="range"]:not(.axd-offer-strip input):active::-webkit-slider-thumb { transform: scale(1.12); }
+body[data-page^="agent-"] :is(.ax, .axd) input[type="range"]:not(.axd-offer-strip input):active::-moz-range-thumb { transform: scale(1.12); }
+body[data-page^="agent-"] :is(.ax, .axd) input[type="range"]:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; border-radius: 12px; }
+@media (prefers-reduced-motion: reduce) { body[data-page^="agent-"] :is(.ax, .axd) input[type="range"]::-webkit-slider-thumb { transition: none; } }
+
+/* The "On this page" strip: agentpage.js glides the current link to the middle; a soft fade at an edge says
+   there is more that way. */
+body[data-page^="agent-"] .subnav .wrap { scroll-padding-inline: 16px; overscroll-behavior-x: contain; }
+body[data-page^="agent-"] .subnav.ap-sn-r .wrap { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); }
+body[data-page^="agent-"] .subnav.ap-sn-l .wrap { -webkit-mask-image: linear-gradient(90deg, transparent, #000 36px); mask-image: linear-gradient(90deg, transparent, #000 36px); }
+body[data-page^="agent-"] .subnav.ap-sn-l.ap-sn-r .wrap { -webkit-mask-image: linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - 36px), transparent); }
+
+/* The fit check's yes and no: one segmented control on every page (a track with two segments, the picked one
+   filled), the way a phone settings screen shows a two-way choice. Page colours come from its own tokens. */
+body[data-page^="agent-"] .axd section[class*="-fit"] :is(div, span):has(> button[aria-pressed]:first-child + button[aria-pressed]:last-child) { display: grid; grid-template-columns: repeat(2, minmax(56px, 1fr)); gap: 4px; padding: 4px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); box-shadow: none; }
+body[data-page^="agent-"] .axd section[class*="-fit"] :is(div, span):has(> button[aria-pressed]:first-child + button[aria-pressed]:last-child) > button { min-height: 44px; min-width: 0; margin: 0; padding: 0 10px; border: 0; border-radius: 10px; background: transparent; color: var(--ink-2); font: 600 15px/1 var(--sans); box-shadow: none; }
+body[data-page^="agent-"] .axd section[class*="-fit"] :is(div, span):has(> button[aria-pressed]:first-child + button[aria-pressed]:last-child) > button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+@media (hover: hover) { body[data-page^="agent-"] .axd section[class*="-fit"] :is(div, span):has(> button[aria-pressed]:first-child + button[aria-pressed]:last-child) > button[aria-pressed="false"]:hover { background: var(--surface-2); color: var(--ink); } }
+body[data-page^="agent-"] .axd section[class*="-fit"] :is(div, span):has(> button[aria-pressed]:first-child + button[aria-pressed]:last-child) > button:focus-visible { outline: 3px solid var(--signal); outline-offset: 1px; }
+
+/* The floater's round portrait shows the animal's face, not the whole tile: each page names the face centre
+   (--fx, --fy, in the 240 by 280 tile's units) and a zoom (--fz), and the image is placed so that centre lands
+   in the middle of the circle. Measured on the frozen 240 px renders. */
+.ac-fab-f, .ac-hd-f { position: relative; --fz: 1.45; --fx: 120; --fy: 100; }
+.ac-fab-f img, .ac-hd-f img { position: absolute; max-width: none; width: calc(var(--fz) * 100%); height: auto; aspect-ratio: 240 / 280; object-fit: fill; left: calc(50% - var(--fx) / 240 * var(--fz) * 100%); top: calc(50% - var(--fy) / 240 * var(--fz) * 100%); }
+body[data-page="agent-lead"] :is(.ac-fab-f, .ac-hd-f) { --fz: 1.45; --fx: 120; --fy: 94; }
+body[data-page="agent-offer"] :is(.ac-fab-f, .ac-hd-f) { --fz: 1.45; --fx: 120; --fy: 96; }
+body[data-page="agent-store"] :is(.ac-fab-f, .ac-hd-f) { --fz: 1.45; --fx: 120; --fy: 188; }
+body[data-page="agent-frontdesk"] :is(.ac-fab-f, .ac-hd-f) { --fz: 1.9; --fx: 122; --fy: 100; }
+body[data-page="agent-followup"] :is(.ac-fab-f, .ac-hd-f) { --fz: 2.2; --fx: 166; --fy: 100; }
+body[data-page="agent-reviews"] :is(.ac-fab-f, .ac-hd-f) { --fz: 2; --fx: 97; --fy: 115; }
+body[data-page="agent-numbers"] :is(.ac-fab-f, .ac-hd-f) { --fz: 1.5; --fx: 122; --fy: 122; }
+body[data-page="agent-backoffice"] :is(.ac-fab-f, .ac-hd-f) { --fz: 1.9; --fx: 136; --fy: 100; }
+body[data-page="agent-watchdog"] :is(.ac-fab-f, .ac-hd-f) { --fz: 1.8; --fx: 136; --fy: 96; }
+
+/* The hero portrait rests when it is off screen or idle (agentpage.js sets .ap-rest). */
+.ap-port svg.agp.ap-rest, .ap-port svg.agp.ap-rest * { animation-play-state: paused !important; }

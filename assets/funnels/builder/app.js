@@ -28,7 +28,7 @@
     if (!(key && key === lastKey && now - lastAt < 1200)) { hist.push(snap()); if (hist.length > 80) hist.shift(); fut = []; }
     lastKey = key || ''; lastAt = now;
   }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* fine */ } $('#fbUndo').disabled = !hist.length; $('#fbRedo').disabled = !fut.length; }
+  function save() { var sv = $('#fbSaved'); try { localStorage.setItem(KEY, JSON.stringify(state)); if (sv) sv.textContent = 'Saved in this browser'; } catch (e) { if (sv) sv.textContent = 'Not saved: this browser blocks storage'; } $('#fbUndo').disabled = !hist.length; $('#fbRedo').disabled = !fut.length; var mu = $('#fbUndoM'); if (mu) mu.disabled = !hist.length; }
   function restore(s) { var o = JSON.parse(s); state = o.state; sel = o.sel; lastKey = ''; all(); }
   $('#fbUndo').addEventListener('click', function () { if (!hist.length) return; fut.push(snap()); restore(hist.pop()); hap('tap'); });
   $('#fbRedo').addEventListener('click', function () { if (!fut.length) return; hist.push(snap()); restore(fut.pop()); hap('tap'); });
@@ -68,11 +68,17 @@
         '<span class="fb-o-act"><button type="button" data-mv="-1" aria-label="Move ' + esc(FB.SECTIONS[s.type].name) + ' up"' + (i === 0 ? ' disabled' : '') + '><svg viewBox="0 0 20 20"><path d="M10 15V5M5 10l5-5 5 5"/></svg></button><button type="button" data-mv="1" aria-label="Move ' + esc(FB.SECTIONS[s.type].name) + ' down"' + (i === state.sections.length - 1 ? ' disabled' : '') + '><svg viewBox="0 0 20 20"><path d="M10 5v10M5 10l5 5 5-5"/></svg></button><button type="button" data-rm aria-label="Remove ' + esc(FB.SECTIONS[s.type].name) + '"><svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></svg></button></span></li>';
     }).join('');
   }
-  function move(i, d) { var j = i + d; if (j < 0 || j >= state.sections.length) return; commit(); var a = state.sections; a.splice(j, 0, a.splice(i, 1)[0]); all(); hap('tap'); }
-  function remove(i) { commit(); var s = state.sections.splice(i, 1)[0]; if (sel === s.id) sel = null; all(); hap('warn'); toast('Removed ' + FB.SECTIONS[s.type].name + '.', true); }
+  function say(t) { var l = $('#fbLive'); if (!l) return; l.textContent = ''; setTimeout(function () { l.textContent = t; }, 30); }
+  function move(i, d, from) {
+    var j = i + d; if (j < 0 || j >= state.sections.length) return; commit(); var a = state.sections, s = a.splice(i, 1)[0]; a.splice(j, 0, s); all(); hap('tap');
+    say(FB.SECTIONS[s.type].name + ' moved from place ' + (i + 1) + ' to place ' + (j + 1) + ' of ' + a.length + '.');
+    if (from === 'outline') { var li = outline.children[j], btn = li && li.querySelector('[data-mv="' + d + '"]'); if (btn && btn.disabled) btn = li.querySelector('[data-mv="' + (-d) + '"]'); if (btn) btn.focus({ preventScroll: true }); }
+    else if (from === 'insp') { var b2 = insp.querySelector('[data-act="' + (d < 0 ? 'up' : 'down') + '"]'); if (b2 && b2.disabled) b2 = insp.querySelector('[data-act="' + (d < 0 ? 'down' : 'up') + '"]'); if (b2) b2.focus({ preventScroll: true }); }
+  }
+  function remove(i) { commit(); var s = state.sections.splice(i, 1)[0]; if (sel === s.id) sel = null; all(); hap('warn'); toast('Removed ' + FB.SECTIONS[s.type].name + '.', true); var li = outline.children[Math.min(i, outline.children.length - 1)], f = li && li.querySelector('.fb-o-main'); if (f && outline.offsetParent) f.focus({ preventScroll: true }); }
   outline.addEventListener('click', function (e) {
     var li = e.target.closest('.fb-o'); if (!li) return; var i = +li.dataset.i;
-    var mv = e.target.closest('[data-mv]'); if (mv) return move(i, +mv.dataset.mv);
+    var mv = e.target.closest('[data-mv]'); if (mv) return move(i, +mv.dataset.mv, 'outline');
     if (e.target.closest('[data-rm]')) return remove(i);
     var b = e.target.closest('[data-sel]'); if (b) { select(b.dataset.sel, true); if (innerWidth <= 900) setView('edit'); }
   });
@@ -139,7 +145,7 @@
     if (t.dataset.font) { commit(); state.brand.font = t.dataset.font; all(); hap('pick'); return; }
     if (t.dataset.act && s) {
       var i = state.sections.indexOf(s), a = t.dataset.act;
-      if (a === 'up' || a === 'down') return move(i, a === 'up' ? -1 : 1);
+      if (a === 'up' || a === 'down') return move(i, a === 'up' ? -1 : 1, 'insp');
       if (a === 'rm') return remove(i);
       if (a === 'reset') { commit(); s.f = {}; all(); toast('Wording reset.', true); return; }
       if (a === 'dup') { commit(); var c = JSON.parse(JSON.stringify(s)); c.id = uid(); state.sections.splice(i + 1, 0, c); sel = c.id; all(); scrollFrameTo(c.id); hap('pick'); }
@@ -171,7 +177,7 @@
     var d = doc();
     d.addEventListener('click', function (e) {
       var a = e.target.closest('a,button'); if (a) e.preventDefault();
-      var s = e.target.closest('.lp-s'); if (s) { select(s.dataset.sid); hap('tap'); if (innerWidth <= 900) toast('Selected ' + (s.getAttribute('data-name') || 'section') + '. Tap Edit to change it.'); }
+      var s = e.target.closest('.lp-s'); if (s) { select(s.dataset.sid); hap('tap'); }
     });
     d.addEventListener('submit', function (e) { e.preventDefault(); });
   });
@@ -224,6 +230,7 @@
   function renderSide() {
     var res = checks(), bad = res.filter(function (r) { return r.level === 'stop' || r.level === 'warn'; }).length;
     var badge = $('#fbBadge'); badge.textContent = bad || ''; badge.className = 'fb-badge' + (res.some(function (r) { return r.level === 'stop'; }) ? ' fb-stop' : bad ? ' fb-warn' : '');
+    var bm = $('#fbBadgeM'); if (bm) { bm.textContent = badge.textContent; bm.className = badge.className; }
     if (pane === 'check') renderCheck(res); else if (pane === 'ad') renderAd();
   }
   function renderCheck(res) {
@@ -294,15 +301,93 @@
 
   /* ---------- selection, phone views ---------- */
   function markSel() { if (!ready) return; $$('.lp-s', doc()).forEach(function (el) { el.classList.toggle('fb-sel', el.dataset.sid === sel); }); }
-  function select(id, scroll) { var changed = sel !== id; sel = id; if (changed) { renderOutline(); renderInspector(); markSel(); } if (scroll && id) scrollFrameTo(id); }
-  function setView(v) { app.dataset.view = v; $$('.fb-mtabs button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.view === v)); }); if (v === 'preview') fit(); }
-  $$('.fb-mtabs button').forEach(function (b) { b.addEventListener('click', function () { setView(b.dataset.view); hap('tap'); }); });
+  function select(id, scroll) { var changed = sel !== id; sel = id; if (changed) { renderOutline(); renderInspector(); markSel(); renderStrip(); } if (scroll && id) scrollFrameTo(id); }
+
+  /* Phones: the builder is a mobile editor. The preview fills the screen; a dock at the bottom holds a wording
+     strip (the selected section's angles, one tap each, while you watch the preview) and a toolbar. Blocks and
+     Edit open as bottom sheets over the lower part of the preview, so the page stays in sight. */
+  var phone = function () { return innerWidth <= 900; };
+  var dock = $('#fbDock'), strip = $('#fbStrip'), nav = $('.fb-mtabs'), opener = null, stripKey = '';
+  function renderStrip() {
+    if (!strip) return;
+    var s = curSec(), key = s ? s.id + ':' + s.type : '';
+    if (key && key === stripKey) {
+      var vk = FB.variantKey(s);
+      $$('[data-sa]', strip).forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.sa === '' ? vk === 'base' : b.dataset.sa === vk)); });
+      $$('[data-sl]', strip).forEach(function (b) { b.setAttribute('aria-pressed', String((s.layout || FB.SECTIONS[s.type].layouts[0][0]) === b.dataset.sl)); });
+      return;
+    }
+    stripKey = key;
+    if (!s) { strip.innerHTML = '<p class="fb-st-hint">Tap any section in the preview to swap its wording here.</p>'; return; }
+    var def = FB.SECTIONS[s.type], opts = FB.angleOptions(s.type), vk2 = FB.variantKey(s), chips = '', what = 'Wording';
+    if (opts.length) chips = (def.variants.base ? '<button type="button" data-sa="" aria-pressed="' + (vk2 === 'base') + '">Standard</button>' : '') + opts.map(function (k) { return '<button type="button" data-sa="' + k + '" aria-pressed="' + (vk2 === k) + '">' + esc(FB.ANGLES[k].name) + '</button>'; }).join('');
+    else if (def.layouts) { what = 'Layout'; chips = def.layouts.map(function (l) { return '<button type="button" data-sl="' + l[0] + '" aria-pressed="' + ((s.layout || def.layouts[0][0]) === l[0]) + '">' + esc(l[1]) + '</button>'; }).join(''); }
+    strip.innerHTML = '<div class="fb-st-top"><b>' + esc(what) + ' for ' + esc(def.name) + '</b><button type="button" class="fb-st-more" data-st-edit>More options</button></div>' +
+      (chips ? '<div class="fb-st-row" role="group" aria-label="' + esc(what + ' for ' + def.name) + '">' + chips + '</div>' : '<p class="fb-st-one">This section has one wording. Tap More options to change its words.</p>');
+  }
+  if (strip) strip.addEventListener('click', function (e) {
+    var s = curSec(), b = e.target.closest('button'); if (!b) return;
+    if (b.hasAttribute('data-st-edit')) { setView('edit', b); hap('tap'); return; }
+    if (!s) return;
+    if (b.dataset.sa != null) { var na = b.dataset.sa || null; if (na === s.angle) return; commit(); s.angle = na; s.f = {}; all(); scrollFrameTo(s.id); hap('pick'); b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduce ? 'auto' : 'smooth' }); return; }
+    if (b.dataset.sl) { if (b.dataset.sl === s.layout) return; commit(); s.layout = b.dataset.sl; all(); scrollFrameTo(s.id); hap('pick'); }
+  });
+  function headerBottom() { var h = $('#top-bar'); return h ? Math.max(0, h.getBoundingClientRect().bottom) : 0; }
+  function alignStage() {
+    var top = stage.getBoundingClientRect().top - headerBottom() - 6;
+    if (Math.abs(top) <= 2) return;
+    var h = document.documentElement, was = h.style.scrollBehavior; h.style.scrollBehavior = 'auto'; window.scrollBy(0, top); h.style.scrollBehavior = was;
+  }
+  function placeSheets() { if (nav) app.style.setProperty('--fb-sheet-bottom', Math.max(0, innerHeight - nav.getBoundingClientRect().top + 6) + 'px'); app.style.setProperty('--fb-sheet-top', (headerBottom() + 8) + 'px'); }
+  function setView(v, from) {
+    var was = app.dataset.view;
+    app.dataset.view = v;
+    $$('.fb-mtabs [data-view]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.view === v)); });
+    var sheet = v === 'page' ? $('#fbLeft') : v === 'edit' ? $('#fbRight') : null;
+    $$('.fb-sheet').forEach(function (x) { x.classList.remove('fb-tall'); var g = $('[data-grab]', x); if (g) g.setAttribute('aria-pressed', 'false'); });
+    if (phone()) {
+      if (sheet) {
+        if (was === 'preview') { alignStage(); opener = from || null; }
+        placeSheets(); document.documentElement.classList.add('fb-lock');
+        sheet.scrollTop = 0; sheet.focus({ preventScroll: true });
+      } else {
+        document.documentElement.classList.remove('fb-lock');
+        if (was !== 'preview' && opener && document.contains(opener)) opener.focus({ preventScroll: true });
+        opener = null;
+      }
+    }
+    if (v === 'preview') fit();
+  }
+  $$('.fb-mtabs [data-view]').forEach(function (b) { b.addEventListener('click', function () {
+    var v = b.dataset.view;
+    if (v === app.dataset.view && v !== 'preview') v = 'preview';
+    if (v === 'preview' && phone()) alignStage();
+    setView(v, b); hap('tap');
+  }); });
+  var mu = $('#fbUndoM'); if (mu) mu.addEventListener('click', function () { $('#fbUndo').click(); });
+  $$('.fb-sheet [data-close]').forEach(function (b) { b.addEventListener('click', function () { setView('preview'); hap('tap'); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && phone() && app.dataset.view !== 'preview') { setView('preview'); } });
+  addEventListener('resize', function () { if (!phone()) { document.documentElement.classList.remove('fb-lock'); if (app.dataset.view !== 'preview' && innerWidth > 900) setView('preview'); } else if (app.dataset.view !== 'preview') placeSheets(); });
+  /* drag the sheet's top bar: up makes it taller, down closes it. Only transform moves while dragging. */
+  $$('.fb-sheet').forEach(function (sh) {
+    var head = $('.fb-sh-h', sh), y0 = null, dy = 0;
+    var grab = $('[data-grab]', sh), tall = function (on) { sh.classList.toggle('fb-tall', on); grab.setAttribute('aria-pressed', String(on)); };
+    grab.addEventListener('click', function () { if (Math.abs(dy) > 6) { dy = 0; return; } tall(!sh.classList.contains('fb-tall')); hap('tick'); });
+    head.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse' || e.target.closest('[data-close]')) return; y0 = e.clientY; dy = 0; sh.classList.add('fb-dragging'); });
+    head.addEventListener('pointermove', function (e) { if (y0 == null) return; dy = e.clientY - y0; sh.style.transform = 'translateY(' + Math.max(-40, dy) + 'px)'; });
+    var end = function () {
+      if (y0 == null) return; y0 = null; sh.classList.remove('fb-dragging'); sh.style.transform = '';
+      if (dy > 70) { if (sh.classList.contains('fb-tall')) { tall(false); hap('tick'); } else { setView('preview'); hap('tap'); } }
+      else if (dy < -30) { tall(true); hap('tick'); }
+    };
+    head.addEventListener('pointerup', end); head.addEventListener('pointercancel', end);
+  });
 
   function all() {
     $$('.fb-tpl', tplBox).forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.t === state.tpl)); });
     var t = FB.TEMPLATES.filter(function (x) { return x.id === state.tpl; })[0];
     $('#fbCur').textContent = (t ? t.name : 'Custom page') + ' · ' + state.sections.length + ' sections';
-    renderOutline(); renderInspector(); paint(); save();
+    renderOutline(); renderInspector(); renderStrip(); paint(); save();
   }
   all(); fit();
   /* for tests and the share link in wave 5 */

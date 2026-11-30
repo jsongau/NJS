@@ -2,6 +2,7 @@
 // Each card names a real delivered project as its example and loads that starting set.
 import { $, $$, esc, money, weeksText, reduced } from './util.js';
 import { icon } from './icons.js';
+import { haptic } from './haptics.js';
 
 const PLAN = {
   launch: { kick: 'A website, hosted', example: 'bobanight', exLine: 'Like Boba Night: a guide people find on their phone, live and hosted.', care: 'keep', cta: 'Start with Basic' },
@@ -66,7 +67,7 @@ export function mountPlans(store) {
   };
   el.addEventListener('click', (e) => {
     const more = e.target.closest('.pl-more');
-    if (more) { const card = more.closest('.pl'); $$('.pl.open', el).forEach((c) => c !== card && setOpen(c, false)); setOpen(card, !card.classList.contains('open')); return; }
+    if (more) { haptic('tap'); const card = more.closest('.pl'); $$('.pl.open', el).forEach((c) => c !== card && setOpen(c, false)); setOpen(card, !card.classList.contains('open')); return; }
     const x = e.target.closest('.pl-x');
     if (x) { const card = x.closest('.pl'); setOpen(card, false); $('.pl-more', card).focus({ preventScroll: true }); }
   });
@@ -86,6 +87,7 @@ export function mountPlans(store) {
   el.addEventListener('click', (e) => {
     const b = e.target.closest('.pl-go');
     if (!b) return;
+    haptic('select');
     actions.setTab(b.dataset.t);
     const plan = catalog.care_plans.find((p) => p.id === PLAN[b.dataset.t].care);
     if (plan) actions.setCarePlan(plan.id);

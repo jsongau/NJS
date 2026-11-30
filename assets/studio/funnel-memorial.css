@@ -813,3 +813,17 @@ html:has(.fm-root){scroll-padding-top:150px}
 
 /* Mary, 2026-11-24: the wants chips give a full thumb */
 .fm-wants .fm-chip-btn{min-height:44px}
+
+/* Mary, 2026-11-30: the picked add-ons line keeps one height (two lines) so the grid never jumps as you pick */
+.fm-ao-sum span{height:2.9em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+/* iPhone zooms into any field under 16px; the wish form's questions are real labels */
+.fm-sel select{font-size:16px;min-height:44px}
+.fm-wq>label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+/* Mary, 2026-11-30: under 980px the card is not sticky, so its sticky offset must not apply. It was pushing the
+   form 150px down over the next section, where "How planning works" covered the main button. */
+@media (max-width:980px){.fm-card{top:0}}
+/* Mary, 2026-11-30: every chip keeps room for its check mark, so picking one never slides its neighbours */
+.fm-chip-btn::after{content:"";margin-left:auto;width:16px;height:16px;flex:none;border-radius:50%;opacity:0}
+.fm-chip-btn[aria-pressed="true"]::after{opacity:1}
+/* the Light and Dark switch looks compact but takes a 44px tall tap */
+.fm-seg2 button::after{content:"";position:absolute;inset:-6px 0}

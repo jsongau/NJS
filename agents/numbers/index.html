@@ -11,7 +11,13 @@
 <meta property="og:url" content="https://nathanjsong.com/agents/numbers">
 <meta property="og:title" content="Numbers agent: Your week on one screen.">
 <meta property="og:description" content="An AI agent that puts your week on one screen and in one short Monday email: sales, top items and who came back. It never guesses a number. By Nathan J. Song.">
-<meta name="theme-color" content="#FBF5F6">
+<meta name="theme-color" content="#F0FBF6">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/studio/app/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NJS">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/studio/studio.css">
@@ -136,7 +142,7 @@
           <button type="button" class="ax-numbers-tab" data-axn-tab="studio" aria-pressed="false"><b>Yoga studio</b><small>Reviews cannot be read</small></button>
           <button type="button" class="ax-numbers-tab" data-axn-tab="cafe" aria-pressed="false"><b>Cafe</b><small>Returning customers cannot be read</small></button>
         </div>
-        <div class="ax-numbers-view" role="group" aria-label="How to show the email">
+        <div class="ax-numbers-view" role="group" aria-label="How to show the email" data-haptic="select">
           <button type="button" class="ax-numbers-seg" data-axn-view="rich" aria-pressed="true">Email view</button>
           <button type="button" class="ax-numbers-seg" data-axn-view="text" aria-pressed="false">Plain text</button>
         </div>
@@ -313,7 +319,7 @@
         <div class="axd-numbers-q" role="group" aria-labelledby="axd-numbers-q3" data-axdn-q="3"><p id="axd-numbers-q3"><b>Do you gather them by hand today?</b><small>Exports, copying, adding things up.</small></p><button type="button" data-a="y" aria-pressed="false">Yes</button><button type="button" data-a="n" aria-pressed="false">No</button></div>
         <div class="axd-numbers-q" role="group" aria-labelledby="axd-numbers-q4" data-axdn-q="4"><p id="axd-numbers-q4"><b>Is too few enquiries your bigger problem?</b><small>More to count has to come before counting it.</small></p><button type="button" data-a="y" aria-pressed="false">Yes</button><button type="button" data-a="n" aria-pressed="false">No</button></div>
         <div class="axd-numbers-q" role="group" aria-labelledby="axd-numbers-q5" data-axdn-q="5"><p id="axd-numbers-q5"><b>Is what changed enough without the why?</b><small>It reports counts. It does not explain them.</small></p><button type="button" data-a="y" aria-pressed="false">Yes</button><button type="button" data-a="n" aria-pressed="false">No</button></div>
-        <div class="axd-numbers-verdict">
+        <div class="axd-numbers-verdict" data-hx-verdict>
           <div class="axd-numbers-stack" aria-live="polite">
             <div class="is-on" data-axdn-vd="none"><span>Your answer</span><h3 data-axdn-n>Answer all five to see it</h3><p>The verdict shows here. It can be a good first agent, good later or not yet.</p></div>
             <div data-axdn-vd="tool" class="axd-numbers-no"><span>Not yet</span><h3>Nothing for it to read</h3><p>It only reads what is in your tools and never fills a gap. Get your sales into one tool first, then come back.</p></div>

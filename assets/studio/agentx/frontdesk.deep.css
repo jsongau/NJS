@@ -1,5 +1,4 @@
 /* Front-desk agent, deep set. Every rule sits under an axd-frontdesk- root. */
-:is(.axd-frontdesk-day, .axd-frontdesk-relay, .axd-frontdesk-fit) button:active { transform: scale(.96); }
 :is(.axd-frontdesk-day, .axd-frontdesk-relay, .axd-frontdesk-fit) :is(button, input, a):focus-visible { outline: 3px solid var(--iris); outline-offset: 2px; }
 :is(.axd-frontdesk-day, .axd-frontdesk-relay, .axd-frontdesk-fit) [aria-disabled="true"] { opacity: .4; }
 

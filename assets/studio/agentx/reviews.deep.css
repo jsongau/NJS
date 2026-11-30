@@ -35,7 +35,6 @@
 .axd-reviews-ctl [data-prev] { grid-column: 1; grid-row: 1; }
 .axd-reviews-ctl .btn.axd-reviews-nav { background: transparent; color: var(--axd-t); border-color: #6A6F75; }
 .axd-reviews-ctl .btn.axd-reviews-nav:hover { background: var(--axd-e); border-color: var(--signal); }
-.axd-reviews-nav:active, .axd-reviews-sn .btn:active, .axd-reviews-qs button:active { transform: scale(.96); }
 .axd-reviews-box :focus-visible { outline-color: var(--axd-t); }
 
 .axd-reviews-moms { display: grid; gap: 12px; }

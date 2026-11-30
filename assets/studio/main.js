@@ -13,6 +13,7 @@ import { mountPlans } from './plans.js';
 import { mountMadlib } from './madlib.js';
 import { mountCrew } from './crew.js';
 import { mountMegaNav } from './meganav.js';
+import { mountAgentPage } from './agentpage.js';
 import { $ } from './util.js';
 import { mountTracking, track } from './track.js';
 import { mountFitness } from './fitness.js';
@@ -137,6 +138,7 @@ async function boot() {
   mountMadlib(store);
   mountCrew(store);
   mountMegaNav(store);
+  mountAgentPage(store);
   mountPlans(store);
   if (on('#s-business')) mountConfigurator(store);
   if (on('#s-care')) mountCare(store);

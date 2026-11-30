@@ -1058,6 +1058,10 @@ body:not([data-page="home"]) main > section:first-child { border-top: 0; }
 .ag-st { font: 600 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 7px 10px; border-radius: 999px; border: 1px solid var(--line-hi); color: #F3F1EA; }
 .ag.on .ag-st { background: var(--signal); border-color: var(--signal); color: #121416; }
 .ag-own { border-style: dashed; }
+/* The "See what it does" link under an agent card (crew grid) and tile (menu). */
+.ag-cell { position: relative; display: grid; }
+.ag-cell > .ag { padding-bottom: 58px; }
+.ag-more { position: absolute; left: 18px; bottom: 8px; display: inline-flex; align-items: center; min-height: 44px; font: 600 14px/1.2 var(--sans); color: #F3F1EA; text-decoration: underline; text-decoration-color: var(--signal); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .ag:hover .gi, .ag.on .gi { --go: running; }
 .agents-cta { display: grid; justify-items: start; gap: 14px; margin-top: 26px; padding-top: 22px; border-top: 1px dashed var(--line-hi); }
 .agents-cta #agents-line { color: #F3F1EA; font-size: 17px; font-weight: 500; }
@@ -2053,3 +2057,5 @@ h1, h2, h3 { text-wrap: balance; }
 .ag.on .ag-face > * { box-shadow: 0 0 0 2.5px var(--signal); }
 @media (max-width: 600px) { .ag-face { width: 92px; height: 107px; } }
 @media (prefers-reduced-motion: reduce) { .ag .ag-face > * { transition: none; } }
+
+.mn-note-a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-color: var(--signal); text-decoration-thickness: 2px; text-underline-offset: 4px; }

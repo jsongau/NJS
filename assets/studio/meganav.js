@@ -48,7 +48,7 @@ function agentsPanel() {
   return '<div class="mn-in mn-in-agents">' +
     '<div class="mn-main"><p class="mn-hd">Agents I build for your business <span class="mn-new">New</span></p>' +
     '<div class="mn-ags">' + cards + yours + '</div>' +
-    '<p class="mn-note">Tap to add one to your plan. Each agent keeps a log and has an off switch.</p></div>' +
+    '<p class="mn-note">Tap to add one to your plan. Each agent keeps a log and has an off switch. ' + CLIENT_AGENTS.filter((a) => a.page).map((a) => '<a class="mn-note-a" href="' + a.page + '">See what the ' + esc(a.name) + ' does</a>').join(' ') + '</p></div>' +
     '<aside class="mn-feat mn-feat-dark"><p class="mn-kick">How an agent ships</p>' +
     '<ol class="mn-ship"><li><b>Pick or describe it</b><span>Here, or on a call.</span></li><li><b>I scope it in writing</b><span>What it does, what it never does.</span></li><li><b>Built, watched, fixed</b><span>Checked nightly. Changes wait for your OK.</span></li></ol>' +
     '<p class="mn-count" data-mn="ag-count">No agents picked yet.</p>' +

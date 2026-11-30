@@ -12,9 +12,12 @@ export function mountCrew(store) {
   const grid = $('#agents-grid');
   if (!grid) return;
   const { actions } = store;
-  grid.innerHTML = CLIENT_AGENTS.map((a) => '<button type="button" class="ag" data-ag="' + a.id + '" aria-pressed="false">' +
+  // A card is one big button, and a link cannot sit inside a button. So an agent that has its own page gets a
+  // wrapper: the button, then a link laid over the bottom of the card.
+  const cell = (a, card) => (a.page ? '<div class="ag-cell">' + card + '<a class="ag-more" href="' + a.page + '">See what the ' + esc(a.name) + ' does</a></div>' : card);
+  grid.innerHTML = CLIENT_AGENTS.map((a) => cell(a, '<button type="button" class="ag" data-ag="' + a.id + '" aria-pressed="false">' +
     '<span class="ag-top"><span class="ag-face">' + AGENT_FACES[a.id] + '</span><span class="ag-st"><span class="ag-st-t">Add</span></span></span>' +
-    '<b>' + esc(a.name) + '</b><span class="ag-do">' + esc(a.does) + '</span><span class="ag-ex">Example. ' + esc(a.example) + '</span></button>').join('') +
+    '<b>' + esc(a.name) + '</b><span class="ag-do">' + esc(a.does) + '</span><span class="ag-ex">Example. ' + esc(a.example) + '</span></button>')).join('') +
     '<a class="ag ag-own" href="/build?call=1" data-carry><span class="ag-top"><span class="ag-face">' + AGENT_FACES.yours + '</span></span><b>Your agent here</b><span class="ag-do">Tell me the task you repeat every week. I scope an agent for it on the call.</span><span class="ag-ex">Custom, built for your project.</span></a>';
 
   // Portraits: the cards start as images. Once the grid is near, each image is swapped for the inline drawing

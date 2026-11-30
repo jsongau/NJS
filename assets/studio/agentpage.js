@@ -1,0 +1,52 @@
+// A client agent's own page (/agents/<id>): the portrait comes alive, the worked example plays once when it
+// scrolls into view, and the main button adds the agent to the visitor's plan on the way to the builder.
+import { $, $$ } from './util.js';
+import { agentPicks } from './picks.js';
+
+export function mountAgentPage(store) {
+  const port = $('[data-ap-port]'); if (!port) return;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let art = null;
+  const im = $('img.agp-img', port);
+  if (im) fetch(im.getAttribute('src')).then((r) => (r.ok ? r.text() : '')).then((svg) => {
+    if (!svg || !im.isConnected) return; const box = document.createElement('div'); box.innerHTML = svg; const el = box.querySelector('svg.agp');
+    if (el) { el.setAttribute('aria-hidden', 'true'); im.replaceWith(el); art = el; }
+  }).catch(() => {});
+  const act = (on) => { if (art) art.classList.toggle('go', on); };
+  port.addEventListener('pointerenter', () => act(true)); port.addEventListener('pointerleave', () => { if (!playing) act(false); });
+
+  // The button adds this agent to the plan (if it is not there yet), then the link carries the plan to /build.
+  const add = $('[data-ap-add]');
+  if (add) {
+    const picks = agentPicks(store); const id = add.dataset.apAdd;
+    const paint = () => { add.textContent = picks.has(id) ? 'In your plan. Build it' : 'Add it and build my plan'; };
+    add.addEventListener('click', () => { if (!picks.has(id)) picks.toggle(id); });
+    picks.subscribe(paint); paint();
+  }
+
+  // The worked example. Every step is in the page already; the script only reveals them in order.
+  const demo = $('[data-ap-demo]'); if (!demo) return;
+  const steps = $$('.ap-step', demo); const card = $('[data-ap-card]', demo); const ping = $('[data-ap-ping]', demo); const btn = $('[data-ap-play]', demo);
+  const GAP = [500, 1500, 1300, 1700, 1300];
+  let playing = false; let timers = [];
+  const show = (k) => {
+    steps.forEach((s, i) => s.classList.toggle('on', i <= k));
+    const cur = steps[Math.max(k, 0)];
+    card.classList.toggle('on', k >= 0); card.style.setProperty('--c', k >= 0 ? cur.dataset.stage : 0);
+    $$('.ap-col', demo).forEach((c) => c.classList.toggle('on', k >= 0 && c.dataset.col === cur.dataset.stage));
+    ping.classList.toggle('on', k >= steps.length - 1);
+  };
+  const stop = () => { timers.forEach(clearTimeout); timers = []; playing = false; act(false); btn.textContent = 'Play it again'; };
+  const play = () => {
+    stop(); if (calm) { show(steps.length - 1); return; }
+    playing = true; act(true); btn.textContent = 'Playing'; show(-1);
+    let at = 0;
+    steps.forEach((_, k) => { at += GAP[k] || 1400; timers.push(setTimeout(() => show(k), at)); });
+    timers.push(setTimeout(stop, at + 1600));
+  };
+  demo.classList.add('ap-js'); show(-1);
+  btn.addEventListener('click', play);
+  if (calm || !('IntersectionObserver' in window)) { show(steps.length - 1); return; }
+  const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); play(); } }, { threshold: 0.35 });
+  io.observe(demo);
+}

@@ -18,6 +18,8 @@ const P = join(ROOT, 'partials/studio');
 export const SITE = 'https://nathanjsong.com';
 
 const FAQ = JSON.parse(readFileSync(join(P, 'faq.json'), 'utf8'));
+// Client agents that have their own page at /agents/<id>.
+const AGENTS = JSON.parse(readFileSync(join(P, 'agents.json'), 'utf8'));
 const GOALS = JSON.parse(readFileSync(join(ROOT, 'partials/fitness/goals.json'), 'utf8'));
 const FOCUS = JSON.parse(readFileSync(join(ROOT, 'partials/fitness/focus.json'), 'utf8'));
 // The well-rounded path: five pillars, and per focus its pillars, health notes, ladder and questions.
@@ -171,6 +173,14 @@ export const PAGES = {
     skip_href: '#crew', skip_text: 'Skip to the crew',
     jsonld: ld('AboutPage', { name: 'The crew', mainEntity: { '@type': 'Person', name: 'Nathan J. Song', url: SITE + '/resume', worksFor: { '@id': ORG['@id'] } } }),
   },
+  ...Object.fromEntries(Object.entries(AGENTS.agents).map(([id, a]) => ['agent-' + id, {
+    out: 'agents/' + id + '/index.html', path: '/agents/' + id, nav: null, tpl: 'agent', css: 'agent', agent: id,
+    title: a.title, description: a.description, og_title: a.name + ': ' + a.h1[0], og_description: a.description,
+    skip_href: '#ap-jobs', skip_text: 'Skip to what it does',
+    jsonld: [ld('Service', { name: a.name, serviceType: 'AI agent for small business', description: a.description, provider: { '@id': ORG['@id'] }, areaServed: ORG.areaServed, url: SITE + '/agents/' + id }),
+      ld('FAQPage', { mainEntity: a.faq.map(([q, an]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: an } })) }),
+      ld('BreadcrumbList', { itemListElement: [['NJS Studio', '/'], ['The crew', '/crew'], [a.name, '/agents/' + id]].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) })],
+  }])),
   fitness: {
     out: 'fitness/index.html', path: '/fitness', nav: null, mode: 'fitness',
     title: 'Nathan J. Song · Personal Trainer in Orange County · NJS Fitness',
@@ -878,6 +888,56 @@ function renderNear() {
     '  </div>', '</section>'].join('\n');
 }
 
+// One client agent's page: hero with the portrait, the three jobs, a worked example that plays, what it
+// connects to, what it never does, how it ships, the agents it works with, and questions.
+function agentBody(id) {
+  const pad = (v) => String(v).padStart(2, '0');
+  const a = AGENTS.agents[id]; const has = (x) => !!AGENTS.agents[x]; const href = (x) => (has(x) ? '/agents/' + x : '/crew#agents');
+  const i = AGENTS.order.indexOf(id); const n = AGENTS.order.length; const prev = AGENTS.order[(i + n - 1) % n]; const next = AGENTS.order[(i + 1) % n];
+  const who = { in: 'Enquiry', agent: a.name, crm: 'CRM', lead: 'Customer' };
+  const face = (x, cls) => '<img class="agp-img' + (cls ? ' ' + cls : '') + '" src="/assets/studio/agents/' + x + '.svg" alt="" width="240" height="280" loading="lazy" decoding="async">';
+  return ['<section class="sec ap-hero" aria-labelledby="ap-h">', '  <div class="wrap ap-hero-in">',
+    '    <div class="ap-hero-t">',
+    '      <nav class="ap-crumb" aria-label="Breadcrumb"><a href="/crew">The crew</a><span aria-hidden="true">/</span><a href="/crew#agents">Agents</a><span aria-hidden="true">/</span><b>' + esc(a.name) + '</b></nav>',
+    '      <span class="kick">' + esc(a.name) + '</span>',
+    '      <h1 id="ap-h">' + esc(a.h1[0]) + '<br><span class="ap-hl">' + esc(a.h1[1]) + '</span></h1>',
+    '      <p class="ap-lede">' + esc(a.lede) + '</p>',
+    '      <div class="pair"><a class="btn btn-lime" href="/build" data-ap-add="' + id + '" data-carry>Add it and build my plan</a><a class="btn" href="#ap-demo">Watch it handle one</a></div>',
+    '      <p class="dep-note">Comes with the Premium and Partner plans. Nothing on this page takes payment.</p>',
+    '    </div>',
+    '    <figure class="ap-port" data-ap-port>' + face(id).replace(' loading="lazy"', '') + '<figcaption>' + esc(a.animal) + '</figcaption></figure>',
+    '  </div>', '</section>',
+    '<section class="sec ap-jobs" id="ap-jobs" aria-labelledby="ap-jobs-h">', '  <div class="wrap">',
+    '    <div class="sec-h"><div><span class="kick">What it does</span><h2 id="ap-jobs-h">Three jobs. One agent.</h2></div><p>Each job runs on rules you read and approve before it goes live.</p></div>',
+    '    <ol class="ap-job-l">' + a.jobs.map(([h, p], k) => '<li><span class="ap-num">' + pad(k + 1) + '</span><h3>' + esc(h) + '</h3><p>' + esc(p) + '</p></li>').join('') + '</ol>',
+    '  </div>', '</section>',
+    '<section class="sec ap-demo" id="ap-demo" aria-labelledby="ap-demo-h">', '  <div class="wrap">', '    <div class="ap-demo-box" data-ap-demo>',
+    '      <div class="ap-demo-h"><div><span class="kick">Watch it work</span><h2 id="ap-demo-h">One enquiry from hello to booked.</h2><p class="ap-demo-l">' + esc(a.demo.label) + '</p></div>',
+    '        <button type="button" class="btn ap-play" data-ap-play>Play it again</button></div>',
+    '      <div class="ap-demo-g">',
+    '        <ol class="ap-steps" data-ap-steps>' + a.demo.steps.map((s, k) => '<li class="ap-step ap-who-' + s.who + '" data-stage="' + s.stage + '" data-k="' + k + '"><span class="ap-time">' + esc(s.t) + '</span><div class="ap-bub"><b>' + esc(s.head) + '</b><p>' + esc(s.text) + '</p><small>' + esc(who[s.who]) + '</small></div></li>').join('') + '</ol>',
+    '        <div class="ap-board" aria-hidden="true"><p class="ap-board-h">Your pipeline</p><div class="ap-cols">' + a.demo.stages.map((s, k) => '<div class="ap-col" data-col="' + k + '"><span>' + esc(s) + '</span><div class="ap-slot"></div></div>').join('') + '</div>' +
+      '<div class="ap-card" data-ap-card><b>Maya R.</b><small>Trial class</small><i>Instagram ad</i></div><p class="ap-ping" data-ap-ping>One line to you: booked Thursday 6:00 pm</p></div>',
+    '      </div>', '    </div>', '  </div>', '</section>',
+    '<section class="sec ap-rules" aria-labelledby="ap-rules-h">', '  <div class="wrap ap-rules-g">',
+    '    <div class="ap-pane"><span class="kick">Connects to</span><h2 id="ap-rules-h">Works with what you already use.</h2><ul class="ap-list ap-yes">' + a.connects.map((c) => '<li>' + esc(c) + '</li>').join('') + '</ul><p class="ap-fine">' + esc(a.connects_note) + '</p></div>',
+    '    <div class="ap-pane ap-pane-dark"><span class="kick">Written rules</span><h2>What it never does.</h2><ul class="ap-list ap-no">' + a.never.map((c) => '<li>' + esc(c) + '</li>').join('') + '</ul></div>',
+    '  </div>', '</section>',
+    '<section class="sec ap-ship" aria-labelledby="ap-ship-h">', '  <div class="wrap">',
+    '    <div class="sec-h"><div><span class="kick">How it ships</span><h2 id="ap-ship-h">Scoped in writing before I build it.</h2></div><p>The same three steps for every agent.</p></div>',
+    '    <ol class="ap-job-l ap-ship-l"><li><span class="ap-num">01</span><h3>Pick or describe it</h3><p>Add it to your plan here, or tell me the job on a call.</p></li><li><span class="ap-num">02</span><h3>I scope it in writing</h3><p>What it does, what it never does, and the exact wording it uses.</p></li><li><span class="ap-num">03</span><h3>Built, watched, fixed</h3><p>Checked every night. Any change waits for your OK.</p></li></ol>',
+    '  </div>', '</section>',
+    '<section class="sec ap-more" aria-labelledby="ap-more-h">', '  <div class="wrap">',
+    '    <div class="sec-h"><div><span class="kick">Works well with</span><h2 id="ap-more-h">The agents it hands off to.</h2></div><p>Each one does one job. Together they cover the whole visit.</p></div>',
+    '    <div class="ap-rel">' + a.with.map((x) => '<a class="ap-rel-c" href="' + href(x) + '"><span class="ap-rel-f">' + face(x) + '</span><b>' + esc(AGENTS.names[x]) + '</b><small>' + (has(x) ? 'See what it does' : 'See it with the crew') + '</small></a>').join('') + '</div>',
+    '    <p class="ap-pn"><a href="' + href(prev) + '">Previous: ' + esc(AGENTS.names[prev]) + '</a><a href="/crew#agents">All agents</a><a href="' + href(next) + '">Next: ' + esc(AGENTS.names[next]) + '</a></p>',
+    '  </div>', '</section>',
+    '<section class="sec faq" id="faq" aria-labelledby="faq-h">', '  <div class="wrap">',
+    '    <div class="sec-h"><div><span class="kick">Questions</span><h2 id="faq-h">Asked before every build.</h2></div><p>Anything missing here, ask me on the call.</p></div>',
+    '    <div class="faq-list">' + a.faq.map(([q, an]) => '<details><summary>' + esc(q) + '</summary><p>' + esc(an) + '</p></details>').join('') + '</div>',
+    '  </div>', '</section>'].join('\n');
+}
+
 export function sitemap() {
   const urls = Object.values(PAGES).map((p) => p.path).concat('/resume');
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
@@ -986,7 +1046,7 @@ export function renderPage(id) {
     biz_href: fit ? '/' : page.path, fit_href: '/fitness',
     biz_cur: fit ? '' : ' aria-current="true"', fit_cur: fit ? ' aria-current="true"' : '' };
   const extra = { extra_css: page.css ? '<link rel="stylesheet" href="/assets/studio/' + page.css + '.css">' : fit ? '<link rel="stylesheet" href="/assets/studio/fitness.css">' + (id === 'fit-book' ? '\n<link rel="stylesheet" href="/assets/studio/booker.css">' : '') : '' };
-  const vars = { ...page, ...cur, ...mode, ...extra, ...(page.gymref ? { gym_body: gymBody(...page.gymref) } : {}), ...(page.art ? { hero_art: page.art === 'near' || page.art === 'hub' ? artNear() : artRank(page.art) } : {}), jsonld: page.jsonld ? '<script type="application/ld+json">' + JSON.stringify(page.jsonld).replace(/</g, '\\u003c') + '</script>' : '' };
+  const vars = { ...page, ...cur, ...mode, ...extra, ...(page.gymref ? { gym_body: gymBody(...page.gymref) } : {}), ...(page.agent ? { agent_body: agentBody(page.agent) } : {}), ...(page.art ? { hero_art: page.art === 'near' || page.art === 'hub' ? artNear() : artRank(page.art) } : {}), jsonld: page.jsonld ? '<script type="application/ld+json">' + JSON.stringify(page.jsonld).replace(/</g, '\\u003c') + '</script>' : '' };
   let html = expand(read('pages/' + (page.tpl || id)), ['pages/' + id]);
   html = html.replace(/\{\{([a-z_]+)\}\}/g, (_, k) => {
     if (!(k in vars)) throw new Error(id + ': no value for {{' + k + '}}');

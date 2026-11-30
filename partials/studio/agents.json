@@ -1,0 +1,42 @@
+{
+  "note": "One entry per client agent that has its own page at /agents/<id>. Ids match CLIENT_AGENTS in assets/studio/crewart.js. Examples are made up and say so: never name a real business. No prices. Offer copy: real deadlines only.",
+  "order": ["lead", "frontdesk", "followup", "reviews", "numbers", "backoffice", "watchdog"],
+  "names": { "lead": "Lead agent", "frontdesk": "Front-desk agent", "followup": "Follow-up agent", "reviews": "Review agent", "numbers": "Numbers agent", "backoffice": "Back-office agent", "watchdog": "Watchdog" },
+  "agents": {
+    "lead": {
+      "name": "Lead agent",
+      "animal": "A sea otter. It floats on its back and wraps itself in kelp so it never drifts off. Your leads get the same treatment.",
+      "title": "Lead agent · Every enquiry answered and filed · NJS Studio",
+      "description": "An AI agent that catches every form, call button and ad enquiry, sends the first reply from wording you approved, and files the person in your CRM. Built by Nathan J. Song.",
+      "h1": ["Every enquiry answered.", "You approve every word."],
+      "lede": "The Lead agent watches your forms, your call button and your ads. When someone asks, it replies with the answer you wrote, offers your open times, and files them in your CRM with where they came from.",
+      "jobs": [
+        ["Catches", "Website forms, the call button, ad lead forms and missed calls land in one list, each tagged with where it came from."],
+        ["Replies", "Sends the first reply by text or email, in wording you approved, and offers the times you have open."],
+        ["Files and follows", "Creates the contact in your CRM, moves it along your pipeline, and nudges once if they go quiet. Then the conversation is yours."]
+      ],
+      "demo": {
+        "label": "A made-up studio. One enquiry on a Tuesday night.",
+        "stages": ["New", "Replied", "Booked"],
+        "steps": [
+          { "t": "7:42 pm", "who": "in", "stage": 0, "head": "Enquiry arrives", "text": "Maya R. asks about a trial class. Source: Instagram ad." },
+          { "t": "7:42 pm", "who": "agent", "stage": 1, "head": "First reply sent", "text": "Hi Maya, thanks for asking about a trial class. Thursday 6:00 pm or Saturday 9:00 am are open. Which works?" },
+          { "t": "7:43 pm", "who": "crm", "stage": 1, "head": "Filed in the CRM", "text": "Contact created. Source: Instagram ad. Stage: Replied." },
+          { "t": "7:51 pm", "who": "lead", "stage": 1, "head": "Maya answers", "text": "Thursday works." },
+          { "t": "7:51 pm", "who": "agent", "stage": 2, "head": "Booked and handed over", "text": "You get one line: Maya R. booked Thursday 6:00 pm. The thread is yours from here." }
+        ]
+      },
+      "connects": ["Your website forms and call button", "Meta lead ads", "GoHighLevel or the CRM you already use", "Text and email", "Your calendar's open times"],
+      "connects_note": "I connect it to the tools you already pay for. If you have no CRM yet, setting one up is part of the build.",
+      "never": ["Never invents a price, a time or a promise. It only uses what you wrote.", "Never messages someone who asked it to stop.", "Never edits or deletes a contact you made.", "Never spends ad money or changes an ad.", "Every message sits in a log, and one switch turns it off."],
+      "with": ["followup", "frontdesk", "numbers"],
+      "faq": [
+        ["Does it replace my CRM?", "No. It works inside the CRM you have. If you have none, I set one up as part of the build and the account is in your name."],
+        ["What if it does not know the answer?", "It says a person will reply and sends you the question. It does not guess."],
+        ["Can I change what it says?", "Yes. The replies live in a document you can edit. A change goes live after you approve it."],
+        ["How fast is the first reply?", "It replies as soon as the enquiry arrives, day or night, within the hours you set for texts."],
+        ["Is this the chat on my website?", "That is the Front-desk agent, which answers questions on the site. The Lead agent handles what comes in through forms, ads and missed calls. Most businesses run both."]
+      ]
+    }
+  }
+}

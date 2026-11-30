@@ -38,6 +38,7 @@ export const CREW_ART = {
 
 // Agents a client can have built. Each maps to catalog features, so picking one changes the plan.
 export const CLIENT_AGENTS = [
+  { id: 'lead', short: 'Answers every enquiry and files it', icon: 'msg', name: 'Lead agent', does: 'Catches every form, call button and ad enquiry, sends the first reply in your words, and files the person in your CRM.', example: 'A studio: "Thursday 6:00 pm is open. Want it?"', features: ['crm'], page: '/agents/lead' },
   { id: 'frontdesk', short: 'Answers and books, after hours too', icon: 'msg', name: 'Front-desk agent', does: 'Answers the questions you get every day and books the visit, after hours too.', example: 'A gym: class times, prices, a trial booked.', features: ['book', 'follow'] },
   { id: 'followup', short: 'Reminders, rebooks and win-backs', icon: 'cal', name: 'Follow-up agent', does: 'Reminders before the visit, a rebook after a no-show, a nudge when a regular drifts off.', example: 'A salon: "Your usual Thursday is open."', features: ['follow'] },
   { id: 'reviews', short: 'Asks every customer for a review', icon: 'star', name: 'Review agent', does: 'Asks every customer for a review at the right moment, and alerts you the minute a low one comes in.', example: 'A cafe: asks after the third visit.', features: ['reviews'] },
@@ -58,6 +59,7 @@ const F = (id, inner, tile = I) => '<svg class="af af-' + id + '" viewBox="0 0 6
 // crew.js swaps the cards' images for the inline drawing once the grid is near, so hover can play the job action.
 const face = (id) => '<img class="agp-img" src="/assets/studio/agents/' + id + '.svg" alt="" width="240" height="280" loading="lazy" decoding="async">';
 export const AGENT_FACES = {
+  lead: face('lead'),
   frontdesk: face('frontdesk'),
   followup: face('followup'),
   reviews: face('reviews'),

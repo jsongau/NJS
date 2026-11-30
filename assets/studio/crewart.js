@@ -37,14 +37,18 @@ export const CREW_ART = {
 };
 
 // Agents a client can have built. Each maps to catalog features, so picking one changes the plan.
+// Three groups, in the order a customer moves through a business. The menu and the crew grid both read this.
+export const AGENT_GROUPS = [['get', 'Get customers'], ['keep', 'Keep customers'], ['run', 'Run the place']];
 export const CLIENT_AGENTS = [
-  { id: 'lead', short: 'Answers every enquiry and files it', icon: 'msg', name: 'Lead agent', does: 'Catches every form, call button and ad enquiry, sends the first reply in your words, and files the person in your CRM.', example: 'A studio: "Thursday 6:00 pm is open. Want it?"', features: ['crm'], page: '/agents/lead' },
-  { id: 'frontdesk', short: 'Answers and books, after hours too', icon: 'msg', name: 'Front-desk agent', does: 'Answers the questions you get every day and books the visit, after hours too.', example: 'A gym: class times, prices, a trial booked.', features: ['book', 'follow'] },
-  { id: 'followup', short: 'Reminders, rebooks and win-backs', icon: 'cal', name: 'Follow-up agent', does: 'Reminders before the visit, a rebook after a no-show, a nudge when a regular drifts off.', example: 'A salon: "Your usual Thursday is open."', features: ['follow'] },
-  { id: 'reviews', short: 'Asks every customer for a review', icon: 'star', name: 'Review agent', does: 'Asks every customer for a review at the right moment, and alerts you the minute a low one comes in.', example: 'A cafe: asks after the third visit.', features: ['reviews'] },
-  { id: 'numbers', short: 'Your week on one screen', icon: 'chart', name: 'Numbers agent', does: 'Your Monday numbers on one screen and in one short email. No spreadsheet digging.', example: 'A shop: sales, top items, who came back.', features: ['dash'] },
-  { id: 'backoffice', short: 'One repeat job, on a schedule', icon: 'bot', name: 'Back-office agent', does: 'One repeat job done on a schedule: rosters, inventory, invoices, the waitlist. With a log and an off switch.', example: 'A studio: texts the waitlist when a spot opens.', features: ['agent'] },
-  { id: 'watchdog', short: 'Checks your agents every night', icon: 'loop', name: 'Watchdog', does: 'Checks your agents every night and proposes fixes. Nothing changes until you approve it.', example: 'Any business with agents running.', features: ['loop'] },
+  { id: 'lead', group: 'get', short: 'Answers every enquiry and files it', icon: 'msg', name: 'Lead agent', does: 'Catches every form, call button and ad enquiry, sends the first reply in your words, and files the person in your CRM.', example: 'A studio: "Thursday 6:00 pm is open. Want it?"', features: ['crm'], page: '/agents/lead' },
+  { id: 'offer', group: 'get', short: 'Runs a limited-time offer', icon: 'cal', name: 'Offer agent', does: 'Runs one limited-time offer from start to finish: the page, the countdown to a real end date, the reminders. Then it closes on time.', example: 'A studio: founding week, closed Sunday night.', features: ['lto'], page: '/agents/offer' },
+  { id: 'store', group: 'get', short: 'Carts, restocks, order questions', icon: 'bot', name: 'Store agent', does: 'Looks after your online shop: a reminder for a cart left behind, a note when an item is back, and an answer to where an order is.', example: 'A candle shop: "Your cart is still here."', features: [], page: '/agents/store' },
+  { id: 'frontdesk', group: 'keep', short: 'Answers and books, after hours too', icon: 'msg', name: 'Front-desk agent', does: 'Answers the questions you get every day and books the visit, after hours too.', example: 'A gym: class times, prices, a trial booked.', features: ['book', 'follow'], page: '/agents/frontdesk' },
+  { id: 'followup', group: 'keep', short: 'Reminders, rebooks and win-backs', icon: 'cal', name: 'Follow-up agent', does: 'Reminders before the visit, a rebook after a no-show, a nudge when a regular drifts off.', example: 'A salon: "Your usual Thursday is open."', features: ['follow'], page: '/agents/followup' },
+  { id: 'reviews', group: 'keep', short: 'Asks every customer for a review', icon: 'star', name: 'Review agent', does: 'Asks every customer for a review at the right moment, and alerts you the minute a low one comes in.', example: 'A cafe: asks after the third visit.', features: ['reviews'], page: '/agents/reviews' },
+  { id: 'numbers', group: 'run', short: 'Your week on one screen', icon: 'chart', name: 'Numbers agent', does: 'Your Monday numbers on one screen and in one short email. No spreadsheet digging.', example: 'A shop: sales, top items, who came back.', features: ['dash'], page: '/agents/numbers' },
+  { id: 'backoffice', group: 'run', short: 'One repeat job, on a schedule', icon: 'bot', name: 'Back-office agent', does: 'One repeat job done on a schedule: rosters, inventory, invoices, the waitlist. With a log and an off switch.', example: 'A studio: texts the waitlist when a spot opens.', features: ['agent'], page: '/agents/backoffice' },
+  { id: 'watchdog', group: 'run', short: 'Checks your agents every night', icon: 'loop', name: 'Watchdog', does: 'Checks your agents every night and proposes fixes. Nothing changes until you approve it.', example: 'Any business with agents running.', features: ['loop'], page: '/agents/watchdog' },
 ];
 
 // Agent faces for the menu and the agent picker (Goldsmith, 2026-11-03): one bot head per agent a
@@ -60,6 +64,8 @@ const F = (id, inner, tile = I) => '<svg class="af af-' + id + '" viewBox="0 0 6
 const face = (id) => '<img class="agp-img" src="/assets/studio/agents/' + id + '.svg" alt="" width="240" height="280" loading="lazy" decoding="async">';
 export const AGENT_FACES = {
   lead: face('lead'),
+  offer: face('offer'),
+  store: face('store'),
   frontdesk: face('frontdesk'),
   followup: face('followup'),
   reviews: face('reviews'),

@@ -3,6 +3,7 @@
 One line per working day. Detail lives in `docs/session-YYYY-MM-DD-*.md`.
 
 ## 2026-11-30
+- Agents: nine client agents in three groups (two new: Offer agent, Store agent), a page for each at `/agents/<id>`, a three-row menu, a grouped crew grid, and a scripted "Quick answers" floater on every agent page.
 - New client agent: the Lead agent (sea otter portrait, concept A of three), first card on `/crew` and in the menu, with its own page at `/agents/lead` (template `agent.html`, data `partials/studio/agents.json`, styles `agent.css`, script `agentpage.js`): three jobs, a worked example that plays, rules, related agents, questions and structured data.
 - Plan agreed for three new client agents (Lead, Offer, Store), a page per agent and a chat floater; decisions in `docs/session-2026-11-30-new-agents.md`. Nothing built yet.
 - Watchdog: the paw now wraps the torch and turns with it, and the idle loop is a 12 second run of expressions (blink, glance, one raised brow with a head tilt, both inner brows up, double blink, sniff, soft eyes). Eye, brow and grip notes added to `docs/GOLDSMITH-MEMORY.md`.

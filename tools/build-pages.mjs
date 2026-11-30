@@ -894,7 +894,7 @@ function agentBody(id) {
   const pad = (v) => String(v).padStart(2, '0');
   const a = AGENTS.agents[id]; const has = (x) => !!AGENTS.agents[x]; const href = (x) => (has(x) ? '/agents/' + x : '/crew#agents');
   const i = AGENTS.order.indexOf(id); const n = AGENTS.order.length; const prev = AGENTS.order[(i + n - 1) % n]; const next = AGENTS.order[(i + 1) % n];
-  const who = { in: 'Enquiry', agent: a.name, crm: 'CRM', lead: 'Customer' };
+  const who = { agent: a.name, ...a.demo.labels };
   const face = (x, cls) => '<img class="agp-img' + (cls ? ' ' + cls : '') + '" src="/assets/studio/agents/' + x + '.svg" alt="" width="240" height="280" loading="lazy" decoding="async">';
   return ['<section class="sec ap-hero" aria-labelledby="ap-h">', '  <div class="wrap ap-hero-in">',
     '    <div class="ap-hero-t">',
@@ -912,12 +912,12 @@ function agentBody(id) {
     '    <ol class="ap-job-l">' + a.jobs.map(([h, p], k) => '<li><span class="ap-num">' + pad(k + 1) + '</span><h3>' + esc(h) + '</h3><p>' + esc(p) + '</p></li>').join('') + '</ol>',
     '  </div>', '</section>',
     '<section class="sec ap-demo" id="ap-demo" aria-labelledby="ap-demo-h">', '  <div class="wrap">', '    <div class="ap-demo-box" data-ap-demo>',
-    '      <div class="ap-demo-h"><div><span class="kick">Watch it work</span><h2 id="ap-demo-h">One enquiry from hello to booked.</h2><p class="ap-demo-l">' + esc(a.demo.label) + '</p></div>',
+    '      <div class="ap-demo-h"><div><span class="kick">Watch it work</span><h2 id="ap-demo-h">' + esc(a.demo.h2) + '</h2><p class="ap-demo-l">' + esc(a.demo.label) + '</p></div>',
     '        <button type="button" class="btn ap-play" data-ap-play>Play it again</button></div>',
     '      <div class="ap-demo-g">',
     '        <ol class="ap-steps" data-ap-steps>' + a.demo.steps.map((s, k) => '<li class="ap-step ap-who-' + s.who + '" data-stage="' + s.stage + '" data-k="' + k + '"><span class="ap-time">' + esc(s.t) + '</span><div class="ap-bub"><b>' + esc(s.head) + '</b><p>' + esc(s.text) + '</p><small>' + esc(who[s.who]) + '</small></div></li>').join('') + '</ol>',
-    '        <div class="ap-board" aria-hidden="true"><p class="ap-board-h">Your pipeline</p><div class="ap-cols">' + a.demo.stages.map((s, k) => '<div class="ap-col" data-col="' + k + '"><span>' + esc(s) + '</span><div class="ap-slot"></div></div>').join('') + '</div>' +
-      '<div class="ap-card" data-ap-card><b>Maya R.</b><small>Trial class</small><i>Instagram ad</i></div><p class="ap-ping" data-ap-ping>One line to you: booked Thursday 6:00 pm</p></div>',
+    '        <div class="ap-board" aria-hidden="true"><p class="ap-board-h">' + esc(a.demo.board) + '</p><div class="ap-cols">' + a.demo.stages.map((s, k) => '<div class="ap-col" data-col="' + k + '"><span>' + esc(s) + '</span><div class="ap-slot"></div></div>').join('') + '</div>' +
+      '<div class="ap-card" data-ap-card><b>' + esc(a.demo.card.name) + '</b><small>' + esc(a.demo.card.sub) + '</small><i>' + esc(a.demo.card.tag) + '</i></div><p class="ap-ping" data-ap-ping>' + esc(a.demo.ping) + '</p></div>',
     '      </div>', '    </div>', '  </div>', '</section>',
     '<section class="sec ap-rules" aria-labelledby="ap-rules-h">', '  <div class="wrap ap-rules-g">',
     '    <div class="ap-pane"><span class="kick">Connects to</span><h2 id="ap-rules-h">Works with what you already use.</h2><ul class="ap-list ap-yes">' + a.connects.map((c) => '<li>' + esc(c) + '</li>').join('') + '</ul><p class="ap-fine">' + esc(a.connects_note) + '</p></div>',
@@ -935,7 +935,16 @@ function agentBody(id) {
     '<section class="sec faq" id="faq" aria-labelledby="faq-h">', '  <div class="wrap">',
     '    <div class="sec-h"><div><span class="kick">Questions</span><h2 id="faq-h">Asked before every build.</h2></div><p>Anything missing here, ask me on the call.</p></div>',
     '    <div class="faq-list">' + a.faq.map(([q, an]) => '<details><summary>' + esc(q) + '</summary><p>' + esc(an) + '</p></details>').join('') + '</div>',
-    '  </div>', '</section>'].join('\n');
+    '  </div>', '</section>',
+    // The floater: talk to this agent. Scripted for now, and it says so. The answers sit in the page.
+    '<div class="ac" data-ac>',
+    '  <button type="button" class="ac-fab" data-ac-open aria-expanded="false" aria-controls="ac-panel"><span class="ac-fab-f">' + face(id) + '</span><span class="ac-fab-t"><b>Ask the ' + esc(a.name) + '</b><small>Quick answers</small></span></button>',
+    '  <section class="ac-panel" id="ac-panel" role="dialog" aria-label="Ask the ' + esc(a.name) + '" hidden>',
+    '    <header class="ac-hd"><span class="ac-hd-f">' + face(id) + '</span><p><b>' + esc(a.name) + '</b><small>Quick answers written by Nathan. Not a live AI yet.</small></p><button type="button" class="ac-x" data-ac-close aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></header>',
+    '    <div class="ac-log" data-ac-log aria-live="polite"><p class="ac-m ac-a">' + esc(a.chat.hello) + '</p></div>',
+    '    <div class="ac-qs" data-ac-qs>' + a.chat.quick.map(([q, an], k) => '<button type="button" data-k="' + k + '" data-a="' + esc(an).replace(/"/g, '&quot;') + '">' + esc(q) + '</button>').join('') + '</div>',
+    '    <footer class="ac-ft"><a class="btn btn-lime" href="/build?call=1" data-carry>Tell Nathan about my business</a></footer>',
+    '  </section>', '</div>'].join('\n');
 }
 
 export function sitemap() {

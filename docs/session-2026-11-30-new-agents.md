@@ -45,3 +45,22 @@
   `.ag-more`). The menu carries the link in its note line for now.
 - Waiting: the menu regroup (needs the Offer and Store agents), pages for the related agents, the floater.
 - Not run: the full-site layout audit (`tools/audit-mary.mjs`).
+
+## Steps 3 and 4 (same day)
+- Jay: "go, do all the others, pages for each, fan out". Built: the Offer agent (penguin) and Store agent (hermit
+  crab), a page for all nine agents, the three-row menu, the grouped crew grid, and the floater.
+- Fan-out: two Goldsmith agents drew one portrait each; two Mojo agents wrote four pages of copy each to the
+  Lead entry's schema. Copy was merged after a lint (no prices, no dashes, heading rules).
+- Copy decisions the writers made that Jay should confirm: the Store agent sends one cart reminder by default
+  and never refunds or reprices; the Front-desk and Follow-up agents never cancel or move a booking; a second
+  Back-office job is a second build; the Offer agent says plainly when a date is extended; the Offer page lists
+  "Stripe or the payment link you already use" as the client's own tool.
+- Cut: a Review FAQ line claiming review sites forbid asking only happy customers. It could not be checked.
+- Penguin facts used (BBC Wildlife): gentoo, Adelie and chinstrap penguins build nests from pebbles and pass a
+  pebble beak to beak to a mate. Not used: the "proposal" story, which the source calls unproven.
+- Hermit crab facts used (BBC Wildlife): lives in a borrowed shell and carries it, moves to a bigger one as it
+  grows, stalked eyes, larger right claw, may carry an anemone on the shell.
+- Floater: scripted now. Live mode needs `ANTHROPIC_API_KEY` in Supabase, a new edge function with a per-visitor
+  cap, and Jay's model choice. Still an open item.
+- Sources: https://www.discoverwildlife.com/animal-facts/birds/why-do-penguins-give-stones-to-each-other ·
+  https://www.discoverwildlife.com/animal-facts/7-things-you-never-knew-about-the-hermit-crab/

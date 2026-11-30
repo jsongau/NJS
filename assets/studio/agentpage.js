@@ -24,6 +24,8 @@ export function mountAgentPage(store) {
     picks.subscribe(paint); paint();
   }
 
+  mountAgentChat(calm);
+
   // The worked example. Every step is in the page already; the script only reveals them in order.
   const demo = $('[data-ap-demo]'); if (!demo) return;
   const steps = $$('.ap-step', demo); const card = $('[data-ap-card]', demo); const ping = $('[data-ap-ping]', demo); const btn = $('[data-ap-play]', demo);
@@ -49,4 +51,25 @@ export function mountAgentPage(store) {
   if (calm || !('IntersectionObserver' in window)) { show(steps.length - 1); return; }
   const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); play(); } }, { threshold: 0.35 });
   io.observe(demo);
+}
+
+// The floater: a small panel where the visitor asks this agent the usual questions. The answers are written in
+// the page (scripted, and labelled as such). A live model can replace `answer` later without changing the panel.
+function mountAgentChat(calm) {
+  const box = $('[data-ac]'); if (!box) return;
+  const fab = $('[data-ac-open]', box); const panel = $('.ac-panel', box); const log = $('[data-ac-log]', box); const qs = $('[data-ac-qs]', box);
+  const open = (on) => {
+    panel.hidden = !on; box.classList.toggle('open', on); fab.setAttribute('aria-expanded', String(on));
+    if (on) $('[data-ac-close]', box).focus({ preventScroll: true }); else fab.focus({ preventScroll: true });
+  };
+  const say = (cls, text) => { const p = document.createElement('p'); p.className = 'ac-m ' + cls; p.textContent = text; log.appendChild(p); log.scrollTop = log.scrollHeight; return p; };
+  fab.addEventListener('click', () => open(panel.hidden));
+  $('[data-ac-close]', box).addEventListener('click', () => open(false));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) open(false); });
+  qs.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || b.disabled) return;
+    b.disabled = true; say('ac-u', b.textContent);
+    const wait = say('ac-a ac-wait', ''); wait.innerHTML = '<i></i><i></i><i></i>';
+    setTimeout(() => { wait.className = 'ac-m ac-a'; wait.textContent = b.dataset.a; log.scrollTop = log.scrollHeight; }, calm ? 0 : 650);
+  });
 }

@@ -4,7 +4,7 @@
 // Phones get the same map as an accordion inside the Menu drawer.
 import { $, $$, esc, plural, weeksText, reduced } from './util.js';
 import { icon } from './icons.js';
-import { CLIENT_AGENTS, AGENT_FACES, CREW_ART } from './crewart.js';
+import { CLIENT_AGENTS, AGENT_FACES, AGENT_GROUPS, CREW_ART } from './crewart.js';
 import { ticketTier } from './delivered.js';
 import { agentPicks } from './picks.js';
 import { kindJewel } from './places.js';
@@ -40,15 +40,16 @@ const arrow = '<svg class="mn-arr" viewBox="0 0 16 16" aria-hidden="true"><path 
 const link = (href, ic, t, s) => '<li><a class="mn-link" href="' + href + '">' + (ic.startsWith('kx-') ? '<span class="mn-ico mn-kx">' + kindJewel(ic.slice(3)) + '</span>' : '<span class="mn-ico gic">' + icon(ic) + '</span>') + '<span class="mn-txt"><strong>' + esc(t) + '</strong><small>' + esc(s) + '</small></span></a></li>';
 
 function agentsPanel() {
-  const cards = CLIENT_AGENTS.map((a) => '<button type="button" class="mn-ag" data-ag="' + a.id + '" aria-pressed="false">' +
+  const tile = (a) => '<div class="mn-cell"><button type="button" class="mn-ag" data-ag="' + a.id + '" aria-pressed="false">' +
     '<span class="mn-face">' + AGENT_FACES[a.id] + '</span><span class="mn-ag-t"><strong>' + esc(a.name.replace(' agent', '')) + '</strong><small>' + esc(a.short) + '</small></span>' +
-    '<span class="mn-add" aria-hidden="true"><i></i></span></button>').join('');
+    '<span class="mn-add" aria-hidden="true"><i></i></span></button>' + (a.page ? '<a class="mn-det" href="' + a.page + '" aria-label="What the ' + esc(a.name) + ' does">Details</a>' : '') + '</div>';
+  const cards = AGENT_GROUPS.map(([g, label]) => '<p class="mn-grp">' + esc(label) + '</p>' + CLIENT_AGENTS.filter((a) => a.group === g).map(tile).join('')).join('');
   const yours = '<a class="mn-ag mn-yours" href="/build?call=1" data-carry><span class="mn-face">' + AGENT_FACES.yours + '</span>' +
     '<span class="mn-ag-t"><strong>Your agent here</strong><small>Name the job you repeat every week. I scope an agent for it.</small></span>' + arrow + '</a>';
   return '<div class="mn-in mn-in-agents">' +
     '<div class="mn-main"><p class="mn-hd">Agents I build for your business <span class="mn-new">New</span></p>' +
-    '<div class="mn-ags">' + cards + yours + '</div>' +
-    '<p class="mn-note">Tap to add one to your plan. Each agent keeps a log and has an off switch. ' + CLIENT_AGENTS.filter((a) => a.page).map((a) => '<a class="mn-note-a" href="' + a.page + '">See what the ' + esc(a.name) + ' does</a>').join(' ') + '</p></div>' +
+    '<div class="mn-ags mn-ags-grp">' + cards + yours + '</div>' +
+    '<p class="mn-note">Tap to add one to your plan. Each agent keeps a log and has an off switch.</p></div>' +
     '<aside class="mn-feat mn-feat-dark"><p class="mn-kick">How an agent ships</p>' +
     '<ol class="mn-ship"><li><b>Pick or describe it</b><span>Here, or on a call.</span></li><li><b>I scope it in writing</b><span>What it does, what it never does.</span></li><li><b>Built, watched, fixed</b><span>Checked nightly. Changes wait for your OK.</span></li></ol>' +
     '<p class="mn-count" data-mn="ag-count">No agents picked yet.</p>' +

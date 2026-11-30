@@ -113,6 +113,22 @@ much for a tile.
 Sources: https://www.doi.gov/blog/12-facts-about-otters-sea-otter-awareness-week ·
 https://oceantoday.noaa.gov/seaotteranatomy
 
+## Penguin (Offer agent) and hermit crab (Store agent), 2026-11-30
+
+Penguin, sourced (BBC Wildlife): gentoo, Adelie and chinstrap penguins build nests from pebbles to lift eggs off
+frozen ground; pebbles are scarce; a pebble is passed beak to beak to a mate. Do not draw or write a "proposal":
+the source says evidence for it is hard to come by. Tells at 48 px: black head with white eye patches, orange
+beak, white front, one coral ticket held against the belly.
+
+Hermit crab, sourced (BBC Wildlife): no hard shell of its own, lives in an empty mollusc shell and carries it;
+moves to a bigger shell as it grows; judges a shell with stalked eyes, legs and antennae; the right claw is the
+larger one; some carry an anemone on the shell and take it along when they move. Cute, not creepy: two big
+shiny eyes on short stalks, a smile, soft coral body, and the shell dressed as a shop (awning, sign).
+Known weak points to fix on a later pass: the antennae cross the eyes, and the sign's bag icon can read as a lock.
+
+Sources: https://www.discoverwildlife.com/animal-facts/birds/why-do-penguins-give-stones-to-each-other ·
+https://www.discoverwildlife.com/animal-facts/7-things-you-never-knew-about-the-hermit-crab/
+
 ## Working method
 
 - Edit the file in `assets/studio/agents/<id>.svg` directly. There is no generator.

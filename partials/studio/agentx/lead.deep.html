@@ -1,0 +1,128 @@
+<section class="sec axd-lead-day" aria-labelledby="axd-lead-day-h">
+<div class="wrap">
+<div class="sec-h"><div><span class="kick">A day with it</span><h2 id="axd-lead-day-h">Turn the clock on one day</h2></div><p>Noon to noon at a made-up dance studio. Turn the dial to any hour to see what the agent is doing, what it waits for and what the owner sees.</p></div>
+<div class="axd-lead-box">
+<div class="axd-lead-dialcol">
+<p class="axd-lead-made">A made-up dance studio. Its texts wait from 9:00 pm to 8:00 am.</p>
+<div class="axd-lead-dial" data-dial>
+<svg viewBox="0 0 200 200" aria-hidden="true">
+<circle class="axd-lead-rim" cx="100" cy="100" r="76"/>
+<circle class="axd-lead-quiet" cx="100" cy="100" r="76" pathLength="1440" stroke-dasharray="660 1440" stroke-dashoffset="-540" transform="rotate(-90 100 100)"/>
+<circle class="axd-lead-tick" cx="100" cy="100" r="65" pathLength="240" stroke-dasharray=".7 9.3" stroke-dashoffset=".35" transform="rotate(-90 100 100)"/>
+<text x="100" y="9">12 pm</text><text x="197" y="103">6 pm</text><text x="100" y="197">12 am</text><text x="3" y="103">6 am</text>
+<g data-dots></g>
+<g class="axd-lead-hand" data-hand><line x1="100" y1="36" x2="100" y2="24"/><circle cx="100" cy="24" r="7"/></g>
+</svg>
+<div class="axd-lead-face"><span data-o="day">Tuesday</span><b data-o="time">12:00 pm</b><i data-o="mode">Texts go out</i></div>
+</div>
+<label class="axd-lead-range"><span>Turn the clock</span><input type="range" min="0" max="1435" step="5" value="0" data-range></label>
+<div class="axd-lead-step"><button type="button" data-go="-1">Back</button><button type="button" data-go="1">Next moment</button></div>
+<div class="axd-lead-foot"><span data-o="n">Nine moments in the day</span><button type="button" class="axd-lead-reset" data-go="0">Start the day again</button></div>
+</div>
+<ol class="axd-lead-moments" aria-live="polite">
+<li data-t="0"><p class="axd-lead-when"><time>Tue 12:00 pm</time></p><p class="axd-lead-what">Three doors watched</p>
+<dl><div><dt>The agent</dt><dd>Watches the website form, the call button and the ad form.</dd></div><div><dt>Waiting for</dt><dd>The next enquiry. It messages nobody to fill the silence.</dd></div><div class="axd-lead-see"><dt>You see</dt><dd>An empty list. Nothing to do.</dd></div></dl></li>
+<li data-t="10"><p class="axd-lead-when"><time>Tue 12:10 pm</time></p><p class="axd-lead-what">A form at lunch</p>
+<dl><div><dt>The agent</dt><dd>Rae M. asks on the website form if beginners can join. It emails your approved answer with two open times.</dd></div><div><dt>Waiting for</dt><dd>Rae to pick Thursday or Saturday.</dd></div><div class="axd-lead-see"><dt>You see</dt><dd>A new contact. Source: Website form. Stage: Replied.</dd></div></dl></li>
+<li data-t="35"><p class="axd-lead-when"><time>Tue 12:35 pm</time></p><p class="axd-lead-what">Rae picks Thursday</p>
+<dl><div><dt>The agent</dt><dd>Moves Rae to Booked and steps back.</dd></div><div><dt>Waiting for</dt><dd>Nothing. The thread is yours from here.</dd></div><div class="axd-lead-see"><dt>You see</dt><dd>One line: Rae M. booked Thursday 6:00 pm.</dd></div></dl></li>
+<li data-t="460"><p class="axd-lead-when"><time>Tue 7:40 pm</time></p><p class="axd-lead-what">An ad lead after work</p>
+<dl><div><dt>The agent</dt><dd>Theo B. fills in the lead form on a Meta ad. A text goes out as it arrives, with two open times.</dd></div><div><dt>Waiting for</dt><dd>Theo's answer.</dd></div><div class="axd-lead-see"><dt>You see</dt><dd>A new contact. Source: Meta ad. Stage: Replied.</dd></div></dl></li>
+<li data-t="475" class="axd-lead-ask"><p class="axd-lead-when"><time>Tue 7:55 pm</time><em>It stops and asks you</em></p><p class="axd-lead-what">A question it was not given</p>
+<dl><div><dt>The agent</dt><dd>Theo asks if he can film the class. That is not on your list, so it sends your hand-over line and stops.</dd></div><div><dt>Waiting for</dt><dd>You. It does not guess.</dd></div><div class="axd-lead-see"><dt>You see</dt><dd>Theo's question with the full thread, sent to you.</dd></div></dl></li>
+<li data-t="540"><p class="axd-lead-when"><time>Tue 9:00 pm</time></p><p class="axd-lead-what">Quiet hours begin</p>
+<dl><div><dt>The agent</dt><dd>Keeps catching and filing. From now on a text is written and held.</dd></div><div><dt>Waiting for</dt><dd>8:00 am, the hour this studio set.</dd></div><div class="axd-lead-see"><dt>You see</dt><dd>Nothing new. Theo's question is still with you.</dd></div></dl></li>
+<li data-t="640"><p class="axd-lead-when"><time>Tue 10:40 pm</time></p><p class="axd-lead-what">A missed call at night</p>
+<dl><div><dt>The agent</dt><dd>Files the caller. Source: Missed call. The text is written and held.</dd></div><div><dt>Waiting for</dt><dd>8:00 am. Nobody is texted at night.</dd></div><div class="axd-lead-see"><dt>You see</dt><dd>A contact with no name yet, marked Text held.</dd></div></dl></li>
+<li data-t="1200"><p class="axd-lead-when"><time>Wed 8:00 am</time></p><p class="axd-lead-what">The held text goes out</p>
+<dl><div><dt>The agent</dt><dd>Sends last night's text: sorry we missed your call, and two open times.</dd></div><div><dt>Waiting for</dt><dd>The caller's reply.</dd></div><div class="axd-lead-see"><dt>You see</dt><dd>Stage: Replied. The log shows held, then sent.</dd></div></dl></li>
+<li data-t="1290"><p class="axd-lead-when"><time>Wed 9:30 am</time></p><p class="axd-lead-what">You open the log</p>
+<dl><div><dt>The agent</dt><dd>One nudge is set for the caller if they stay quiet.</dd></div><div><dt>Waiting for</dt><dd>The caller. And you, for Theo.</dd></div><div class="axd-lead-see"><dt>You see</dt><dd>Three contacts, each with a source and a stage. One needs you.</dd></div></dl></li>
+</ol>
+</div>
+</div>
+</section>
+<section class="sec axd-lead-relay" aria-labelledby="axd-lead-relay-h">
+<div class="wrap">
+<div class="sec-h"><div><span class="kick">Working with the others</span><h2 id="axd-lead-relay-h">One customer and four agents</h2></div><p>One made-up customer passes between agents. Each agent is set up separately, and the Lead agent works alone too. Every step says what happens then.</p></div>
+<div class="axd-lead-rbox">
+<div class="axd-lead-map">
+<p class="axd-lead-made">A made-up barbershop. The customer is Nina L.</p>
+<div class="axd-lead-lanes">
+<ul class="axd-lead-names">
+<li><span>Lead agent<small>This page</small></span></li>
+<li><a href="/agents/frontdesk">Front-desk agent</a></li>
+<li><a href="/agents/followup">Follow-up agent</a></li>
+<li><a href="/agents/numbers">Numbers agent</a></li>
+</ul>
+<div class="axd-lead-grid" data-grid aria-hidden="true"><div class="axd-lead-band" data-band></div><svg viewBox="0 0 6 4" preserveAspectRatio="none"></svg><div class="axd-lead-tok" data-tok><i>NL</i></div></div>
+</div>
+<div class="axd-lead-nums" role="group" aria-label="Steps in the case">
+<button type="button" data-s="0" aria-pressed="true">1</button><button type="button" data-s="1" aria-pressed="false">2</button><button type="button" data-s="2" aria-pressed="false">3</button><button type="button" data-s="3" aria-pressed="false">4</button><button type="button" data-s="4" aria-pressed="false">5</button><button type="button" data-s="5" aria-pressed="false">6</button>
+</div>
+</div>
+<div class="axd-lead-side">
+<ol class="axd-lead-legs" aria-live="polite">
+<li data-l="0"><p class="axd-lead-who"><b>Lead agent</b><time>Mon 6:15 pm</time></p><p>Nina fills in the form on a Meta ad about a first cut for her son. She gets your approved reply, picks Saturday 10:00 am, and is filed with her source.</p>
+<p class="axd-lead-pass"><span>Hands on</span>A contact and a booked time.</p><p class="axd-lead-solo"><span>On its own</span>The same. This step is its own job.</p></li>
+<li data-l="2"><p class="axd-lead-who"><b>Follow-up agent</b><time>Fri 10:00 am</time></p><p>It reads Saturday's booking from the calendar and sends the reminder, with an easy way to move the time.</p>
+<p class="axd-lead-pass"><span>Takes over</span>The booked visit. The Lead agent is done with it.</p><p class="axd-lead-solo"><span>On its own</span>The reminder is yours to send.</p></li>
+<li data-l="1"><p class="axd-lead-who"><b>Front-desk agent</b><time>Fri 9:20 pm</time></p><p>Nina asks the website chat where to park. She gets the answer you wrote.</p>
+<p class="axd-lead-pass"><span>Stays out</span>The Lead agent does not answer the chat. Forms, ads and missed calls are its part.</p><p class="axd-lead-solo"><span>On its own</span>A chat question waits for you.</p></li>
+<li data-l="2"><p class="axd-lead-who"><b>Follow-up agent</b><time>Eight weeks on</time></p><p>Nina has not been back. It sends one note in wording you approved.</p>
+<p class="axd-lead-pass"><span>Hands on</span>Nothing yet. It waits for Nina.</p><p class="axd-lead-solo"><span>On its own</span>Nobody notices she went quiet unless you do.</p></li>
+<li data-l="0"><p class="axd-lead-who"><b>Lead agent</b><time>The next day</time></p><p>Nina answers through the website form: can she book a cut for herself? It finds her contact already on file and replies with your open times.</p>
+<p class="axd-lead-pass"><span>Takes over</span>A new enquiry. No second contact is made.</p><p class="axd-lead-solo"><span>On its own</span>The same. A form is always its job.</p></li>
+<li data-l="3"><p class="axd-lead-who"><b>Numbers agent</b><time>Monday morning</time></p><p>Its one short email counts Nina among the customers who came back last week.</p>
+<p class="axd-lead-pass"><span>Reads only</span>It reads records and changes none.</p><p class="axd-lead-solo"><span>On its own</span>You count who came back yourself.</p></li>
+</ol>
+<button type="button" class="axd-lead-next" data-next>Next hand-off</button>
+</div>
+</div>
+</div>
+</section>
+<section class="sec axd-lead-fit" aria-labelledby="axd-lead-fit-h">
+<div class="wrap">
+<div class="sec-h"><div><span class="kick">Is it right for you</span><h2 id="axd-lead-fit-h">Check the fit before you ask</h2></div><p>Five yes or no questions. Some answers end in not yet, and that is a real answer. Nothing you tap is saved or sent.</p></div>
+<div class="axd-lead-fbox">
+<div class="axd-lead-qs">
+<div class="axd-lead-q" role="group" aria-labelledby="axd-lead-q0"><p id="axd-lead-q0"><i>1</i>Do new enquiries reach you by form, ad or phone?</p><div><button type="button" data-q="0" data-a="y" aria-pressed="false">Yes</button><button type="button" data-q="0" data-a="n" aria-pressed="false">No</button></div></div>
+<div class="axd-lead-q" role="group" aria-labelledby="axd-lead-q1"><p id="axd-lead-q1"><i>2</i>Do some of them wait hours for a first reply?</p><div><button type="button" data-q="1" data-a="y" aria-pressed="false">Yes</button><button type="button" data-q="1" data-a="n" aria-pressed="false">No</button></div></div>
+<div class="axd-lead-q" role="group" aria-labelledby="axd-lead-q2"><p id="axd-lead-q2"><i>3</i>Could you write down answers to your top questions?</p><div><button type="button" data-q="2" data-a="y" aria-pressed="false">Yes</button><button type="button" data-q="2" data-a="n" aria-pressed="false">No</button></div></div>
+<div class="axd-lead-q" role="group" aria-labelledby="axd-lead-q3"><p id="axd-lead-q3"><i>4</i>Are your open times kept in a calendar?</p><div><button type="button" data-q="3" data-a="y" aria-pressed="false">Yes</button><button type="button" data-q="3" data-a="n" aria-pressed="false">No</button></div></div>
+<div class="axd-lead-q" role="group" aria-labelledby="axd-lead-q4"><p id="axd-lead-q4"><i>5</i>Is most of your work regulars who already book?</p><div><button type="button" data-q="4" data-a="y" aria-pressed="false">Yes</button><button type="button" data-q="4" data-a="n" aria-pressed="false">No</button></div></div>
+<button type="button" class="axd-lead-reset" data-clear>Clear my answers</button>
+</div>
+<div class="axd-lead-verdict" data-lv="-1">
+<ol class="axd-lead-meter" aria-hidden="true"><li>Not yet</li><li>Good later</li><li>Good first agent</li></ol>
+<div class="axd-lead-vs" aria-live="polite">
+<div data-v="none"><p class="axd-lead-lvl">No verdict yet</p><p data-o="left">Answer all five and the verdict shows here.</p></div>
+<div data-v="door"><p class="axd-lead-lvl">Not yet</p><p>With no form, ad or call button there is nothing for it to catch. If questions come through your website instead, start with the <a href="/agents/frontdesk">Front-desk agent</a>.</p></div>
+<div data-v="words"><p class="axd-lead-lvl">Not yet</p><p>It only sends words you approved. Until your top answers are written down, it has nothing to say.</p></div>
+<div data-v="regulars"><p class="axd-lead-lvl">Good later</p><p>Your regulars come first. Start with the <a href="/agents/followup">Follow-up agent</a> and add this one when new enquiries grow.</p></div>
+<div data-v="cal"><p class="axd-lead-lvl">Good later</p><p>Put your open times in a calendar first. Without them the first reply cannot offer a slot.</p></div>
+<div data-v="fast"><p class="axd-lead-lvl">Good later</p><p>You already reply quickly, so the gap it closes is small today.</p></div>
+<div data-v="go"><p class="axd-lead-lvl">A good first agent</p><p>Enquiries arrive, some wait, and you have the answers and open times it needs.</p></div>
+</div>
+</div>
+<div class="axd-lead-hand-over">
+<p class="axd-lead-made">What you hand Nathan to set it up</p>
+<div class="axd-lead-cols">
+<div><p class="axd-lead-ct">Access to your tools</p><ul>
+<li>Your website forms and call button</li>
+<li>Your Meta lead ads, if you run them</li>
+<li>GoHighLevel or the CRM you already use. No CRM yet? Setting one up is part of the build.</li>
+<li>The text number and email your replies go out from</li>
+<li>The calendar that holds your open times</li>
+</ul></div>
+<div><p class="axd-lead-ct">Words only you can write</p><ul>
+<li>The answers to your top questions</li>
+<li>Your tone, greeting and sign-off</li>
+<li>The hours texts may go out</li>
+<li>The line it sends when a person is needed</li>
+</ul></div>
+</div>
+</div>
+</div>
+</div>
+</section>

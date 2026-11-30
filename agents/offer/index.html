@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="/assets/studio/studio.css">
 <link rel="stylesheet" href="/assets/studio/agent.css">
 <link rel="stylesheet" href="/assets/studio/agentx/offer.css">
+<link rel="stylesheet" href="/assets/studio/agentx/offer.deep.css">
 <script type="module" src="/assets/studio/main.js"></script>
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Service","name":"Offer agent","serviceType":"AI agent for small business","description":"An AI agent that runs one limited-time offer: the page, a countdown to the real end date, reminders by text and email, and a close on time. By Nathan J. Song.","provider":{"@id":"https://nathanjsong.com/#studio"},"areaServed":"Orange County, California","url":"https://nathanjsong.com/agents/offer"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the deadline real?","acceptedAnswer":{"@type":"Answer","text":"Yes, always. The countdown shows the end date you set, and the offer closes at that time. The agent never invents scarcity and never restarts a countdown."}},{"@type":"Question","name":"Can it say only a few are left?","acceptedAnswer":{"@type":"Answer","text":"Only when that is true. It shows a count only if it reads a real stock or seat count from your system. If there is no real limit, it says nothing about one."}},{"@type":"Question","name":"What if I want to extend the offer?","acceptedAnswer":{"@type":"Answer","text":"That is your decision, not the agent's. If you move the date, the page and the messages say plainly that it moved. The agent never extends an offer by itself."}},{"@type":"Question","name":"What does the report show?","acceptedAnswer":{"@type":"Answer","text":"Counts only: who saw the page, who signed up, and which message they came from. It does not estimate or predict anything."}},{"@type":"Question","name":"Who writes the offer?","acceptedAnswer":{"@type":"Answer","text":"You decide the offer. I draft the page and the messages with you, and nothing goes out until you approve it."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NJS Studio","item":"https://nathanjsong.com/"},{"@type":"ListItem","position":2,"name":"The crew","item":"https://nathanjsong.com/crew"},{"@type":"ListItem","position":3,"name":"Offer agent","item":"https://nathanjsong.com/agents/offer"}]}]</script>
 </head>
@@ -38,7 +39,7 @@
 
 <main id="top">
 <nav class="subnav" id="subnav" aria-label="On this page">
-  <div class="wrap"><a href="#ap-jobs">What it does</a><a href="#ap-demo">Watch it work</a><a href="#ax-offer-try-h">Try it</a><a href="#ax-offer-smp-h">Samples</a><a href="#ax-offer-grd-h">The detail</a><a href="#ap-rules">Rules</a><a href="#faq">Questions</a><a href="#final">Start</a></div>
+  <div class="wrap"><a href="#ap-jobs">What it does</a><a href="#ap-demo">Watch it work</a><a href="#ax-offer-try-h">Try it</a><a href="#ax-offer-smp-h">Samples</a><a href="#ax-offer-grd-h">The detail</a><a href="#ap-rules">Rules</a><a href="#axd-offer-day-h">Day to day</a><a href="#axd-offer-fit-h">Is it a fit</a><a href="#faq">Questions</a><a href="#final">Start</a></div>
 </nav>
 <section class="sec ap-hero" aria-labelledby="ap-h">
   <div class="wrap ap-hero-in">
@@ -189,6 +190,141 @@
     <ol class="ap-job-l ap-ship-l"><li><span class="ap-num">01</span><h3>Pick or describe it</h3><p>Add it to your plan here, or tell me the job on a call.</p></li><li><span class="ap-num">02</span><h3>I scope it in writing</h3><p>What it does, what it never does, and the exact wording it uses.</p></li><li><span class="ap-num">03</span><h3><span class="ph">Built,</span> <span class="ph">watched,</span> <span class="ph">fixed</span></h3><p>Checked every night. Any change waits for your OK.</p></li></ol>
   </div>
 </section>
+<div class="axd" data-axd="offer" data-axd-js>
+<section class="sec axd-offer-day" aria-labelledby="axd-offer-day-h">
+<div class="wrap">
+<div class="sec-h"><div><span class="kick">A day with it</span><h2 id="axd-offer-day-h">The last day hour by hour</h2></div><p>A made-up pottery studio. June P. set a sign-up week that ends Sunday at 8:00 pm. Drag the marker through that Sunday.</p></div>
+<div class="axd-offer-box">
+<div class="axd-offer-strip">
+<div class="axd-offer-sky" aria-hidden="true"><div class="axd-offer-in"><b class="axd-offer-flag"><span>Close 8:00 pm</span></b></div></div>
+<input type="range" min="0" max="1435" step="5" value="0" aria-label="Time on the last day" data-axd-t>
+<p class="axd-offer-hrs" aria-hidden="true"><span>12 am</span><span>6 am</span><span>Noon</span><span>6 pm</span><span>12 am</span></p>
+</div>
+<div class="axd-offer-bar">
+<div class="axd-offer-step"><button data-axd-prev>Earlier</button><p class="axd-offer-clock" data-axd-clock>12:00 am</p><button data-axd-next>Later</button></div>
+<div class="axd-offer-ask" role="group" aria-labelledby="axd-offer-askl"><p id="axd-offer-askl">At 2:10 pm June asks for more time. Her answer:</p><div><button aria-pressed="true" data-axd-d="k">Keep Sunday</button><button aria-pressed="false" data-axd-d="m">Move to Tuesday</button></div></div>
+</div>
+<div class="axd-offer-cols">
+<div class="axd-offer-moms" aria-live="polite">
+<article class="axd-offer-m axd-offer-on" data-at="0"><p class="axd-offer-mt"><b>12:00 am</b>Quiet hours</p><h3>Nothing goes out at night</h3><dl>
+<div><dt>Doing</dt><dd>Nothing is sent. The countdown on the page keeps running to 8:00 pm.</dd></div>
+<div><dt>Waiting for</dt><dd>9:00 am. That is the send time June approved.</dd></div>
+<div><dt>June sees</dt><dd>A quiet log. The last line is Saturday's text.</dd></div></dl></article>
+<article class="axd-offer-m" data-at="540"><p class="axd-offer-mt"><b>9:00 am</b>Sending</p><h3>The last-day message goes out</h3><dl>
+<div><dt>Doing</dt><dd>Sends the last-day email and text to people who asked to hear from the studio. Both say it ends today at 8:00 pm.</dd></div>
+<div><dt>Waiting for</dt><dd>Sign-ups. No other message is planned today.</dd></div>
+<div><dt>June sees</dt><dd>Two new lines in the log with the exact wording.</dd></div></dl></article>
+<article class="axd-offer-m" data-at="700"><p class="axd-offer-mt"><b>11:40 am</b>Counting</p><h3>Ines signs up from the text</h3><dl>
+<div><dt>Doing</dt><dd>Records that Ines T. signed up and that she came from the morning text.</dd></div>
+<div><dt>Waiting for</dt><dd>The close at 8:00 pm.</dd></div>
+<div><dt>June sees</dt><dd>The sign-up count goes up by one.</dd></div></dl></article>
+<article class="axd-offer-m axd-offer-stop" data-at="850"><p class="axd-offer-mt"><b>2:10 pm</b>Stops and asks</p><h3>June asks for two more days</h3><dl>
+<div><dt>Doing</dt><dd>It stops. Moving the end is June's call so it changes nothing yet.</dd></div>
+<div><dt>Waiting for</dt><dd>A yes or a no. It tells her first that the page and the messages will say the date moved.</dd></div>
+<div><dt>June sees</dt><dd>One question: keep Sunday or move to Tuesday. Pick her answer with the two buttons.</dd></div></dl></article>
+<article class="axd-offer-m" data-at="860" data-v="k"><p class="axd-offer-mt"><b>2:20 pm</b>Answered</p><h3>Sunday stays the end</h3><dl>
+<div><dt>Doing</dt><dd>Keeps the countdown as it is. Nothing new is sent.</dd></div>
+<div><dt>Waiting for</dt><dd>The close at 8:00 pm.</dd></div>
+<div><dt>June sees</dt><dd>A log line: June kept Sunday at 8:00 pm.</dd></div></dl></article>
+<article class="axd-offer-m" data-at="860" data-v="m"><p class="axd-offer-mt"><b>2:20 pm</b>Answered</p><h3>The page says the date moved</h3><dl>
+<div><dt>Doing</dt><dd>Changes the page to say the end date moved. Sends one note to the list that says the same, in wording June approved.</dd></div>
+<div><dt>Waiting for</dt><dd>The new close on Tuesday at 8:00 pm.</dd></div>
+<div><dt>June sees</dt><dd>A log line: end moved by June at 2:20 pm.</dd></div></dl></article>
+<article class="axd-offer-m" data-at="1200" data-v="k"><p class="axd-offer-mt"><b>8:00 pm</b>Closing</p><h3>The page closes on time</h3><dl>
+<div><dt>Doing</dt><dd>Closes the page. It now says the offer has ended. The countdown does not restart.</dd></div>
+<div><dt>Waiting for</dt><dd>Nothing. No reminders go out after the close.</dd></div>
+<div><dt>June sees</dt><dd>The page as visitors see it: closed.</dd></div></dl></article>
+<article class="axd-offer-m" data-at="1200" data-v="m"><p class="axd-offer-mt"><b>8:00 pm</b>Still open</p><h3>Sunday passes and it stays open</h3><dl>
+<div><dt>Doing</dt><dd>Nothing closes, because June moved the end. The notice about the move stays on the page.</dd></div>
+<div><dt>Waiting for</dt><dd>Tuesday at 8:00 pm. The agent will not move it again by itself.</dd></div>
+<div><dt>June sees</dt><dd>The same countdown every visitor sees.</dd></div></dl></article>
+<article class="axd-offer-m" data-at="1205" data-v="k"><p class="axd-offer-mt"><b>8:05 pm</b>Reporting</p><h3>One summary goes to June</h3><dl>
+<div><dt>Doing</dt><dd>Sends one summary: who saw the page, who signed up and which message each came from.</dd></div>
+<div><dt>Waiting for</dt><dd>Nothing. The offer is done and the night is quiet.</dd></div>
+<div><dt>June sees</dt><dd>Counts only. No estimates.</dd></div></dl></article>
+<article class="axd-offer-m" data-at="1205" data-v="m"><p class="axd-offer-mt"><b>8:05 pm</b>Holding</p><h3>No summary until the real close</h3><dl>
+<div><dt>Doing</dt><dd>Holds the summary. The counts are final only after the real close.</dd></div>
+<div><dt>Waiting for</dt><dd>Tuesday night. Nothing is sent overnight.</dd></div>
+<div><dt>June sees</dt><dd>The counts so far, any time she opens the log.</dd></div></dl></article>
+</div>
+<div class="axd-offer-pv" data-axd-pv data-s="open">
+<p class="axd-offer-url">A made-up pottery studio</p>
+<div class="axd-offer-pg">
+<p class="axd-offer-tag" data-axd-tag>Open</p>
+<p class="axd-offer-ph" data-axd-ph>Spring class sign-up week</p>
+<p class="axd-offer-cd"><span><b data-axd-n>0</b>days</span><span><b data-axd-n>20</b>hrs</span><span><b data-axd-n>00</b>min</span></p>
+<p class="axd-offer-end" data-axd-end>Ends today at 8:00 pm</p>
+<p class="axd-offer-mv">The end date moved. It was Sunday. It is now Tuesday at 8:00 pm.</p>
+<span class="axd-offer-fb" data-axd-fb>Sign up for a class</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec axd-offer-team" aria-labelledby="axd-offer-team-h">
+<div class="wrap">
+<div class="sec-h"><div><span class="kick">Working with the others</span><h2 id="axd-offer-team-h">One customer passed along</h2></div><p>Ines T. is made up. Follow her from a first question to the Monday email. Each agent is set up separately and the Offer agent works alone too.</p></div>
+<div class="axd-offer-relay">
+<div class="axd-offer-track">
+<ol class="axd-offer-lanes">
+<li class="axd-offer-on"><i>1</i><a href="/agents/lead">Lead agent</a><p>Catches her question and files her.</p></li>
+<li><i>2</i><b>Offer agent</b><p>Sends her the last-day text. This page.</p></li>
+<li><i>3</i><a href="/agents/followup">Follow-up agent</a><p>Reminds her before her first class.</p></li>
+<li><i>4</i><a href="/agents/numbers">Numbers agent</a><p>Puts the week in the Monday email.</p></li>
+</ol>
+<span class="axd-offer-peb" aria-hidden="true"><svg viewBox="0 0 32 22"><path d="M5 15c-3-4 1-11 9-12s15 3 14 9-5 8-12 8-9-2-11-5z"/></svg></span>
+</div>
+<div class="axd-offer-ctl" role="group" aria-label="Step in the handoff"><button aria-pressed="true" data-axd-s="0">1</button><button aria-pressed="false" data-axd-s="1">2</button><button aria-pressed="false" data-axd-s="2">3</button><button aria-pressed="false" data-axd-s="3">4</button><button class="axd-offer-nx" data-axd-nx>Pass it on</button></div>
+<div class="axd-offer-hps" aria-live="polite">
+<div class="axd-offer-hp axd-offer-on"><div><p class="axd-offer-mt"><b>Thu 4:12 pm</b>Lead agent</p><h3>Ines asks about classes</h3><p>She fills in the website form. The Lead agent replies with the answer June wrote and files her in the CRM.</p></div><dl><div><dt>Passed on</dt><dd>Her name, where she came from and that she asked to hear about offers.</dd></div><div><dt>Without it</dt><dd>You add people to the list yourself. The Offer agent still runs.</dd></div></dl></div>
+<div class="axd-offer-hp"><div><p class="axd-offer-mt"><b>Sun 9:00 am</b>Offer agent</p><h3>The offer reaches her</h3><p>Ines is on the list, so she gets the last-day text. She signs up at 11:40 am, hours before the close.</p></div><dl><div><dt>Passed on</dt><dd>Her sign-up and the message it came from, saved to the CRM.</dd></div><div><dt>Without the rest</dt><dd>Nothing is missing. This step needs none of the other three.</dd></div></dl></div>
+<div class="axd-offer-hp"><div><p class="axd-offer-mt"><b>Tue 10:00 am</b>Follow-up agent</p><h3>Her first class gets a reminder</h3><p>Her first class is on the studio calendar for Wednesday. The Follow-up agent sees it there and sends a reminder with an easy way to move the time.</p></div><dl><div><dt>Passed on</dt><dd>Nothing by hand. The Follow-up agent reads the calendar.</dd></div><div><dt>Without it</dt><dd>You send the reminder yourself.</dd></div></dl></div>
+<div class="axd-offer-hp"><div><p class="axd-offer-mt"><b>Mon 8:00 am</b>Numbers agent</p><h3>The week lands in one email</h3><p>The Offer agent already sent its counts. The Numbers agent reads the week's sales from June's own tools and shows them beside the week before.</p></div><dl><div><dt>Passed on</dt><dd>Nothing by hand. Each agent reads its own source.</dd></div><div><dt>Without it</dt><dd>You still get the Offer agent's summary after the close.</dd></div></dl></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec axd-offer-fit" aria-labelledby="axd-offer-fit-h">
+<div class="wrap">
+<div class="sec-h"><div><span class="kick">Is it right for you</span><h2 id="axd-offer-fit-h">An honest fit check</h2></div><p>Four questions about your business. Tap yes or no. Nothing you pick is saved or sent.</p></div>
+<div class="axd-offer-fg">
+<div class="axd-offer-quiz">
+<ol>
+<li><p id="axd-offer-q0">Do you have one offer with an end date you will stand behind?</p><div role="group" aria-labelledby="axd-offer-q0"><button aria-pressed="false" data-axd-q="0" data-a="1">Yes</button><button aria-pressed="false" data-axd-q="0" data-a="0">No</button></div></li>
+<li><p id="axd-offer-q1">Is it fine that the offer truly ends and does not come back next week?</p><div role="group" aria-labelledby="axd-offer-q1"><button aria-pressed="false" data-axd-q="1" data-a="1">Yes</button><button aria-pressed="false" data-axd-q="1" data-a="0">No</button></div></li>
+<li><p id="axd-offer-q2">Do you have a list of people who asked to hear from you?</p><div role="group" aria-labelledby="axd-offer-q2"><button aria-pressed="false" data-axd-q="2" data-a="1">Yes</button><button aria-pressed="false" data-axd-q="2" data-a="0">No</button></div></li>
+<li><p id="axd-offer-q3">Can people sign up or pay online without you stepping in?</p><div role="group" aria-labelledby="axd-offer-q3"><button aria-pressed="false" data-axd-q="3" data-a="1">Yes</button><button aria-pressed="false" data-axd-q="3" data-a="0">No</button></div></li>
+</ol>
+<div class="axd-offer-vs" aria-live="polite">
+<div class="axd-offer-v axd-offer-on" data-v="wait"><p class="axd-offer-vk">Your result</p><p class="axd-offer-vt">Answer all four to see it</p><p>Three results are possible: a good first agent, good later or not yet.</p></div>
+<div class="axd-offer-v" data-v="first"><p class="axd-offer-vk">Your result</p><p class="axd-offer-vt">A good first agent</p><p>You have the offer, a real end and a list. The agent only has to run it.</p></div>
+<div class="axd-offer-v" data-v="list"><p class="axd-offer-vk">Your result</p><p class="axd-offer-vt">Good later</p><p>Reminders go only to people who asked to hear from you. Build that list first with the <a href="/agents/lead">Lead agent</a>.</p></div>
+<div class="axd-offer-v" data-v="pay"><p class="axd-offer-vk">Your result</p><p class="axd-offer-vt">Good later</p><p>The agent can only count sign-ups it can read. Set up a booking page or a payment link first.</p></div>
+<div class="axd-offer-v" data-v="date"><p class="axd-offer-vk">Your result</p><p class="axd-offer-vt">Not yet</p><p>It needs one offer and a real end date from you. It will not make either one up.</p></div>
+<div class="axd-offer-v" data-v="loop"><p class="axd-offer-vk">Your result</p><p class="axd-offer-vt">Not yet</p><p>A deal that returns every week is not a deadline. For steady notes to regulars, start with the <a href="/agents/followup">Follow-up agent</a>.</p></div>
+</div>
+<button class="axd-offer-clr" data-axd-clr>Clear my answers</button>
+</div>
+<div class="axd-offer-hand">
+<h3>What you hand Nathan</h3>
+<ul>
+<li><b>The offer in your words</b>What it is, who it is for and the terms.</li>
+<li><b>The real end date and time</b>One moment. The countdown shows only that.</li>
+<li><b>Your list</b>People who asked to hear from you, in GoHighLevel or the CRM you already use.</li>
+<li><b>A way into your website</b>So the offer page can go up there.</li>
+<li><b>Your text and email sender</b>The number and the address your messages come from.</li>
+<li><b>Your sign-up or payment link</b>Stripe or the one you already use.</li>
+<li><b>A Google Sheet</b>Where the final counts land.</li>
+</ul>
+<p>Nothing goes out until you approve the page, the messages and the send days.</p>
+</div>
+</div>
+</div>
+</section>
+</div>
 <section class="sec ap-more" aria-labelledby="ap-more-h">
   <div class="wrap">
     <div class="sec-h"><div><span class="kick">Works well with</span><h2 id="ap-more-h">The agents it hands off to.</h2></div><p>Each one does one job. Together they cover the whole visit.</p></div>

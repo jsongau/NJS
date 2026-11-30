@@ -1,0 +1,664 @@
+/* Back-office agent page, deep set. */
+.axd-backoffice-day,
+.axd-backoffice-team,
+.axd-backoffice-fit {
+  --d: #121416;
+  --d2: #1C1F22;
+  --dl: #2E3237;
+  --t: #F3F1EA;
+  --m: #9A9E96;
+  --amb: #FFB84D;
+}
+.axd-backoffice-b {
+  min-height: 48px;
+  padding: 0 18px;
+  border: 1.5px solid var(--line-hi);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 600 15px/1 var(--sans);
+  transition: transform var(--t-quick) var(--ease-out);
+}
+.axd-backoffice-b:active {
+  transform: scale(.96);
+}
+.axd-backoffice-b:disabled {
+  opacity: .4;
+}
+.axd-backoffice-b[aria-pressed="true"],
+.axd-backoffice-pri {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #F3F1EA;
+}
+.axd-backoffice-team :focus-visible,
+.axd-backoffice-fit :focus-visible {
+  outline: 3px solid var(--iris);
+  outline-offset: 2px;
+}
+
+/* 1. A day */
+.axd-backoffice-box {
+  display: grid;
+  grid-template: "dial mo sheet" "ctl ctl ctl" "tape tape tape" / 230px minmax(0, 1fr) minmax(0, 360px);
+  gap: 24px 32px;
+  padding: 32px;
+  border-radius: 24px;
+  background: var(--d);
+  color: var(--t);
+}
+.axd-backoffice-box :focus-visible {
+  outline: 3px solid var(--signal);
+  outline-offset: 2px;
+}
+.axd-backoffice-dial {
+  grid-area: dial;
+  position: relative;
+  align-self: start;
+}
+.axd-backoffice-hand {
+  transform-origin: 100px 100px;
+  transition: transform var(--t-scene) var(--ease-io);
+}
+.axd-backoffice-now {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 6px;
+  text-align: center;
+}
+.axd-backoffice-now b {
+  font: 600 22px/1 var(--mono);
+}
+.axd-backoffice-now span,
+.axd-backoffice-mo time,
+.axd-backoffice-mo i,
+.axd-backoffice-cap {
+  font: 500 11px/1.2 var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--m);
+}
+.axd-backoffice-now span {
+  color: var(--signal);
+}
+[data-m="stopped"] .axd-backoffice-now span,
+[data-m="waiting"] .axd-backoffice-now span {
+  color: var(--amb);
+}
+[data-m="quiet"] .axd-backoffice-now span {
+  color: var(--m);
+}
+.axd-backoffice-ctl {
+  grid-area: ctl;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+}
+.axd-backoffice-ctl .axd-backoffice-b {
+  background: var(--d2);
+  border-color: var(--dl);
+  color: var(--t);
+}
+.axd-backoffice-ctl input {
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  accent-color: var(--signal);
+}
+.axd-backoffice-mo {
+  grid-area: mo;
+  display: grid;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.axd-backoffice-js .axd-backoffice-mo li {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity var(--t-quick) var(--ease-out);
+}
+.axd-backoffice-js .axd-backoffice-mo .axd-backoffice-on,
+.axd-backoffice-log .axd-backoffice-on {
+  visibility: visible;
+  opacity: 1;
+}
+.axd-backoffice-mo b {
+  display: block;
+  margin: 8px 0 16px;
+  font: 600 26px/1.1 var(--sans);
+  letter-spacing: -.02em;
+}
+.axd-backoffice-mo p {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--dl);
+  font-size: 15.5px;
+  line-height: 1.45;
+  color: #D9DBD3;
+}
+.axd-backoffice-mo i {
+  padding-top: 4px;
+}
+.axd-backoffice-sheet,
+.axd-backoffice-tape {
+  grid-area: sheet;
+  align-self: start;
+  padding: 20px 20px 8px;
+  border-radius: 16px;
+  background: var(--d2);
+}
+.axd-backoffice-tape {
+  grid-area: tape;
+}
+.axd-backoffice-cap {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  color: var(--t);
+}
+.axd-backoffice-cap span {
+  color: var(--m);
+}
+.axd-backoffice-sheet ul,
+.axd-backoffice-log {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.axd-backoffice-sheet ul li {
+  display: grid;
+  grid-template-columns: 38px 62px minmax(0, 1fr) 46px;
+  align-items: center;
+  height: 36px;
+  padding: 0 8px;
+  border-top: 1px solid var(--dl);
+  font: 500 13px/1 var(--mono);
+  color: var(--m);
+}
+.axd-backoffice-sheet ul b {
+  font: 600 14.5px/1 var(--sans);
+  color: var(--t);
+}
+.axd-backoffice-sheet .axd-backoffice-gap {
+  color: var(--amb);
+}
+.axd-backoffice-sheet ul i {
+  padding: 5px 0;
+  border-radius: 6px;
+  text-align: center;
+  font: 600 10.5px/1 var(--mono);
+  text-transform: uppercase;
+}
+[data-s="o"] i {
+  color: var(--signal);
+}
+[data-s="q"] {
+  background: rgba(255, 184, 77, .12);
+}
+[data-s="q"] i {
+  background: var(--amb);
+  color: var(--d);
+}
+[data-s="s"] i {
+  background: var(--signal);
+  color: var(--d);
+}
+.axd-backoffice-log {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0 20px;
+  position: relative;
+}
+.axd-backoffice-log li {
+  padding: 10px 0;
+  border-top: 1px solid var(--dl);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #D9DBD3;
+  opacity: 0;
+  transition: opacity var(--t-move) var(--ease-out);
+}
+.axd-backoffice-log li:first-child {
+  position: absolute;
+  color: var(--m);
+}
+.axd-backoffice-log time {
+  display: block;
+  margin-bottom: 4px;
+  font: 500 12px/1 var(--mono);
+  color: var(--signal);
+}
+
+/* 2. The others */
+.axd-backoffice-rl {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 16px;
+}
+.axd-backoffice-lanes {
+  display: grid;
+  grid-auto-rows: minmax(72px, 1fr);
+  border: 1.5px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+  position: relative;
+  overflow: hidden;
+}
+.axd-backoffice-ln {
+  display: flex;
+  align-items: center;
+  padding-left: 20px;
+  border-top: 1.5px solid var(--line);
+  font: 600 15px/1.25 var(--sans);
+  color: var(--ink);
+}
+.axd-backoffice-ln:first-child {
+  border-top: 0;
+}
+.axd-backoffice-ln a {
+  display: flex;
+  align-items: center;
+  width: 140px;
+  min-height: 48px;
+  color: var(--ink);
+}
+.axd-backoffice-ln p {
+  width: 140px;
+  font: 500 11px/1.4 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--signal-ink);
+}
+.axd-backoffice-ln b {
+  display: block;
+  font: 600 15px/1.25 var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+}
+.axd-backoffice-me {
+  background: var(--surface-2);
+}
+.axd-backoffice-trk {
+  position: absolute;
+  inset: 0 0 0 170px;
+}
+.axd-backoffice-trk svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+.axd-backoffice-trk span {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  margin: -15px;
+  border: 1.5px solid var(--line-hi);
+  border-radius: 50%;
+  background: var(--surface);
+  font: 600 13px/27px var(--mono);
+  text-align: center;
+  color: var(--ink-3);
+}
+.axd-backoffice-trk .axd-backoffice-on {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #F3F1EA;
+}
+.axd-backoffice-trk i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 20%;
+  height: 25%;
+  display: grid;
+  place-items: center;
+  transition: transform var(--t-move) var(--ease-io);
+}
+.axd-backoffice-trk i::after {
+  content: "";
+  width: 46px;
+  height: 46px;
+  border: 4px solid var(--signal);
+  border-radius: 50%;
+}
+.axd-backoffice-case {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 20px;
+  padding: 28px;
+  border-radius: 22px;
+  background: var(--d);
+  color: #D9DBD3;
+}
+.axd-backoffice-panes {
+  display: grid;
+}
+.axd-backoffice-panes > div {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity var(--t-quick) var(--ease-out);
+}
+.axd-backoffice-panes > .axd-backoffice-on {
+  visibility: visible;
+  opacity: 1;
+}
+.axd-backoffice-panes time {
+  font: 500 12px/1.2 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--signal);
+}
+.axd-backoffice-panes h3 {
+  margin: 10px 0 12px;
+  font-size: 26px;
+  line-height: 1.1;
+  color: var(--t);
+}
+.axd-backoffice-panes p {
+  font-size: 16px;
+  line-height: 1.5;
+}
+.axd-backoffice-panes .axd-backoffice-pass {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--d2);
+  font-size: 14.5px;
+}
+.axd-backoffice-pass b {
+  display: block;
+  margin-bottom: 4px;
+  font: 500 11px/1.2 var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--amb);
+}
+.axd-backoffice-nav {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 8px;
+}
+.axd-backoffice-nav .axd-backoffice-b {
+  background: var(--d2);
+  border-color: var(--dl);
+  color: var(--t);
+}
+.axd-backoffice-nav .axd-backoffice-pri {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: var(--d);
+}
+.axd-backoffice-solo {
+  margin-top: 16px;
+  padding: 18px 22px;
+  border-left: 4px solid var(--signal);
+  border-radius: 14px;
+  background: var(--surface-2);
+  font-size: 16px;
+  color: var(--ink-2);
+}
+
+/* 3. Fit check */
+.axd-backoffice-fg {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.axd-backoffice-quiz,
+.axd-backoffice-kit {
+  padding: 28px;
+  border: 1.5px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+}
+.axd-backoffice-fg h3 {
+  font-size: 22px;
+}
+.axd-backoffice-quiz ol {
+  margin: 12px 0 20px;
+  padding: 0;
+  list-style: none;
+  counter-reset: q;
+}
+.axd-backoffice-quiz li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 16px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1.5px solid var(--line);
+  color: var(--ink);
+  counter-increment: q;
+}
+.axd-backoffice-quiz li p::before {
+  content: counter(q) ". ";
+  font-family: var(--mono);
+  color: var(--ink-3);
+}
+.axd-backoffice-quiz [role="group"] {
+  display: grid;
+  grid-template-columns: 68px 68px;
+  gap: 6px;
+}
+.axd-backoffice-quiz li .axd-backoffice-b {
+  padding: 0;
+}
+.axd-backoffice-v {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: end;
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--d);
+  color: #D9DBD3;
+}
+.axd-backoffice-meter {
+  grid-column: 1 / -1;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding-bottom: 12px;
+  border-bottom: 4px solid var(--dl);
+  font: 500 11px/1.2 var(--mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--m);
+}
+.axd-backoffice-meter i {
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 33.34%;
+  height: 4px;
+  background: var(--amb);
+  opacity: 0;
+  transition: transform var(--t-move) var(--ease-io);
+}
+[data-lv="0"] .axd-backoffice-meter i,
+[data-lv="1"] .axd-backoffice-meter i,
+[data-lv="2"] .axd-backoffice-meter i {
+  opacity: 1;
+}
+[data-lv="1"] .axd-backoffice-meter i {
+  transform: translateX(100%);
+}
+[data-lv="2"] .axd-backoffice-meter i {
+  transform: translateX(200%);
+  background: var(--signal);
+}
+.axd-backoffice-vp {
+  display: grid;
+}
+.axd-backoffice-vp p {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+  font-size: 15.5px;
+  line-height: 1.45;
+  transition: opacity var(--t-quick) var(--ease-out);
+}
+.axd-backoffice-vp .axd-backoffice-on {
+  visibility: visible;
+  opacity: 1;
+}
+.axd-backoffice-vp b {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 21px;
+  color: var(--t);
+}
+.axd-backoffice-vp a {
+  display: inline-block;
+  font-weight: 600;
+  line-height: 44px;
+  color: var(--signal);
+}
+.axd-backoffice-v .axd-backoffice-re {
+  background: var(--d2);
+  border-color: var(--dl);
+  color: var(--t);
+}
+.axd-backoffice-kit {
+  background: var(--surface-2);
+  border-color: transparent;
+}
+.axd-backoffice-kit > p {
+  margin-top: 6px;
+  font-size: 15px;
+}
+.axd-backoffice-kit ul {
+  margin: 14px 0;
+  padding: 0;
+  list-style: none;
+}
+.axd-backoffice-kit button {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 0;
+  border: 0;
+  border-top: 1.5px solid var(--line);
+  background: none;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+.axd-backoffice-kit button b {
+  display: block;
+  color: var(--ink);
+}
+.axd-backoffice-kit i {
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid var(--line-hi);
+  border-radius: 7px;
+  background: var(--surface);
+  transition: transform var(--t-quick) var(--ease-snap);
+}
+.axd-backoffice-kit [aria-pressed="true"] i {
+  border-color: var(--ink);
+  background: var(--ink);
+  transform: scale(1.08);
+}
+.axd-backoffice-kit i::after {
+  content: "";
+  display: block;
+  width: 7px;
+  height: 12px;
+  margin: 2px 0 0 7px;
+  border: solid var(--surface);
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+}
+.axd-backoffice-cnt {
+  min-height: 2.8em;
+  font: 500 12px/1.4 var(--mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+@media (max-width: 1040px) {
+  .axd-backoffice-box {
+    grid-template: "dial mo" "ctl ctl" "sheet sheet" "tape tape" / 200px minmax(0, 1fr);
+  }
+  .axd-backoffice-rl,
+  .axd-backoffice-fg {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 700px) {
+  .axd-backoffice-box {
+    grid-template: "dial" "mo" "ctl" "sheet" "tape" / minmax(0, 1fr);
+    gap: 20px;
+    padding: 20px 16px;
+  }
+  .axd-backoffice-dial {
+    width: 184px;
+    margin: 0 auto;
+  }
+  .axd-backoffice-ctl {
+    position: sticky;
+    bottom: calc(var(--bar-h) + 8px);
+    z-index: 2;
+    margin: 0 -8px;
+    padding: 8px;
+    border-radius: 16px;
+    background: var(--d);
+    box-shadow: 0 0 0 1.5px var(--dl);
+  }
+  .axd-backoffice-mo b {
+    font-size: 22px;
+  }
+  .axd-backoffice-now b {
+    font-size: 18px;
+  }
+  .axd-backoffice-mo p {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .axd-backoffice-trk {
+    left: 112px;
+  }
+  .axd-backoffice-log {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .axd-backoffice-ln {
+    padding-left: 12px;
+    font-size: 14px;
+  }
+  .axd-backoffice-ln a,
+  .axd-backoffice-ln p {
+    width: 96px;
+  }
+  .axd-backoffice-ln b {
+    font-size: 14px;
+  }
+  .axd-backoffice-case,
+  .axd-backoffice-quiz,
+  .axd-backoffice-kit {
+    padding: 20px 16px;
+  }
+  .axd-backoffice-quiz li,
+  .axd-backoffice-v {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .axd-backoffice-quiz [role="group"] {
+    grid-template-columns: 1fr 1fr;
+  }
+}

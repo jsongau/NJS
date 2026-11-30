@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="/assets/studio/studio.css">
 <link rel="stylesheet" href="/assets/studio/agent.css">
 <link rel="stylesheet" href="/assets/studio/agentx/backoffice.css">
+<link rel="stylesheet" href="/assets/studio/agentx/backoffice.deep.css">
 <script type="module" src="/assets/studio/main.js"></script>
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Service","name":"Back-office agent","serviceType":"AI agent for small business","description":"An AI agent that does one repeat job on a schedule: rosters, inventory counts, invoices or the waitlist. With a log and an off switch. Built by Nathan J. Song.","provider":{"@id":"https://nathanjsong.com/#studio"},"areaServed":"Orange County, California","url":"https://nathanjsong.com/agents/backoffice"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which job should I give it?","acceptedAnswer":{"@type":"Answer","text":"The one you do the same way every time and would be glad to stop doing. Rosters, inventory counts, invoices and the waitlist are the usual four."}},{"@type":"Question","name":"Can it do more than one job?","acceptedAnswer":{"@type":"Answer","text":"Each agent does one job well. A second job is a second build, and I quote it separately."}},{"@type":"Question","name":"What if something unusual happens?","acceptedAnswer":{"@type":"Answer","text":"It stops and sends you the case. It does not make up a step you did not write."}},{"@type":"Question","name":"Can I see what it did?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every run writes a line to a log you can open: what it did, when, and for whom."}},{"@type":"Question","name":"How do I stop it?","acceptedAnswer":{"@type":"Answer","text":"One switch turns it off, and the job goes back to you as it was. Turn it on again when you are ready."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NJS Studio","item":"https://nathanjsong.com/"},{"@type":"ListItem","position":2,"name":"The crew","item":"https://nathanjsong.com/crew"},{"@type":"ListItem","position":3,"name":"Back-office agent","item":"https://nathanjsong.com/agents/backoffice"}]}]</script>
 </head>
@@ -38,7 +39,7 @@
 
 <main id="top">
 <nav class="subnav" id="subnav" aria-label="On this page">
-  <div class="wrap"><a href="#ap-jobs">What it does</a><a href="#ap-demo">Watch it work</a><a href="#ax-backoffice-h1">Try it</a><a href="#ax-backoffice-h2">Samples</a><a href="#ax-backoffice-h3">The detail</a><a href="#ap-rules">Rules</a><a href="#faq">Questions</a><a href="#final">Start</a></div>
+  <div class="wrap"><a href="#ap-jobs">What it does</a><a href="#ap-demo">Watch it work</a><a href="#ax-backoffice-h1">Try it</a><a href="#ax-backoffice-h2">Samples</a><a href="#ax-backoffice-h3">The detail</a><a href="#ap-rules">Rules</a><a href="#axd-backoffice-h1">Day to day</a><a href="#axd-backoffice-h3">Is it a fit</a><a href="#faq">Questions</a><a href="#final">Start</a></div>
 </nav>
 <section class="sec ap-hero" aria-labelledby="ap-h">
   <div class="wrap ap-hero-in">
@@ -233,6 +234,138 @@
     <ol class="ap-job-l ap-ship-l"><li><span class="ap-num">01</span><h3>Pick or describe it</h3><p>Add it to your plan here, or tell me the job on a call.</p></li><li><span class="ap-num">02</span><h3>I scope it in writing</h3><p>What it does, what it never does, and the exact wording it uses.</p></li><li><span class="ap-num">03</span><h3><span class="ph">Built,</span> <span class="ph">watched,</span> <span class="ph">fixed</span></h3><p>Checked every night. Any change waits for your OK.</p></li></ol>
   </div>
 </section>
+<div class="axd" data-axd="backoffice" data-axd-js>
+<section class="sec axd-backoffice-day" aria-labelledby="axd-backoffice-h1">
+<div class="wrap">
+<div class="sec-h"><div><span class="kick">A day with it</span><h2 id="axd-backoffice-h1">One Sunday with the roster job</h2></div><p>A made-up cafe gave it one job: send next week's roster every Sunday at 6:00 pm. Move the clock through the day. Most of it is quiet, and once it stops to ask.</p></div>
+<div class="axd-backoffice-box" data-m="quiet">
+<div class="axd-backoffice-dial">
+<svg viewBox="0 0 200 200" aria-hidden="true">
+<circle cx="100" cy="100" r="84" fill="none" stroke="#2E3237" stroke-width="10"/>
+<circle cx="100" cy="100" r="84" fill="none" stroke="#C6F432" stroke-width="10" stroke-dasharray="37.4 527.8" stroke-dashoffset="-395.8" transform="rotate(-90 100 100)"/>
+<circle cx="100" cy="100" r="84" fill="none" stroke="#FFB84D" stroke-width="10" stroke-dasharray="31 527.8" stroke-dashoffset="-399" transform="rotate(-90 100 100)"/>
+<circle cx="100" cy="100" r="72" fill="none" stroke="#5A5F66" stroke-width="3" stroke-dasharray="1.2 17.65" transform="rotate(-90 100 100)"/>
+<g fill="#9A9E96" stroke="#121416" stroke-width="5" paint-order="stroke" font-size="9" text-anchor="middle" font-family="monospace"><text x="100" y="46">12 am</text><text x="163" y="103">6 am</text><text x="100" y="163">12 pm</text><text x="37" y="103">6 pm</text></g>
+<g class="axd-backoffice-hand"><circle cx="100" cy="16" r="8" fill="#F3F1EA" stroke="#121416" stroke-width="3"/></g>
+</svg>
+<p class="axd-backoffice-now" aria-live="polite"><b>12:00 am</b><span>Quiet</span></p>
+</div>
+<div class="axd-backoffice-ctl">
+<button type="button" class="axd-backoffice-b" data-go="-1">Back</button>
+<input type="range" min="0" max="8" step="1" value="0" aria-label="Move through the day">
+<button type="button" class="axd-backoffice-b" data-go="1">Next</button>
+</div>
+<ol class="axd-backoffice-mo">
+<li class="axd-backoffice-on" data-h="0" data-m="quiet"><time>12:00 am</time><b>Asleep</b><p><i>Doing</i> Nothing. It runs at the set time and at no other.</p><p><i>Waiting for</i> Sunday 6:00 pm.</p><p><i>You see</i> Nothing. No messages overnight.</p></li>
+<li data-h="10.5" data-m="quiet"><time>10:30 am</time><b>You finish the roster</b><p><i>Doing</i> Still nothing. It does not read a half-made sheet.</p><p><i>Waiting for</i> Sunday 6:00 pm.</p><p><i>You see</i> Your own sheet. One shift still has no name.</p></li>
+<li data-h="18" data-m="reading"><time>6:00 pm</time><b>It wakes and reads</b><p><i>Doing</i> Reads next week's six shifts from the roster sheet.</p><p><i>Waiting for</i> Nothing. It moves to the first row.</p><p><i>You see</i> Nothing yet. The first log line is written.</p></li>
+<li data-h="18.1" data-m="stopped"><time>6:01 pm</time><b>It stops and asks</b><p><i>Doing</i> Three rows have a name. Thursday close does not. It stops there and does not pick someone.</p><p><i>Waiting for</i> You.</p><p><i>You see</i> One text: "Thursday close has no name. Fill it in the sheet and reply DONE. Nothing has been sent."</p></li>
+<li data-h="18.75" data-m="waiting"><time>6:45 pm</time><b>Still waiting</b><p><i>Doing</i> Nothing. The whole roster is held, so nobody gets half a week.</p><p><i>Waiting for</i> Your reply. It asked once.</p><p><i>You see</i> The same one text.</p></li>
+<li data-h="19.6" data-m="reading"><time>7:40 pm</time><b>You answer</b><p><i>Doing</i> You put Tess B. in the sheet and reply DONE. It reads every row again from the top.</p><p><i>Waiting for</i> Nothing. All six shifts have a name.</p><p><i>You see</i> Your own change in the sheet.</p></li>
+<li data-h="19.65" data-m="sending"><time>7:41 pm</time><b>It sends the roster</b><p><i>Doing</i> Texts each of the five people their own shifts in the wording you approved.</p><p><i>Waiting for</i> Nothing.</p><p><i>You see</i> One line: "Roster sent to five people. Thursday close is Tess B."</p></li>
+<li data-h="19.7" data-m="logged"><time>7:42 pm</time><b>It logs and goes quiet</b><p><i>Doing</i> Writes the last log line. The run is over.</p><p><i>Waiting for</i> Next Sunday 6:00 pm.</p><p><i>You see</i> The log, and the switch that turns it off.</p></li>
+<li data-h="23.5" data-m="quiet"><time>11:30 pm</time><b>Quiet again</b><p><i>Doing</i> Nothing. A second job would be a second build.</p><p><i>Waiting for</i> Next Sunday 6:00 pm.</p><p><i>You see</i> Nothing until then.</p></li>
+</ol>
+<div class="axd-backoffice-sheet">
+<p class="axd-backoffice-cap">Roster sheet <span>A made-up cafe</span></p>
+<ul>
+<li><span>Mon</span><span>Open</span><b>Ana R.</b><i></i></li>
+<li><span>Tue</span><span>Open</span><b>Dev P.</b><i></i></li>
+<li><span>Wed</span><span>Close</span><b>Sam K.</b><i></i></li>
+<li><span>Thu</span><span>Close</span><b class="axd-backoffice-gap">No name</b><i></i></li>
+<li><span>Fri</span><span>Open</span><b>Lou T.</b><i></i></li>
+<li><span>Sat</span><span>All day</span><b>Ana R.</b><i></i></li>
+</ul>
+</div>
+<div class="axd-backoffice-tape">
+<p class="axd-backoffice-cap">The log <span>One line per step</span></p>
+<ol class="axd-backoffice-log">
+<li class="axd-backoffice-on" data-to="1">No lines yet. The run starts at 6:00 pm.</li>
+<li data-from="2"><time>6:00 pm</time> Read six shifts.</li>
+<li data-from="3"><time>6:01 pm</time> Stopped. Thu close has no name. Asked you.</li>
+<li data-from="5"><time>7:40 pm</time> You replied DONE. Read again. All named.</li>
+<li data-from="6"><time>7:41 pm</time> Sent shifts to five people. One line to you.</li>
+<li data-from="7"><time>7:42 pm</time> Run finished. Next run Sunday 6:00 pm.</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec axd-backoffice-team" aria-labelledby="axd-backoffice-h2">
+<div class="wrap">
+<div class="sec-h"><div><span class="kick">Working with the others</span><h2 id="axd-backoffice-h2">How it works beside the others</h2></div><p>One made-up yoga studio runs four agents. Follow Nina T. from a full class to a booked spot. Each agent is set up separately, with its own log and its own off switch.</p></div>
+<div class="axd-backoffice-rl">
+<div class="axd-backoffice-lanes">
+<div class="axd-backoffice-ln"><a href="/agents/frontdesk">Front-desk agent</a></div>
+<div class="axd-backoffice-ln axd-backoffice-me"><p><b>Back-office agent</b> This page</p></div>
+<div class="axd-backoffice-ln"><a href="/agents/followup">Follow-up agent</a></div>
+<div class="axd-backoffice-ln"><a href="/agents/watchdog">Watchdog</a></div>
+<div class="axd-backoffice-trk" aria-hidden="true">
+<svg viewBox="0 0 5 4" preserveAspectRatio="none"><path d="M.5 .5L1.5 1.5H2.5L3.5 2.5L4.5 3.5" fill="none" stroke="#A9AEA6" stroke-width="2" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/></svg>
+<span style="left:10%;top:12.5%">1</span><span style="left:30%;top:37.5%">2</span><span style="left:50%;top:37.5%">3</span><span style="left:70%;top:62.5%">4</span><span style="left:90%;top:87.5%">5</span>
+<i></i>
+</div>
+</div>
+<div class="axd-backoffice-case">
+<div class="axd-backoffice-panes" aria-live="polite">
+<div class="axd-backoffice-on"><time>Step 1 of 5 · Tue 9:40 pm</time><h3>The chat takes the question</h3><p>Nina T. asks the website chat if Saturday's 9:00 am class has room. The Front-desk agent gives the answer the studio wrote: it is full, and here is the waitlist. Nina joins it.</p><p class="axd-backoffice-pass"><b>Passed on</b> Nina's name on the waitlist, in the booking system.</p></div>
+<div><time>Step 2 of 5 · Thu 2:10 pm</time><h3>A spot opens</h3><p>Cal R. cancels Saturday 9:00 am. That is the moment the Back-office agent's one job starts. Nina joined first, so she is texted first: reply YES by 2:30 pm.</p><p class="axd-backoffice-pass"><b>Picked up</b> The waitlist, in joining order.</p></div>
+<div><time>Step 3 of 5 · Thu 2:14 pm</time><h3>Booked and logged</h3><p>Nina replies YES. The Back-office agent books her in and logs the run. The owner gets one line: Saturday 9:00 am is full again.</p><p class="axd-backoffice-pass"><b>Passed on</b> A booking in the calendar and a line in the log.</p></div>
+<div><time>Step 4 of 5 · Fri 9:00 am</time><h3>The reminder goes out</h3><p>The Follow-up agent watches the calendar, so it finds Nina's booking with no message from anyone. It sends the reminder the studio approved, with an easy way to move the time.</p><p class="axd-backoffice-pass"><b>Handed back</b> If Nina gives the spot up, that is a new open spot and the waitlist job starts again.</p></div>
+<div><time>Step 5 of 5 · Fri night</time><h3>The night check</h3><p>The Watchdog reads the day's log from each agent and compares it with the studio's rules. The waitlist went in joining order and the wording was approved. The morning note is one line saying so.</p><p class="axd-backoffice-pass"><b>Passed on</b> Only a note to the owner. Nothing changes without an OK.</p></div>
+</div>
+<div class="axd-backoffice-nav"><button type="button" class="axd-backoffice-b" data-go="-1">Back</button><button type="button" class="axd-backoffice-b axd-backoffice-pri" data-go="1">Next step</button></div>
+</div>
+</div>
+<p class="axd-backoffice-solo"><b>It works alone too.</b> The agents do not message each other. One writes to your calendar, your list or its log, and the next one reads it. With no other agent, the spot still opens, the first in line is still texted and the booking still lands in your calendar.</p>
+</div>
+</section>
+
+<section class="sec axd-backoffice-fit" aria-labelledby="axd-backoffice-h3">
+<div class="wrap">
+<div class="sec-h"><div><span class="kick">Is it right for you</span><h2 id="axd-backoffice-h3">An honest fit check</h2></div><p>Five questions about your business. Tap yes or no. Some answers end in "not yet", and that is a real answer. Nothing you tap is saved or sent.</p></div>
+<div class="axd-backoffice-fg">
+<div class="axd-backoffice-quiz">
+<h3>Five yes or no questions</h3>
+<ol>
+<li><p id="axd-backoffice-q1">Is there one job you do the same way every week?</p><div role="group" aria-labelledby="axd-backoffice-q1"><button type="button" class="axd-backoffice-b" aria-pressed="false">Yes</button><button type="button" class="axd-backoffice-b" aria-pressed="false">No</button></div></li>
+<li><p id="axd-backoffice-q2">Could you write its steps on one page?</p><div role="group" aria-labelledby="axd-backoffice-q2"><button type="button" class="axd-backoffice-b" aria-pressed="false">Yes</button><button type="button" class="axd-backoffice-b" aria-pressed="false">No</button></div></li>
+<li><p id="axd-backoffice-q3">Does it need your judgement every single time?</p><div role="group" aria-labelledby="axd-backoffice-q3"><button type="button" class="axd-backoffice-b" aria-pressed="false">Yes</button><button type="button" class="axd-backoffice-b" aria-pressed="false">No</button></div></li>
+<li><p id="axd-backoffice-q4">Does the roster or list live in a sheet or a booking tool?</p><div role="group" aria-labelledby="axd-backoffice-q4"><button type="button" class="axd-backoffice-b" aria-pressed="false">Yes</button><button type="button" class="axd-backoffice-b" aria-pressed="false">No</button></div></li>
+<li><p id="axd-backoffice-q5">Is your bigger worry questions nobody answers after hours?</p><div role="group" aria-labelledby="axd-backoffice-q5"><button type="button" class="axd-backoffice-b" aria-pressed="false">Yes</button><button type="button" class="axd-backoffice-b" aria-pressed="false">No</button></div></li>
+</ol>
+<div class="axd-backoffice-v" data-lv="x">
+<div class="axd-backoffice-meter" aria-hidden="true"><span>Not yet</span><span>Good later</span><span>Good first</span><i></i></div>
+<div class="axd-backoffice-vp" aria-live="polite">
+<p class="axd-backoffice-on" data-v="wait"><b>No verdict yet</b> <span class="axd-backoffice-n">Answer all five questions.</span></p>
+<p data-v="nojob"><b>Not yet</b> There is no repeat job for it to take. It needs one you already do the same way each time.</p>
+<p data-v="judge"><b>Not yet</b> It follows written steps and does not make the call. A job that needs your judgement each time stays with you.</p>
+<p data-v="desk"><b>Good later</b> Your bigger gap is the desk after hours. Start with the <a href="/agents/frontdesk">Front-desk agent</a> and come back for this one.</p>
+<p data-v="prep"><b>Good later</b> Write the steps down and move the list into Google Sheets first. It cannot follow what is not written.</p>
+<p data-v="go"><b>A good first agent</b> One job, written down, done the same way each time, in a tool it can read. That is what it was built for.</p>
+</div>
+<button type="button" class="axd-backoffice-b axd-backoffice-re">Start again</button>
+</div>
+</div>
+<div class="axd-backoffice-kit">
+<h3>What you hand Nathan</h3>
+<p>Tick what you already have. The rest we work out together.</p>
+<ul>
+<li><button type="button" aria-pressed="false"><i></i><span><b>The one job</b> The roster, the inventory count, the invoices or the waitlist.</span></button></li>
+<li><button type="button" aria-pressed="false"><i></i><span><b>Your steps</b> In your order, the way you do them now.</span></button></li>
+<li><button type="button" aria-pressed="false"><i></i><span><b>The wording</b> Each message it will send, for you to approve.</span></button></li>
+<li><button type="button" aria-pressed="false"><i></i><span><b>Where it lives</b> Access to Google Sheets, Google Calendar or the booking or roster system you already use.</span></button></li>
+<li><button type="button" aria-pressed="false"><i></i><span><b>Who it may contact</b> Your team list or your waitlist, with numbers or emails.</span></button></li>
+<li><button type="button" aria-pressed="false"><i></i><span><b>When it runs</b> A day and a time, or the event that starts it.</span></button></li>
+<li><button type="button" aria-pressed="false"><i></i><span><b>Shopify or Stripe</b> Only if the job touches stock or invoices.</span></button></li>
+</ul>
+<p class="axd-backoffice-cnt" aria-live="polite">None ticked yet.</p>
+</div>
+</div>
+</div>
+</section>
+</div>
 <section class="sec ap-more" aria-labelledby="ap-more-h">
   <div class="wrap">
     <div class="sec-h"><div><span class="kick">Works well with</span><h2 id="ap-more-h">The agents it hands off to.</h2></div><p>Each one does one job. Together they cover the whole visit.</p></div>

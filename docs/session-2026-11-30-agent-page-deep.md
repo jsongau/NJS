@@ -48,3 +48,6 @@ built in parallel by nine agents from one brief, after "how it ships" and before
 1. Jay reviews and pushes (branch on the Mac, commands in chat).
 2. Fold the confirmed behaviours above into `agents.json` so the pages, the floater and the live chat agree.
 3. Still open: "deploy the chat", the first real row in `leads`.
+
+## Follow-up the same day
+Jay said go. The behaviours listed above went into `agents.json` as `settings`, worded as starting defaults the owner can change. One was left out on purpose: the Review agent posting a thank-you reply itself. The data only says nothing is posted without approval, and who presses post is Jay's call.

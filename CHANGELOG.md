@@ -3,6 +3,7 @@
 One line per working day. Detail lives in `docs/session-YYYY-MM-DD-*.md`.
 
 ## 2026-11-30
+- Agent data: each agent in `agents.json` gained `settings` (starting defaults such as quiet hours and reminder timing), shown under the rules on its page and fed to the live chat's facts, so the samples, the page and the chat agree.
 - Agent pages, third pass: three more sections per agent (`agentx/<id>.deep.*`): a day with it, working with the others (with body links between the nine pages), and an honest fit check with a hand-over checklist.
 - Live chat, built but not switched on: edge function `agent-chat`, migration `agent_chat_usage` (counts only), a text box in the floater that appears only when the function reports a model is on. Not deployed, not applied.
 - Agent pages, second pass: every `/agents/<id>` page gets three sections of its own (a thing to try, samples, the detail) from `partials/studio/agentx/` and `assets/studio/agentx/`, plus a sticky "On this page" menu. All made up and labelled so. Fixed the worked-example card pushing the page sideways at 320px.

@@ -51,6 +51,18 @@ export const AGENTS: Record<string, AgentFacts> = {
    [
     "How do I get you?",
     "I come with the Premium and Partner plans. Add me to your plan and Nathan replies with a written quote."
+   ],
+   [
+    "What is the starting setting for: Quiet hours?",
+    "9 pm to 8 am. A text that arrives late is held until morning. The owner can change this."
+   ],
+   [
+    "What is the starting setting for: Which channel?",
+    "Email for form enquiries. Text for ad leads and missed calls. The owner can change this."
+   ],
+   [
+    "What is the starting setting for: Someone who wrote before?",
+    "It finds the contact you already have and adds to it. It does not make a second one. The owner can change this."
    ]
   ]
  },
@@ -104,6 +116,18 @@ export const AGENTS: Record<string, AgentFacts> = {
    [
     "How do I get you?",
     "I come with the Premium and Partner plans. Add me to your plan and Nathan replies with a written quote."
+   ],
+   [
+    "What is the starting setting for: Last-day reminder?",
+    "9 am on the closing day. The owner can change this."
+   ],
+   [
+    "What is the starting setting for: Moving the end date?",
+    "Only you can. The page and one note to your list say plainly that it moved. The owner can change this."
+   ],
+   [
+    "What is the starting setting for: The summary?",
+    "Sent to you after the offer has really closed. The owner can change this."
    ]
   ]
  },
@@ -157,6 +181,18 @@ export const AGENTS: Record<string, AgentFacts> = {
    [
     "How do I get you?",
     "I come with the Premium and Partner plans. Add me to your plan and Nathan replies with a written quote."
+   ],
+   [
+    "What is the starting setting for: Cart reminder?",
+    "One message, an hour after the cart is left. The owner can change this."
+   ],
+   [
+    "What is the starting setting for: If they order first?",
+    "No reminder goes out. The owner can change this."
+   ],
+   [
+    "What is the starting setting for: Refunds and prices?",
+    "Always yours. It hands the request to you in one message. The owner can change this."
    ]
   ]
  },
@@ -210,6 +246,22 @@ export const AGENTS: Record<string, AgentFacts> = {
    [
     "How do I get you?",
     "I come with the Premium and Partner plans. Add me to your plan and Nathan replies with a written quote."
+   ],
+   [
+    "What is the starting setting for: A question it answered?",
+    "One line in the log. No alert. The owner can change this."
+   ],
+   [
+    "What is the starting setting for: A question it cannot answer?",
+    "A text to you, and the visitor is told a person will reply. The owner can change this."
+   ],
+   [
+    "What is the starting setting for: Morning note?",
+    "An email listing last night's chats. The owner can change this."
+   ],
+   [
+    "What is the starting setting for: Time you block in your calendar?",
+    "Never offered to a visitor. The owner can change this."
    ]
   ]
  },
@@ -263,6 +315,26 @@ export const AGENTS: Record<string, AgentFacts> = {
    [
     "How do I get you?",
     "I come with the Premium and Partner plans. Add me to your plan and Nathan replies with a written quote."
+   ],
+   [
+    "What is the starting setting for: Reminder?",
+    "The day before a visit. The owner can change this."
+   ],
+   [
+    "What is the starting setting for: Nudges?",
+    "A week apart, up to the cap you set. A reply of \"not now\" ends them for that spell. The owner can change this."
+   ],
+   [
+    "What is the starting setting for: Quiet hours?",
+    "Nothing is sent in them. A reply that arrives in them is answered at 8 am. The owner can change this."
+   ],
+   [
+    "What is the starting setting for: A customer who wants a new time?",
+    "It asks you first. It never moves a booking. The owner can change this."
+   ],
+   [
+    "What is the starting setting for: Closing note?",
+    "The day's counts, sent to you. The owner can change this."
    ]
   ]
  },
@@ -316,6 +388,22 @@ export const AGENTS: Record<string, AgentFacts> = {
    [
     "How do I get you?",
     "I come with the Premium and Partner plans. Add me to your plan and Nathan replies with a written quote."
+   ],
+   [
+    "What is the starting setting for: When it asks?",
+    "Once per visit, at the moment you chose, in the same words for everyone. The owner can change this."
+   ],
+   [
+    "What is the starting setting for: Quiet hours?",
+    "Asks are held from 8 pm to 8 am. The owner can change this."
+   ],
+   [
+    "What is the starting setting for: A low review?",
+    "Three stars or fewer. You get an alert and a private draft reply. The owner can change this."
+   ],
+   [
+    "What is the starting setting for: Replies?",
+    "Nothing is posted without your approval. The owner can change this."
    ]
   ]
  },
@@ -369,6 +457,18 @@ export const AGENTS: Record<string, AgentFacts> = {
    [
     "How do I get you?",
     "I come with the Premium and Partner plans. Add me to your plan and Nathan replies with a written quote."
+   ],
+   [
+    "What is the starting setting for: When it reads?",
+    "Each night. It reads and changes nothing. The owner can change this."
+   ],
+   [
+    "What is the starting setting for: A count it cannot read?",
+    "It asks you where that number lives. It never estimates. The owner can change this."
+   ],
+   [
+    "What is the starting setting for: The email?",
+    "Monday morning. The owner can change this."
    ]
   ]
  },
@@ -422,6 +522,18 @@ export const AGENTS: Record<string, AgentFacts> = {
    [
     "How do I get you?",
     "I come with the Premium and Partner plans. Add me to your plan and Nathan replies with a written quote."
+   ],
+   [
+    "What is the starting setting for: A row with something missing?",
+    "The run stops, asks you once and waits. The owner can change this."
+   ],
+   [
+    "What is the starting setting for: The log?",
+    "One line for every step. The owner can change this."
+   ],
+   [
+    "What is the starting setting for: A second job?",
+    "A second build, agreed separately. The owner can change this."
    ]
   ]
  },
@@ -475,6 +587,18 @@ export const AGENTS: Record<string, AgentFacts> = {
    [
     "How do I get you?",
     "I come with the Premium and Partner plans. Add me to your plan and Nathan replies with a written quote."
+   ],
+   [
+    "What is the starting setting for: When it checks?",
+    "Each night. The owner can change this."
+   ],
+   [
+    "What is the starting setting for: A fix you have not approved?",
+    "Repeated in the next morning's note. Never applied. The owner can change this."
+   ],
+   [
+    "What is the starting setting for: A job that did not run?",
+    "Reported to you. The agent that owns the job sends it once you approve. The owner can change this."
    ]
   ]
  }

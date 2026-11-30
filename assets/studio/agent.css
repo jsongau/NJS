@@ -145,3 +145,11 @@
 .ac-ask button svg { width: 18px; height: 18px; }
 .ac-ask button:disabled { opacity: .4; cursor: default; }
 .ac-live .ac-qs { max-height: 108px; }
+.ap-set { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 12px 40px; align-items: start; }
+.ap-set h3 { margin: 8px 0 10px; font: 600 clamp(20px, 2vw, 26px)/1.15 var(--sans); letter-spacing: -.02em; }
+.ap-set-l { margin: 0; display: grid; }
+.ap-set-l > div { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 4px 20px; padding: 12px 0; border-top: 1px solid var(--line); }
+.ap-set-l > div:first-child { border-top: 0; padding-top: 0; }
+.ap-set-l dt { font: 600 14.5px/1.35 var(--sans); color: var(--ink); }
+.ap-set-l dd { margin: 0; font: 400 14.5px/1.45 var(--sans); color: var(--ink-2); }
+@media (max-width: 860px) { .ap-set { grid-template-columns: 1fr; } .ap-set-l > div { grid-template-columns: 1fr; } }

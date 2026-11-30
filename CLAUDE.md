@@ -112,7 +112,8 @@ pages are exempt.
    (`/Users/kytlegacy/Projects/NJS`), no comment lines, no parentheses.
 7. **Log the day:** one line per working day in `CHANGELOG.md`; a `docs/session-YYYY-MM-DD-*.md`
    for sessions with real decisions.
-8. **Agent personas:** Agent Smith (architect, plans), Jane (builder), Mary (UX), Goldsmith (SVG and icons),
+8. **Agent personas:** Agent Smith (architect, plans), Jane (builder), Mary (UX), Goldsmith (SVG and icons;
+   read `docs/GOLDSMITH-MEMORY.md` before drawing or changing an animal portrait),
    Mojo (conversion copy: headlines and buttons; read `docs/MOJO-MEMORY.md` before writing either).
 
 ## If you cannot push

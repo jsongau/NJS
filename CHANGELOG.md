@@ -2,6 +2,9 @@
 
 One line per working day. Detail lives in `docs/session-YYYY-MM-DD-*.md`.
 
+## 2026-11-29
+- Watchdog portrait redrawn against the German Shepherd breed standard: long wedge muzzle, shorter broad ears, almond eyes, large black nose, a real paw with toes and nails. New `docs/GOLDSMITH-MEMORY.md` holds the anatomy and posture study for future animal art.
+
 ## 2026-11-28
 - Crew: the seven client agents get illustrated animal portraits (owl, pigeon, cat, octopus, elephant, shepherd, open slot), one SVG file each, animated on hover.
 

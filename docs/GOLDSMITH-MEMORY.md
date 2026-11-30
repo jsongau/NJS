@@ -58,6 +58,45 @@ Jay said the portrait did not read clearly. Measured against the table above:
 Class names (`watchdog-earn`, `watchdog-earf`, `watchdog-head`, `watchdog-eye`, `watchdog-lid`,
 `watchdog-torch` and the rest) are unchanged, so every animation still runs.
 
+## Faces that move: eyes and brows (added 2026-11-30)
+
+Source: Kaminski and others, "Evolution of facial muscle anatomy in dogs" (PNAS 2019), abstract via the
+University of Portsmouth research portal. Dogs have a muscle that raises the inner eyebrow intensely (the
+levator anguli oculi medialis); it was present in all dogs studied and absent in wolves. The movement makes
+the dog look more youthful, resembles a human sad expression, and may trigger a nurturing response.
+
+What that means when animating a dog:
+- The cute brow is the **inner** end lifting, the end nearest the muzzle. Rotate each brow about its outer end.
+- Raise both inner brows for the soft "asking" look. Raise one brow with a small head tilt for the curious look.
+- Widen the upper lid a little with the brows, and let the gaze drift to the viewer. Never show the white.
+- A slow half-closed lid is the calm "soft eyes" look. A fast full close is a blink. A double blink reads as thinking.
+
+The Watchdog's idle loop is 12 seconds, all parts on the same clock so they stay in step:
+
+| Second | What happens | Parts |
+|---|---|---|
+| 0.9 | Blink | `watchdog-lid`, `watchdog-lash` |
+| 1.8 to 2.4 | Glance up the beam | `watchdog-iris` |
+| 2.8 to 3.6 | One brow up, head tilts, eyes to the viewer | `watchdog-brown`, `watchdog-head` |
+| 5.3 to 6.5 | Both inner brows up, lids widen, a crease shows | `watchdog-brown`, `watchdog-browf`, `watchdog-crease` |
+| 7.4 and 7.8 | Double blink | lid, lash |
+| 8.5 and 8.9 | Two sniffs, eyes drop to the nose | `watchdog-nose`, iris |
+| 9.8 to 10.8 | Soft half-closed eyes | lid, lash |
+
+Checking frames: pause every animation and jump the clock with a negative delay, scoped per copy
+(`#copy * { animation-play-state: paused; animation-delay: -5.9s }`). A rule that is not scoped sets every
+copy on the page to the same moment.
+
+## Hands that hold things
+
+- A grip reads when the fingers cross **over** the object and the object shows on both sides of the hand.
+  Toes hanging in front of a handle read as a paw resting, not holding.
+- Toes run across the handle at a right angle to it, knuckles on one side, nails curling round the far edge.
+- Put the fifth toe (the dewclaw) on something with a job, here the switch.
+- Draw the hand inside the moving group of the object, pivoted at the grip, so the two turn as one. Hide the
+  wrist seam with fur tufts in the still layer.
+- A soft shadow on the handle under the toes makes the hand sit on top of it.
+
 ## Working method
 
 - Edit the file in `assets/studio/agents/<id>.svg` directly. There is no generator.
@@ -67,4 +106,5 @@ Class names (`watchdog-earn`, `watchdog-earf`, `watchdog-head`, `watchdog-eye`, 
 - Sources go in this file. Read the source before writing a fact from it.
 
 Sources: https://www.gsdca.org/?p=90 · https://www.aspcapro.org/resource/canine-body-language-tips ·
-https://www.akc.org/expert-advice/lifestyle/how-to-read-dog-body-language/
+https://www.akc.org/expert-advice/lifestyle/how-to-read-dog-body-language/ ·
+https://researchportal.port.ac.uk/en/publications/evolution-of-facial-muscle-anatomy-in-dogs/

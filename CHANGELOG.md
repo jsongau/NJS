@@ -2,6 +2,9 @@
 
 One line per working day. Detail lives in `docs/session-YYYY-MM-DD-*.md`.
 
+## 2026-11-30
+- Watchdog: the paw now wraps the torch and turns with it, and the idle loop is a 12 second run of expressions (blink, glance, one raised brow with a head tilt, both inner brows up, double blink, sniff, soft eyes). Eye, brow and grip notes added to `docs/GOLDSMITH-MEMORY.md`.
+
 ## 2026-11-29
 - Watchdog portrait redrawn against the German Shepherd breed standard: long wedge muzzle, shorter broad ears, almond eyes, large black nose, a real paw with toes and nails. New `docs/GOLDSMITH-MEMORY.md` holds the anatomy and posture study for future animal art.
 

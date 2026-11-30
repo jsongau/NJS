@@ -1,7 +1,7 @@
 /* Follow-up agent page, deep set. Every class starts axd-followup-. */
 .axd-followup-day, .axd-followup-team, .axd-followup-fit {
-  --d: #121416; --d2: #1E2125; --dl: #2E3237;
-  --t: #F3F1EA; --t2: #C9CCC4; --t3: #9A9E96; --ask: #FFC857;
+  --d: var(--night); --d2: var(--night-2); --dl: var(--night-line);
+  --t: var(--cream); --t2: var(--cream-2); --t3: var(--cream-3); --ask: var(--glow);
 }
 .axd-followup-nav {
   display: grid; grid-template-columns: 1fr 1.5fr; gap: 8px;
@@ -30,12 +30,12 @@
   letter-spacing: -.04em;
 }
 .axd-followup-zone {
-  padding: 6px 10px; border-radius: 99px; background: var(--signal); color: #121416;
+  padding: 6px 10px; border-radius: 99px; background: var(--signal); color: var(--night);
   font: 600 12px/1 var(--mono); font-style: normal;
 }
 .axd-followup-zone[data-q] { background: none; box-shadow: inset 0 0 0 1px #5A5F58; color: var(--t2); }
 .axd-followup-board .axd-followup-nav button { background: var(--d2); border-color: var(--dl); color: var(--t); }
-.axd-followup-nav button:last-child { background: var(--signal); border-color: var(--signal); color: #121416; }
+.axd-followup-nav button:last-child { background: var(--signal); border-color: var(--signal); color: var(--night); }
 
 .axd-followup-bar, .axd-followup-axis { display: grid; grid-template-columns: 8fr 12fr 4fr; }
 .axd-followup-bar {
@@ -46,7 +46,7 @@
   display: grid; place-items: center; font: 500 10px/1 var(--mono);
   letter-spacing: .06em; text-transform: uppercase; color: var(--t3);
 }
-.axd-followup-bar span:nth-child(2) { background: #3A3F45; color: var(--t); }
+.axd-followup-bar span:nth-child(2) { background: var(--night-line); color: var(--t); }
 .axd-followup-bar b { position: absolute; top: 0; width: 2px; height: 7px; margin-left: -1px; background: var(--t3); }
 .axd-followup-pin {
   position: absolute; inset: 0; pointer-events: none;
@@ -75,7 +75,7 @@
 .axd-followup-now dd { margin: 5px 0 0; font-size: 14.5px; line-height: 1.4; color: var(--t); }
 .axd-followup-now dl > div:last-child { background: var(--t); border-color: var(--t); }
 .axd-followup-now dl > div:last-child dt { color: #5A5F58; }
-.axd-followup-now dl > div:last-child dd { color: #121416; font-weight: 500; }
+.axd-followup-now dl > div:last-child dd { color: var(--night); font-weight: 500; }
 .axd-followup-now [data-ask] > div:last-child { background: var(--ask); border-color: var(--ask); }
 
 .axd-followup-cols {
@@ -106,11 +106,11 @@
 .axd-followup-q li[data-c="2"] i { transform: translateX(200%); }
 .axd-followup-q li[data-c="3"] i { transform: translateX(300%); }
 .axd-followup-q li i::after { content: 'Planned'; }
-.axd-followup-q li[data-k="s"] i { background: var(--signal); box-shadow: none; color: #121416; }
+.axd-followup-q li[data-k="s"] i { background: var(--signal); box-shadow: none; color: var(--night); }
 .axd-followup-q li[data-k="s"] i::after { content: 'Sent'; }
-.axd-followup-q li[data-k="r"] i { background: var(--t); box-shadow: none; color: #121416; }
+.axd-followup-q li[data-k="r"] i { background: var(--t); box-shadow: none; color: var(--night); }
 .axd-followup-q li[data-k="r"] i::after { content: 'Replied'; }
-.axd-followup-q li[data-k="a"] i { background: var(--ask); box-shadow: none; color: #121416; }
+.axd-followup-q li[data-k="a"] i { background: var(--ask); box-shadow: none; color: var(--night); }
 .axd-followup-q li[data-k="a"] i::after { content: 'Asked you'; }
 .axd-followup-q li[data-k="d"] i::after { content: 'Done'; }
 .axd-followup-q li[data-k="t"] i::after { content: 'Stopped'; }
@@ -168,7 +168,7 @@
   font: 600 15px/1 var(--mono); transition: transform .12s;
 }
 .axd-followup-map button[data-past] { background: var(--ink); border-color: var(--ink); color: #fff; }
-.axd-followup-map button[aria-pressed="true"] { background: var(--signal); border-color: var(--signal); color: #121416; }
+.axd-followup-map button[aria-pressed="true"] { background: var(--signal); border-color: var(--signal); color: var(--night); }
 .axd-followup-card {
   display: grid; gap: 18px; align-content: space-between; padding: 22px 18px;
   border-radius: 24px; background: var(--surface); border: 1px solid var(--line);

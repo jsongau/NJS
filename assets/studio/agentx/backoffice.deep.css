@@ -2,12 +2,12 @@
 .axd-backoffice-day,
 .axd-backoffice-team,
 .axd-backoffice-fit {
-  --d: #121416;
-  --d2: #1C1F22;
-  --dl: #2E3237;
-  --t: #F3F1EA;
-  --m: #9A9E96;
-  --amb: #FFB84D;
+  --d: var(--night);
+  --d2: var(--night-2);
+  --dl: var(--night-line);
+  --t: var(--cream);
+  --m: var(--cream-3);
+  --amb: var(--glow);
 }
 .axd-backoffice-b {
   min-height: 48px;
@@ -29,7 +29,7 @@
 .axd-backoffice-pri {
   background: var(--ink);
   border-color: var(--ink);
-  color: #F3F1EA;
+  color: var(--cream);
 }
 .axd-backoffice-team :focus-visible,
 .axd-backoffice-fit :focus-visible {
@@ -141,7 +141,7 @@
   border-top: 1px solid var(--dl);
   font-size: 15.5px;
   line-height: 1.45;
-  color: #D9DBD3;
+  color: var(--cream-2);
 }
 .axd-backoffice-mo i {
   padding-top: 4px;
@@ -221,7 +221,7 @@
   border-top: 1px solid var(--dl);
   font-size: 13.5px;
   line-height: 1.5;
-  color: #D9DBD3;
+  color: var(--cream-2);
   opacity: 0;
   transition: opacity var(--t-move) var(--ease-out);
 }
@@ -310,7 +310,7 @@
 .axd-backoffice-trk .axd-backoffice-on {
   background: var(--ink);
   border-color: var(--ink);
-  color: #F3F1EA;
+  color: var(--cream);
 }
 .axd-backoffice-trk i {
   position: absolute;
@@ -336,7 +336,7 @@
   padding: 28px;
   border-radius: 22px;
   background: var(--d);
-  color: #D9DBD3;
+  color: var(--cream-2);
 }
 .axd-backoffice-panes {
   display: grid;
@@ -461,7 +461,7 @@
   padding: 20px;
   border-radius: 16px;
   background: var(--d);
-  color: #D9DBD3;
+  color: var(--cream-2);
 }
 .axd-backoffice-meter {
   grid-column: 1 / -1;

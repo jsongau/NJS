@@ -1,7 +1,7 @@
 /* Lead agent page: the deep set. */
 .axd-lead-day, .axd-lead-relay, .axd-lead-fit {
-  --axd-lead-d: #121416; --axd-lead-dl: #33373C;
-  --axd-lead-p: #F3F1EA; --axd-lead-m: #9A9E96; --axd-lead-n: #9B8CFF;
+  --axd-lead-d: var(--night); --axd-lead-dl: var(--night-line);
+  --axd-lead-p: var(--cream); --axd-lead-m: var(--cream-3); --axd-lead-n: #9B8CFF;
 }
 .axd-lead-day i, .axd-lead-relay i, .axd-lead-fit i, .axd-lead-day em { font-style: normal; }
 .axd-lead-range span, .axd-lead-face span, .axd-lead-moments dt, .axd-lead-names small, .axd-lead-pass span, .axd-lead-solo span { font: 500 11px/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
@@ -16,7 +16,7 @@
 /* 1. A day with it */
 .axd-lead-box {
   display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(24px, 5vw, 64px); align-items: center;
-  padding: clamp(18px, 4vw, 48px); border-radius: 28px; background: var(--axd-lead-d); color: #C9CCC4;
+  padding: clamp(18px, 4vw, 48px); border-radius: 28px; background: var(--axd-lead-d); color: var(--cream-2);
 }
 .axd-lead-box :focus-visible, .axd-lead-verdict :focus-visible { outline-color: #fff; }
 .axd-lead-box .axd-lead-day i, .axd-lead-relay i, .axd-lead-fit i, .axd-lead-day em { font-style: normal; }
@@ -53,7 +53,7 @@
 .axd-lead-range input { width: 100%; height: 44px; margin: 0; accent-color: var(--signal); }
 .axd-lead-step { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 8px; }
 .axd-lead-step button {
-  min-height: 48px; border-radius: 12px; border: 1px solid var(--axd-lead-dl); background: #1E2125;
+  min-height: 48px; border-radius: 12px; border: 1px solid var(--axd-lead-dl); background: var(--night-2);
   color: var(--axd-lead-p); font: 600 15px/1.1 var(--sans);
 }
 .axd-lead-step button:last-child { background: var(--signal); border-color: var(--signal); color: var(--on-signal); }
@@ -142,7 +142,7 @@
 .axd-lead-q button { min-height: 44px; padding: 0; border: 0; border-radius: 10px; background: transparent; color: var(--ink-2); font: 600 15px/1 var(--sans); }
 .axd-lead-q button[aria-pressed="true"] { background: var(--ink); color: var(--axd-lead-p); }
 .axd-lead-qs .axd-lead-reset { justify-self: start; margin-top: 4px; color: var(--ink-2); }
-.axd-lead-verdict { display: grid; gap: 18px; align-content: space-between; padding: clamp(18px, 2.4vw, 28px); border-radius: 24px; background: var(--axd-lead-d); color: #C9CCC4; }
+.axd-lead-verdict { display: grid; gap: 18px; align-content: space-between; padding: clamp(18px, 2.4vw, 28px); border-radius: 24px; background: var(--axd-lead-d); color: var(--cream-2); }
 .axd-lead-meter { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 .axd-lead-meter li { padding-top: 10px; border-top: 5px solid var(--axd-lead-dl); font: 500 11px/1.25 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--axd-lead-m); }
 .axd-lead-meter li::before { content: ""; display: block; height: 5px; margin: -15px 0 10px; background: var(--signal); opacity: 0; transition: opacity var(--t-move); }

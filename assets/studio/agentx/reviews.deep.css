@@ -1,11 +1,11 @@
 /* Review agent, deep set. */
 .axd-reviews-day, .axd-reviews-team, .axd-reviews-fit {
-  --axd-d: #121416; --axd-e: #1E2125; --axd-l: #2E3237; --axd-t: #F3F1EA; --axd-m: #A6AAA2;
+  --axd-d: var(--night); --axd-e: var(--night-2); --axd-l: var(--night-line); --axd-t: var(--cream); --axd-m: var(--cream-3);
 }
 .axd-reviews-day h3, .axd-reviews-fit h3 { font-size: 22px; line-height: 1.15; letter-spacing: -.02em; }
 
 /* 1. A day with it */
-.axd-reviews-box { border-radius: 28px; background: var(--axd-d); color: #C9CCC4; padding: clamp(20px, 4vw, 48px); }
+.axd-reviews-box { border-radius: 28px; background: var(--axd-d); color: var(--cream-2); padding: clamp(20px, 4vw, 48px); }
 .axd-reviews-box .kick { color: var(--signal); }
 .axd-reviews-box .sec-h h2 { color: var(--axd-t); }
 .axd-reviews-dg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 44px); align-items: center; }
@@ -49,11 +49,11 @@
 }
 .axd-reviews-mom > p:first-child { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .axd-reviews-mom > p:first-child b { font: 600 clamp(26px, 3vw, 38px)/1 var(--mono); letter-spacing: -.04em; color: var(--axd-t); }
-.axd-reviews-mom > p:first-child i { padding: 6px 10px; border-radius: 999px; border: 1px solid #4A4F55; font: 600 12px/1 var(--mono); font-style: normal; letter-spacing: .04em; color: #C9CCC4; }
+.axd-reviews-mom > p:first-child i { padding: 6px 10px; border-radius: 999px; border: 1px solid #4A4F55; font: 600 12px/1 var(--mono); font-style: normal; letter-spacing: .04em; color: var(--cream-2); }
 .axd-reviews-mom > p:first-child .axd-reviews-c-q { border-color: #7C8CFF; color: #C9D2FF; }
 .axd-reviews-mom > p:first-child .axd-reviews-c-a { border-color: var(--signal); background: var(--signal); color: var(--on-signal); }
 .axd-reviews-mom > p:nth-child(2) { font: 600 19px/1.25 var(--sans); letter-spacing: -.01em; color: var(--axd-t); }
-.axd-reviews-mom > p:nth-child(n+3) { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; padding-top: 12px; border-top: 1px solid var(--axd-l); font-size: 15.5px; line-height: 1.45; color: #E4E2DB; }
+.axd-reviews-mom > p:nth-child(n+3) { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; padding-top: 12px; border-top: 1px solid var(--axd-l); font-size: 15.5px; line-height: 1.45; color: var(--cream); }
 .axd-reviews-mom > p:nth-child(n+3) b { padding-top: 3px; font: 500 11px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--axd-m); }
 .axd-reviews-fine { margin-top: 22px; font-size: 14px; line-height: 1.5; color: var(--axd-m); }
 
@@ -109,11 +109,11 @@
 .axd-reviews-clear { display: none; justify-self: start; }
 .axd-reviews-js .axd-reviews-clear { display: inline-flex; }
 
-.axd-reviews-kit { padding: clamp(20px, 2.6vw, 32px); border-radius: 24px; background: var(--axd-d); color: #C9CCC4; }
+.axd-reviews-kit { padding: clamp(20px, 2.6vw, 32px); border-radius: 24px; background: var(--axd-d); color: var(--cream-2); }
 .axd-reviews-kit h3 { color: var(--axd-t); }
 .axd-reviews-kit > p { margin-top: 8px; font-size: 15px; line-height: 1.5; color: var(--axd-m); }
 .axd-reviews-kit ul { list-style: none; margin: 16px 0 0; padding: 0; }
-.axd-reviews-kit label { position: relative; display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 14px; align-items: center; min-height: 52px; padding: 10px 0; border-top: 1px solid var(--axd-l); font-size: 15.5px; line-height: 1.4; color: #E4E2DB; cursor: pointer; }
+.axd-reviews-kit label { position: relative; display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 14px; align-items: center; min-height: 52px; padding: 10px 0; border-top: 1px solid var(--axd-l); font-size: 15.5px; line-height: 1.4; color: var(--cream); cursor: pointer; }
 .axd-reviews-kit input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .axd-reviews-kit label i { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 7px; border: 1.5px solid #6A6F75; }
 .axd-reviews-kit label i::after { content: ""; width: 12px; height: 7px; margin-top: -3px; border-left: 2.5px solid var(--on-signal); border-bottom: 2.5px solid var(--on-signal); transform: rotate(-45deg) scale(.4); opacity: 0; transition: opacity var(--t-instant), transform var(--t-quick) var(--ease-snap); }

@@ -3,6 +3,7 @@
 One line per working day. Detail lives in `docs/session-YYYY-MM-DD-*.md`.
 
 ## 2026-11-30
+- Agent pages take their colours from their portraits (`agent-themes.css`): a page background that travels through the animal's world, tinted dark panels, an accent per agent and a small trail motif between sections.
 - Agent data: each agent in `agents.json` gained `settings` (starting defaults such as quiet hours and reminder timing), shown under the rules on its page and fed to the live chat's facts, so the samples, the page and the chat agree.
 - Agent pages, third pass: three more sections per agent (`agentx/<id>.deep.*`): a day with it, working with the others (with body links between the nine pages), and an honest fit check with a hand-over checklist.
 - Live chat, built but not switched on: edge function `agent-chat`, migration `agent_chat_usage` (counts only), a text box in the floater that appears only when the function reports a model is on. Not deployed, not applied.

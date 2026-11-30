@@ -28,18 +28,18 @@
 
 /* 1 */
 .axd-watchdog-box {
-  --d: #121416;
-  --l: #2E3237;
-  --t: #F3F1EA;
-  --m: #9A9E96;
-  --amb: #FFB95A;
+  --d: var(--night);
+  --l: var(--night-line);
+  --t: var(--cream);
+  --m: var(--cream-3);
+  --amb: var(--glow);
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
   gap: clamp(20px, 3vw, 44px);
   padding: clamp(18px, 3.4vw, 44px);
   border-radius: 28px;
   background: var(--d);
-  color: #C9CCC4;
+  color: var(--cream-2);
 }
 .axd-watchdog-street,
 .axd-watchdog-log {
@@ -76,7 +76,7 @@
   margin-bottom: 4px;
   border: 2px solid var(--l);
   border-radius: 40px 40px 5px 5px;
-  background: #1B1E21;
+  background: var(--night-2);
   transition: transform var(--t-quick) var(--ease-out);
 }
 .axd-watchdog-win i::before,
@@ -343,12 +343,12 @@
 }
 .axd-watchdog-memo {
   grid-template-rows: auto auto 1fr auto;
-  border-color: #121416;
-  background: #121416;
-  color: #C9CCC4;
+  border-color: var(--night);
+  background: var(--night);
+  color: var(--cream-2);
 }
 .axd-watchdog-memo::before {
-  background: #2E3237;
+  background: var(--night-line);
 }
 .axd-watchdog-memo::after {
   background: var(--signal);
@@ -357,11 +357,11 @@
   display: flex;
   align-items: center;
   min-height: 44px;
-  color: #F3F1EA;
+  color: var(--cream);
 }
 .axd-watchdog-memo .axd-watchdog-no {
-  background: #2E3237;
-  color: #F3F1EA;
+  background: var(--night-line);
+  color: var(--cream);
 }
 .axd-watchdog-memo.axd-watchdog-now .axd-watchdog-no {
   background: var(--signal);
@@ -377,7 +377,7 @@
 }
 .axd-watchdog-m0 {
   display: none;
-  color: #9A9E96;
+  color: var(--cream-3);
 }
 .axd-watchdog-js .axd-watchdog-m0 {
   display: block;
@@ -387,7 +387,7 @@
 }
 .axd-watchdog-memo .axd-watchdog-stamp {
   border-color: #4A4F55;
-  color: #9A9E96;
+  color: var(--cream-3);
 }
 .axd-watchdog-memo.axd-watchdog-done .axd-watchdog-stamp {
   border-color: var(--signal);
@@ -492,22 +492,22 @@
   gap: 10px;
   padding: clamp(18px, 2.6vw, 28px);
   border-radius: 20px;
-  background: #121416;
-  color: #C9CCC4;
+  background: var(--night);
+  color: var(--cream-2);
   font-size: 15.5px;
   line-height: 1.45;
 }
 .axd-watchdog-v h3 {
   font-size: clamp(21px, 2.3vw, 26px);
   line-height: 1.15;
-  color: #F3F1EA;
+  color: var(--cream);
 }
 .axd-watchdog-v em {
   padding: 6px 10px;
   border: 1px solid #4A4F55;
   border-radius: 99px;
   font: 500 12px/1.2 var(--mono);
-  color: #9A9E96;
+  color: var(--cream-3);
 }
 .axd-watchdog-v em[data-k="good"] {
   border-color: var(--signal);
@@ -519,8 +519,8 @@
   color: var(--signal);
 }
 .axd-watchdog-v em[data-k="no"] {
-  border-color: #FFB95A;
-  color: #FFB95A;
+  border-color: var(--glow);
+  color: var(--glow);
 }
 .axd-watchdog-go {
   display: flex;
@@ -531,7 +531,7 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: #F3F1EA;
+  color: var(--cream);
   font-weight: 600;
 }
 .axd-watchdog-hand {

@@ -1,9 +1,9 @@
-.ax-backoffice-try, .ax-backoffice-logs, .ax-backoffice-guard { --axb-d: #121416; --axb-d2: #1A1C1F; --axb-dl: #2E3237; --axb-t: #F3F1EA; --axb-m: #9A9E96; --axb-a: #FFB84D }
+.ax-backoffice-try, .ax-backoffice-logs, .ax-backoffice-guard { --axb-d: var(--night); --axb-d2: var(--night-2); --axb-dl: var(--night-line); --axb-t: var(--cream); --axb-m: var(--cream-3); --axb-a: var(--glow) }
 .ax-backoffice-lab { display: block; margin: 0 0 10px; font: 500 12px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3) }
 .ax-backoffice-jobs button, .ax-backoffice-dayp button, .ax-backoffice-reqs button, .ax-backoffice-reset, .ax-backoffice-clear {
   min-height: 48px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
   font: 600 15px/1.2 var(--sans); transition: transform var(--t-quick) var(--ease-out) }
-.ax-backoffice-jobs [aria-pressed="true"], .ax-backoffice-dayp [aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #F3F1EA }
+.ax-backoffice-jobs [aria-pressed="true"], .ax-backoffice-dayp [aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--cream) }
 .ax-backoffice-g { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 16px; align-items: start }
 .ax-backoffice-ctl { padding: 24px; border-radius: 22px; border: 1.5px solid var(--line); background: var(--surface) }
 .ax-backoffice-jobs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 22px }
@@ -13,8 +13,8 @@
 .ax-backoffice-time { width: 100%; min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); font: 600 15px/1 var(--mono); color: var(--ink) }
 .ax-backoffice-swrow { display: grid; gap: 8px; margin-top: 22px; padding-top: 22px; border-top: 1.5px solid var(--line) }
 .ax-backoffice-sw { position: relative; display: grid; align-items: center; min-height: 56px; padding: 0 16px 0 76px; border-radius: 16px; border: 0; background: var(--axb-d); color: var(--axb-t); font: 600 16px/1 var(--sans); text-align: left }
-.ax-backoffice-sw::before { content: ""; position: absolute; left: 12px; top: 50%; width: 52px; height: 30px; margin-top: -15px; border-radius: 99px; background: #3A3F45 }
-.ax-backoffice-sw i { position: absolute; left: 15px; top: 50%; width: 24px; height: 24px; margin-top: -12px; border-radius: 50%; background: #9A9E96; transition: transform var(--t-quick) var(--ease-snap) }
+.ax-backoffice-sw::before { content: ""; position: absolute; left: 12px; top: 50%; width: 52px; height: 30px; margin-top: -15px; border-radius: 99px; background: var(--night-line) }
+.ax-backoffice-sw i { position: absolute; left: 15px; top: 50%; width: 24px; height: 24px; margin-top: -12px; border-radius: 50%; background: var(--cream-3); transition: transform var(--t-quick) var(--ease-snap) }
 .ax-backoffice-sw[aria-checked="true"] i { transform: translateX(22px); background: var(--signal) }
 .ax-backoffice-sw span { grid-area: 1 / 1 }
 .ax-backoffice-sw[aria-checked="true"] .ax-backoffice-s0, .ax-backoffice-sw[aria-checked="false"] .ax-backoffice-s1 { visibility: hidden }
@@ -23,7 +23,7 @@
 .ax-backoffice-reset, .ax-backoffice-clear { padding: 0 16px; color: var(--ink-2) }
 .ax-backoffice-clear { justify-self: start }
 .ax-backoffice-out { display: grid; gap: 16px; min-width: 0 }
-.ax-backoffice-wk { padding: clamp(18px, 2.4vw, 28px); border-radius: 22px; background: var(--axb-d); color: #C9CCC4 }
+.ax-backoffice-wk { padding: clamp(18px, 2.4vw, 28px); border-radius: 22px; background: var(--axb-d); color: var(--cream-2) }
 .ax-backoffice-wkh { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin-bottom: 16px; font: 600 16px/1.2 var(--sans); color: var(--axb-t) }
 .ax-backoffice-wkh span { font: 500 12px/1.4 var(--mono); letter-spacing: .06em; color: var(--axb-m) }
 .ax-backoffice-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin-bottom: 8px; font: 500 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--axb-m); text-align: center }
@@ -55,9 +55,9 @@
 .ax-backoffice-pane ul li::before { content: ""; position: absolute; left: 6px; top: 7px; width: 9px; height: 9px; border-radius: 3px; border: 2px solid var(--signal-ink) }
 .ax-backoffice-stop, .ax-backoffice-also { margin-top: 14px; padding-top: 12px; border-top: 1.5px dashed var(--line-hi); font-size: 14.5px; line-height: 1.4 }
 .ax-backoffice-stop b { color: var(--ink) }
-.ax-backoffice-box { border-radius: 28px; background: var(--axb-d); color: #C9CCC4; padding: clamp(16px, 3vw, 36px) }
+.ax-backoffice-box { border-radius: 28px; background: var(--axb-d); color: var(--cream-2); padding: clamp(16px, 3vw, 36px) }
 .ax-backoffice-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 14px; background: var(--axb-d2); border: 1px solid var(--axb-dl); max-width: 560px }
-.ax-backoffice-tabs button { min-height: 44px; padding: 4px 6px; border: 0; border-radius: 10px; background: transparent; color: #C9CCC4; font: 600 14.5px/1.15 var(--sans) }
+.ax-backoffice-tabs button { min-height: 44px; padding: 4px 6px; border: 0; border-radius: 10px; background: transparent; color: var(--cream-2); font: 600 14.5px/1.15 var(--sans) }
 .ax-backoffice-tabs [aria-selected="true"] { background: var(--axb-t); color: var(--axb-d) }
 .ax-backoffice-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 16px 0 18px }
 .ax-backoffice-chips button { min-height: 44px; padding: 0 14px; border-radius: 99px; border: 1px solid #4A4F55; background: transparent; color: var(--axb-t); font: 500 14px/1 var(--sans) }
@@ -74,8 +74,8 @@
 .ax-backoffice-log time { padding-top: 3px; font: 500 12.5px/1.3 var(--mono); color: var(--axb-m); white-space: nowrap }
 .ax-backoffice-log li b { justify-self: start; padding: 5px 9px; border-radius: 7px; font: 600 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap }
 .ax-backoffice-log [data-k="done"] b { background: color-mix(in srgb, var(--signal) 18%, transparent); color: var(--signal) }
-.ax-backoffice-log [data-k="skip"] b { background: #2E3237; color: #C9CCC4 }
-.ax-backoffice-log [data-k="ask"] b { background: var(--axb-a); color: #121416 }
+.ax-backoffice-log [data-k="skip"] b { background: var(--night-line); color: var(--cream-2) }
+.ax-backoffice-log [data-k="ask"] b { background: var(--axb-a); color: var(--night) }
 .ax-backoffice-log [data-k="ask"] { background: color-mix(in srgb, var(--axb-a) 7%, transparent) }
 .ax-backoffice-log li p { font-size: 15.5px; line-height: 1.45; color: var(--axb-t) }
 .ax-backoffice-log li p span { color: var(--axb-m) }
@@ -86,7 +86,7 @@
 .ax-backoffice-reqs button { position: relative; padding: 8px 86px 8px 16px; text-align: left }
 .ax-backoffice-reqs button::after { position: absolute; inset: 50% 12px auto auto; margin-top: -11px; padding: 5px 8px; border-radius: 7px; font: 600 10.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; content: "Tap"; color: var(--ink-3); background: var(--surface-2) }
 .ax-backoffice-reqs [data-side="in"]::after { content: "Inside"; background: var(--signal); color: var(--on-signal) }
-.ax-backoffice-reqs [data-side="out"]::after { content: "Asks you"; background: var(--ink); color: #F3F1EA }
+.ax-backoffice-reqs [data-side="out"]::after { content: "Asks you"; background: var(--ink); color: var(--cream) }
 .ax-backoffice-reqs [aria-pressed="true"] { background: var(--surface-2); border-color: transparent; color: var(--ink-2) }
 .ax-backoffice-why { min-height: 124px; margin: 16px 0; padding: 16px 18px; border-radius: 16px; background: var(--surface-2) }
 .ax-backoffice-why b { display: block; margin-bottom: 4px; font: 600 16px/1.2 var(--sans); color: var(--ink) }
@@ -99,7 +99,7 @@
 .ax-backoffice-zones ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px }
 .ax-backoffice-zones li { padding: 11px 13px; border-radius: 11px; font: 600 14.5px/1.25 var(--sans); transition: opacity var(--t-quick), transform var(--t-move) var(--ease-snap) }
 .ax-backoffice-in li { background: var(--signal); color: var(--on-signal) }
-.ax-backoffice-outz li { background: var(--ink); color: #F3F1EA }
+.ax-backoffice-outz li { background: var(--ink); color: var(--cream) }
 .ax-backoffice-outz li::after { content: " ?"; color: var(--signal) }
 .ax-backoffice-js .ax-backoffice-zones li { opacity: 0; transform: translateX(-28px) scale(.92) }
 .ax-backoffice-js .ax-backoffice-zones li.ax-backoffice-land { opacity: 1; transform: none }

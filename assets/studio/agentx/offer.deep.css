@@ -1,5 +1,5 @@
 /* Offer agent, deep set. Every name starts with axd-offer-. */
-.axd-offer-day, .axd-offer-team, .axd-offer-fit { --axd-offer-d: #121416; --axd-offer-p: #F3F1EA; --axd-offer-m: #9A9E96; --axd-offer-l: #2E3237;
+.axd-offer-day, .axd-offer-team, .axd-offer-fit { --axd-offer-d: var(--night); --axd-offer-p: var(--cream); --axd-offer-m: var(--cream-3); --axd-offer-l: var(--night-line);
   --axd-offer-th: linear-gradient(90deg, transparent 13px, var(--axd-offer-p) 13px 17px, transparent 17px), radial-gradient(circle at 50% 50%, var(--axd-offer-p) 0 9px, transparent 10px);
 }
 .axd-offer-day p, .axd-offer-team p, .axd-offer-fit p, .axd-offer-day dl, .axd-offer-team dl, .axd-offer-day dd, .axd-offer-team dd { margin: 0; }
@@ -11,7 +11,7 @@
 .axd-offer-day dt, .axd-offer-team dt, .axd-offer-vk { font: 500 11.5px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
 
 /* 1 */
-.axd-offer-box { display: grid; gap: 18px; padding: clamp(16px, 2.6vw, 32px); border-radius: 28px; background: var(--axd-offer-d); color: #C9CCC4; }
+.axd-offer-box { display: grid; gap: 18px; padding: clamp(16px, 2.6vw, 32px); border-radius: 28px; background: var(--axd-offer-d); color: var(--cream-2); }
 .axd-offer-strip { position: relative; }
 .axd-offer-sky {
   position: relative; height: 68px; border-radius: 16px; border: 1px solid var(--axd-offer-l);
@@ -52,7 +52,7 @@
 .axd-offer-ask div { display: flex; gap: 6px; }
 
 .axd-offer-cols { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 14px; align-items: stretch; }
-.axd-offer-moms { display: grid; min-width: 0; padding: clamp(16px, 2.2vw, 26px); border-radius: 20px; background: #1A1C1F; border: 1px solid var(--axd-offer-l); }
+.axd-offer-moms { display: grid; min-width: 0; padding: clamp(16px, 2.2vw, 26px); border-radius: 20px; background: var(--night-2); border: 1px solid var(--axd-offer-l); }
 .axd-offer-m .axd-offer-mt { color: var(--signal); }
 .axd-offer-m .axd-offer-mt b { color: var(--axd-offer-p); }
 .axd-offer-stop .axd-offer-mt { display: inline-block; padding: 6px 10px; border-radius: 8px; background: var(--signal); color: var(--on-signal); }
@@ -63,11 +63,11 @@
 .axd-offer-m dt { padding-top: 3px; color: var(--axd-offer-m); }
 .axd-offer-m dd { font-size: 15.5px; line-height: 1.45; color: #DADCD5; }
 
-.axd-offer-pv { display: grid; grid-template-rows: auto 1fr; min-width: 0; border-radius: 20px; overflow: hidden; background: var(--axd-offer-p); color: #3A3E44; }
+.axd-offer-pv { display: grid; grid-template-rows: auto 1fr; min-width: 0; border-radius: 20px; overflow: hidden; background: var(--axd-offer-p); color: var(--night-line); }
 .axd-offer-url { padding: 10px 14px; background: #E4E1D6; font: 500 12px/1.2 var(--mono); color: #55595F; }
 .axd-offer-pg { display: grid; align-content: center; justify-items: start; gap: 10px; padding: clamp(16px, 2vw, 24px); }
 .axd-offer-tag { padding: 5px 9px; border-radius: 999px; background: var(--axd-offer-d); color: var(--signal); font: 600 11.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
-.axd-offer-pv[data-s="shut"] .axd-offer-tag { background: #D5D1C4; color: #3A3E44; }
+.axd-offer-pv[data-s="shut"] .axd-offer-tag { background: #D5D1C4; color: var(--night-line); }
 .axd-offer-ph { min-height: 2.2em; font: 600 clamp(20px, 2vw, 24px)/1.1 var(--sans); letter-spacing: -.02em; color: var(--axd-offer-d); }
 .axd-offer-cd { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; }
 .axd-offer-cd span { display: grid; gap: 6px; justify-items: center; padding: 12px 2px 9px; border-radius: 12px; background: #fff; border: 1px solid #D9D5C8; font: 500 10.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #6A6F75; }
@@ -115,7 +115,7 @@
 .axd-offer-quiz li:first-child { border-top: 0; padding-top: 0; }
 .axd-offer-quiz li p { font-size: 16.5px; line-height: 1.35; font-weight: 500; color: var(--ink); }
 .axd-offer-quiz li div { display: grid; grid-template-columns: 62px 62px; gap: 6px; }
-.axd-offer-vs { display: grid; padding: 18px 20px; border-radius: 18px; background: var(--axd-offer-d); color: #C9CCC4; }
+.axd-offer-vs { display: grid; padding: 18px 20px; border-radius: 18px; background: var(--axd-offer-d); color: var(--cream-2); }
 .axd-offer-v { display: grid; align-content: start; gap: 6px; }
 .axd-offer-vk { color: var(--axd-offer-m); }
 .axd-offer-vt { font: 600 clamp(22px, 2.4vw, 28px)/1.1 var(--sans); letter-spacing: -.03em; color: var(--axd-offer-p); }

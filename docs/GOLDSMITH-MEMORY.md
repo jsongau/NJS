@@ -97,6 +97,22 @@ copy on the page to the same moment.
   wrist seam with fur tufts in the still layer.
 - A soft shadow on the handle under the toes makes the hand sit on top of it.
 
+## Sea otter (Lead agent, 2026-11-30)
+
+Sourced facts (US Department of the Interior; NOAA Ocean Today): floats on its back; wraps itself in seaweed so
+it does not drift while resting; keeps food and a rock in a loose pouch of skin under the forearm; uses a rock
+as a tool; forepaws are agile with padded palms; grooms a lot, rubbing forepaws together; the thickest fur of
+any animal; sensitive whiskers; nostrils and small ears close under water. Not in the sources read, so not
+used: otters holding hands.
+
+Tells at 48 px: a broad pale head with tiny ears, a big dark nose pad on a pale whiskered muzzle, forepaws on
+the chest. Lesson from the three concepts: the one that put **one bright object in the paws** (a glowing
+card) read best small, because dark paws on a dark chest vanish. A diagonal full-body pose shrinks the head too
+much for a tile.
+
+Sources: https://www.doi.gov/blog/12-facts-about-otters-sea-otter-awareness-week ·
+https://oceantoday.noaa.gov/seaotteranatomy
+
 ## Working method
 
 - Edit the file in `assets/studio/agents/<id>.svg` directly. There is no generator.

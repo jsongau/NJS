@@ -32,3 +32,16 @@
 ## Sea otter sources
 - https://www.doi.gov/blog/12-facts-about-otters-sea-otter-awareness-week
 - https://oceantoday.noaa.gov/seaotteranatomy
+
+## Step 1 and 2 result
+- Three Goldsmith agents drew three otters in parallel: A the floating catcher, B the harbour inbox, C nobody
+  drifts off. Jay passed the choice to Ross. **Ross picked A**: it reads best at 48 px, and the card on its
+  chest explains the job without a caption. B and C are not in the repo.
+- One change to A after the pick: the forearms were lightened so they separate from the chest at small sizes.
+  Known weakness left in: the pose reads as sitting up in the water more than floating on its back.
+- The Lead page is built and tested. Agent pages carry no "current tab" mark (`nav: null`): the pages test
+  requires a marked tab to link to the page itself.
+- The agent card is a button, so the page link is a sibling laid over the bottom of the card (`.ag-cell`,
+  `.ag-more`). The menu carries the link in its note line for now.
+- Waiting: the menu regroup (needs the Offer and Store agents), pages for the related agents, the floater.
+- Not run: the full-site layout audit (`tools/audit-mary.mjs`).

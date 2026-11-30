@@ -113,7 +113,8 @@ pages are exempt.
 7. **Log the day:** one line per working day in `CHANGELOG.md`; a `docs/session-YYYY-MM-DD-*.md`
    for sessions with real decisions.
 8. **Agent personas:** Agent Smith (architect, plans), Jane (builder), Mary (UX), Goldsmith (SVG and icons;
-   read `docs/GOLDSMITH-MEMORY.md` before drawing or changing an animal portrait),
+   read `docs/GOLDSMITH-MEMORY.md` before drawing or changing an animal portrait, and
+   `docs/GOLDSMITH-MOTION.md` before animating one),
    Mojo (conversion copy: headlines and buttons; read `docs/MOJO-MEMORY.md` before writing either).
 
 ## If you cannot push

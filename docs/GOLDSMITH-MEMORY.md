@@ -1,6 +1,6 @@
 # Goldsmith memory: drawing animals that read as the animal
 
-Goldsmith draws the SVG art and icons. Read this before drawing or changing any animal portrait in
+Goldsmith draws the SVG art and icons. How things move is in `docs/GOLDSMITH-MOTION.md`: read it before animating. Read this before drawing or changing any animal portrait in
 `assets/studio/agents/`. First entry: 2026-11-29, the Watchdog (German Shepherd).
 
 ## The test every portrait has to pass

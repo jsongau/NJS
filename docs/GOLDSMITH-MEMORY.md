@@ -44,8 +44,13 @@ Read these before drawing or animating, after this file and `GOLDSMITH-MOTION.md
    inline copy still renders, so the mistake hides. `tests/studio/portraits.test.mjs` checks every file (the owl
    shipped blank once on 2026-11-30 and was caught by eye in a preview sheet).
 
-Still open after the second pass: the cat's forelegs grow from the chest like arms, the elephant has human-style
-hands, the penguin is mostly a front view, the octopus's six straight arms keep old sucker dots on top.
+11. **Front-facing beats a clever three-quarter view when the eyes go wrong.** Jay on the elephant: "he looks weird
+   with its eyes". The second pass had added a far eye on the bridge of the trunk in a semi-realistic style, and it
+   read as uncanny. The remake (2026-11-30) is front-facing: two large dark eyes level with each other, each with
+   two catchlights, soft brows, blush, the trunk between them holding the cup, toenails instead of human hands. When
+   an eye fix is asked for, simplify the face before adding detail.
+
+Still open after the second pass: the cat's forelegs grow from the chest like arms, the penguin is mostly a front view, the octopus's six straight arms keep old sucker dots on top.
 
 ## The test every portrait has to pass
 

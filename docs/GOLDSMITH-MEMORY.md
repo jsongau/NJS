@@ -50,6 +50,12 @@ Read these before drawing or animating, after this file and `GOLDSMITH-MOTION.md
    two catchlights, soft brows, blush, the trunk between them holding the cup, toenails instead of human hands. When
    an eye fix is asked for, simplify the face before adding detail.
 
+12. **Attach the head.** (Jay, 2026-12-06: "attach the head to it".) A head floating over a separate round body reads
+   as a sticker. Draw the torso from under the jaw with shoulders wider than the head, drop a soft contact shadow
+   under the chin, let the ears overlap the shoulders, and run straps or a collar up under the ears. Forelegs start
+   at the shoulders, bend only at the wrist, and end in a broad pad with four nails on its front edge (elephant).
+   Draw a trunk or tail as one continuous path: chained segments with outlines show seams.
+
 Still open after the second pass: the cat's forelegs grow from the chest like arms, the penguin is mostly a front view, the octopus's six straight arms keep old sucker dots on top.
 
 ## The test every portrait has to pass

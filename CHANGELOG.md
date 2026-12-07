@@ -2,6 +2,9 @@
 
 One line per working day. Detail lives in `docs/session-YYYY-MM-DD-*.md`.
 
+## 2026-12-06
+- Back-office elephant: head attached to a shouldered body, African ears that hang past the jaw, one seamless ringed trunk whose tip pinches the cup handle, mouth under the trunk, forelegs with pads and four nails pressing the clipboard.
+
 ## 2026-11-30
 - Back-office elephant redrawn from scratch (Jay: the eyes looked weird): front-facing, two big level eyes, trunk holds the cup, ticks appear on the clipboard on hover.
 - Mobile wave (20 agents): one haptics helper and an installable manifest; phone fixes across the Studio, Fitness, agent, funnel and portfolio pages (Mary's audit now passes all 265 checks); Goldsmith redrew the ten portraits from new anatomy, appeal and motion research; a new `/showcase` page with a portal builder, a CRM pipeline and a funnel canvas; research in `docs/ux/` and `docs/goldsmith/`, folded into Mary's and Goldsmith's memory.

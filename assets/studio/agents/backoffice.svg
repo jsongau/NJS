@@ -13,7 +13,7 @@
 .backoffice-brow{animation:backoffice-brow 12s ease-in-out infinite}
 .backoffice-tr1{transform-origin:120px 150px;animation:backoffice-tr1 12s ease-in-out infinite}
 .backoffice-tr3{transform-origin:88px 182px;animation:backoffice-tr3 12s ease-in-out infinite}
-.backoffice-foot{transform-origin:170px 214px;animation:backoffice-foot 12s ease-in-out infinite}
+.backoffice-foot{transform-origin:190px 262px;animation:backoffice-foot 12s ease-in-out infinite}
 .backoffice-steam{animation:backoffice-steam 3.7s ease-in-out infinite}.backoffice-steam2{animation-duration:5.3s;animation-delay:-2s}
 .backoffice-glow{animation:backoffice-glow 7s ease-in-out infinite}
 .backoffice-tick2,.backoffice-tick3,.backoffice-spark{opacity:0}
@@ -25,7 +25,7 @@
 @keyframes backoffice-brow{0%,24%,44%,66%,84%,100%{transform:translateY(0)}30%,40%{transform:translateY(-1.8px)}72%,80%{transform:translateY(-1.2px)}}
 @keyframes backoffice-tr1{0%,42%,70%,100%{transform:rotate(0)}52%,60%{transform:rotate(-2deg)}}
 @keyframes backoffice-tr3{0%,38%,70%,100%{transform:rotate(0)}48%,60%{transform:rotate(-9deg)}}
-@keyframes backoffice-foot{0%,20%,34%,100%{transform:rotate(0)}26%{transform:rotate(-3deg)}}
+@keyframes backoffice-foot{0%,20%,34%,100%{transform:scale(1,1)}26%{transform:scale(1.03,.965)}}
 @keyframes backoffice-steam{0%{opacity:0;transform:translateY(3px)}40%{opacity:.75}100%{opacity:0;transform:translateY(-7px)}}
 @keyframes backoffice-glow{0%,100%{opacity:.5}50%{opacity:.66}}
 /* The job action runs on wrapper groups the idle loop never touches, so nothing jumps when it starts. */
@@ -47,6 +47,10 @@
 <linearGradient id="backoffice-bodyg" x1=".7" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#ABA7D2"/><stop offset="1" stop-color="#7F7BAE"/></linearGradient>
 <radialGradient id="backoffice-chin" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#4A447A" stop-opacity=".55"/><stop offset="1" stop-color="#4A447A" stop-opacity="0"/></radialGradient>
 <linearGradient id="backoffice-legg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9894C4"/><stop offset=".6" stop-color="#B3AFD6"/><stop offset="1" stop-color="#C6C3E6"/></linearGradient>
+<linearGradient id="backoffice-forearm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ACA8D3"/><stop offset=".35" stop-color="#C4C1E4"/><stop offset="1" stop-color="#A9A5D1"/></linearGradient>
+<linearGradient id="backoffice-footg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9F9BCB"/><stop offset=".55" stop-color="#B8B4DB"/><stop offset="1" stop-color="#CBC8E9"/></linearGradient>
+<linearGradient id="backoffice-desktop" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3E3768"/><stop offset=".7" stop-color="#5A4F8A"/><stop offset="1" stop-color="#6B5E9A"/></linearGradient>
+<linearGradient id="backoffice-deskfront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C2652"/><stop offset="1" stop-color="#1A1634"/></linearGradient>
 <clipPath id="backoffice-clip"><rect width="240" height="280" rx="24"/></clipPath>
 </defs>
 <g clip-path="url(#backoffice-clip)">
@@ -66,12 +70,34 @@
 <path d="M88 214L68 172" class="backoffice-s" stroke="#4759BC" stroke-width="10"/><path d="M88 214L68 172" class="backoffice-s" stroke="#F4B845" stroke-width="1" stroke-dasharray="2.4 2.6" opacity=".6"/>
 <path d="M70 214H170V290H70Z" class="backoffice-f-bib"/><path d="M75 220H165V290" fill="none" stroke="#F4B845" stroke-width="1.2" stroke-dasharray="3 3" opacity=".65"/>
 <circle cx="88" cy="216" r="4.2" class="backoffice-f-gold"/><circle cx="152" cy="216" r="4.2" class="backoffice-f-gold"/>
-<rect x="98" y="244" width="34" height="22" rx="5" class="backoffice-f-bibd"/><path d="M101 249H129" class="backoffice-s backoffice-s-gold" stroke-width="1.2" stroke-dasharray="3 3"/>
-<path d="M50 204C38 214 34 232 36 248L38 262C39 268 44 270 50 270H72C78 270 80 266 80 260L76 236C74 224 72 214 70 208Z" fill="url(#backoffice-legg)"/>
-<path d="M44 230C46 236 46 242 44 248M51 232C53 238 53 244 51 250" class="backoffice-s backoffice-s-skind" stroke-width="1.4" opacity=".8"/>
-<path d="M36 256C36 268 44 274 58 274C72 274 81 268 81 258C72 263 46 263 36 256Z" class="backoffice-f-skinl"/>
-<path d="M40 263c0-4 7-4 7 0zM50 266c0-4 7-4 7 0zM60 266c0-4 7-4 7 0zM70 263c0-4 7-4 7 0z" class="backoffice-f-cream" stroke="#C9B994" stroke-width=".8"/>
-<g transform="rotate(8 170 236)">
+<rect x="84" y="224" width="34" height="20" rx="5" class="backoffice-f-bibd"/><path d="M87 229H115" class="backoffice-s backoffice-s-gold" stroke-width="1.2" stroke-dasharray="3 3"/>
+</g></g>
+<path d="M0 252H240V262H0Z" fill="url(#backoffice-desktop)"/>
+<ellipse cx="176" cy="257" rx="58" ry="5" fill="#FFD9A0" opacity=".16"/>
+<path d="M0 262H240V280H0Z" fill="url(#backoffice-deskfront)"/>
+<path d="M0 262H240" class="backoffice-s backoffice-s-rim" stroke-width="1.4" opacity=".5"/>
+<g class="backoffice-breath">
+<path d="M70 176C50 178 33 194 28 216C25 226 23 236 27 242C30 246 35 247 40 245L82 238C83 222 83 206 81 194C80 184 77 178 70 176Z" fill="url(#backoffice-legg)"/>
+<path d="M81 194C83 206 83 222 82 236" class="backoffice-s backoffice-s-deep" stroke-width="1.6" opacity=".35"/>
+<path d="M33 224C35 229 39 232 44 233M31 231C33 235 37 237 41 237" class="backoffice-s backoffice-s-skind" stroke-width="1.3" opacity=".8"/>
+<g transform="translate(58 0)">
+<ellipse cx="0" cy="262.4" rx="28" ry="3.6" fill="#120F26" opacity=".5"/>
+<path d="M-21 212.6Q0 221 21 212.6C24.6 214.6 26.4 220 25.4 226C24.6 230.4 22.6 233.6 20.4 236.4H-20.4C-22.6 233.6 -24.6 230.4 -25.4 226C-26.4 220 -24.6 214.6 -21 212.6Z" fill="url(#backoffice-forearm)"/>
+<path d="M-19.6 214Q0 222 19.6 214" class="backoffice-s backoffice-s-deep" stroke-width="1.5" opacity=".45"/>
+<path d="M-14 222Q0 226.4 14 222M-9 216.8Q0 219.4 9 216.8" class="backoffice-s backoffice-s-skind" stroke-width="1.2" opacity=".75"/>
+<path d="M-24.4 256.4C-26.2 261.4 -21 263.6 0 263.6C21 263.6 26.2 261.4 24.4 256.4Z" class="backoffice-f-skinl"/>
+<path d="M-20.4 235C-22.6 241 -24.6 247.6 -24.6 255C-24.6 259.6 -21 262 -16.6 262H16.6C21 262 24.6 259.6 24.6 255C24.6 247.6 22.6 241 20.4 235Z" fill="url(#backoffice-footg)"/>
+<path d="M-18 236.6Q0 241.6 18 236.6M-16.4 231.6Q0 236 16.4 231.6" class="backoffice-s backoffice-s-skind" stroke-width="1.4" opacity=".85"/>
+<path d="M-12 245Q0 247.4 12 245" class="backoffice-s backoffice-s-skind" stroke-width="1.1" opacity=".45"/>
+<path d="M20.6 238C22.8 243 24 248 24.2 254" class="backoffice-s backoffice-s-rim" stroke-width="2" opacity=".3"/>
+<path d="M-17.6 260.4C-17.6 254.4 -10.6 254.4 -10.6 260.4ZM-8.6 261.6C-8.6 254.6 -0.6 254.6 -0.6 261.6ZM0.6 261.6C0.6 254.6 8.6 254.6 8.6 261.6ZM10.6 260.4C10.6 254.4 17.6 254.4 17.6 260.4Z" class="backoffice-f-cream" stroke="#C9B994" stroke-width=".8"/>
+<path d="M-6.4 257.4Q-4.6 256.4 -2.8 257.4M2.8 257.4Q4.6 256.4 6.4 257.4" class="backoffice-s backoffice-s-white" stroke-width="1" opacity=".8"/>
+</g>
+<path d="M170 176C190 178 207 194 212 216C215 226 217 236 213 242C210 246 205 247 200 245L160 238C159 222 159 206 161 194C162 184 165 178 170 176Z" fill="url(#backoffice-legg)"/>
+<path d="M188 184C202 194 210 206 212 222" class="backoffice-s backoffice-s-rim" stroke-width="2.4" opacity=".6"/>
+<path d="M207 224C205 229 201 232 196 233M209 231C207 235 203 237 199 237" class="backoffice-s backoffice-s-skind" stroke-width="1.3" opacity=".8"/>
+<ellipse cx="160" cy="258.6" rx="34" ry="2.6" fill="#120F26" opacity=".45"/>
+<g transform="rotate(5 160 258) translate(-10 -20)">
 <rect x="138" y="196" width="62" height="82" rx="7" class="backoffice-f-violetd"/><rect x="143" y="203" width="52" height="70" rx="4" class="backoffice-f-cream"/>
 <rect x="157" y="190" width="24" height="11" rx="4" class="backoffice-f-gold"/><circle cx="169" cy="193" r="2.4" class="backoffice-f-goldd"/>
 <rect x="150" y="208" width="12" height="12" rx="3" class="backoffice-f-white" stroke="#565080" stroke-width="1.4"/><rect x="167" y="211" width="22" height="4.5" rx="2.2" fill="#C9C2E8"/>
@@ -81,15 +107,22 @@
 <path d="M152.5 232l3 3.2 5.4-7.4" class="backoffice-s backoffice-s-violet backoffice-tick2" stroke-width="2.6"/>
 <path d="M152.5 250l3 3.2 5.4-7.4" class="backoffice-s backoffice-s-violet backoffice-tick3" stroke-width="2.6"/>
 </g>
+<g class="backoffice-foot"><g transform="translate(190 0)">
+<ellipse cx="0" cy="262.4" rx="28" ry="3.6" fill="#120F26" opacity=".5"/>
+<path d="M-21 212.6Q0 221 21 212.6C24.6 214.6 26.4 220 25.4 226C24.6 230.4 22.6 233.6 20.4 236.4H-20.4C-22.6 233.6 -24.6 230.4 -25.4 226C-26.4 220 -24.6 214.6 -21 212.6Z" fill="url(#backoffice-forearm)"/>
+<path d="M-19.6 214Q0 222 19.6 214" class="backoffice-s backoffice-s-deep" stroke-width="1.5" opacity=".45"/>
+<path d="M-14 222Q0 226.4 14 222M-9 216.8Q0 219.4 9 216.8" class="backoffice-s backoffice-s-skind" stroke-width="1.2" opacity=".75"/>
+<path d="M-24.4 256.4C-26.2 261.4 -21 263.6 0 263.6C21 263.6 26.2 261.4 24.4 256.4Z" class="backoffice-f-skinl"/>
+<path d="M-20.4 235C-22.6 241 -24.6 247.6 -24.6 255C-24.6 259.6 -21 262 -16.6 262H16.6C21 262 24.6 259.6 24.6 255C24.6 247.6 22.6 241 20.4 235Z" fill="url(#backoffice-footg)"/>
+<path d="M-18 236.6Q0 241.6 18 236.6M-16.4 231.6Q0 236 16.4 231.6" class="backoffice-s backoffice-s-skind" stroke-width="1.4" opacity=".85"/>
+<path d="M-12 245Q0 247.4 12 245" class="backoffice-s backoffice-s-skind" stroke-width="1.1" opacity=".45"/>
+<path d="M20.6 238C22.8 243 24 248 24.2 254" class="backoffice-s backoffice-s-rim" stroke-width="2" opacity=".75"/>
+<path d="M-17.6 260.4C-17.6 254.4 -10.6 254.4 -10.6 260.4ZM-8.6 261.6C-8.6 254.6 -0.6 254.6 -0.6 261.6ZM0.6 261.6C0.6 254.6 8.6 254.6 8.6 261.6ZM10.6 260.4C10.6 254.4 17.6 254.4 17.6 260.4Z" class="backoffice-f-cream" stroke="#C9B994" stroke-width=".8"/>
+<path d="M-6.4 257.4Q-4.6 256.4 -2.8 257.4M2.8 257.4Q4.6 256.4 6.4 257.4" class="backoffice-s backoffice-s-white" stroke-width="1" opacity=".8"/>
+</g></g>
 <path d="M214 182l1.8 5.2 5.2 1.8-5.2 1.8-1.8 5.2-1.8-5.2-5.2-1.8 5.2-1.8z" class="backoffice-f-gold backoffice-spark"/>
-<g class="backoffice-foot">
-<path d="M190 196C206 206 212 222 210 238L206 250C203 256 196 258 190 256L176 252C170 250 168 244 170 238C174 228 176 216 172 206Z" fill="url(#backoffice-legg)"/>
-<path d="M200 214C202 220 202 226 200 232M194 216C196 222 196 228 194 234" class="backoffice-s backoffice-s-skind" stroke-width="1.4" opacity=".8"/>
-<path d="M200 204C206 212 209 220 209 228" class="backoffice-s backoffice-s-rim" stroke-width="2" opacity=".6"/>
-<ellipse cx="189" cy="252" rx="21" ry="12" class="backoffice-f-skinl"/>
-<ellipse cx="189" cy="248.6" rx="17" ry="7.4" class="backoffice-f-skin" opacity=".55"/>
-<path d="M171 257c0-4.6 7-4.6 7 0zM180.4 260c0-4.6 7-4.6 7 0zM190 260c0-4.6 7-4.6 7 0zM199.4 257c0-4.6 7-4.6 7 0z" class="backoffice-f-cream" stroke="#C9B994" stroke-width=".8"/>
 </g>
+<g class="backoffice-gonod"><g class="backoffice-breath">
 <g class="backoffice-head">
 <g class="backoffice-goears">
 <g class="backoffice-earl"><path d="M80 86C62 66 30 70 18 96C8 120 12 152 24 172C32 186 46 194 56 186C62 180 58 170 66 166C80 158 88 140 86 120Z" class="backoffice-f-skind"/><path d="M76 98C62 84 40 88 32 106C24 124 26 150 36 166C42 176 50 178 54 172C56 164 64 158 72 150C80 140 82 120 76 98Z" class="backoffice-f-earin"/><path d="M42 110C50 120 54 134 52 150M30 132C38 138 44 148 44 158" class="backoffice-s" stroke="#B27AA6" stroke-width="1.4" opacity=".7"/><path d="M22 100C28 84 42 74 58 74" class="backoffice-s backoffice-s-rim" stroke-width="2.2" opacity=".45"/></g>

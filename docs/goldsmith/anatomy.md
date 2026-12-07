@@ -224,6 +224,7 @@ Common mistakes: suckers on top of the arms, a face on the mantle, round pupils,
 | Trunk | More rings, flexible, two finger-like tip projections (SANParks; WCS; SeaWorld) | Ring lines across the trunk, two fingers at the tip, tip used for small grips |
 | Tusks | Upper incisors; both sexes in African (SeaWorld; SANParks) | Tusk root beside the trunk base |
 | Feet | Toe walkers on a large heel fat pad that hides a bony "sixth toe" (National Geographic; Hutchinson and others, Science 2011; SeaWorld); toenails 4 or 5 front, 3 to 5 hind (SANParks) | Column legs ending in a broad pad with 4 or 5 nails on the front edge |
+| Forelimb | An upright pillar; massive humerus and forearm, small short bones in the foot; the ulna is about five times heavier than the radius, whose shaft crosses the front of the ulna; a massive olecranon at the back of the elbow (Smuts and Bezuidenhout 1993) | Thick column with little taper; elbow bump out and back; a resting forearm comes forward from the elbow; slight narrowing at the wrist, flare at the foot |
 | Skin | Very wrinkled (SANParks) | Wrinkle lines at trunk, eye and joints only |
 
 Common mistakes: Asian traits (small rounded ears, twin domes, one trunk finger), human hands, a mouth on the cheek.
@@ -374,6 +375,7 @@ All read on 2026-11-30.
 - SANParks, African versus Asian elephants: https://www.sanparks.org/conservation/parks/kruger/letaba-elephant-hall/learn-more/african-vs-asian-elephants
 - SeaWorld, elephant characteristics: https://seaworld.org/animals/all-about/elephants/characteristics/
 - Hutchinson and others, elephant "sixth toes", Science 2011 (abstract): https://ui.adsabs.harvard.edu/abs/2011Sci...334R1699H
+- Smuts and Bezuidenhout, osteology of the thoracic limb of the African elephant, 1993: https://repository.up.ac.za/bitstream/2263/33019/1/1smuts1993.pdf
 - National Geographic, elephant feet: https://www.nationalgeographic.com/science/phenomena/2011/12/22/6054/
 - GSDCA, German Shepherd Dog breed standard: https://www.gsdca.org/?p=90
 

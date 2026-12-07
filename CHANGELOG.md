@@ -4,6 +4,7 @@ One line per working day. Detail lives in `docs/session-YYYY-MM-DD-*.md`.
 
 ## 2026-12-06
 - Back-office elephant: head attached to a shouldered body, African ears that hang past the jaw, one seamless ringed trunk whose tip pinches the cup handle, mouth under the trunk, forelegs with pads and four nails pressing the clipboard.
+- Back-office elephant arms rebuilt from the bone study: shoulder to foot with a real elbow, wrist and flared foot, resting their weight on a new desk (sole spreads, contact shadows), the right forearm pinning the clipboard.
 
 ## 2026-11-30
 - Back-office elephant redrawn from scratch (Jay: the eyes looked weird): front-facing, two big level eyes, trunk holds the cup, ticks appear on the clipboard on hover.

@@ -55,6 +55,15 @@ Read these before drawing or animating, after this file and `GOLDSMITH-MOTION.md
    under the chin, let the ears overlap the shoulders, and run straps or a collar up under the ears. Forelegs start
    at the shoulders, bend only at the wrist, and end in a broad pad with four nails on its front edge (elephant).
    Draw a trunk or tail as one continuous path: chained segments with outlines show seams.
+13. **Arms carry weight: draw the whole chain and the ground.** (Jay, 2026-12-06: "make the arms better looking and
+   study physics and anatomy".) Trace every forelimb shoulder, upper arm, elbow, forearm, wrist, foot, and name each
+   bend: the elbow bends back, so a resting forearm comes forward. An elephant's limb is a pillar (Smuts and
+   Bezuidenhout 1993): keep it thick, give the elbow's olecranon a bump out and back, narrow it a little at the
+   wrist, then let the foot flare over its fat cushion. Physics: give a resting limb something to rest on (a desk,
+   the ground) that does not breathe or nod with the body; flatten the sole on contact, let the cushion spread past
+   the foot, drop a contact shadow, put creases only on the compressed side of each bend (elbow crook, wrist front),
+   and light the surfaces that face the lamp. A pressing foot squashes (wider, shorter) from its contact point, it
+   never rotates. Layer the held object between the upper arm and the forearm so the forearm crosses over it.
 
 Still open after the second pass: the cat's forelegs grow from the chest like arms, the penguin is mostly a front view, the octopus's six straight arms keep old sucker dots on top.
 

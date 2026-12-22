@@ -23,7 +23,7 @@ export function mountBooker() {
   const FOCUS = ['Muscle building', 'Fat loss', 'Shoulder strength', 'Boxing', 'Kickboxing', 'Muay Thai', 'Conditioning', 'Mobility and yoga', 'Reformer Pilates'];
   const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
   const fmt = (h) => (Math.floor(h) % 12 || 12) + ':' + String(Math.round((h % 1) * 60)).padStart(2, '0') + ' ' + (h < 12 ? 'AM' : 'PM');
-  const st = { pace: '1', city: null, loc: 'brea', date: 0, hour: null, pack: '12', focus: [], step: 0 };
+  const st = { pace: '1', city: null, loc: 'brea', date: 0, hour: null, pack: '12', one: false, focus: [], step: 0 };
   const DAYS_PL = ['Sundays', 'Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays'];
   const SOON = { 4: 'Not on Thursdays', 0: 'Weekdays only', 6: 'Weekdays only' };
   const avail = (loc, dow) => (GYMS[loc] ? gymMode(loc, dow) : PLACES[loc].days.includes(dow) ? 'parts' : null);
@@ -87,17 +87,21 @@ export function mountBooker() {
     set('#s-where', st.loc === 'home' && st.city ? 'Private · ' + st.city : p.name, 'Choose a gym');
     set('#s-when', st.hour !== null ? DOW[x.getDay()] + ' ' + MON[x.getMonth()] + ' ' + x.getDate() + ', ' + (typeof st.hour === 'string' ? st.hour.toLowerCase() : fmt(st.hour)) : '', 'Choose a time');
     const placeBtn = $('.locs button[data-loc="' + st.loc + '"]');
-    st.pack = '12';
+    // One in-home session (?pack=1) is its own offer; picking a gym turns the request back into the 12-pack.
+    const one = st.one && st.loc === 'home';
+    st.pack = one ? '1' : '12';
     const once = st.pace === '1';
-    const packName = 'The 12-pack · ' + (once ? 'once a week' : 'twice a week');
+    const packName = one ? 'One in-home session' : 'The 12-pack · ' + (once ? 'once a week' : 'twice a week');
+    root.dataset.one = one ? '1' : '';
+    $('#bk-pace').hidden = one;
     $('#bk-pace').dataset.pace = st.pace;
     $('#bk-pace-p').textContent = once ? 'One session a week for twelve weeks. A steady pace that fits a full schedule.' : 'Two sessions a week for six weeks. Two fixed days turn training into discipline.';
     set('#s-pack', packName, '');
     set('#s-focus', st.focus.join(' + '), 'Pick in step 2');
-    $('#s-total').textContent = (placeBtn && placeBtn.dataset.total) || 'By email';
-    $('#bk-price').textContent = (placeBtn && placeBtn.dataset.price) || '';
+    $('#s-total').textContent = (placeBtn && (one ? placeBtn.dataset.oneTotal : placeBtn.dataset.total)) || 'By email';
+    $('#bk-price').textContent = (placeBtn && (one ? placeBtn.dataset.onePrice : placeBtn.dataset.price)) || '';
     set('#s-bonus', 'AI session, 30 min', '');
-    $('#bonus-pick').hidden = false;
+    $('#bonus-pick').hidden = one;
     $('#s-title').textContent = st.hour !== null ? packName : 'Nothing picked yet';
     $('#held').textContent = st.hour === null ? '' : typeof st.hour === 'string' ? 'Requested: ' + DOW[x.getDay()] + ' ' + MON[x.getMonth()] + ' ' + x.getDate() + ', ' + st.hour.toLowerCase() + ', ' + p.name + '. I reply with an exact time.' : 'Requested: ' + DOW[x.getDay()] + ' ' + MON[x.getMonth()] + ' ' + x.getDate() + ' at ' + fmt(st.hour) + ' in ' + p.name + '. I confirm by email.';
     $('#bk-where').hidden = st.loc !== 'home';
@@ -257,6 +261,7 @@ export function mountBooker() {
     if (i < 0) i = dates.findIndex((x) => avail(want, x.getDay()));
     if (i > -1) { st.date = i; st.loc = want; st.hour = null; buildDates(); setLocs(); buildDay(); }
   }
+  if (q.get('pack') === '1') { st.one = true; const k = document.querySelector('.nf-bk-k'); if (k) k.textContent = 'One session · in-home training'; }
   const SLUG = { muscle: 'Muscle building', 'fat-loss': 'Fat loss', shoulders: 'Shoulder strength', boxing: 'Boxing', kickboxing: 'Kickboxing', 'muay-thai': 'Muay Thai', conditioning: 'Conditioning', mobility: 'Mobility and yoga', pilates: 'Reformer Pilates' };
   (q.get('focus') || '').split(',').slice(0, 2).forEach((id) => { const f = SLUG[id]; const box = f && $$('#chips input').find((i) => i.value === f); if (box) { box.checked = true; st.focus.push(f); } });
   summary();
@@ -286,7 +291,7 @@ export function mountBooker() {
       door: 'train', name, email, phone: $('#bk-phone').value.trim() || null, message: $('#bk-note').value.trim() || null,
       location: { brea: 'brea', rsm: 'rancho-santa-margarita', corona: 'corona', home: 'in-home', online: 'online' }[st.loc],
       city: st.loc === 'home' ? st.city : null, company_website: $('#bk-hp').value,
-      meta: { entry: 'booker', pack: '12-pack', pace: st.pace + 'x', slot: hour, part,
+      meta: { entry: 'booker', pack: st.pack === '1' ? 'one-session' : '12-pack', pace: st.pack === '1' ? undefined : st.pace + 'x', slot: hour, part,
         focus: st.focus.map((f) => Object.keys(SLUG).find((k) => SLUG[k] === f)), area: city ? city.area : undefined,
         first: $('#bk-first').checked || undefined, ai: ai ? ai.value : undefined },
     };
@@ -295,7 +300,7 @@ export function mountBooker() {
     if (r.ok) {
       track('lead_sent', { business_type: 'train', detail: body.meta.pack + ':' + body.location });
       msg.classList.add('bk-ok');
-      msg.textContent = 'Got it, ' + name.split(/\s+/)[0] + '. Your 12-pack request is in. Look for an email from me to confirm your time. If it doesn\'t show up, check spam.';
+      msg.textContent = 'Got it, ' + name.split(/\s+/)[0] + '. Your ' + (st.pack === '1' ? 'session' : '12-pack') + ' request is in. Look for an email from me to confirm your time. If it doesn\'t show up, check spam.';
       root.dataset.sent = '1'; summary();
       haptic('done');
       msg.setAttribute('tabindex', '-1'); msg.focus({ preventScroll: true });

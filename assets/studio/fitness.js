@@ -1014,3 +1014,55 @@ export function mountFitness() {
   // Focus page mark: a click stamps the tile and sends out a ring.
   $$('[data-nf-fart]').forEach((f) => f.addEventListener('click', () => replay(f, 'hit')));
 }
+
+// Page progress rail: marks the section in view, fills the track, and lands jump links on the heading.
+(() => {
+  const rail = document.querySelector('[data-nf-rail]');
+  if (!rail) return;
+  const items = [...rail.querySelectorAll('li')].map((li) => { const a = li.querySelector('a'); const el = document.querySelector(a.getAttribute('href')); return el ? { li, a, el } : null; }).filter(Boolean);
+  const fill = rail.querySelector('[data-nf-rail-fill]');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let queued = false;
+  const paint = () => {
+    queued = false;
+    const line = innerHeight * 0.38;
+    let cur = -1;
+    items.forEach((it, i) => { if (it.el.getBoundingClientRect().top <= line) cur = i; });
+    items.forEach((it, i) => { it.li.classList.toggle('on', i === cur); it.li.classList.toggle('done', i < cur); if (i === cur) it.a.setAttribute('aria-current', 'true'); else it.a.removeAttribute('aria-current'); });
+    let part = 0;
+    if (cur >= 0) { const a = items[cur].el.getBoundingClientRect().top, nx = items[cur + 1]; const b = nx ? nx.el.getBoundingClientRect().top : a + items[cur].el.offsetHeight; part = Math.min(1, Math.max(0, (line - a) / Math.max(1, b - a))); }
+    fill.style.height = (cur < 0 ? 0 : Math.min(100, ((cur + part) / (items.length - 1)) * 100)) + '%';
+  };
+  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
+  items.forEach((it) => it.a.addEventListener('click', (e) => {
+    e.preventDefault();
+    const head = it.el.matches('h2,h3') ? it.el : it.el.querySelector('h2,h3') || it.el;
+    const y = head.getBoundingClientRect().top + scrollY - 112;
+    scrollTo({ top: y, behavior: calm ? 'auto' : 'smooth' });
+    history.replaceState(null, '', it.a.getAttribute('href'));
+  }));
+  paint();
+})();
+
+// Map floater: opens a card of the gyms Jay recommends; steps aside when it would sit on a link or button.
+(() => {
+  const box = document.querySelector('[data-mpf]');
+  if (!box) return;
+  const btn = box.querySelector('[data-mpf-btn]'), card = box.querySelector('.mpf-card');
+  const set = (open) => { card.hidden = !open; box.classList.toggle('mpf-on', open); btn.setAttribute('aria-expanded', String(open)); if (open) box.classList.remove('mpf-shy'); };
+  btn.addEventListener('click', () => { const open = card.hidden; set(open); if (open) { try { haptic('tap'); } catch (e) {} card.querySelector('.nf-two-k a')?.focus({ preventScroll: true }); } });
+  box.querySelector('[data-mpf-close]').addEventListener('click', () => { set(false); btn.focus({ preventScroll: true }); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !card.hidden) { set(false); btn.focus({ preventScroll: true }); } });
+  addEventListener('pointerdown', (e) => { if (!card.hidden && !box.contains(e.target)) set(false); });
+  let timer = 0;
+  const shy = () => {
+    if (!card.hidden) return;
+    box.classList.remove('mpf-shy');
+    const r = btn.querySelector('.mpf-radar').getBoundingClientRect();
+    const under = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2).find((el) => !box.contains(el));
+    if (under && under.closest('a, button, input, select, textarea, summary, label')) box.classList.add('mpf-shy');
+  };
+  addEventListener('scroll', () => { clearTimeout(timer); timer = setTimeout(shy, 180); }, { passive: true });
+  addEventListener('resize', shy);
+})();

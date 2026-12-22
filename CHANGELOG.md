@@ -2,6 +2,9 @@
 
 One line per working day. Detail lives in `docs/session-YYYY-MM-DD-*.md`.
 
+## 2026-12-22
+- Fitness home: a single in-home session ($250) beside the 12-pack with its own booking mode, a page progress rail on desktop, and the map as a radar floater. See `docs/session-2026-12-22-one-session-rail-map.md`.
+
 ## 2026-12-06
 - Back-office elephant: head attached to a shouldered body, African ears that hang past the jaw, one seamless ringed trunk whose tip pinches the cup handle, mouth under the trunk, forelegs with pads and four nails pressing the clipboard.
 - Back-office elephant arms rebuilt from the bone study: shoulder to foot with a real elbow, wrist and flared foot, resting their weight on a new desk (sole spreads, contact shadows), the right forearm pinning the clipboard.

@@ -26,7 +26,7 @@ const MAX_PER_10_MIN = 5;
 
 // Every key and value in meta is allow-listed: no free text, no personal data.
 const DISCIPLINES = ["personal-training", "clubs-and-maces", "striking", "kickboxing", "yoga", "reformer-pilates"];
-const PACKS = ["12-pack"];
+const PACKS = ["12-pack", "one-session"];
 const AREAS = ["North OC", "Central OC", "South OC", "East LA", "Inland Empire"];
 const PARTS = ["morning", "midday", "evening"];
 const AI = ["business", "job", "later"];

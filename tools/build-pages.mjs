@@ -1002,6 +1002,7 @@ function expand(text, seen = []) {
     if (m[1] === 'nf-near') return renderNear();
     if (m[1] === 'nf-coach-week') return renderCoachWeek();
     if (m[1] === 'nf-pack-stage') return renderPackStage();
+    if (m[1] === 'nf-near-art') return artNear();
     if (m[1] === 'nf-coach-qa') return renderCoachQa();
     if (m[1] === 'nf-kinds') return '<ul class="nf-two-k">' + Object.keys(KIND_NAME).map((k) => '<li><a class="nf-top-' + k + '" href="/fitness/guides/near-me?show=' + k + '">' + kindJewel(k) + '<span><b>' + KIND_NAME[k] + '</b><small>' + ADDS[k] + '</small></span></a></li>').join('') + '</ul>';
     if (m[1].startsWith('nf-guide-')) return renderGuide(m[1].slice(9));

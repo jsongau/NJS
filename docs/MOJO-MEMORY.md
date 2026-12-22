@@ -6,6 +6,13 @@ win: no made-up scarcity, stats or testimonials.
 
 ## Rules
 
+- 2026-12-22 · **State it, do not sell it.** (Jay: "it sounds too salesy".) An offer line says what it is, where and
+  what it costs, as a fact: "One session at your place is $250." No "no pack needed", no "comes off it", no
+  "add what your week is missing". A credit or condition is one plain sentence. A second offer beside the 12-pack
+  gets an outline button, never the coral one.
+- 2026-12-22 · **The map is a tool, not a section.** (Jay: a map card in the page "is not congruent with promoting
+  me as a coach".) Other gyms are reached from the map floater (`nf-mapf.html`) and the four kind tiles, never from
+  a headline band on the home page.
 - 2026-11-27 · **Never compare Jay to other trainers.** (Jay: don't put down other trainers.) No "few trainers
   offer", "most trainers", "rare". Say what he does: "my signature specialty", "I train all three".
 - 2026-11-27 · **Names are names.** Show Nathan J. Song, Nathan Song and Jiaming Song as plain names, with no "at

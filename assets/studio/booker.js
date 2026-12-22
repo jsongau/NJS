@@ -101,8 +101,10 @@ export function mountBooker() {
     $('#s-total').textContent = (placeBtn && (one ? placeBtn.dataset.oneTotal : placeBtn.dataset.total)) || 'By email';
     $('#bk-price').textContent = (placeBtn && (one ? placeBtn.dataset.onePrice : placeBtn.dataset.price)) || '';
     set('#s-bonus', 'AI session, 30 min', '');
+    $('#s-bonus').parentElement.hidden = one;
     $('#bonus-pick').hidden = one;
-    $('#s-title').textContent = st.hour !== null ? packName : 'Nothing picked yet';
+    $('#s-title').textContent = one ? 'One in-home session' : 'The 12-pack';
+    $$('[data-bk-offer]').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.bkOffer === '1') === one)));
     $('#held').textContent = st.hour === null ? '' : typeof st.hour === 'string' ? 'Requested: ' + DOW[x.getDay()] + ' ' + MON[x.getMonth()] + ' ' + x.getDate() + ', ' + st.hour.toLowerCase() + ', ' + p.name + '. I reply with an exact time.' : 'Requested: ' + DOW[x.getDay()] + ' ' + MON[x.getMonth()] + ' ' + x.getDate() + ' at ' + fmt(st.hour) + ' in ' + p.name + '. I confirm by email.';
     $('#bk-where').hidden = st.loc !== 'home';
     $('#next').disabled = st.step === 0 ? (st.hour === null || (st.loc === 'home' && !st.city)) : st.step === 2 && root.dataset.sent === '1';
@@ -199,6 +201,12 @@ export function mountBooker() {
   $('#chips').innerHTML = FOCUS.map((f) => '<label><input type="checkbox" value="' + f + '"><span>' + f + '</span></label>').join('');
   $('#chips').addEventListener('change', (e) => { haptic('tap'); const v = e.target.value; if (e.target.checked) { st.focus.push(v); if (st.focus.length > 2) { const old = st.focus.shift(); $$('#chips input').find((i) => i.value === old).checked = false; } } else st.focus = st.focus.filter((x) => x !== v); summary(); });
   if ($('#sum-next')) $('#sum-next').addEventListener('click', () => $('#next').click());
+  // The offer switch in the panel: the 12-pack, or one session at the visitor's place (which means in-home).
+  $$('[data-bk-offer]').forEach((b) => b.addEventListener('click', () => {
+    haptic('tap'); st.one = b.dataset.bkOffer === '1';
+    if (st.one && st.loc !== 'home') { const home = $('.locs button[data-loc="home"]'); if (home && !home.disabled) home.click(); else { const i = dates.findIndex((x) => avail('home', x.getDay())); if (i > -1) { st.date = i; st.loc = 'home'; st.hour = null; buildDates(); setLocs(); buildDay(); } } }
+    summary();
+  }));
   $('#next').addEventListener('click', () => { if (st.step === 2) { send(); return; } if (st.step < 2) { track('book_step', { detail: 'step' + (st.step + 2) }); haptic('select'); goStep(st.step + 1); } });
   $('#back').addEventListener('click', () => { if (st.step > 0) { haptic('tap'); goStep(st.step - 1); } });
   $('.bk-steps').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || b.disabled || +b.dataset.go === st.step) return; haptic('tap'); goStep(+b.dataset.go); });
@@ -291,7 +299,7 @@ export function mountBooker() {
       door: 'train', name, email, phone: $('#bk-phone').value.trim() || null, message: $('#bk-note').value.trim() || null,
       location: { brea: 'brea', rsm: 'rancho-santa-margarita', corona: 'corona', home: 'in-home', online: 'online' }[st.loc],
       city: st.loc === 'home' ? st.city : null, company_website: $('#bk-hp').value,
-      meta: { entry: 'booker', pack: st.pack === '1' ? 'one-session' : '12-pack', pace: st.pack === '1' ? undefined : st.pace + 'x', slot: hour, part,
+      meta: { entry: 'booker', pack: st.pack === '1' ? 'one-session' : '12-pack', pace: st.pack === '1' ? undefined : st.pace + 'x', promo: ((v) => /^[A-Z0-9]{3,16}$/.test(v) ? v : undefined)(($$('[data-bk-promo]').map((i) => i.value.trim().toUpperCase()).find(Boolean)) || ''), slot: hour, part,
         focus: st.focus.map((f) => Object.keys(SLUG).find((k) => SLUG[k] === f)), area: city ? city.area : undefined,
         first: $('#bk-first').checked || undefined, ai: ai ? ai.value : undefined },
     };

@@ -58,3 +58,10 @@
 
 ## Reversed: the one-session floater
 - Jay found it too salesy. The single session is back as the quiet card under the 12-pack (`nf-once.html`). The hero pillars and orbit stay.
+
+## Booking page
+- The panel opens on "The 12-pack" with the total showing, not "Nothing picked yet". A switch picks the 12-pack or one session at the visitor's place; one session selects in-home and shows $250.
+- "Have a code?" takes a promo code. It is sent as `meta.promo` (3 to 16 capital letters and digits) and never changes the total on the page.
+- Place buttons use the gym emblems from the map. In-home training is a dark card with a gold frame.
+- Phones have no panel, so the switch is repeated at the top of step 1 and the promo field sits in the details step.
+- Needs the `lead-intake` function deployed for `one-session` and `promo` to be kept.

@@ -1003,6 +1003,7 @@ function expand(text, seen = []) {
     if (m[1] === 'nf-coach-week') return renderCoachWeek();
     if (m[1] === 'nf-pack-stage') return renderPackStage();
     if (m[1] === 'nf-near-art') return artNear();
+    if (m[1].startsWith('nf-gx-')) return packGx(m[1].slice(6), 'bk');
     if (m[1] === 'nf-hero-orbit') { const LINK = { strike: '/fitness/striking', pilates: '/fitness/reformer-pilates', yoga: '/fitness/mobility-and-yoga', run: '/fitness/conditioning' }; return '<div class="ho" data-ho><div class="ho-ring">' + Object.keys(KIND_NAME).map((k, i) => '<button type="button" class="ho-t ho-' + i + '" data-ho-k="' + k + '" data-ho-name="' + KIND_NAME[k] + '" data-ho-add="' + ADDS[k] + '" data-ho-href="' + LINK[k] + '" aria-label="' + KIND_NAME[k] + ': ' + ADDS[k].toLowerCase() + '">' + kindJewel(k) + '</button>').join('') + '</div><p class="ho-cap" data-ho-cap hidden></p></div>'; }
     if (m[1] === 'nf-coach-qa') return renderCoachQa();
     if (m[1] === 'nf-kinds') return '<ul class="nf-two-k">' + Object.keys(KIND_NAME).map((k) => '<li><a class="nf-top-' + k + '" href="/fitness/guides/near-me?show=' + k + '">' + kindJewel(k) + '<span><b>' + KIND_NAME[k] + '</b><small>' + ADDS[k] + '</small></span></a></li>').join('') + '</ul>';

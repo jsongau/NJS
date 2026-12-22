@@ -77,6 +77,8 @@ export function cleanMeta(raw: unknown): Record<string, unknown> {
   }
   if (typeof m.entry === "string" && ENTRIES.includes(m.entry)) out.entry = m.entry;
   if (typeof m.pack === "string" && PACKS.includes(m.pack)) out.pack = m.pack;
+  // A promo code typed in the booker: letters and digits only, so it cannot carry free text.
+  if (typeof m.promo === "string" && /^[A-Z0-9]{3,16}$/.test(m.promo)) out.promo = m.promo;
   if (Array.isArray(m.focus)) {
     const f = [...new Set(m.focus.filter((x) => typeof x === "string" && FOCUS.includes(x)))].slice(0, 2);
     if (f.length) out.focus = f;
@@ -118,6 +120,7 @@ async function send(to: string, subject: string, text: string, replyTo?: string)
 function notifyText(row: Record<string, unknown>, meta: Record<string, unknown>) {
   const top = [
     meta.pack ? `Pack: ${meta.pack}` : null,
+    meta.promo ? `Promo code: ${meta.promo}` : null,
     meta.pace ? `Pace: ${meta.pace === "1x" ? "once a week, 12 weeks" : "twice a week, 6 weeks"}` : null,
     meta.focus ? `Focus: ${(meta.focus as string[]).join(", ")}` : null,
     meta.slot ? `Requested time: ${slotLabel(meta.slot as string)} Pacific` : null,

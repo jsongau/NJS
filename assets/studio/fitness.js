@@ -1087,3 +1087,31 @@ export function mountFitness() {
     draw(false); tick();
   });
 })();
+
+// One-session floater (bottom left) and the hero orbit of what a week adds.
+(() => {
+  const box = document.querySelector('[data-osf]');
+  if (box) {
+    const btn = box.querySelector('[data-osf-btn]'), card = box.querySelector('.osf-card');
+    const set = (open) => { card.hidden = !open; box.classList.toggle('osf-on', open); btn.setAttribute('aria-expanded', String(open)); if (open) box.classList.remove('osf-shy'); };
+    btn.addEventListener('click', () => { const open = card.hidden; set(open); if (open) { try { haptic('tap'); } catch (e) {} card.querySelector('.osf-go').focus({ preventScroll: true }); } });
+    box.querySelector('[data-osf-close]').addEventListener('click', () => { set(false); btn.focus({ preventScroll: true }); });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && !card.hidden) { set(false); btn.focus({ preventScroll: true }); } });
+    addEventListener('pointerdown', (e) => { if (!card.hidden && !box.contains(e.target)) set(false); });
+    let timer = 0;
+    const shy = () => { if (!card.hidden) return; box.classList.remove('osf-shy'); const r = btn.querySelector('.osf-ic').getBoundingClientRect(); const under = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2).find((el) => !box.contains(el)); if (under && under.closest('a, button, input, select, textarea, summary, label')) box.classList.add('osf-shy'); };
+    addEventListener('scroll', () => { clearTimeout(timer); timer = setTimeout(shy, 180); }, { passive: true });
+  }
+  const ho = document.querySelector('[data-ho]');
+  if (ho) {
+    const cap = ho.querySelector('[data-ho-cap]'), ts = [...ho.querySelectorAll('.ho-t')];
+    const close = () => { cap.hidden = true; ts.forEach((t) => t.setAttribute('aria-pressed', 'false')); ho.classList.remove('ho-hold'); };
+    ts.forEach((t) => {
+      t.setAttribute('aria-pressed', 'false');
+      t.addEventListener('click', () => { if (t.getAttribute('aria-pressed') === 'true') return close(); try { haptic('tap'); } catch (e) {} ts.forEach((x) => x.setAttribute('aria-pressed', String(x === t))); cap.innerHTML = '<b>' + t.dataset.hoName + '</b><span>' + t.dataset.hoAdd + ' to your week.</span><a href="' + t.dataset.hoHref + '">See how I train it</a>'; cap.hidden = false; ho.classList.add('ho-hold'); });
+      t.addEventListener('pointerenter', () => ho.classList.add('ho-hold')); t.addEventListener('pointerleave', () => { if (cap.hidden) ho.classList.remove('ho-hold'); });
+    });
+    addEventListener('pointerdown', (e) => { if (!cap.hidden && !ho.contains(e.target)) close(); });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && !cap.hidden) close(); });
+  }
+})();

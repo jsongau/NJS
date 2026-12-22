@@ -49,3 +49,9 @@
 
 ## Reversed: the progress rail
 - Removed the same day at Jay's request, on the fitness home. The sticky sub-menu is back on desktop. The map floater stays.
+
+## Hero and the one-session floater
+- The one-session card left the page body. It is a bottom-left floater now (`nf-osf.html`), mirroring the map floater on the right.
+- Hero: new lede in the head-coach voice, second button "See your week with me", three animated pillars (I assess, I coach, I program) in place of the 12 / 3 / 9 numbers, and four kind jewels orbiting the art. Clicking a jewel names what it adds and links to its page.
+- Trap: `.hp` is the honeypot class in `studio.css` (1px, off screen). The pillars first shipped with that name and vanished. They are `.hcp`.
+- An open floater sits above the sticky sub-menu (`z-index: 45`).

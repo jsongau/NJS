@@ -1015,36 +1015,6 @@ export function mountFitness() {
   $$('[data-nf-fart]').forEach((f) => f.addEventListener('click', () => replay(f, 'hit')));
 }
 
-// Page progress rail: marks the section in view, fills the track, and lands jump links on the heading.
-(() => {
-  const rail = document.querySelector('[data-nf-rail]');
-  if (!rail) return;
-  const items = [...rail.querySelectorAll('li')].map((li) => { const a = li.querySelector('a'); const el = document.querySelector(a.getAttribute('href')); return el ? { li, a, el } : null; }).filter(Boolean);
-  const fill = rail.querySelector('[data-nf-rail-fill]');
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let queued = false;
-  const paint = () => {
-    queued = false;
-    const line = innerHeight * 0.38;
-    let cur = -1;
-    items.forEach((it, i) => { if (it.el.getBoundingClientRect().top <= line) cur = i; });
-    items.forEach((it, i) => { it.li.classList.toggle('on', i === cur); it.li.classList.toggle('done', i < cur); if (i === cur) it.a.setAttribute('aria-current', 'true'); else it.a.removeAttribute('aria-current'); });
-    let part = 0;
-    if (cur >= 0) { const a = items[cur].el.getBoundingClientRect().top, nx = items[cur + 1]; const b = nx ? nx.el.getBoundingClientRect().top : a + items[cur].el.offsetHeight; part = Math.min(1, Math.max(0, (line - a) / Math.max(1, b - a))); }
-    fill.style.height = (cur < 0 ? 0 : Math.min(100, ((cur + part) / (items.length - 1)) * 100)) + '%';
-  };
-  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
-  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
-  items.forEach((it) => it.a.addEventListener('click', (e) => {
-    e.preventDefault();
-    const head = it.el.matches('h2,h3') ? it.el : it.el.querySelector('h2,h3') || it.el;
-    const y = head.getBoundingClientRect().top + scrollY - 112;
-    scrollTo({ top: y, behavior: calm ? 'auto' : 'smooth' });
-    history.replaceState(null, '', it.a.getAttribute('href'));
-  }));
-  paint();
-})();
-
 // Map floater: opens a card of the gyms Jay recommends; steps aside when it would sit on a link or button.
 (() => {
   const box = document.querySelector('[data-mpf]');

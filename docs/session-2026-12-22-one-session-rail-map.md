@@ -46,3 +46,6 @@
 - Still open: the "Why twice a week" section and the "Twice a week is the foundation" strip now clash with this.
 - The statements, reasons and example days are illustrative and labelled as an example week. `art-weeks.html` is no
   longer used on any page.
+
+## Reversed: the progress rail
+- Removed the same day at Jay's request, on the fitness home. The sticky sub-menu is back on desktop. The map floater stays.

@@ -2592,32 +2592,6 @@ article.nf-tile:active, article.nf-tile:hover { transform: none; border-color: v
 .nf-once-buy small b { color: var(--ink); font-weight: 600; }
 @media (max-width: 760px) { .nf-once { grid-template-columns: 1fr; padding: 22px 20px; } .nf-once-buy { padding-left: 0; padding-top: 18px; border-left: 0; border-top: 1px solid var(--line); } .nf-once-buy .nf-btn { width: 100%; justify-content: center; } .nf-once h3 { font-size: 26px; } }
 
-/* Page progress rail (fitness home, 1024px and up). Dots only; labels open on hover or focus, over the page. */
-.nf-rail { display: none; }
-@media (min-width: 1024px) {
-  body:has(.nf-rail) .subnav { display: none; }
-  .nf-rail { position: fixed; z-index: 38; left: max(10px, calc((100vw - 1200px) / 2 - 108px)); top: 50%; transform: translateY(-50%); display: block; padding: 14px 12px 12px; border-radius: 22px; border: 1px solid transparent; transition: background .25s, border-color .25s, box-shadow .25s; }
-  .nf-rail ol { position: relative; margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
-  .nf-rail-track { position: absolute; left: 22px; top: 31px; bottom: 75px; width: 2px; border-radius: 2px; background: var(--line); }
-  .nf-rail-track i { display: block; width: 100%; height: 0; border-radius: 2px; background: #FF8A6B; transition: height .25s ease-out; }
-  .nf-rail a { position: relative; display: flex; align-items: center; gap: 12px; min-height: 34px; color: var(--ink-3); font: 500 13px/1.15 var(--sans); text-decoration: none; white-space: nowrap; }
-  .nf-rail li a i { flex: none; width: 22px; height: 22px; display: grid; place-items: center; }
-  .nf-rail li a i::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--bg, #FAF6F2); border: 2px solid var(--line-hi, #CFC8C1); transition: transform .2s, background .2s, border-color .2s, box-shadow .2s; }
-  .nf-rail li.done a i::before { background: #FF8A6B; border-color: #FF8A6B; }
-  .nf-rail li.on a i::before { background: #121416; border-color: #121416; transform: scale(1.35); box-shadow: 0 0 0 5px rgba(255, 138, 107, .28); }
-  .nf-rail li a span { max-width: 0; opacity: 0; overflow: hidden; transition: max-width .28s ease, opacity .2s; }
-  .nf-rail li.on a { color: var(--ink); font-weight: 650; }
-  .nf-rail li a:hover { color: var(--ink); }
-  .nf-rail li a:active i::before { transform: scale(.9); }
-  .nf-rail-book { justify-content: center; margin-top: 10px; min-height: 38px; padding: 0 2px; border-radius: 999px; background: #FF8A6B; color: #121416 !important; font-weight: 650 !important; font-size: 12px !important; width: 22px; overflow: hidden; text-indent: -99px; transition: width .28s ease, text-indent 0s; }
-  .nf-rail-book::before { content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -5px 0 0 -6px; border-right: 2.4px solid #121416; border-top: 2.4px solid #121416; transform: rotate(45deg); }
-  .nf-rail:hover, .nf-rail:focus-within { background: var(--surface, #fff); border-color: var(--line); box-shadow: 0 18px 44px -22px rgba(18, 20, 22, .4); }
-  .nf-rail:hover li a span, .nf-rail:focus-within li a span { max-width: 130px; opacity: 1; }
-  .nf-rail:hover .nf-rail-book, .nf-rail:focus-within .nf-rail-book { width: 100%; text-indent: 0; }
-  .nf-rail:hover .nf-rail-book::before, .nf-rail:focus-within .nf-rail-book::before { display: none; }
-}
-@media (min-width: 1500px) { .nf-rail li.on a span { max-width: 130px; opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .nf-rail *, .nf-rail { transition: none !important; } }
 /* The map floater: a live radar button that opens a framed card of the gyms Jay recommends. Names start mpf-. */
 .mpf { position: fixed; z-index: 37; right: max(16px, env(safe-area-inset-right)); bottom: calc(96px + env(safe-area-inset-bottom)); display: grid; justify-items: end; gap: 12px; transition: translate .3s ease, opacity .3s; }
 .mpf.mpf-shy:not(.mpf-on) { translate: 46px 0; opacity: .55; }

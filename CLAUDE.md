@@ -110,6 +110,7 @@ pages are exempt.
   `claude-haiku-5-5`), `AGENT_CHAT_VISITOR_CAP` (12 a day), `AGENT_CHAT_SITE_CAP` (300 a day). What the model
   knows comes from `agents.gen.ts`, written by `tools/build-pages.mjs` from `agents.json`: after changing an
   agent's facts, rebuild and redeploy the function. Deploy with JWT checks off (it does its own).
+- Before deploying an edge function, fetch the deployed source and diff it against the repo file. The repo has fallen behind the live `lead-intake` twice (v5, v6); deploy only a file built on what is live.
 - Schema changes go in a new dated file in `supabase/migrations/`. Never edit an applied one.
 - Secrets (`ANTHROPIC_API_KEY`, Resend keys) are set by Jay in the Supabase dashboard. Never ask for
   them in chat and never commit them.

@@ -8,6 +8,12 @@ import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 // notify email for Jay, and a confirmation email to the visitor for `train` requests.
 // v3 (2026-11-09, booker): any day, half hours, part-of-day requests, service area from the ZIP
 // search. v4 (2026-11-12): one pack only (12-pack); the free trial was dropped before launch.
+// v5 (2026-11-27, in-home page): ZIP, where they train, what they have, a "flexible" time, and a
+// follow-up call (`action: "optin"`) from the thank-you page that adds contact choices to the same row.
+// v7 (2026-12-22): pack `one-session` (a single in-home session) and `meta.promo` (3 to 16 capital letters
+// and digits). Built on the deployed v6, which the repo had fallen behind again.
+// v6 (2026-12-07, region rankings): door `sponsor` from /fitness/guides/feature-your-studio, with
+// `meta.list` (which ranking) as its only meta. Built on the deployed v5, which the repo had fallen behind.
 
 const DEFAULT_ORIGINS = [
   "https://nathanjsong.com",
@@ -20,7 +26,9 @@ const DEFAULT_ORIGINS = [
 const ALLOWED = (Deno.env.get("ALLOWED_ORIGINS") ?? DEFAULT_ORIGINS.join(","))
   .split(",").map((s) => s.trim()).filter(Boolean);
 
-const DOORS = ["build", "dental", "learn", "train", "kids"];
+const DOORS = ["build", "dental", "learn", "train", "kids", "sponsor"];
+// The rankings a studio can ask to sponsor: kind-region, matching rankId in tools/build-pages.mjs.
+const LISTS = ["yoga", "pilates", "kickboxing"].flatMap((k) => ["OC", "LA", "IE"].map((r) => k + "-" + r));
 const LOCATIONS = ["brea", "rancho-santa-margarita", "corona", "in-home", "online"];
 const MAX_PER_10_MIN = 5;
 
@@ -32,8 +40,14 @@ const PARTS = ["morning", "midday", "evening"];
 const AI = ["business", "job", "later"];
 const PACE = ["1x", "2x"];
 const FOCUS = ["muscle", "fat-loss", "shoulders", "boxing", "kickboxing", "muay-thai", "conditioning", "mobility", "pilates"];
-const TIMES = ["weekday-mornings", "weekday-midday", "weekday-evenings", "weekends"];
-const ENTRIES = ["hero_card", "goal_grid", "form", "calendar", "pack", "booker"];
+const TIMES = ["weekday-mornings", "weekday-midday", "weekday-evenings", "weekends", "flexible"];
+const ENTRIES = ["hero_card", "goal_grid", "form", "calendar", "pack", "booker", "inhome"];
+const SPOTS = ["home", "garage", "building", "park", "unsure"];
+const GEAR = ["none", "basics", "striking", "full"];
+const OPTINS = ["text", "call", "tour"];
+const TOUR_GYMS = ["brea", "rancho-santa-margarita", "corona"];
+const SPOT_LABEL: Record<string, string> = { home: "their home", garage: "their garage gym", building: "their building or office gym", park: "a park near them", unsure: "not sure yet" };
+const GEAR_LABEL: Record<string, string> = { none: "nothing yet", basics: "bands or dumbbells", striking: "gloves and pads", full: "a full setup" };
 const LABEL: Record<string, string> = {
   "personal-training": "personal training", "clubs-and-maces": "clubs and maces", striking: "kickboxing or boxing",
   kickboxing: "kickboxing", yoga: "yoga", "reformer-pilates": "reformer Pilates",
@@ -92,7 +106,16 @@ export function cleanMeta(raw: unknown): Record<string, unknown> {
   if (typeof m.ai === "string" && AI.includes(m.ai)) out.ai = m.ai;
   if (typeof m.pace === "string" && PACE.includes(m.pace)) out.pace = m.pace;
   if (m.first === true) out.first = true;
+  if (typeof m.zip === "string" && /^\d{5}$/.test(m.zip)) out.zip = m.zip;
+  if (typeof m.spot === "string" && SPOTS.includes(m.spot)) out.spot = m.spot;
+  if (typeof m.gear === "string" && GEAR.includes(m.gear)) out.gear = m.gear;
   return out;
+}
+
+// A sponsor request keeps only which ranking it is about; the studio name and offer travel in message.
+export function sponsorMeta(raw: unknown): Record<string, unknown> {
+  const m = (raw && typeof raw === "object" && !Array.isArray(raw)) ? raw as Record<string, unknown> : {};
+  return typeof m.list === "string" && LISTS.includes(m.list) ? { list: m.list } : {};
 }
 
 async function sha256(text: string) {
@@ -119,6 +142,7 @@ async function send(to: string, subject: string, text: string, replyTo?: string)
 // To Jay: what they want first, contact details second.
 function notifyText(row: Record<string, unknown>, meta: Record<string, unknown>) {
   const top = [
+    meta.list ? `Ranking: ${meta.list}` : null,
     meta.pack ? `Pack: ${meta.pack}` : null,
     meta.promo ? `Promo code: ${meta.promo}` : null,
     meta.pace ? `Pace: ${meta.pace === "1x" ? "once a week, 12 weeks" : "twice a week, 6 weeks"}` : null,
@@ -127,6 +151,9 @@ function notifyText(row: Record<string, unknown>, meta: Record<string, unknown>)
     meta.part ? `Requested: ${(meta.part as string).replace(":", ", ")} (reply with an exact time)` : null,
     meta.member ? "Says they're a member of the gym (free trial)" : null,
     meta.area ? `Area: ${meta.area}` : null,
+    meta.zip ? `ZIP: ${meta.zip}` : null,
+    meta.spot ? `Where: ${SPOT_LABEL[meta.spot as string]}` : null,
+    meta.gear ? `Has: ${GEAR_LABEL[meta.gear as string]}` : null,
     meta.ai ? `AI session for: ${meta.ai}` : null,
     meta.first ? "First session with Nathan" : null,
     meta.discipline ? `Discipline: ${LABEL[meta.discipline as string]}` : null,
@@ -167,7 +194,7 @@ function confirmText(row: Record<string, unknown>, meta: Record<string, unknown>
     "If anything changes (days, old injuries, what you want to work on), just reply to this email.",
     "",
     "Nathan",
-    "NJS Fitness · nathanjsong.com/fitness",
+    "NJS Studio · Fitness · nathanjsong.com/fitness",
   ].join("\n");
 }
 
@@ -181,6 +208,35 @@ Deno.serve(async (req) => {
 
   // Honeypot: real people never fill this hidden field. Pretend success.
   if (clean(body.company_website, 200)) return json({ ok: true }, 200, headers);
+
+  // Follow-up from the thank-you page: contact choices added to a request made in the last two hours.
+  // The id is the unguessable row id the first call returned; nothing else on the row can be changed.
+  if (body.action === "optin") {
+    const ref = clean(body.ref, 40);
+    if (!ref || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(ref)) return json({ error: "invalid_ref" }, 422, headers);
+    const optin = Array.isArray(body.optin) ? [...new Set(body.optin.filter((x) => typeof x === "string" && OPTINS.includes(x)))] : [];
+    const gym = typeof body.tour_gym === "string" && TOUR_GYMS.includes(body.tour_gym) ? body.tour_gym : null;
+    const phone = clean(body.phone, 40);
+    const since = new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString();
+    const { data: found } = await supabase.from("leads").select("id, name, email, phone, meta").eq("id", ref).eq("door", "train").gte("created_at", since).maybeSingle();
+    if (!found) return json({ error: "not_found" }, 404, headers);
+    const meta = { ...(found.meta ?? {}), optin, ...(optin.includes("tour") && gym ? { tour_gym: gym } : {}) };
+    const patch: Record<string, unknown> = { meta, consent_sms: optin.includes("text") };
+    if (phone && !found.phone) patch.phone = phone;
+    const { error: upErr } = await supabase.from("leads").update(patch).eq("id", ref);
+    if (upErr) return json({ error: "save_failed" }, 500, headers);
+    const jay = Deno.env.get("NOTIFY_EMAIL");
+    if (jay && optin.length) {
+      await send(jay, `Follow-up choices: ${found.name}`, [
+        `${found.name} (${found.email}) added to their request:`,
+        optin.includes("text") ? "- Text them to confirm" : null,
+        optin.includes("call") ? "- Call them first" : null,
+        optin.includes("tour") ? `- Set up a gym tour${gym ? ` in ${LABEL[gym]}` : ""}. They agreed to their name and number going to the front desk.` : null,
+        `Phone: ${found.phone ?? phone ?? "not given"}`,
+      ].filter(Boolean).join("\n"), found.email);
+    }
+    return json({ ok: true }, 200, headers);
+  }
 
   const door = clean(body.door, 20);
   const name = clean(body.name, 120);
@@ -199,7 +255,7 @@ Deno.serve(async (req) => {
     .eq("ip_hash", ipHash).gte("created_at", since);
   if ((count ?? 0) >= MAX_PER_10_MIN) return json({ error: "rate_limited" }, 429, headers);
 
-  const meta = door === "train" ? cleanMeta(body.meta) : {};
+  const meta = door === "train" ? cleanMeta(body.meta) : door === "sponsor" ? sponsorMeta(body.meta) : {};
   const row = {
     door, name, email, location, meta,
     phone: clean(body.phone, 40),
@@ -221,9 +277,10 @@ Deno.serve(async (req) => {
 
   // Emails never block or fail the request: the row is already saved.
   const jay = Deno.env.get("NOTIFY_EMAIL");
-  const label = door === "train" && meta.pack === "free-trial" ? "free trial request" : door === "train" && meta.discipline ? `${door} lead (${LABEL[meta.discipline as string]})` : `${door} lead`;
+  const label = door === "sponsor" ? `sponsor request${meta.list ? " (" + meta.list + ")" : ""}` : door === "train" && meta.pack === "free-trial" ? "free trial request" : door === "train" && meta.discipline ? `${door} lead (${LABEL[meta.discipline as string]})` : `${door} lead`;
   const mail: Record<string, string> = {};
   if (jay) mail.notify = await send(jay, `New ${label}: ${name}`, notifyText(row, meta), email);
   if (door === "train") mail.confirm = await send(email, "Got your session request", confirmText(row, meta), jay ?? undefined);
   return json({ ok: true, id: data.id, mail }, 201, headers);
 });
+

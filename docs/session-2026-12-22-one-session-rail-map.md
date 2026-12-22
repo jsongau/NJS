@@ -65,3 +65,8 @@
 - Place buttons use the gym emblems from the map. In-home training is a dark card with a gold frame.
 - Phones have no panel, so the switch is repeated at the top of step 1 and the promo field sits in the details step.
 - Needs the `lead-intake` function deployed for `one-session` and `promo` to be kept.
+
+## lead-intake v7 deployed
+- Trap found: the deployed function (v6) was ahead of the repo file, which lacked the in-home page fields and the `sponsor` door. Deploying the repo file would have removed live features. v7 was built on the deployed v6 source plus three lines, and the repo file now matches what is live.
+- Rule: before any `lead-intake` deploy, fetch the deployed source and diff it against the repo.
+- v7 adds pack `one-session` and `meta.promo`. Not yet proven with a real request.

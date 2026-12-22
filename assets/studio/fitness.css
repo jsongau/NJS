@@ -2576,6 +2576,22 @@ article.nf-tile:active, article.nf-tile:hover { transform: none; border-color: v
    row half under the header), and it always has room to land. */
 @media (max-width: 1023px) { .nf-nr-split { scroll-margin-top: -12px; } .nf-nr-split[data-view="map"] { min-height: calc(100svh - 72px); } }
 
+/* One in-home session, sold on its own beside the 12-pack. */
+.nf-cta-once { margin-top: 8px; font-size: 14.5px; color: var(--ink-3); }
+.nf-cta-once a { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--nf-coral, #F08F73); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.nf-once { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(240px, .8fr); gap: 20px 36px; align-items: center; margin-top: 22px; padding: 26px 30px; border: 1px solid var(--line); border-radius: var(--nf-r); background: var(--surface); }
+.nf-once h3 { margin-top: 8px; font: 700 30px/1.08 var(--sans); letter-spacing: -.035em; color: var(--ink); }
+.nf-once h3 span { display: block; }
+.nf-once-p { margin-top: 12px; max-width: 54ch; font-size: 16px; line-height: 1.5; color: var(--ink-2, var(--ink-3)); }
+.nf-once-credit { margin-top: 12px; font-size: 14.5px; color: var(--ink-3); }
+.nf-once-credit b { color: var(--ink); font-weight: 650; }
+.nf-once-buy { display: grid; gap: 12px; justify-items: start; padding-left: 30px; border-left: 1px solid var(--line); }
+.nf-once-price b { display: block; font: 700 46px/1 var(--sans); letter-spacing: -.05em; color: var(--ink); }
+.nf-once-price span { display: block; margin-top: 6px; font-size: 13.5px; color: var(--ink-3); }
+.nf-once-buy small { font-size: 13.5px; color: var(--ink-3); }
+.nf-once-buy small b { color: var(--ink); font-weight: 600; }
+@media (max-width: 760px) { .nf-once { grid-template-columns: 1fr; padding: 22px 20px; } .nf-once-buy { padding-left: 0; padding-top: 18px; border-left: 0; border-top: 1px solid var(--line); } .nf-once-buy .nf-btn { width: 100%; justify-content: center; } .nf-once h3 { font-size: 26px; } }
+
 /* The map floater: a live radar button that opens a framed card of the gyms Jay recommends. Names start mpf-. */
 .mpf { position: fixed; z-index: 37; right: max(16px, env(safe-area-inset-right)); bottom: calc(96px + env(safe-area-inset-bottom)); display: grid; justify-items: end; gap: 12px; transition: translate .3s ease, opacity .3s; }
 .mpf.mpf-shy:not(.mpf-on) { translate: 46px 0; opacity: .55; }
@@ -2736,32 +2752,7 @@ article.nf-tile:active, article.nf-tile:hover { transform: none; border-color: v
 .ho-cap b { font-weight: 650; } .ho-cap a { color: #FFB8A3; font-weight: 600; text-underline-offset: 3px; }
 @keyframes ho-cap { from { opacity: 0; transform: translateY(8px); } }
 @media (max-width: 1023px) { .hcp { grid-template-columns: 1fr; } .hcp a { min-height: 72px; } .ho-ring { width: min(92%, 430px); } .ho-t, .ho-t .nf-kx { width: 48px; height: 48px; border-radius: 16px; } .ho-t { margin: -24px; } .ho-cap { font-size: 13px; bottom: 6px; } }
-/* One in-home session: a floater, bottom left. Names start osf-. */
-.osf { position: fixed; z-index: 37; left: max(16px, env(safe-area-inset-left)); bottom: calc(96px + env(safe-area-inset-bottom)); display: grid; justify-items: start; gap: 12px; transition: translate .3s ease, opacity .3s; }
-.osf.osf-shy:not(.osf-on) { translate: -46px 0; opacity: .55; }
-.osf-btn { display: flex; align-items: center; gap: 10px; padding: 0; border: 0; background: none; cursor: pointer; color: var(--ink); -webkit-tap-highlight-color: transparent; }
-.osf-ic { width: 52px; height: 52px; border-radius: 50%; box-shadow: 0 14px 30px -12px rgba(18, 20, 22, .55), 0 0 0 4px rgba(255, 255, 255, .9); transition: scale .2s; }
-.osf-btn:active .osf-ic { scale: .95; } .osf-btn:focus-visible { outline: 0; } .osf-btn:focus-visible .osf-ic { box-shadow: 0 0 0 3px #fff, 0 0 0 6px #121416; }
-.osf-kb { transform-box: fill-box; transform-origin: 50% 0%; animation: osf-kb 2.800s ease-in-out infinite; }
-@keyframes osf-kb { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
-.osf-lbl { display: none; }
-.osf-card { position: relative; width: min(372px, calc(100vw - 24px)); max-height: min(640px, calc(100svh - 190px)); overflow: auto; overscroll-behavior: contain; padding: 26px 24px 22px; border-radius: 26px; border: 1px solid var(--line); background: var(--surface, #fff); box-shadow: 0 30px 70px -28px rgba(18, 20, 22, .55); transform-origin: 0 100%; animation: mpf-in .28s cubic-bezier(.2, .9, .3, 1.15); }
-.osf-card[hidden] { display: none; }
-.osf-x { position: absolute; right: 12px; top: 12px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: #F3EDE6; color: var(--ink); cursor: pointer; }
-.osf-x svg { width: 18px; height: 18px; } .osf-x:active { scale: .94; }
-.osf-card h2 { margin: 10px 0 0; font: 700 26px/1.08 var(--sans); letter-spacing: -.035em; } .osf-card h2 span { display: block; }
-.osf-p { margin: 12px 0 0; font-size: 15px; line-height: 1.45; color: var(--ink-2, var(--ink-3)); }
-.osf-price { display: flex; align-items: baseline; gap: 10px; margin: 16px 0 0; } .osf-price b { font: 700 42px/1 var(--sans); letter-spacing: -.05em; } .osf-price span { font-size: 13.500px; color: var(--ink-3); }
-.osf-go { margin-top: 14px; width: 100%; justify-content: center; }
-.osf-fine { margin: 10px 0 0; font-size: 13px; line-height: 1.4; color: var(--ink-3); } .osf-fine b { color: var(--ink); font-weight: 600; }
-@media (hover: hover) { .osf-btn:hover .osf-ic { scale: 1.06; } }
-@media (min-width: 1024px) {
-  .osf { left: 24px; bottom: 24px; } .osf-ic { width: 60px; height: 60px; }
-  .osf-lbl { display: grid; gap: 3px; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface, #fff); box-shadow: 0 12px 26px -16px rgba(18, 20, 22, .45); text-align: left; }
-  .osf-lbl b { font: 650 14px/1 var(--sans); } .osf-lbl small { font: 500 10px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
-  .osf-on .osf-lbl { display: none; }
-}
-@media (prefers-reduced-motion: reduce) { .osf *, .osf, .hcp *, .ho * { animation: none !important; transition: none !important; } }
-.osf.osf-on, .mpf.mpf-on { z-index: 45; }
+@media (prefers-reduced-motion: reduce) { .hcp *, .ho * { animation: none !important; transition: none !important; } }
+.mpf.mpf-on { z-index: 45; }
 @media (max-width: 1023px) { .ho-wrap { margin: 44px 0 40px; } .ho-ring { width: min(84%, 400px); } }
 @media (min-width: 1024px) { .ho-wrap { margin-bottom: 36px; } }

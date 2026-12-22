@@ -1088,20 +1088,8 @@ export function mountFitness() {
   });
 })();
 
-// One-session floater (bottom left) and the hero orbit of what a week adds.
+// The hero orbit of what a week adds.
 (() => {
-  const box = document.querySelector('[data-osf]');
-  if (box) {
-    const btn = box.querySelector('[data-osf-btn]'), card = box.querySelector('.osf-card');
-    const set = (open) => { card.hidden = !open; box.classList.toggle('osf-on', open); btn.setAttribute('aria-expanded', String(open)); if (open) box.classList.remove('osf-shy'); };
-    btn.addEventListener('click', () => { const open = card.hidden; set(open); if (open) { try { haptic('tap'); } catch (e) {} card.querySelector('.osf-go').focus({ preventScroll: true }); } });
-    box.querySelector('[data-osf-close]').addEventListener('click', () => { set(false); btn.focus({ preventScroll: true }); });
-    addEventListener('keydown', (e) => { if (e.key === 'Escape' && !card.hidden) { set(false); btn.focus({ preventScroll: true }); } });
-    addEventListener('pointerdown', (e) => { if (!card.hidden && !box.contains(e.target)) set(false); });
-    let timer = 0;
-    const shy = () => { if (!card.hidden) return; box.classList.remove('osf-shy'); const r = btn.querySelector('.osf-ic').getBoundingClientRect(); const under = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2).find((el) => !box.contains(el)); if (under && under.closest('a, button, input, select, textarea, summary, label')) box.classList.add('osf-shy'); };
-    addEventListener('scroll', () => { clearTimeout(timer); timer = setTimeout(shy, 180); }, { passive: true });
-  }
   const ho = document.querySelector('[data-ho]');
   if (ho) {
     const cap = ho.querySelector('[data-ho-cap]'), ts = [...ho.querySelectorAll('.ho-t')];

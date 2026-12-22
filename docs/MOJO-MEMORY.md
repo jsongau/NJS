@@ -6,6 +6,7 @@ win: no made-up scarcity, stats or testimonials.
 
 ## Rules
 
+- 2026-12-22 · **The single session stays quiet.** (Jay: a floater for it is "too salesy, keep it more subtle like it was".) It is one calm card under the 12-pack with an outline button. No floater, no hero line.
 - 2026-12-22 · **No progress rail.** (Jay: "I don't like the progression slider. Change it back to the sub menu.") In-page navigation is the sticky sub-menu under the header, on every width.
 - 2026-12-22 · **Training language, not school language.** (Jay: "avoid the homework language and focus on workout
   expertise language".) He assesses, coaches and programs. Say programming, accessory work, work capacity, end

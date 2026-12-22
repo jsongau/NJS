@@ -55,3 +55,6 @@
 - Hero: new lede in the head-coach voice, second button "See your week with me", three animated pillars (I assess, I coach, I program) in place of the 12 / 3 / 9 numbers, and four kind jewels orbiting the art. Clicking a jewel names what it adds and links to its page.
 - Trap: `.hp` is the honeypot class in `studio.css` (1px, off screen). The pillars first shipped with that name and vanished. They are `.hcp`.
 - An open floater sits above the sticky sub-menu (`z-index: 45`).
+
+## Reversed: the one-session floater
+- Jay found it too salesy. The single session is back as the quiet card under the 12-pack (`nf-once.html`). The hero pillars and orbit stay.

@@ -33,3 +33,16 @@
 1. Deploy `lead-intake` with the new pack value (needs Jay's OK), then send one test request.
 2. Record single-session to 12-pack upgrades (a column or an event) so the credit can be measured.
 3. Put the rail and floater on the other fitness pages if Jay likes them.
+
+## Later the same day: weekly programming widget
+- The six-week grid art in the 12-pack header is replaced by `partials/fitness/nf-rx.html` (styles `.rx-*`, script at
+  the end of `fitness.js`). Headline: "I coach the session. I program your week." Three facts under it: Assess,
+  Coach, Program.
+- A statement under "This week I see" rolls to the next every 5 seconds and re-programs the example week. It pauses
+  on hover or focus, runs only on screen, and stops once the visitor picks from the dropdown. Off under reduced motion.
+- Each statement programs one accessory and one more piece of work with Jay. "Add this session" goes to
+  `/fitness/book?pack=12&pace=2`, the only second-session booking that exists.
+- Rejected on the way: a dark card, pill buttons (they stretched the card), and the word "homework".
+- Still open: the "Why twice a week" section and the "Twice a week is the foundation" strip now clash with this.
+- The statements, reasons and example days are illustrative and labelled as an example week. `art-weeks.html` is no
+  longer used on any page.

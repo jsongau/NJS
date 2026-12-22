@@ -1066,3 +1066,54 @@ export function mountFitness() {
   addEventListener('scroll', () => { clearTimeout(timer); timer = setTimeout(shy, 180); }, { passive: true });
   addEventListener('resize', shy);
 })();
+
+// Weekly programming widget: what the assessment shows decides the week. It cycles on its own until the visitor
+// picks; then it stays where they put it. Example data only.
+(() => {
+  const S = 'stroke="#121416" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+  const svg = (inner) => '<svg viewBox="0 0 56 56" fill="none" aria-hidden="true">' + inner + '</svg>';
+  const IC = {
+    me: svg('<g ' + S + '><path d="M10 40c0-7 4-11 9-11s9 4 9 11" fill="#fff"/><circle cx="19" cy="21" r="5.5" fill="#fff"/><g class="rx-a rx-jab"><path d="M33 22h7a6 6 0 0 1 6 6v5a5 5 0 0 1-5 5h-8z" fill="#FF8A6B"/><path d="M33 22v16M38 22v-3a3 3 0 0 1 6 0v4" /></g><path d="M28 30h5"/></g>'),
+    interval: svg('<g ' + S + '><path d="M24 8h8M28 8v5" /><circle cx="28" cy="31" r="15" fill="#fff"/><path d="M40 17l3-3"/><path d="M15 31h5l3-6 4 11 3-7 2 2h9" stroke="#B8730A"/><g class="rx-a rx-spin"><path d="M28 31V20" stroke="#FFC857" stroke-width="2.6"/></g><circle cx="28" cy="31" r="2" fill="#121416"/></g>'),
+    yoga: svg('<g ' + S + '><g class="rx-a rx-breathe"><path d="M28 14c5 6 5 14 0 22-5-8-5-16 0-22z" fill="#B9A7F5"/><path d="M28 36c-9-1-14-7-15-15 8 1 13 6 15 15z" fill="#fff"/><path d="M28 36c9-1 14-7 15-15-8 1-13 6-15 15z" fill="#fff"/></g><path d="M10 40c6 5 30 5 36 0"/><path d="M28 36v6"/></g>'),
+    pilates: svg('<g ' + S + '><rect x="7" y="34" width="42" height="7" rx="2.5" fill="#fff"/><path d="M11 41v5M45 41v5M7 30v-9M7 21h5"/><g class="rx-a rx-slide"><rect x="18" y="27" width="18" height="7" rx="2.5" fill="#7FD3C8"/><path d="M21 27v-4h6"/></g><path d="M40 37h5M40 38.5h5" stroke="#1F8A7D"/><path d="M36 30.500c2-2 4 2 6 0s3-1 4-.5" stroke="#1F8A7D"/></g>'),
+    strike: svg('<g ' + S + '><g class="rx-a rx-jab"><path d="M16 22a10 10 0 0 1 10-10h6a9 9 0 0 1 9 9v6a8 8 0 0 1-8 8H21a5 5 0 0 1-5-5z" fill="#FF8A6B"/><path d="M16 26h8a4 4 0 0 0 0-8h-3"/><path d="M21 35v6h14v-6" fill="#fff"/><path d="M24 38h8"/></g><path d="M45 16l4-2M46 24h5M45 32l4 2" stroke="#E0563A"/></g>'),
+    lift: svg('<g ' + S + '><g class="rx-a rx-lift"><path d="M12 24h32"/><rect x="8" y="16" width="6" height="16" rx="2.5" fill="#D9B99B"/><rect x="42" y="16" width="6" height="16" rx="2.5" fill="#D9B99B"/><path d="M4 20v8M52 20v8"/></g><path d="M22 46v-9a6 6 0 0 1 12 0v9" fill="#fff"/><path d="M22 34l-3-8M34 34l3-8"/></g>'),
+    club: svg('<g ' + S + '><path d="M28 8v3"/><g class="rx-a rx-swing"><path d="M28 11v10"/><path d="M24 21h8l3 21a7 7 0 0 1-14 0z" fill="#D9B99B"/><path d="M23.500 30h9M22.500 37h11"/></g><path d="M12 48c8-3 24-3 32 0" stroke="#8A6A45"/></g>'),
+  };
+  const BOOK2 = ['/fitness/book?pack=12&pace=2', 'Add this session'];
+  const MAP = (k) => ['/fitness/guides/near-me?show=' + k, 'Studios I vouch for'];
+  const SEE = [
+    ['You fade late in the round', 'interval', [['#FFC857', 'interval', 'Interval class', 'Threshold work to raise your work capacity.', MAP('run')], ['#FF8A6B', 'strike', 'My conditioning class', 'Rounds at fight pace, coached by me.', ['/fitness#where', 'Where I teach']]]],
+    ['Hips and shoulders are tight', 'yoga', [['#B9A7F5', 'yoga', 'Yoga class', 'End range for the hips and shoulders I flagged.', MAP('yoga')], ['#D9B99B', 'club', 'Steel clubs with me', 'Loaded rotation so the new range holds.', BOOK2]]],
+    ['Your core gives out first', 'pilates', [['#7FD3C8', 'pilates', 'Reformer Pilates', 'Core control under spring load.', MAP('pilates')], ['#FF8A6B', 'me', 'Carries and anti-rotation with me', 'Bracing under load, cued rep by rep.', BOOK2]]],
+    ['Your footwork breaks down', 'strike', [['#FF8A6B', 'strike', 'My striking class', 'More rounds on the footwork we drilled.', ['/fitness#where', 'Where I teach']], ['#FFC857', 'me', 'Pad rounds with me', 'Angles and exits at speed, one on one.', BOOK2]]],
+    ['Your strength has stalled', 'lift', [['#D9B99B', 'lift', 'A lift I write for you', 'Progressive overload, on the membership in your pack.', null], ['#FF8A6B', 'me', 'A heavy day with me', 'Top sets spotted, form held to standard.', BOOK2]]],
+  ];
+  const DAYS = ['Thursday', 'Saturday'];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-rx]').forEach((root) => {
+    const pick = root.querySelector('[data-rx-pick]'), now = root.querySelector('[data-rx-now]'), menu = root.querySelector('[data-rx-menu]'), list = root.querySelector('[data-rx-list]'), timer = root.querySelector('[data-rx-timer]'), slots = [...root.querySelectorAll('[data-rx-d]')];
+    let cur = 0, auto = !calm, seen = false, held = false, clock = 0;
+    const ic = (k, c) => '<span class="rx-ic" style="--rx-c:' + c + '">' + IC[k] + '</span>';
+    menu.innerHTML = SEE.map(([t, k, rows], i) => '<li role="presentation"><button type="button" role="option" data-rx-i="' + i + '" aria-selected="false">' + ic(k, rows[0][0]) + '<span>' + t + '</span></button></li>').join('');
+    const draw = (roll) => {
+      const [text, , rows] = SEE[cur];
+      if (roll && !calm) { now.className = 'rx-out'; setTimeout(() => { now.textContent = text; now.className = 'rx-in'; }, 240); } else now.textContent = text;
+      menu.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-selected', String(i === cur)));
+      slots.forEach((el, i) => { el.removeAttribute('data-rx-on'); el.style.setProperty('--rx-c', rows[i][0]); void el.offsetWidth; el.setAttribute('data-rx-on', ''); });
+      list.innerHTML = '<li style="--rx-c:#FF8A6B">' + ic('me', '#FF8A6B') + '<span><span class="rx-d">Tuesday · one on one</span><b>Your session with me</b><small>Movement check, then work past your sticking point.</small></span></li>' +
+        rows.map(([c, k, name, why, link], i) => '<li style="--rx-c:' + c + '">' + ic(k, c) + '<span><span class="rx-d">' + DAYS[i] + '</span><b>' + name + '</b><small>' + why + '</small></span>' + (link ? '<a href="' + link[0] + '">' + link[1] + '</a>' : '') + '</li>').join('');
+    };
+    const tick = () => { clearTimeout(clock); timer.classList.remove('rx-go'); if (!auto || !seen || held || !menu.hidden) return; void timer.offsetWidth; timer.classList.add('rx-go'); clock = setTimeout(() => { cur = (cur + 1) % SEE.length; draw(true); tick(); }, 5000); };
+    const open = (on) => { menu.hidden = !on; pick.setAttribute('aria-expanded', String(on)); if (on) menu.querySelector('[aria-selected="true"]').focus({ preventScroll: true }); tick(); };
+    pick.addEventListener('click', () => open(menu.hidden));
+    menu.addEventListener('click', (e) => { const b = e.target.closest('[data-rx-i]'); if (!b) return; cur = +b.dataset.rxI; auto = false; try { haptic('tap'); } catch (err) {} draw(true); open(false); pick.focus({ preventScroll: true }); });
+    root.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { open(false); pick.focus({ preventScroll: true }); } });
+    addEventListener('pointerdown', (e) => { if (!menu.hidden && !root.querySelector('.rx-see').contains(e.target)) open(false); });
+    root.addEventListener('pointerenter', () => { held = true; tick(); }); root.addEventListener('pointerleave', () => { held = false; tick(); });
+    root.addEventListener('focusin', () => { held = true; tick(); }); root.addEventListener('focusout', () => { held = false; tick(); });
+    if ('IntersectionObserver' in window) new IntersectionObserver((en) => { seen = en[0].isIntersecting; tick(); }, { threshold: 0.4 }).observe(root); else seen = true;
+    draw(false); tick();
+  });
+})();

@@ -6,6 +6,12 @@ win: no made-up scarcity, stats or testimonials.
 
 ## Rules
 
+- 2026-12-22 · **Training language, not school language.** (Jay: "avoid the homework language and focus on workout
+  expertise language".) He assesses, coaches and programs. Say programming, accessory work, work capacity, end
+  range, progressive overload, sticking point. Never "homework" or "assignment".
+- 2026-12-22 · **Not a twice-a-week trainer.** (Jay: "we don't want to box ourselves in".) He is the head coach who
+  keeps you training all week: more sessions with him, his classes, and studios he vouches for. Do not draw the
+  offer as a fixed two-days grid.
 - 2026-12-22 · **State it, do not sell it.** (Jay: "it sounds too salesy".) An offer line says what it is, where and
   what it costs, as a fact: "One session at your place is $250." No "no pack needed", no "comes off it", no
   "add what your week is missing". A credit or condition is one plain sentence. A second offer beside the 12-pack

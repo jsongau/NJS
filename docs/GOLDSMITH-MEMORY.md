@@ -204,3 +204,49 @@ https://www.discoverwildlife.com/animal-facts/7-things-you-never-knew-about-the-
 Sources: https://www.gsdca.org/?p=90 · https://www.aspcapro.org/resource/canine-body-language-tips ·
 https://www.akc.org/expert-advice/lifestyle/how-to-read-dog-body-language/ ·
 https://researchportal.port.ac.uk/en/publications/evolution-of-facial-muscle-anatomy-in-dogs/
+
+## 2026-12-22, coach portal avatars (`assets/studio/portal/avatars.js`, `avatars.css`)
+
+Twelve 64 by 64 client avatars drawn as strings by one function: otter, owl, fox, panda, penguin, tiger, bunny,
+frog, koala, red panda, shiba, axolotl. Sheet: `njs-preview/goldsmith/sheet.html` (not in the repo).
+
+What worked:
+- **A bust, clipped to the tile, under a head that is not clipped.** Shoulders attach the head (rule 12) and the
+  ears may stand past the circle, which is most of the silhouette at 32px. The bust and the head are two `g.bob`
+  groups so the portal's idle and hop still move both.
+- **Two fur gradients per animal in bounding-box units** (`cx .32 cy .24`, light top left). One gradient shades
+  the head, each ear and the bust separately, so three stops buy shading on every part.
+- **Dark eyes with a big catchlight on the light side and a small bounce light opposite, set below the middle of
+  the head and wide apart.** A short lid line above each eye, the two drawn slightly differently, gives the
+  confident look without any angle that reads as angry.
+- **A dark face needs a coloured iris** (shiba, and a thin grey lid line on the panda's patches). A dark eye on
+  dark fur vanishes at 32px.
+- **Dotted strokes as fur and frill:** `stroke-dasharray="0 3.1"` with round caps draws a ring of dots (koala ear
+  fluff, axolotl gill fringe, owl disc feathers). A butt-capped dash over a thick stroke draws tail rings.
+- **`fill="none"`, round caps and round joins once on the root svg** saved about 300 bytes an animal.
+- **Tell by colour family first:** four orange animals were the risk. Fox is bright orange with tall dark-backed
+  ears; red panda is deep russet with white ears and a dark body; tiger is yellow gold with round ears and
+  stripes; the shiba became black and tan.
+
+What failed:
+- A cream heart-shaped mask around the otter's eyes with ears at the sides read as a monkey. The fix was a pale
+  tan head on a dark body, small wide-set eyes, a broad nose pad and long whiskers.
+- Tails drawn outside the circle read as worms. Inside a round tile there is almost no room beside the head: the
+  tail has to wrap across the front of the bust, clipped by the tile.
+- A hard-edged chin shadow wider than the neck reads as a collar. Keep it mostly hidden behind the chin so only a
+  sliver about 1px deep shows.
+- Yellow brow plumes on the penguin drawn sloping down to the middle read as a frown. Arc them over the eye.
+- A global find and replace that strips an attribute also strips it from the root. Check the root after any
+  bulk edit (the round caps vanished once and every dotted fringe with them).
+- The 2.5 KB target was missed: ten of the twelve are 2.6 to 2.9 KB (about 0.8 to 1.0 KB gzipped). The fixed
+  cost (root, three gradients, the clip, two eyes) is about 1.2 KB before any drawing.
+
+Rules for next time:
+1. Ids that repeat on a page get a suffix per call, never a fixed name: copies resolve to the first one in the
+   document, and if that one is in a hidden view every visible copy loses its fills. The sheet puts a hidden
+   copy of every animal first to prove it. Callers must call `avatar()` once per place, never reuse a string.
+2. Budget the fixed cost first, then spend what is left on the two or three tells.
+3. Signature idles live on their own wrapper inside the hook group (`g.ear-r > g.av-flick`), never on the hook.
+4. Work out travel before writing a rotation: degrees times the distance from the pivot. A 4 degree head tilt
+   moves an ear tip almost 3px in a 64px drawing. The portal limit is about 2px and no loop under 3 seconds.
+5. Judge at 32px on the dark page as well as the light one, and at 240px for the face. Three rounds minimum.

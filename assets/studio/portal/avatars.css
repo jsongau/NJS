@@ -1,0 +1,63 @@
+/* Signature idle details for the coach portal avatars (assets/studio/portal/avatars.js).
+   One per animal, each on its own wrapper group, so the portal's own hooks (.eye blink, .bob idle,
+   .ear-l / .ear-r wiggle on .go) never fight them. Every class and keyframe starts with av-.
+   Calm by rule: no loop under 3 seconds, no part travels more than about 2px in the 64px drawing.
+   Only transform is animated. A second copy of a pair carries .av-r so the two sides are never twins. */
+.av [class*="av-"] { transform-box: fill-box; transform-origin: 50% 50%; }
+
+/* otter: whiskers twitch twice, then rest */
+.av .av-whisk { transform-origin: 100% 50%; animation: av-whisk 7s ease-in-out infinite; }
+.av .av-whisk.av-r { transform-origin: 0% 50%; animation-name: av-whisk-r; animation-delay: .09s; }
+@keyframes av-whisk { 0%, 62%, 78%, 100% { transform: rotate(0); } 66%, 74% { transform: rotate(7deg); } 70% { transform: rotate(-3deg); } }
+@keyframes av-whisk-r { 0%, 62%, 78%, 100% { transform: rotate(0); } 66%, 74% { transform: rotate(-7deg); } 70% { transform: rotate(3deg); } }
+
+/* owl: the head tilts and holds; the eyes never slide */
+.av .av-tilt { transform-origin: 50% 85%; animation: av-tilt 9s ease-in-out infinite; }
+@keyframes av-tilt { 0%, 38%, 72%, 100% { transform: rotate(0); } 46%, 62% { transform: rotate(-3deg); } }
+
+/* fox: one ear tips back a little, then flicks */
+.av .av-flick { transform-origin: 30% 95%; animation: av-flick 6.5s ease-in-out infinite; }
+@keyframes av-flick { 0%, 70%, 86%, 100% { transform: rotate(0); } 73% { transform: rotate(-2deg); } 77% { transform: rotate(5deg); } 81% { transform: rotate(-1deg); } }
+
+/* panda: a slow side to side sway */
+.av .av-sway { transform-origin: 50% 95%; animation: av-sway 8s ease-in-out infinite; }
+@keyframes av-sway { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
+
+/* penguin: one stiff flipper lifts from the shoulder, twice */
+.av .av-wave { transform-origin: 20% 0%; animation: av-wave 7.5s ease-in-out infinite; }
+@keyframes av-wave { 0%, 58%, 84%, 100% { transform: rotate(0); } 64%, 76% { transform: rotate(-10deg); } 70% { transform: rotate(-4deg); } }
+
+/* tiger: the tail tip swishes slowly */
+.av .av-swish { transform-origin: 20% 100%; animation: av-swish 5.5s ease-in-out infinite; }
+@keyframes av-swish { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(3deg); } }
+
+/* bunny: three quick nose twitches, then a long rest */
+.av .av-twitch { animation: av-twitch 5s ease-in-out infinite; }
+@keyframes av-twitch { 0%, 60%, 84%, 100% { transform: none; } 64%, 72%, 80% { transform: translateY(-.7px) scale(1.12, .9); } 68%, 76% { transform: none; } }
+
+/* frog: the throat fills and settles */
+.av .av-puff { transform-origin: 50% 20%; animation: av-puff 4.2s ease-in-out infinite; }
+@keyframes av-puff { 0%, 100% { transform: scale(1); } 45% { transform: scale(1.09, 1.12); } }
+
+/* koala: a slow, sleepy half blink that holds */
+.av .av-doze { animation: av-doze 10s ease-in-out infinite; }
+@keyframes av-doze { 0%, 52%, 80%, 100% { transform: scaleY(1); } 60%, 72% { transform: scaleY(.48); } }
+
+/* red panda: the ringed tail curls in and out */
+.av .av-curl { transform-origin: 60% 100%; animation: av-curl 6s ease-in-out infinite; }
+@keyframes av-curl { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(3deg); } }
+
+/* shiba: the brow dots lift, one a beat after the other (the soft "asking" look) */
+.av .av-brow { animation: av-brow 8.5s ease-in-out infinite; }
+.av .av-brow.av-r { animation-delay: .12s; }
+@keyframes av-brow { 0%, 44%, 68%, 100% { transform: none; } 50%, 62% { transform: translateY(-1.3px); } }
+
+/* axolotl: the gills drift as if in slow water */
+.av .av-gill { transform-origin: 100% 50%; animation: av-gill 5.8s ease-in-out infinite; }
+.av .av-gill.av-r { transform-origin: 0% 50%; animation-name: av-gill-r; animation-delay: -.7s; }
+@keyframes av-gill { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(4deg); } }
+@keyframes av-gill-r { 0%, 100% { transform: rotate(3deg); } 50% { transform: rotate(-4deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .av [class*="av-"], .av .eye, .av .bob, .av .ear-l, .av .ear-r { animation: none !important; }
+}

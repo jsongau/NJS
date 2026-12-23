@@ -116,6 +116,11 @@ pages are exempt.
   knows comes from `agents.gen.ts`, written by `tools/build-pages.mjs` from `agents.json`: after changing an
   agent's facts, rebuild and redeploy the function. Deploy with JWT checks off (it does its own).
 - Before deploying an edge function, fetch the deployed source and diff it against the repo file. The repo has fallen behind the live `lead-intake` twice (v5, v6); deploy only a file built on what is live.
+- Coach portal (`/fitness/portal`, waves in `docs/coach-portal.md`): invite-only client accounts (`coach_invites`,
+  `coach_clients`, `client_profiles`), homework (`assignments`, `assignment_logs`), schedule blocks (`client_blocks`) and
+  uploads (`submissions`, private bucket `coach-uploads`). A client reads and writes only their own rows; a coach is a row
+  in `coach_staff`. Test any change with `bash tools/test-coach-db.sh` (local Postgres 16; expect 0 fail). Nothing from
+  the portal goes into `studio_events`.
 - Schema changes go in a new dated file in `supabase/migrations/`. Never edit an applied one.
 - Deploy an edge function only from the repo, and before you do, compare it with the live one (the Supabase
   `get_edge_function` tool). If the live version is newer, copy it into the repo first. The repo fell behind

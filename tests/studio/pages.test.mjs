@@ -80,7 +80,11 @@ test('pages: copy rules hold on every page (no em or en dashes, no hype, no pric
 });
 
 test('pages: sitemap lists every page and robots points to it', () => {
-  for (const p of Object.values(PAGES)) assert.ok(BUILT['sitemap.xml'].includes('<loc>https://nathanjsong.com' + p.path + '</loc>'), p.id);
+  // A noindex page (the coach portal) says so in its head and stays out of the sitemap.
+  for (const p of Object.values(PAGES)) {
+    const listed = BUILT['sitemap.xml'].includes('<loc>https://nathanjsong.com' + p.path + '</loc>');
+    if (p.noindex) { assert.ok(!listed, p.path + ' is noindex but in the sitemap'); assert.match(html(p), /<meta name="robots" content="noindex">/); } else assert.ok(listed, p.id);
+  }
   assert.match(BUILT['robots.txt'], /Sitemap: https:\/\/nathanjsong\.com\/sitemap\.xml/);
 });
 

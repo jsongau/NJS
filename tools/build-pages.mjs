@@ -257,6 +257,14 @@ export const PAGES = {
     'What a shoulder separation is, what standard care looks like, what the evidence says about acupuncture for shoulder pain, and how to train once you are cleared.', null),
   'fit-note-recovery': fitPage('notes/recovery-room', 'Recovery room', 'Cryotherapy, Normatec Boots, Red Light and HydroMassage: What Is Worth It · NJS Fitness',
     'What each recovery room tool is, what the research says about cryotherapy, compression boots, red light therapy, HydroMassage beds and sports massage, and which gyms list them.', null),
+  // The coach portal: an app screen for invited clients. Its own shell (no site header, footer or main.js, so
+  // nothing here reaches the event tracker), noindex, and left out of sitemap.xml.
+  'fit-portal': {
+    ...fitPage('portal', 'Coaching portal', 'Coaching Portal for Invited Clients · NJS Fitness',
+      'The coaching portal for invited NJS Fitness clients: homework from Nathan, your week, your progress, and form checks sent between sessions.'),
+    noindex: true,
+    jsonld: [ld('WebPage', { name: 'Coaching portal', url: SITE + '/fitness/portal', isPartOf: { '@type': 'WebSite', name: 'NJS Fitness', url: SITE + '/fitness' } })],
+  },
   'fit-book': {
     ...fitPage('book', 'Book a time', 'Book a Personal Training Session · NJS Fitness',
       'Start the 12-pack: pick a time in Brea, Rancho Santa Margarita or Corona, or request in-home or online training. Nathan confirms every booking by email.', null),
@@ -971,7 +979,7 @@ function agentBody(id) {
 }
 
 export function sitemap() {
-  const urls = Object.values(PAGES).map((p) => p.path).concat('/resume');
+  const urls = Object.values(PAGES).filter((p) => !p.noindex).map((p) => p.path).concat('/resume');
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     urls.map((u) => '  <url><loc>' + SITE + (u === '/' ? '/' : u) + '</loc></url>').join('\n') + '\n</urlset>\n';
 }

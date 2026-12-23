@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="https://nathanjsong.com{{path}}">
+<meta name="theme-color" content="{{theme_color}}">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/studio/app/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/studio/studio.css">
+<link rel="stylesheet" href="/assets/studio/portal/avatars.css">
+<link rel="stylesheet" href="/assets/studio/portal/portal.css">
+<script type="module" src="/assets/studio/portal/app.js"></script>
+{{jsonld}}
+</head>
+<body data-page="{{id}}" data-mode="{{mode}}">
+
+<a class="skip" href="#pt-main">Skip to the portal</a>
+
+<div class="pt-root" id="pt-root">
+  <h1 class="sr">Coaching portal</h1>
+  <div class="pt-top" data-top>
+    <div class="pt-ribbon" role="note" data-ribbon hidden>
+      <span><b>Preview.</b> A made-up client and made-up homework. Nothing you type leaves this page.</span>
+      <span class="pt-seg" role="group" aria-label="See it as">
+        <button type="button" data-as="client" aria-pressed="true">Client</button>
+        <button type="button" data-as="coach" aria-pressed="false">Coach</button>
+      </span>
+    </div>
+    <div class="pt-off" role="status" data-off hidden>You are offline. Changes will not save until you are back online.</div>
+  </div>
+
+  <div class="pt-app">
+    <nav class="pt-rail" aria-label="Portal" data-nav></nav>
+    <main class="pt-main" id="pt-main">
+      <p class="pt-load" data-load>Loading your coaching.</p>
+      <section class="pt-view" data-view="today" aria-label="Today"></section>
+      <section class="pt-view" data-view="week" aria-label="Week"></section>
+      <section class="pt-view" data-view="progress" aria-label="Progress"></section>
+      <section class="pt-view" data-view="send" aria-label="Send to Nathan"></section>
+      <section class="pt-view" data-view="me" aria-label="Me"></section>
+      <section class="pt-view" data-view="coach" aria-label="Coach desk"></section>
+    </main>
+  </div>
+  <nav class="pt-tabs" aria-label="Portal" data-nav></nav>
+
+  <div class="pt-toast" role="status" data-toast><span data-toast-t></span><button type="button" data-toast-b hidden>Undo</button></div>
+  <noscript><p class="pt-load">The coaching portal needs JavaScript. <a href="/fitness">Back to NJS Fitness</a></p></noscript>
+</div>
+</body>
+</html>

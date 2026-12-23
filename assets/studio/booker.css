@@ -457,3 +457,148 @@
 }
 @media (max-width:760px){.bk .loc:not(.bk-lux){grid-template-columns:1fr;row-gap:6px}.bk .loc:not(.bk-lux) .mark{grid-row:auto}.bk .loc .mark.gx,.bk .loc .mark.gx svg{width:44px;height:44px}.bk .loc.bk-lux .mark,.bk .loc.bk-lux .mark.gx svg{width:52px;height:52px}}
 @media (max-width:760px){.bk .locs .loc:not(.bk-lux){display:grid!important;grid-template-columns:1fr!important;justify-items:start}.bk .locs .loc:not(.bk-lux)>*{grid-column:1!important;grid-row:auto!important}}
+
+/* ---- Booking page, luxe pass (2026-12-22), prefix bx-. One theme (white cards, ink, coral, the same corner
+   frame everywhere) and one flavor per section: day amber, place teal, time violet, focus coral, details sky.
+   A flavor is three variables: --fl (accent), --fl-ink (text on white), --fl-wash (the room's tint). */
+.bx-room, .bx-pl, .bx-framed, .bk .sum { --fr: 30px; }
+.bx-day { --fl: #F5B041; --fl-ink: #8A5A00; --fl-wash: #FFF7E3; }
+.bx-place { --fl: #3CC3B2; --fl-ink: #136A60; --fl-wash: #E8F8F5; }
+.bx-time { --fl: #9B82F5; --fl-ink: #5438C2; --fl-wash: #F2EEFF; }
+.bx-focus { --fl: #FF8A6B; --fl-ink: #B4472A; --fl-wash: #FFF0EA; }
+.bx-you { --fl: #6FAEF0; --fl-ink: #1F5C9C; --fl-wash: #EAF3FE; }
+/* The frame: four engraved corners, coloured by --fl through a mask so one drawing serves every flavor. */
+.bx-room::after, .bx-pl::after, .bx-framed::after, .bk .sum::after { content: ''; position: absolute; inset: 7px; pointer-events: none; background: var(--fl-ink, var(--fl)); border-radius: inherit;
+  --c: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none' stroke='%23000' stroke-linecap='round'%3E%3Cpath d='M1.500 29V12A10.500 10.500 0 0 1 12 1.500h17' stroke-width='1.600'/%3E%3Cpath d='M6.500 22v-9.500a6 6 0 0 1 6-6H22' stroke-width='1'/%3E%3Ccircle cx='12.500' cy='12.500' r='1.700' fill='%23000' stroke='none'/%3E%3C/svg%3E");
+  -webkit-mask: var(--c) left top / var(--fr) var(--fr) no-repeat, var(--c) left top / var(--fr) var(--fr) no-repeat; mask: var(--c) left top / var(--fr) var(--fr) no-repeat;
+  transition: inset .45s cubic-bezier(.3, 1.4, .5, 1), opacity .3s; }
+/* The other three corners are the same drawing turned: a second, third and fourth layer on wrappers would cost
+   markup, so the turned copies are drawn into one mask with four images. */
+.bx-room::after, .bx-pl::after, .bx-framed::after, .bk .sum::after {
+  --c2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none' stroke='%23000' stroke-linecap='round'%3E%3Cg transform='rotate(90 15 15)'%3E%3Cpath d='M1.500 29V12A10.500 10.500 0 0 1 12 1.500h17' stroke-width='1.600'/%3E%3Cpath d='M6.500 22v-9.500a6 6 0 0 1 6-6H22' stroke-width='1'/%3E%3Ccircle cx='12.500' cy='12.500' r='1.700' fill='%23000' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  --c3: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none' stroke='%23000' stroke-linecap='round'%3E%3Cg transform='rotate(180 15 15)'%3E%3Cpath d='M1.500 29V12A10.500 10.500 0 0 1 12 1.500h17' stroke-width='1.600'/%3E%3Cpath d='M6.500 22v-9.500a6 6 0 0 1 6-6H22' stroke-width='1'/%3E%3Ccircle cx='12.500' cy='12.500' r='1.700' fill='%23000' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  --c4: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none' stroke='%23000' stroke-linecap='round'%3E%3Cg transform='rotate(270 15 15)'%3E%3Cpath d='M1.500 29V12A10.500 10.500 0 0 1 12 1.500h17' stroke-width='1.600'/%3E%3Cpath d='M6.500 22v-9.500a6 6 0 0 1 6-6H22' stroke-width='1'/%3E%3Ccircle cx='12.500' cy='12.500' r='1.700' fill='%23000' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  -webkit-mask: var(--c) left top / var(--fr) var(--fr) no-repeat, var(--c2) right top / var(--fr) var(--fr) no-repeat, var(--c3) right bottom / var(--fr) var(--fr) no-repeat, var(--c4) left bottom / var(--fr) var(--fr) no-repeat;
+  mask: var(--c) left top / var(--fr) var(--fr) no-repeat, var(--c2) right top / var(--fr) var(--fr) no-repeat, var(--c3) right bottom / var(--fr) var(--fr) no-repeat, var(--c4) left bottom / var(--fr) var(--fr) no-repeat; }
+
+/* Rooms: one per decision. */
+.bk .bx-room { position: relative; padding: 20px 20px 22px; border-radius: 24px; border: 1px solid color-mix(in srgb, var(--fl) 45%, #fff); background: radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--fl) 26%, transparent), transparent 55%), var(--fl-wash); transition: box-shadow .5s, border-color .4s; }
+.bk .bx-room + .bx-room { margin-top: 14px; }
+.bk .bx-room::after { opacity: .55; }
+.bk .bx-room.bx-done::after { opacity: 1; inset: 5px; }
+.bk .bx-room.bx-next { border-color: var(--fl); box-shadow: 0 0 0 4px color-mix(in srgb, var(--fl) 22%, transparent), 0 26px 50px -34px var(--fl-ink); }
+.bk .bx-room .sub-h { margin: 0 0 14px; font-size: 18px; letter-spacing: -.02em; }
+.bk .bx-room .sub-h small { color: var(--fl-ink); font-weight: 600; }
+.bk .bx-room .sub-h > span { position: relative; width: 26px; height: 26px; transition: background .3s, transform .6s cubic-bezier(.3, 1.6, .5, 1); }
+.bk .bx-room.bx-done .sub-h > span { background: var(--fl); color: transparent; transform: rotate(360deg); }
+.bk .bx-room .sub-h > span::after { content: ''; position: absolute; left: 9px; top: 5px; width: 6px; height: 11px; border: solid #121416; border-width: 0 2.500px 2.500px 0; transform: rotate(45deg) scale(0); transition: transform .35s cubic-bezier(.3, 1.6, .5, 1) .12s; }
+.bk .bx-room.bx-done .sub-h > span::after { transform: rotate(45deg) scale(1); }
+.bx-ic { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 15px; background: #fff; border: 1.500px solid color-mix(in srgb, var(--fl) 60%, #fff); box-shadow: 0 10px 20px -14px var(--fl-ink); }
+.bx-ic svg { width: 34px; height: 34px; overflow: visible; }
+.bk .bx-room h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.bk .bx-pane { padding-top: 22px; }
+/* The five icon loops. Each one says what its section is for. */
+.bx-a-hop { animation: bx-hop 3.600s steps(1) infinite; }
+@keyframes bx-hop { 0% { transform: translate(0, 0); } 25% { transform: translate(6px, 0); } 50% { transform: translate(12px, 0); } 75% { transform: translate(6px, 6px); } }
+.bx-a-pin { transform-origin: 20px 31px; animation: bx-pin 2.400s cubic-bezier(.3, 1.5, .5, 1) infinite; }
+@keyframes bx-pin { 0%, 55%, 100% { transform: translateY(0) scaleY(1); } 25% { transform: translateY(-6px) scaleY(1.04); } 40% { transform: translateY(0) scaleY(.93); } }
+.bx-a-rip { transform-origin: 20px 32px; animation: bx-rip 2.400s ease-out infinite; }
+@keyframes bx-rip { 0%, 38% { transform: scale(.4); opacity: 0; } 42% { opacity: .9; } 100% { transform: scale(1.5); opacity: 0; } }
+.bx-a-min { transform-origin: 20px 21px; animation: bx-turn 6s linear infinite; }
+.bx-a-hr { transform-origin: 20px 21px; animation: bx-turn 36s linear infinite; }
+@keyframes bx-turn { to { transform: rotate(360deg); } }
+.bx-a-pulse { transform-box: fill-box; transform-origin: center; animation: bx-pulse 2.200s ease-in-out infinite; }
+@keyframes bx-pulse { 50% { transform: scale(1.16); opacity: .55; } }
+.bx-a-arrow { animation: bx-arrow 2.200s cubic-bezier(.5, 0, .2, 1) infinite; }
+@keyframes bx-arrow { 0% { transform: translate(9px, -9px); opacity: 0; } 30%, 80% { transform: none; opacity: 1; } 100% { transform: none; opacity: 0; } }
+.bx-a-sign { stroke-dasharray: 1; animation: bx-sign 3.200s ease-in-out infinite; }
+@keyframes bx-sign { 0% { stroke-dashoffset: 1; } 55%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+
+/* Step tabs: the first step wears its three rooms' colours. */
+.bk .bk-steps button { position: relative; transition: color .2s, background .3s; }
+.bk .bk-steps button[aria-current="step"] { border-bottom-color: transparent; background: linear-gradient(#fff, #FFF8F4); }
+.bk .bk-steps button[aria-current="step"]::after { content: ''; position: absolute; left: 0; right: 0; bottom: -3px; height: 4px; border-radius: 4px; background: linear-gradient(90deg, #F5B041, #3CC3B2, #9B82F5); animation: bx-bar .6s cubic-bezier(.3, 1.2, .5, 1); transform-origin: left; }
+.bk .bk-steps button[data-go="1"][aria-current="step"]::after { background: #FF8A6B; }
+.bk .bk-steps button[data-go="2"][aria-current="step"]::after { background: #6FAEF0; }
+@keyframes bx-bar { from { transform: scaleX(0); } }
+
+/* Day: amber. */
+.bk .bx-day .date { background: #fff; border-color: #F1DDB4; transition: transform .25s cubic-bezier(.3, 1.4, .5, 1), border-color .2s, box-shadow .3s, background .2s; }
+.bk .bx-day .date[aria-pressed="true"] { background: #121416; border-color: #121416; box-shadow: inset 0 -4px 0 var(--fl), 0 16px 26px -16px var(--fl-ink); transform: translateY(-2px); }
+.bk .bx-day .date[aria-pressed="true"] small { color: #F5D79B; }
+/* Place: teal room; each place keeps its own map colour when picked. */
+.bk .bx-place .area { border-color: #BFE9E2; }
+.bk .bx-place .loc { position: relative; border-color: #CFE9E4; transition: transform .25s cubic-bezier(.3, 1.4, .5, 1), border-color .2s, box-shadow .3s, background .25s; }
+.bk .bx-place .loc:not(.bk-lux) { --pc: #3CC3B2; --pw: #E8F8F5; }
+.bk .bx-place .loc[data-loc="brea"] { --pc: #FF8A6B; --pw: #FFF0EA; }
+.bk .bx-place .loc[data-loc="corona"] { --pc: #9B82F5; --pw: #F2EEFF; }
+.bk .bx-place .loc[data-loc="online"] { --pc: #6FAEF0; --pw: #EAF3FE; }
+.bk .bx-place .loc:not(.bk-lux)[aria-pressed="true"] { border-color: #121416; background: linear-gradient(100deg, var(--pw), #fff 70%); box-shadow: inset 5px 0 0 var(--pc), 0 18px 30px -20px var(--pc); }
+.bk .bx-place .loc:not(.bk-lux)[aria-pressed="true"]::after { content: ''; position: absolute; right: 12px; top: 12px; width: 20px; height: 20px; border-radius: 50%; background: var(--pc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23121416' stroke-width='2.600' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.500 10.500l3 3 6-7'/%3E%3C/svg%3E") center / 100% no-repeat; animation: bx-pop .4s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes bx-pop { from { transform: scale(0); } }
+/* Time: violet. */
+.bk .bx-time .day { border-color: #D9CFFB; background: #fff; }
+.bk .bx-time button.blk.bk-open { transition: transform .22s cubic-bezier(.3, 1.4, .5, 1), background .2s, border-color .2s, box-shadow .3s; }
+.bk .bx-time button.blk.bk-open em { color: var(--fl-ink); transition: transform .25s, color .2s; }
+.bk .bx-time button.blk.bk-open[aria-pressed="true"], .bk .bx-time button.tile.bk-open[aria-pressed="true"] { background: #5438C2; border-color: #121416; color: #fff; box-shadow: 0 16px 28px -18px #5438C2; }
+.bk .bx-time button.blk.bk-open[aria-pressed="true"] em, .bk .bx-time button.tile.bk-open[aria-pressed="true"] small, .bk .bx-time button.tile.bk-open[aria-pressed="true"] b { color: #fff; }
+@media (hover: hover) {
+  .bk .bx-day .date:hover { transform: translateY(-3px); border-color: var(--fl); }
+  .bk .bx-place .loc:not(.bk-lux):hover { transform: translateY(-2px); border-color: var(--pc); box-shadow: 0 14px 24px -20px var(--pc); }
+  .bk .bx-time button.blk.bk-open:hover { transform: translateX(4px); border-color: var(--fl); }
+  .bk .bx-time button.blk.bk-open:hover em { transform: translateX(-4px); }
+}
+/* Focus (coral) and details (sky). */
+.bk .bx-focus .chips label span, .bk .bx-focus .chips button { transition: transform .2s cubic-bezier(.3, 1.4, .5, 1), background .2s, border-color .2s; }
+.bk .bx-you .bk-form input:focus { border-color: var(--fl-ink); box-shadow: 0 0 0 3px color-mix(in srgb, var(--fl) 40%, transparent); outline: none; }
+.bk .bx-you .next li::marker { color: var(--fl-ink); }
+
+/* What is picked so far: three pills beside the Continue button. */
+.bx-need { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.bx-need button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px 0 10px; border-radius: 999px; border: 1.500px dashed #CFC5BB; background: transparent; font: 600 13px/1 var(--sans); color: var(--ink-3); cursor: pointer; transition: background .25s, border-color .25s, color .25s, transform .4s cubic-bezier(.3, 1.6, .5, 1); }
+.bx-need button::before { content: ''; width: 14px; height: 14px; border-radius: 50%; border: 1.500px solid currentColor; }
+.bx-need li.on button { border-style: solid; border-color: #121416; background: var(--nc); color: #121416; transform: scale(1.04); }
+.bx-need li.on button::before { border-color: #121416; background: #121416 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.500 7.300l2.200 2.200 4.500-5'/%3E%3C/svg%3E") center / 100% no-repeat; }
+.bx-need li[data-need="day"] { --nc: #FBD58D; } .bx-need li[data-need="place"] { --nc: #A9E6DD; } .bx-need li[data-need="time"] { --nc: #CFC2FB; }
+.bk .nav:has(.bx-need) #navnote { display: none; }
+.bk[data-bx-step="1"] .bx-need, .bk[data-bx-step="2"] .bx-need { display: none; }
+@media (min-width: 761px) { .bk[data-bx-step="1"] .nav #navnote, .bk[data-bx-step="2"] .nav #navnote { display: block; } }
+/* On phones the bar under the page already says what is missing, so the pills stay off. */
+@media (max-width: 760px) { .bx-need { display: none; } }
+
+/* The booking panel: same ink card, now framed, with a seal that ticks when the request is complete. */
+.bk .sum { --fl: #FFB9A3; --fl-ink: #FFB9A3; overflow: hidden; background: radial-gradient(90% 50% at 100% 0%, rgba(255, 138, 107, .3), transparent 65%), radial-gradient(70% 40% at 0% 100%, rgba(155, 130, 245, .2), transparent 70%), #121416; box-shadow: 0 40px 70px -44px rgba(180, 71, 42, .8); }
+.bk .sum::after { opacity: .8; }
+.bk .sum > * { position: relative; z-index: 1; }
+.bx-seal { position: absolute !important; right: 18px; top: 16px; width: 58px; height: 58px; }
+.bx-seal svg { width: 100%; height: 100%; overflow: visible; }
+.bx-a-spin { transform-origin: 32px 32px; animation: bx-turn 18s linear infinite; }
+.bx-a-spin-r { transform-origin: 32px 32px; animation: bx-turn 40s linear infinite reverse; }
+.bx-a-tick { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .5s cubic-bezier(.5, 0, .2, 1) .15s; }
+.bk.bx-ready .bx-a-tick { stroke-dashoffset: 0; }
+.bk.bx-ready .bx-seal { animation: bx-stamp .6s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes bx-stamp { 0% { transform: scale(1.5) rotate(-14deg); } 60% { transform: scale(.94); } }
+.bk .sum dl div { transition: background .4s; }
+.bk .sum dd.bx-new { animation: bx-new .6s cubic-bezier(.3, 1.2, .5, 1); }
+@keyframes bx-new { from { color: #FF8A6B; transform: translateX(10px); opacity: .2; } }
+.bk .sum .bk-total b { background: linear-gradient(100deg, #fff 30%, #FFB9A3 50%, #fff 70%) 0 0 / 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: bx-sheen 5s linear infinite; }
+@keyframes bx-sheen { to { background-position: -220% 0; } }
+.bk.bx-ready #sum-next:not([disabled]), .bk.bx-ready #next:not([disabled]) { animation: bx-go 1.800s ease-in-out infinite; }
+@keyframes bx-go { 50% { box-shadow: 0 0 0 6px rgba(255, 138, 107, .28); } }
+
+/* Hero art and the "Where I train" cards share the frame. */
+.bx-framed { position: relative; --fl: #FFB9A3; --fl-ink: #FFB9A3; }
+.bx-framed::after { inset: 10px; }
+.bx-pl { position: relative; --fr: 24px; transition: transform .3s cubic-bezier(.3, 1.3, .5, 1), box-shadow .35s, border-color .25s; }
+.bx-pl::after { opacity: 0; inset: 12px; }
+.bx-pl-brea { --fl: #FF8A6B; --fl-ink: #B4472A; --fl-wash: #FFF0EA; } .bx-pl-rsm { --fl: #3CC3B2; --fl-ink: #136A60; --fl-wash: #E8F8F5; } .bx-pl-corona { --fl: #9B82F5; --fl-ink: #5438C2; --fl-wash: #F2EEFF; } .bx-pl-home { --fl: #F5B041; --fl-ink: #8A5A00; --fl-wash: #FFF7E3; } .bx-pl-online { --fl: #6FAEF0; --fl-ink: #1F5C9C; --fl-wash: #EAF3FE; }
+.nf-card.bx-pl { border-color: color-mix(in srgb, var(--fl) 45%, #fff); background: linear-gradient(120deg, var(--fl-wash), #fff 55%); box-shadow: inset 0 4px 0 var(--fl); }
+.bx-pl .bx-em { width: 60px; height: 60px; border-radius: 50%; background: none; }
+.bx-pl .bx-em svg { width: 60px; height: 60px; }
+.bx-pl .nf-when { color: var(--fl-ink); }
+@media (hover: hover) { .nf-card.bx-pl:hover { transform: translateY(-4px); border-color: var(--fl); box-shadow: inset 0 4px 0 var(--fl), 0 26px 44px -30px var(--fl-ink); } .bx-pl:hover::after { opacity: 1; inset: 8px; } }
+.bx-pl:hover :is(.gx-orbit), .bx-pl:focus-within :is(.gx-orbit) { animation-duration: 6s; }
+
+@media (max-width: 720px) { .bx-room, .bx-pl, .bx-framed { --fr: 22px; } .bk .bx-room { padding: 16px 14px 18px; border-radius: 20px; } .bk .bx-room .sub-h { font-size: 16px; } .bx-ic { width: 40px; height: 40px; border-radius: 13px; } .bx-ic svg { width: 30px; height: 30px; } .bx-need button { padding: 0 9px 0 8px; font-size: 12px; } }
+@media (prefers-reduced-motion: reduce) { .bx-ic svg *, .bx-seal *, .bx-seal, .bk .sum .bk-total b, .bk .bk-steps button::after, .bk .sum dd.bx-new, .bk.bx-ready #sum-next, .bk.bx-ready #next, .bx-pl .gx-orbit { animation: none !important; } .bx-a-sign { stroke-dashoffset: 0; } .bk .sum .bk-total b { color: #fff; background: none; } .bx-room::after, .bx-pl, .bx-need button, .bk .bx-room .sub-h > span { transition: none; } }
+.bk .bx-time button.tile.bk-open small { color: var(--fl-ink); }

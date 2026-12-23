@@ -303,7 +303,7 @@ const renderPackStage = () => '<div class="pk" data-pk>' +
     '<div class="pk-txt"><p class="pk-k">' + k + '</p><p class="pk-h"><span>' + h[0] + '</span><b>' + h[1] + '</b></p><p class="pk-p">' + p + '</p>' +
     '<ul class="pk-ul"><li>A plan built around your two goals</li><li>Your progress checked against week one</li></ul></div>' +
     '<div class="pk-side"><div class="pk-art">' + packRing(n) + packGx(id, 's') + '<span class="pk-badge"><b>' + badge[0] + '</b><small>' + badge[1] + '</small></span></div><a class="pk-about" href="/fitness#' + about + '">How it works here</a></div>' +
-    '<div class="pk-buy"><p class="pk-price"><b>$2,400</b><span>' + note + '</span></p><div class="pk-go"><a class="nf-btn pk-btn" href="/fitness/book?pack=12&amp;' + q + '">' + btn + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><small><b>Pay nothing today.</b> I confirm by email.</small></div></div>' +
+    '<div class="pk-buy"><p class="pk-price"><b>$2,400</b><span>' + note + '</span></p><div class="pk-go"><a class="nf-btn pk-btn" href="/fitness/book?pack=12&amp;' + q + '">' + btn + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><small><b>No card needed.</b> I confirm by email.</small></div></div>' +
     '</div>').join('') + '</div>' +
   '<div class="pk-push"><p><b>Twice a week is the foundation.</b> Same pack, six weeks.</p><a href="/fitness/book?pack=12&amp;pace=2">Train twice a week</a></div>' +
   '</article>' +
@@ -374,7 +374,7 @@ function gymBody(key, x) {
     '      <h2 id="gp-me">Learn the basics one on one first.</h2>',
     '      <p>' + GUIDE_CTA[key][1] + '</p>',
     '      <a class="nf-btn nf-coral" href="/fitness/book?pack=12&focus=' + (key === 'boxing' ? 'boxing' : 'kickboxing') + '">Book your first session</a>',
-    '      <p class="nf-gp-me-n">Pay nothing today. I confirm by email.</p>',
+    '      <p class="nf-gp-me-n">No card needed. I confirm by email.</p>',
     '    </aside>',
     '  </div>', '</section>', '',
     '<section class="nf-sec tight" aria-labelledby="gp-more">', '  <div class="wrap">',
@@ -1004,6 +1004,7 @@ function expand(text, seen = []) {
     if (m[1] === 'nf-pack-stage') return renderPackStage();
     if (m[1] === 'nf-near-art') return artNear();
     if (m[1].startsWith('nf-gx-')) return packGx(m[1].slice(6), 'bk');
+    if (m[1].startsWith('nf-gw-')) return packGx(m[1].slice(6), 'wh');
     if (m[1] === 'nf-hero-orbit') { const LINK = { strike: '/fitness/striking', pilates: '/fitness/reformer-pilates', yoga: '/fitness/mobility-and-yoga', run: '/fitness/conditioning' }; return '<div class="ho" data-ho><div class="ho-ring">' + Object.keys(KIND_NAME).map((k, i) => '<button type="button" class="ho-t ho-' + i + '" data-ho-k="' + k + '" data-ho-name="' + KIND_NAME[k] + '" data-ho-add="' + ADDS[k] + '" data-ho-href="' + LINK[k] + '" aria-label="' + KIND_NAME[k] + ': ' + ADDS[k].toLowerCase() + '">' + kindJewel(k) + '</button>').join('') + '</div><p class="ho-cap" data-ho-cap hidden></p></div>'; }
     if (m[1] === 'nf-coach-qa') return renderCoachQa();
     if (m[1] === 'nf-kinds') return '<ul class="nf-two-k">' + Object.keys(KIND_NAME).map((k) => '<li><a class="nf-top-' + k + '" href="/fitness/guides/near-me?show=' + k + '">' + kindJewel(k) + '<span><b>' + KIND_NAME[k] + '</b><small>' + ADDS[k] + '</small></span></a></li>').join('') + '</ul>';

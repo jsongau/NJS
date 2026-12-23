@@ -117,6 +117,10 @@ pages are exempt.
   agent's facts, rebuild and redeploy the function. Deploy with JWT checks off (it does its own).
 - Before deploying an edge function, fetch the deployed source and diff it against the repo file. The repo has fallen behind the live `lead-intake` twice (v5, v6); deploy only a file built on what is live.
 - Schema changes go in a new dated file in `supabase/migrations/`. Never edit an applied one.
+- Deploy an edge function only from the repo, and before you do, compare it with the live one (the Supabase
+  `get_edge_function` tool). If the live version is newer, copy it into the repo first. The repo fell behind
+  twice (lead-intake v5 and v6, synced 2026-12-15); a deploy from the old copy would have deleted live features.
+  Likewise, a migration applied to the database must also be committed in `supabase/migrations/`.
 - Secrets (`ANTHROPIC_API_KEY`, Resend keys) are set by Jay in the Supabase dashboard. Never ask for
   them in chat and never commit them.
 

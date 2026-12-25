@@ -2848,7 +2848,7 @@ article.nf-tile:active, article.nf-tile:hover { transform: none; border-color: v
 .ar-svg { display: block; width: 100%; height: 100%; }
 .ar-tap { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; border-radius: inherit; -webkit-tap-highlight-color: transparent; }
 .ar-tap:focus-visible { outline: 3px solid #121416; outline-offset: -6px; }
-.ar-svg, .ar-call, .ar-combo, .ar-tip, .ar-pips { pointer-events: none; }
+.ar-svg, .ar-call, .ar-combo, .ar-tip { pointer-events: none; }
 .ar-svg { position: relative; z-index: 0; }
 /* Kit per mode: gloves and boots for boxing; gloves, shin pads and bare feet for kickboxing; nothing for yoga. */
 .ar .ar-hand, .ar .ar-bare, .ar .ar-pad, .ar .ar-ankle, .ar .ar-eye-shut, .ar .ar-mat, .ar .ar-sun { display: none; }
@@ -2861,17 +2861,53 @@ article.nf-tile:active, article.nf-tile:hover { transform: none; border-color: v
 @keyframes ar-spin { to { transform: rotate(360deg); } }
 .ar-breath { transform-box: fill-box; transform-origin: center; animation: ar-breath 5.200s ease-in-out infinite; }
 @keyframes ar-breath { 0%, 100% { transform: scale(.86); opacity: .25; } 50% { transform: scale(1.12); opacity: .7; } }
-.ar-tail-a, .ar-tail-b { transform-box: fill-box; transform-origin: right center; animation: ar-tail .5s ease-in-out infinite alternate; }
+.ar-tail-a, .ar-tail-b { transform-box: fill-box; transform-origin: right top; animation: ar-tail .5s ease-in-out infinite alternate; }
 .ar-tail-b { animation-delay: -.16s; }
-@keyframes ar-tail { from { transform: rotate(-9deg); } to { transform: rotate(13deg) scaleX(.92); } }
+@keyframes ar-tail { from { transform: rotate(-5deg); } to { transform: rotate(7deg); } }
 .ar[data-mode="yoga"] .ar-tail-a, .ar[data-mode="yoga"] .ar-tail-b { animation-duration: 2.400s; }
-/* Hits: a ring, a star and rays at the point of contact, and a two-frame shake of the stage. */
-.ar-hit .ar-ring { fill: none; stroke: #121416; stroke-width: 3; animation: ar-ring .42s ease-out both; }
+/* Hits. Each strike has its own mark (HIT in arena.js); the mode sets the colour. */
+.ar { --fxc: #FF8A6B; } .ar[data-mode="kickboxing"] { --fxc: #2FB3A3; } .ar[data-mode="yoga"] { --fxc: #7A5BD0; }
+.ar-hit .ar-ring { fill: none; stroke: #121416; stroke-width: 3; animation: ar-ring .42s ease-out both; } .ar-hit .ar-ring2 { stroke: var(--fxc); animation-delay: .09s; }
 @keyframes ar-ring { from { transform: scale(.4); opacity: 1; } to { transform: scale(3.4); opacity: 0; } }
 .ar-hit .ar-star { fill: #FFF3E6; stroke: #121416; stroke-width: 2.400; stroke-linejoin: round; animation: ar-star .3s cubic-bezier(.3, 1.8, .5, 1) both; }
-@keyframes ar-star { from { transform: scale(0) rotate(-30deg); } 60% { transform: scale(1.25) rotate(8deg); opacity: 1; } to { transform: scale(.9) rotate(14deg); opacity: 0; } }
-.ar-hit .ar-ray { stroke: #121416; stroke-width: 3.400; stroke-linecap: round; transform: rotate(var(--a)) translateX(14px); animation: ar-ray .36s ease-out both; }
+@keyframes ar-star { from { transform: scale(0) rotate(-30deg); } 60% { transform: scale(calc(var(--s, 1) * 1.25)) rotate(8deg); opacity: 1; } to { transform: scale(calc(var(--s, 1) * .9)) rotate(14deg); opacity: 0; } }
+.ar-hit .ar-ray { stroke: #121416; stroke-width: 3.400; stroke-linecap: round; fill: none; transform: rotate(var(--a)) translateX(14px); animation: ar-ray .36s ease-out both; }
+.ar-hit .ar-shard { fill: #FFF3E6; stroke-width: 2; stroke-linejoin: round; animation-duration: .5s; }
 @keyframes ar-ray { to { transform: rotate(var(--a)) translateX(var(--d)); opacity: 0; } }
+.ar-streak path { stroke: #121416; stroke-width: 3; stroke-linecap: round; animation: ar-streak .3s ease-out both; }
+@keyframes ar-streak { from { transform: translateX(14px); opacity: 1; } to { transform: translateX(-16px); opacity: 0; } }
+.ar-cres { fill: var(--fxc); stroke: #121416; stroke-width: 2.400; stroke-linejoin: round; transform-origin: -30px 0; animation: ar-cres .4s cubic-bezier(.2, .9, .3, 1) both; }
+@keyframes ar-cres { from { transform: rotate(-70deg) scale(.6); opacity: 0; } 35% { opacity: 1; } to { transform: rotate(40deg) scale(1.1); opacity: 0; } }
+.ar-rise path { stroke: #121416; stroke-width: 3.400; stroke-linecap: round; animation: ar-rise .45s ease-out both; }
+@keyframes ar-rise { from { transform: translateY(14px); opacity: 1; } to { transform: translateY(-26px); opacity: 0; } }
+.ar-tw { fill: var(--fxc); stroke: #121416; stroke-width: 1.600; stroke-linejoin: round; transform-box: fill-box; transform-origin: center; animation: ar-tw .7s ease-out var(--d, 0s) both; }
+@keyframes ar-tw { from { scale: 0; rotate: -40deg; opacity: 0; } 40% { scale: 1.2; opacity: 1; } to { scale: .6; rotate: 40deg; opacity: 0; } }
+.ar-push { fill: none; stroke: #121416; stroke-width: 3; animation: ar-push .5s ease-out var(--d, 0s) both; }
+@keyframes ar-push { from { transform: translateX(-6px) scale(.5); opacity: 0; } 30% { opacity: 1; } to { transform: translateX(34px) scale(1.9); opacity: 0; } }
+.ar-sweep { fill: none; stroke: var(--fxc); stroke-width: 12; stroke-linecap: round; stroke-dasharray: 130; animation: ar-sweep .42s ease-out both; }
+@keyframes ar-sweep { from { stroke-dashoffset: 130; opacity: 1; } 60% { stroke-dashoffset: 0; opacity: .9; } to { stroke-dashoffset: -130; opacity: 0; } }
+.ar-dust { fill: #FFF3E6; stroke: #121416; stroke-width: 2; animation: ar-dust .6s ease-out var(--d, 0s) both; }
+@keyframes ar-dust { from { transform: translate(0, 0) scale(.3); opacity: 0; } 30% { opacity: 1; } to { transform: translate(var(--x), -16px) scale(1.5); opacity: 0; } }
+.ar-chop { stroke: #121416; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 50; animation: ar-sweep .3s ease-out both; }
+.ar-sonic { fill: none; stroke: #121416; stroke-width: 3; stroke-linecap: round; animation: ar-sonic .45s ease-out var(--d, 0s) both; }
+@keyframes ar-sonic { from { transform: translateX(16px) scale(.7); opacity: 0; } 30% { opacity: 1; } to { transform: translateX(-22px) scale(1.25); opacity: 0; } }
+.ar-wind { fill: none; stroke: #fff; stroke-width: 3.600; stroke-linecap: round; stroke-dasharray: 54 400; animation: ar-wind .62s cubic-bezier(.2, .7, .3, 1) var(--d, 0s) both; }
+.ar-wind2 { stroke: var(--fxc); stroke-width: 2.200; stroke-dasharray: 30 400; }
+@keyframes ar-wind { from { stroke-dashoffset: 60; opacity: 0; } 20% { opacity: 1; } to { stroke-dashoffset: -300; opacity: 0; } }
+.ar-piv .ar-piv2 { stroke: var(--fxc); animation-delay: .08s; }
+/* Auras: one per yoga shape, drawn around her once she settles. */
+.ar-aura * { fill: none; stroke: var(--fxc); stroke-linecap: round; stroke-linejoin: round; }
+.ar-aura .ar-tw { fill: #fff; stroke: var(--fxc); animation-duration: 1.400s; }
+.ar-om { stroke-width: 2.400; transform-box: fill-box; transform-origin: center; animation: ar-om 2.200s ease-out var(--d, 0s) both; }
+@keyframes ar-om { from { transform: scale(.5); opacity: 0; } 25% { opacity: .8; } to { transform: scale(2.4); opacity: 0; } }
+.ar-beam { stroke-width: 3; stroke-dasharray: 330; animation: ar-beam 2.200s ease-out both; } .ar-beam2 { stroke-dasharray: 60; animation-delay: .35s; }
+@keyframes ar-beam { from { stroke-dashoffset: 330; opacity: 0; } 20% { opacity: .9; } 70% { stroke-dashoffset: 0; opacity: .9; } to { stroke-dashoffset: 0; opacity: 0; } }
+.ar-arc { stroke-width: 3; animation: ar-arc-up 1.800s ease-out var(--d, 0s) both; } .ar-arc-dn { animation-name: ar-arc-dn; }
+@keyframes ar-arc-up { from { transform: translateY(10px); opacity: 0; } 30% { opacity: .9; } to { transform: translateY(-34px); opacity: 0; } }
+@keyframes ar-arc-dn { from { transform: translateY(-8px); opacity: 0; } 30% { opacity: .9; } to { transform: translateY(26px); opacity: 0; } }
+.ar-aura .ar-moon { fill: #FFF3E6; stroke: var(--fxc); stroke-width: 2.400; transform-box: fill-box; transform-origin: center; animation: ar-moon 2.400s ease-out both; }
+@keyframes ar-moon { from { transform: scale(.4) rotate(-40deg); opacity: 0; } 25% { transform: scale(1) rotate(0); opacity: 1; } 80% { opacity: 1; } to { opacity: 0; } }
+.ar .ar-block { display: none; } .ar[data-mode="yoga"][data-pose="sugar"] .ar-block { display: inline; }
 .ar-shake .ar-svg { animation: ar-shake .22s steps(2) 1; }
 @keyframes ar-shake { 25% { transform: translate(5px, -2px); } 50% { transform: translate(-4px, 2px); } 75% { transform: translate(2px, 1px); } }
 /* The strike's path, and the pivot mark under the standing foot. */
@@ -2894,15 +2930,18 @@ article.nf-tile:active, article.nf-tile:hover { transform: none; border-color: v
 .ar-tip { position: absolute; left: 50%; top: 18px; translate: -50% 0; z-index: 2; margin: 0; padding: 8px 14px; border-radius: 999px; background: rgba(18, 20, 22, .9); font: 600 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #FFF3E6; white-space: nowrap; animation: ar-nudge 1.600s ease-in-out infinite; }
 .ar-tip[hidden] { display: none; }
 @keyframes ar-nudge { 50% { translate: -50% 4px; } }
-.ar-pips { position: absolute; left: 22px; right: 22px; bottom: 14px; z-index: 2; display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px; }
-.ar-pips i { height: 7px; border-radius: 4px; background: rgba(18, 20, 22, .14); transition: background .25s; }
-.ar-pips i.on { background: #121416; } .ar-pips i.pop { animation: ar-pip .35s cubic-bezier(.3, 1.8, .5, 1); }
-@keyframes ar-pip { from { transform: scaleY(3); } }
-.ar-win { position: absolute; inset: 0; z-index: 3; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 24px; text-align: center; background: rgba(18, 20, 22, .9); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); animation: ar-win .4s ease both; }
-.ar-win[hidden] { display: none; }
-@keyframes ar-win { from { opacity: 0; } }
-.ar-win p { max-width: 20em; font-size: 17px; line-height: 1.4; color: #E9E6E0; } .ar-win p b { display: block; font: 800 30px/1.1 var(--sans); letter-spacing: -.03em; color: #fff; margin-bottom: 6px; }
-.ar-again { min-height: 44px; padding: 0 14px; border: 0; background: none; font: 600 14px/1 var(--sans); color: #FFB9A3; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+/* Under the stage: auto play, and the booking link, there from the start. */
+.ar-act { display: grid; grid-template-columns: auto 1fr; gap: 8px; }
+.ar-auto, .ar-book { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; border-radius: 999px; font: 650 15px/1 var(--sans); cursor: pointer; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.ar-auto { padding: 0 18px 0 12px; border: 1.500px solid #121416; background: #fff; color: #121416; min-width: 132px; }
+.ar-auto svg { width: 20px; height: 20px; fill: #121416; } .ar-auto .ar-ic-stop, .ar-auto[aria-pressed="true"] .ar-ic-play { display: none; } .ar-auto[aria-pressed="true"] .ar-ic-stop { display: inline; }
+.ar-auto[aria-pressed="true"] { background: #121416; color: #fff; } .ar-auto[aria-pressed="true"] svg { fill: #fff; }
+.ar-book { padding: 0 16px; background: #FF8A6B; color: #121416; box-shadow: inset 0 0 0 1.500px #121416; }
+.ar-book svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.200; stroke-linecap: round; stroke-linejoin: round; transition: translate .2s; }
+.ar-book.ar-wake { animation: ar-wake 1.800s ease-in-out 3; }
+@keyframes ar-wake { 50% { transform: scale(1.04); box-shadow: inset 0 0 0 1.500px #121416, 0 0 0 8px rgba(255, 138, 107, .3); } }
+.ar-auto:focus-visible, .ar-book:focus-visible { outline: 3px solid #121416; outline-offset: 3px; }
+@media (hover: hover) { .ar-book:hover svg { translate: 3px 0; } }
 /* Controls under the card: what to train, then the moves, then one line and a link to that page. */
 .ar-ui { display: grid; gap: 10px; }
 .ar-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: 999px; background: #121416; }
@@ -2921,5 +2960,5 @@ article.nf-tile:active, article.nf-tile:hover { transform: none; border-color: v
 .ar-also .nf-kx { width: 40px; height: 40px; border-radius: 13px; }
 .ar-also span { min-width: 0; }
 @media (hover: hover) { .ar-moves button:hover { background: #FFF0EA; } }
-@media (max-width: 560px) { .ar-stage { border-radius: 24px; } .ar-call { left: 14px; top: 44px; } .ar-combo { right: 14px; top: 40px; } .ar-combo b { font-size: 32px; } .ar-pips { left: 14px; right: 14px; bottom: 10px; } .ar-moves button { font-size: 13.500px; } .ar-tabs button { font-size: 14px; } }
-@media (prefers-reduced-motion: reduce) { .ar-halo, .ar-breath, .ar-tail-a, .ar-tail-b, .ar-tip, .ar-shake .ar-svg, .ar-call.ar-in { animation: none !important; } .ar-call.ar-in { opacity: 1; } }
+@media (max-width: 560px) { .ar-stage { border-radius: 24px; } .ar-call { left: 14px; top: 44px; } .ar-combo { right: 14px; top: 40px; } .ar-combo b { font-size: 32px; } .ar-moves button { font-size: 13.500px; } .ar-tabs button { font-size: 14px; } }
+@media (prefers-reduced-motion: reduce) { .ar-halo, .ar-breath, .ar-tail-a, .ar-tail-b, .ar-tip, .ar-shake .ar-svg, .ar-call.ar-in, .ar-book.ar-wake { animation: none !important; } .ar-call.ar-in { opacity: 1; } }

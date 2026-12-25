@@ -13,7 +13,7 @@ fighter closer to a fighting game, with a switch between boxing (punches), kickb
 - `assets/studio/arena.js`: poses as fourteen joint angles, forward kinematics, moves as timed steps with a wind-up,
   a fast strike, a freeze on contact and a recovery. The bag is a damped spring. The lowest body point is placed on
   the floor each frame, so no pose stores a height.
-- Twelve reps open a card: "That is twelve" and a booking link carrying the mode as `focus`.
+- (Replaced in the third pass.) Twelve reps opened a card with a booking link.
 - The orbit of jewels left the hero (it covered the arena's controls). `nf-hero-also` adds four links under it.
 
 ## Second pass, same day: kicks thrown properly
@@ -22,6 +22,28 @@ contact, follow-through, recoil. A fifteenth pose number, `turn`, is how far the
 joints, narrows the torso, turns the standing foot and brings the kicking leg in front of the body past halfway.
 A fading ribbon follows the fist or foot so the arc shows, and a small arc marks the pivot under the standing foot.
 The bag swings less and cannot swing through the fighter.
+
+## Third pass, same day: yoga shapes, auto play, no twelve
+Jay: yoga should be warrior 3, cat, cow and sugar cane; do not make twelve taps look like twelve sessions; let people
+keep tapping; add a button that plays it for them. The pips and the "That is twelve" card are gone. An Auto play button
+and a booking link ("Train this with me") sit under the stage from the start. Auto play stops when the visitor picks a
+move (Mary: auto-play yields). Sugar cane is a compromise in a side view: the hand hovers just above the mat.
+
+## Fourth pass, same day: a woman, glutes, gloves, effects
+Jay: make the fighter a beautiful woman, give her glutes, better gloves, a unique effect for each blow and posture,
+and make hand and foot meet in sugar cane. Redrawn in `tools/draw-arena.py`: ponytail that sways, lashes, crop top,
+high waisted shorts with the seat curving behind the hip, fuller hamstring and calf, gloves with thumb, strapped cuff,
+stitching and highlight. Eight hit marks and five auras in `arena.js`. Sugar cane was solved numerically so the top
+hand lands on the lifted foot; a cork block appears under the lower hand because her arm is shorter than her leg.
+
+Then the round kick again: the hips now turn past square (`turn` 1.15 at contact, 1.38 on the follow-through), the
+standing foot pivots until the heel faces the bag, and the turn throws wind streaks around her waist (`wind` in
+`arena.js`) with pressure arcs behind the shin at contact.
+
+Fifth pass: brunette, green eyes, a high long ponytail (Jay asked for a named singer's look; a real person's likeness
+was declined, generic styling only). Then the lower body: the glute moved from the pelvis onto each thigh so it turns
+with the leg around the hip, both cheeks show, and gradients shade every limb from the front. The ponytail now hangs
+with gravity.
 
 ## Decisions
 - Built in SVG and plain JS, no library: it stays crawlable, weighs about 20 KB, and needs no art pipeline.

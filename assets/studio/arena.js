@@ -1,7 +1,8 @@
 // The hero arena (2026-12-25): a jointed fighter the visitor directs. Three ways to train (boxing, kickboxing,
 // yoga), each with its own moves. Built like a small game: poses are lists of joint angles, a move is a short
 // list of poses with timings, and one loop blends between them, swings the bag on a spring and draws the hits.
-// Twelve reps fill the pips and open the booking card, because the 12-pack is twelve sessions.
+// A booking link sits on the stage the whole time, and an auto play button runs the combination for you.
+// The figure is a woman (Jay's call, 2026-12-25), drawn with a ponytail, a crop top and high waisted shorts.
 // The stance is drawn in the page by the builder (partials/fitness/art/art-arena.html); this file must keep the
 // same segment lengths and joint offsets as the generator that drew it.
 import { track } from './track.js';
@@ -20,15 +21,19 @@ const P = {
   // Kicks are built the way they are thrown: step, chamber and pivot, turn the hip over, land, follow through, recoil.
   // The fifteenth number is how far the hips have turned (0 square to the bag, 1 fully turned over).
   teep0: [-4, 0, 48, 150, 26, 160, 118, 8, -6, -14, 30, 6, -8, 0, .1], teep: [-22, -4, 58, 136, 4, 146, 98, 94, -4, -8, -62, 10, 6, 2, .25], teep2: [-25, -4, 60, 134, 2, 144, 99, 97, -4, -8, -66, 10, 12, 2, .25],
-  round0: [8, 0, 50, 150, 30, 150, 28, -2, -24, -48, 0, 22, 4, 0, .1], round1: [-10, -2, 66, 138, -6, 80, 8, 2, 78, -30, 14, 30, 2, 3, .55],
-  round: [-30, -6, 74, 120, -50, -30, 2, 2, 100, 92, 16, -30, 10, 4, 1], round2: [-33, -6, 76, 116, -58, -42, 0, 2, 108, 104, 16, -36, 14, 4, 1],
+  round0: [8, 0, 50, 150, 30, 150, 28, -2, -24, -48, 0, 22, 4, 0, .1], round1: [-12, -2, 66, 138, -6, 80, 8, 2, 80, -32, 14, 30, 2, 4, .62],
+  round: [-32, -8, 76, 118, -56, -36, 2, 2, 101, 93, 18, -30, 10, 5, 1.15], round2: [-37, -10, 80, 112, -70, -56, -1, 2, 111, 107, 20, -38, 15, 5, 1.38],
   knee0: [12, 0, 84, 84, 76, 80, 22, -2, -30, -64, 0, 40, 14, 0, .1], knee: [-12, 6, 78, 50, 70, 46, 2, 2, 118, -18, 14, 40, 62, 6, .4],
   low0: [6, 0, 52, 148, 28, 150, 30, -2, -26, -50, 0, 24, 8, 0, .1], low1: [-4, 0, 62, 140, -4, 84, 10, 2, 50, -36, 12, 28, 8, 2, .5],
   low: [-16, -2, 68, 126, -40, -16, 4, 2, 66, 60, 14, -18, 22, 2, .95], low2: [-18, -2, 70, 122, -46, -26, 2, 2, 72, 70, 14, -22, 26, 2, 1],
   sit: [0, 0, 22, 64, 16, 62, 84, -82, 76, -88, 0, 0, -6, 0],
   stand: [0, 0, 6, 8, -4, 4, 3, 1, -3, -2, 0, 0, 0, 0],
-  tree: [0, 0, 177, 184, 183, 177, 62, -148, 0, 0, 82, 0, 0, 0],
-  warrior: [0, 0, 90, 90, -90, -90, 58, 0, -48, -48, 0, -22, 6, 0],
+  // Yoga shapes. The sixteenth number rounds the back: -1 is cat (spine to the ceiling), 1 is cow (belly drops).
+  warrior3: [86, -52, 92, 94, 88, 90, 2, 0, -90, -92, 0, 78, -14, 0],
+  table: [76, -14, 4, -4, 2, -2, 2, -90, -3, -90, 180, 180, -34, 0],
+  cat: [79, 50, 5, -5, 3, -3, 5, -90, 0, -90, 180, 180, -34, 0, 0, -1],
+  cow: [73, -58, 3, -3, 1, -1, 0, -90, -5, -90, 180, 180, -34, 0, 0, 1],
+  sugar: [98, -62, 0, 0, -131, -108.5, 3, -2, -100, -240, 0, 30, -22, 0],
 };
 // A move: [pose, milliseconds, 'hit'?] steps. The step marked hit lands the strike. `with` is the joint that lands.
 const MOVES = {
@@ -41,15 +46,18 @@ const MOVES = {
   knee: { name: 'Knee', with: 'rk', power: 10, steps: [['knee0', 170], ['knee', 95, 'hit'], ['knee', 110], ['kick', 280]] },
   low: { name: 'Low kick', with: 'ra', power: 7, steps: [['low0', 100], ['low1', 130], ['low', 80, 'hit'], ['low2', 90], ['low1', 130], ['kick', 230]] },
   sit: { name: 'Meditate', hold: 'sit', steps: [['sit', 900]] },
-  tree: { name: 'Tree', hold: 'tree', steps: [['stand', 500], ['tree', 900]] },
-  warrior: { name: 'Warrior', hold: 'warrior', steps: [['stand', 500], ['warrior', 900]] },
+  warrior3: { name: 'Warrior 3', hold: 'warrior3', steps: [['stand', 520], ['warrior3', 1100]] },
+  cat: { name: 'Cat', hold: 'cat', steps: [['table', 620], ['cat', 800]] },
+  cow: { name: 'Cow', hold: 'cow', steps: [['table', 620], ['cow', 800]] },
+  sugar: { name: 'Sugar cane', hold: 'sugar', steps: [['stand', 520], ['sugar', 1200]] },
 };
 const MODES = {
   boxing: { rest: 'box', order: ['jab', 'cross', 'hook', 'cross', 'jab', 'jab', 'cross', 'upper'], tip: 'Pick a punch, or tap the bag', focus: 'boxing' },
   kickboxing: { rest: 'kick', order: ['teep', 'round', 'knee', 'low', 'teep', 'round'], tip: 'Pick a strike, or tap the bag', focus: 'kickboxing' },
-  yoga: { rest: 'sit', order: ['tree', 'warrior', 'sit'], tip: 'Pick a shape. Breathe with the ring', focus: 'mobility' },
+  yoga: { rest: 'sit', order: ['warrior3', 'cat', 'cow', 'cat', 'cow', 'sugar', 'sit'], tip: 'Pick a shape. Breathe with the ring', focus: 'mobility' },
 };
-for (const k in P) while (P[k].length < 15) P[k].push(0);
+for (const k in MOVES) MOVES[k].id = k;
+for (const k in P) while (P[k].length < 16) P[k].push(0);
 const rad = (a) => a * Math.PI / 180, dir = (a) => [Math.sin(rad(a)), Math.cos(rad(a))];
 const rot = (x, y, a) => [x * Math.cos(rad(a)) - y * Math.sin(rad(a)), x * Math.sin(rad(a)) + y * Math.cos(rad(a))];
 const ease = (k) => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2, snap = (k) => 1 - Math.pow(1 - k, 3);
@@ -62,7 +70,7 @@ function solve(p) {
     for (const [k, sx, U, F] of [['l', 7, lU, lF], ['r', -5, rU, rF]]) { const o = rot(sx * (1 - .8 * turn), -54, t), s = [hip[0] + o[0], hip[1] + o[1]], e = [s[0] + LEN.ua * dir(U)[0], s[1] + LEN.ua * dir(U)[1]]; J[k + 's'] = s; J[k + 'e'] = e; J[k + 'w'] = [e[0] + LEN.fa * dir(F)[0], e[1] + LEN.fa * dir(F)[1]]; }
     for (const [k, ox, T, S] of [['l', 5, lT, lS], ['r', -5, rT, rS]]) { const h = [hip[0] + ox * (1 - 2 * turn), hip[1]], kn = [h[0] + LEN.th * dir(T)[0], h[1] + LEN.th * dir(T)[1]]; J[k + 'h'] = h; J[k + 'k'] = kn; J[k + 'a'] = [kn[0] + LEN.sh * dir(S)[0], kn[1] + LEN.sh * dir(S)[1]]; }
     return J; };
-  const j = at(0), low = Math.max(j.la[1] + 7, j.ra[1] + 7, j.lk[1] + 9, j.rk[1] + 9, 15);
+  const j = at(0), low = Math.max(j.la[1] + 7, j.ra[1] + 7, j.lk[1] + 9, j.rk[1] + 9, j.lw[1] + 9, j.rw[1] + 9, 15);
   return at(FLOOR - low - air);
 }
 
@@ -72,24 +80,45 @@ export function mountArena() {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const part = {}; $$('[data-ar-p]').forEach((g) => { part[g.dataset.arP] = g; });
   const bag = $('[data-ar-bag]'), fx = $('[data-ar-fx]'), stage = $('[data-ar-stage]'), shadow = $('[data-ar-shadow]');
-  const call = $('[data-ar-call]'), combo = $('[data-ar-combo]'), tip = $('[data-ar-tip]'), pips = $$('[data-ar-pips] i'), win = $('[data-ar-win]'), live = $('[data-ar-live]');
-  const st = { mode: 'boxing', pose: P.box.slice(), from: P.box.slice(), to: P.box.slice(), t0: 0, dur: 1, queue: [], move: null, held: null, next: 0, n: 0, chain: 0, last: 0, bagA: 0, bagV: 0, freeze: 0, seen: {}, on: false, flip: false, trail: [], wasTurn: 0 };
-  const fighter = $('[data-ar-fighter]');
+  const call = $('[data-ar-call]'), combo = $('[data-ar-combo]'), tip = $('[data-ar-tip]'), live = $('[data-ar-live]'), book = $('[data-ar-book]'), autoB = $('[data-ar-auto]');
+  const st = { mode: 'boxing', pose: P.box.slice(), from: P.box.slice(), to: P.box.slice(), t0: 0, dur: 1, queue: [], move: null, held: null, next: 0, n: 0, chain: 0, last: 0, bagA: 0, bagV: 0, freeze: 0, seen: {}, on: false, flip: false, trail: [], wasTurn: 0, arch: 0, auto: false, idleAt: 0 };
+  const fighter = $('[data-ar-fighter]'), spine = part.torso.querySelector('path'), tails = part.head.querySelector('.ar-tails'); // the ponytail hangs with gravity whatever the head does
   // Drawing order, back to front. When the hips turn over, the kicking leg comes in front of the body.
   const BACK = ['rua', 'rfa', 'rth', 'rsh', 'rft', 'torso', 'head', 'lth', 'lsh', 'lft', 'lua', 'lfa'], FRONT = ['rua', 'rfa', 'lth', 'lsh', 'lft', 'torso', 'head', 'rth', 'rsh', 'rft', 'lua', 'lfa'];
   const tf = (p, a) => 'translate(' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + ') rotate(' + a.toFixed(1) + ')';
   const draw = (p, breath) => { const J = solve(p), [t, h, lU, lF, rU, rF, lT, lS, rT, rS, lFt, rFt] = p; const b = breath || 0, turn = p[14] || 0, c = Math.cos(turn * 2.2), fs = (c < 0 ? -1 : 1) * Math.max(.34, Math.abs(c));
+    const arch = Math.round((p[15] || 0) * 20) / 20; if (arch !== st.arch) { st.arch = arch; const a = arch * 11; const h = a / 2; spine.setAttribute('d', 'M-12 2C' + (-13 + a) + ' -12 ' + (-7 + a) + ' -24 ' + (-10 + h) + ' -34C-14 -44 -15 -52 -11 -58C-5 -63 8 -63 13 -57C19 -50 18 -42 ' + (14 + h) + ' -36C' + (9 + a) + ' -30 ' + (8 + a) + ' -18 13 2z'); }
     if ((turn > .5) !== st.flip) { st.flip = turn > .5; (st.flip ? FRONT : BACK).forEach((k) => fighter.appendChild(part[k])); }
-    part.torso.setAttribute('transform', tf(J.hip, t) + ' scale(' + (1 - .12 * turn).toFixed(3) + ' ' + (1 + b * .012).toFixed(4) + ')'); part.head.setAttribute('transform', tf([J.neck[0], J.neck[1] - b * .8], t + h));
+    part.torso.setAttribute('transform', tf(J.hip, t) + ' scale(' + (1 - .12 * turn).toFixed(3) + ' ' + (1 + b * .012).toFixed(4) + ')'); part.head.setAttribute('transform', tf([J.neck[0], J.neck[1] - b * .8], t + h)); tails.setAttribute('transform', 'rotate(' + (-(t + h) * .85).toFixed(1) + ' -6 -40)');
     part.lua.setAttribute('transform', tf(J.ls, -lU)); part.lfa.setAttribute('transform', tf(J.le, -lF)); part.rua.setAttribute('transform', tf(J.rs, -rU)); part.rfa.setAttribute('transform', tf(J.re, -rF));
     part.lth.setAttribute('transform', tf(J.lh, -lT)); part.lsh.setAttribute('transform', tf(J.lk, -lS)); part.rth.setAttribute('transform', tf(J.rh, -rT)); part.rsh.setAttribute('transform', tf(J.rk, -rS));
     part.lft.setAttribute('transform', tf(J.la, lFt) + ' scale(' + fs.toFixed(2) + ' 1)'); part.rft.setAttribute('transform', tf(J.ra, rFt));
     shadow.setAttribute('cx', J.hip[0].toFixed(1)); shadow.setAttribute('rx', (46 + (FLOOR - 100 - J.hip[1]) * -.08).toFixed(1)); return J; };
   const NS = 'http://www.w3.org/2000/svg';
-  const spark = (x, y, power) => { const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'ar-hit'); g.setAttribute('transform', 'translate(' + x.toFixed(0) + ' ' + y.toFixed(0) + ')');
-    let h = '<circle class="ar-ring" r="10"/><path class="ar-star" d="M0-22L5-6 22 0 5 6 0 22-5 6-22 0-5-6z"/>'; const n = 5 + Math.round(power / 2);
-    for (let i = 0; i < n; i++) { const a = -150 + (300 / (n - 1)) * i + 180; h += '<path class="ar-ray" style="--a:' + a + 'deg;--d:' + (18 + power * 2 + (i % 3) * 6) + 'px" d="M0 0h10"/>'; }
-    g.innerHTML = h; fx.appendChild(g); setTimeout(() => g.remove(), 520); };
+  // Every strike lands with its own mark, and every yoga shape settles with its own aura.
+  const STAR = (k) => '<path class="ar-star" style="--s:' + k + '" d="M0-22L5-6 22 0 5 6 0 22-5 6-22 0-5-6z"/>';
+  const RAYS = (n, far, cls) => { let h = ''; for (let i = 0; i < n; i++) h += '<path class="ar-ray' + (cls || '') + '" style="--a:' + (30 + (300 / (n - 1)) * i) + 'deg;--d:' + (far + (i % 3) * 7) + 'px" d="' + (cls ? 'M0 0l10-4-3 9z' : 'M0 0h10') + '"/>'; return h; };
+  const TW = (x, y, d) => '<path class="ar-tw" style="--d:' + d + 's" transform="translate(' + x + ' ' + y + ')" d="M0-7l1.800 5.200L7 0 1.800 1.800 0 7-1.800 1.800-7 0-1.800-1.800z"/>';
+  const HIT = {
+    jab: () => STAR(.7) + '<g class="ar-streak"><path d="M-16-9h-22M-12 0h-32M-16 9h-22"/></g>',
+    cross: () => '<circle class="ar-ring" r="10"/><circle class="ar-ring ar-ring2" r="10"/>' + STAR(1.15) + RAYS(9, 34),
+    hook: () => '<path class="ar-cres" d="M-4-36A38 38 0 0 1-4 36A50 44 0 0 0-4-36z"/>' + STAR(.8),
+    upper: () => '<g class="ar-rise"><path d="M-12 6v-30M0 0v-44M12 6v-30"/></g>' + STAR(.9) + TW(-18, -30, .05) + TW(16, -44, .12) + TW(2, -62, .2),
+    teep: () => '<ellipse class="ar-push" style="--d:0s" rx="5" ry="18"/><ellipse class="ar-push" style="--d:.07s" rx="5" ry="18"/><ellipse class="ar-push" style="--d:.14s" rx="5" ry="18"/>' + STAR(.8),
+    round: () => '<path class="ar-sweep" d="M-74 36A80 80 0 0 1 4-12"/><path class="ar-sonic" style="--d:0s" d="M-20-30A34 34 0 0 0-20 30"/><path class="ar-sonic" style="--d:.06s" d="M-38-24A28 28 0 0 0-38 24"/><path class="ar-sonic" style="--d:.12s" d="M-54-18A22 22 0 0 0-54 18"/><circle class="ar-ring" r="10"/>' + STAR(1.2) + RAYS(8, 36),
+    knee: () => STAR(1) + RAYS(7, 30, ' ar-shard'),
+    low: (y) => '<g transform="translate(0 ' + (FLOOR - y) + ')"><circle class="ar-dust" style="--x:-22px;--d:0s" r="7"/><circle class="ar-dust" style="--x:8px;--d:.05s" r="9"/><circle class="ar-dust" style="--x:30px;--d:.1s" r="6"/></g><path class="ar-chop" d="M-36-24L4 4"/>' + STAR(.8),
+  };
+  const AURA = {
+    sit: '<circle class="ar-om" style="--d:0s" cy="-40" r="34"/><circle class="ar-om" style="--d:.5s" cy="-40" r="34"/><circle class="ar-om" style="--d:1s" cy="-40" r="34"/>',
+    warrior3: '<path class="ar-beam" d="M-150-6H176"/><path class="ar-beam ar-beam2" d="M158-18l20 12-20 12"/>' + TW(-150, -6, .3),
+    cat: '<path class="ar-arc ar-arc-up" style="--d:0s" d="M-14-42Q28-80 70-42"/><path class="ar-arc ar-arc-up" style="--d:.25s" d="M-14-42Q28-80 70-42"/><path class="ar-arc ar-arc-up" style="--d:.5s" d="M-14-42Q28-80 70-42"/>',
+    cow: '<path class="ar-arc ar-arc-dn" style="--d:0s" d="M6 12Q28 30 50 12"/><path class="ar-arc ar-arc-dn" style="--d:.25s" d="M6 12Q28 30 50 12"/>' + TW(84, -92, .2) + TW(98, -70, .45),
+    sugar: '<path class="ar-moon" d="M-104-150a28 28 0 1 0 34 36a22 22 0 0 1-34-36z"/>' + TW(-52, -150, .2) + TW(-120, -84, .5) + TW(-66, -98, .8),
+  };
+  const spark = (x, y, m) => { const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'ar-hit ar-hit-' + m.id); g.setAttribute('transform', 'translate(' + x.toFixed(0) + ' ' + y.toFixed(0) + ')');
+    g.innerHTML = (HIT[m.id] || HIT.jab)(y); fx.appendChild(g); setTimeout(() => g.remove(), 700); };
+  const aura = (m, J) => { if (calm || !AURA[m.id]) return; fx.querySelectorAll('.ar-aura').forEach((n) => n.remove()); const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'ar-aura ar-aura-' + m.id); g.setAttribute('transform', 'translate(' + J.hip[0].toFixed(0) + ' ' + J.hip[1].toFixed(0) + ')'); g.innerHTML = AURA[m.id]; fx.appendChild(g); setTimeout(() => g.remove(), 2600); };
   // The path of the fist or foot, drawn as a ribbon that fades: it shows the arc of the strike.
   const trailG = document.createElementNS(NS, 'g'); trailG.setAttribute('class', 'ar-trail'); fighter.parentNode.insertBefore(trailG, fighter);
   const segs = Array.from({ length: 14 }, () => trailG.appendChild(document.createElementNS(NS, 'line')));
@@ -97,39 +126,45 @@ export function mountArena() {
     segs.forEach((l, i) => { const a = T[T.length - 2 - i], b = T[T.length - 1 - i]; if (!a || Math.hypot(b[0] - a[0], b[1] - a[1]) < 3.5) { l.setAttribute('opacity', 0); return; }
       const k = 1 - (now - a[2]) / 190; l.setAttribute('x1', a[0].toFixed(1)); l.setAttribute('y1', a[1].toFixed(1)); l.setAttribute('x2', b[0].toFixed(1)); l.setAttribute('y2', b[1].toFixed(1)); l.setAttribute('stroke-width', (3 + 13 * k).toFixed(1)); l.setAttribute('opacity', (k * .75).toFixed(2)); }); };
   // A small arc under the standing foot when it pivots.
-  const pivot = (J) => { const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'ar-piv'); g.setAttribute('transform', 'translate(' + J.la[0].toFixed(0) + ' ' + (FLOOR + 3) + ')'); g.innerHTML = '<path d="M-20 0A20 6 0 0 0 20 0"/><path d="M14-4l7 4-8 3"/>'; fx.appendChild(g); setTimeout(() => g.remove(), 520); };
+  const pivot = (J) => { const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'ar-piv'); g.setAttribute('transform', 'translate(' + J.la[0].toFixed(0) + ' ' + (FLOOR + 3) + ')'); g.innerHTML = '<path d="M-24 0A24 7 0 0 0 24 0"/><path d="M17-5l8 5-9 3"/><path class="ar-piv2" d="M-15-2A15 4 0 0 1 15-2"/><circle class="ar-dust" style="--x:-26px;--d:0s" r="5"/><circle class="ar-dust" style="--x:24px;--d:.06s" r="6"/>'; fx.appendChild(g); setTimeout(() => g.remove(), 620); };
+  // The turn of the hips cuts the air: streaks wrap around her waist as the kick comes through.
+  const wind = (J, big) => { const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'ar-windg'); g.setAttribute('transform', 'translate(' + J.hip[0].toFixed(0) + ' ' + J.hip[1].toFixed(0) + ') rotate(-10)'); const k = big ? 1 : .7;
+    g.innerHTML = [[-52, 30, 0], [-24, 50, .05], [6, 58, .1], [30, 40, .16]].map(([cy, rx, d]) => '<ellipse class="ar-wind" style="--d:' + d + 's" cy="' + cy + '" rx="' + (rx * k).toFixed(0) + '" ry="' + (rx * k * .2).toFixed(0) + '"/><ellipse class="ar-wind ar-wind2" style="--d:' + (d + .05) + 's" cy="' + (cy + 5) + '" rx="' + (rx * k + 8).toFixed(0) + '" ry="' + (rx * k * .2 + 2).toFixed(0) + '"/>').join(''); fx.appendChild(g); setTimeout(() => g.remove(), 800); };
   const say = (text, cls) => { call.textContent = text; call.className = 'ar-call ar-go' + (cls ? ' ' + cls : ''); void call.offsetWidth; call.classList.add('ar-in'); };
-  const count = () => { st.n++; pips.forEach((p, i) => p.classList.toggle('on', i < st.n)); if (pips[st.n - 1]) { pips[st.n - 1].classList.add('pop'); }
-    if (st.n === 12) { win.hidden = false; stage.classList.add('ar-won'); haptic('done'); live.textContent = 'Twelve reps. The 12-pack is twelve sessions like this.'; track('fit_tab', { detail: 'arena_12' });
-      const cta = document.querySelector('.nf-hero .nf-btn.nf-coral'); if (cta) { cta.classList.remove('nf-wake'); void cta.offsetWidth; cta.classList.add('nf-wake'); } } };
+  // Reps are only counted to know when to nudge the booking link. Nothing is locked and nothing is promised by a number.
+  const count = () => { st.n++; if (st.n === 12) { book.classList.add('ar-wake'); haptic('done'); track('fit_tab', { detail: 'arena_12' }); } };
   const land = (m, J) => { const now = performance.now(); st.chain = now - st.last < 1500 ? st.chain + 1 : 1; st.last = now;
     const c = J[m.with] || J.lw, x = Math.min(c[0] + 12, BAG.face + 6), y = c[1];
-    if (!calm) { spark(x, y, m.power); st.bagV -= m.power * .5; st.freeze = 40 + m.power * 3; stage.classList.remove('ar-shake'); void stage.offsetWidth; stage.classList.add('ar-shake'); }
+    if (!calm) { spark(x, y, m); st.bagV -= m.power * .5; st.freeze = 40 + m.power * 3; stage.classList.remove('ar-shake'); void stage.offsetWidth; stage.classList.add('ar-shake'); }
     haptic(m.power > 8 ? 'done' : 'tap'); say(m.name + '!'); combo.querySelector('b').textContent = st.chain; combo.classList.toggle('on', st.chain > 1); combo.classList.remove('pop'); void combo.offsetWidth; combo.classList.add('pop'); count(); };
-  const go = (id) => { const m = MOVES[id]; if (!m || st.n >= 12 && !win.hidden) return; if (st.move && !m.hold && st.queue.length > 1) return;
-    st.move = m; st.held = m.hold || null; st.queue = m.steps.map((s) => s.slice()); tip.hidden = true; stepOn();
-    if (m.hold) { say(m.name, 'ar-soft'); haptic('select'); live.textContent = m.name + '. Hold and breathe.'; setTimeout(count, 1400); }
+  const go = (id) => { const m = MOVES[id]; if (!m) return; if (st.move && !m.hold && st.queue.length > 1) return;
+    root.dataset.pose = ''; st.move = m; st.held = m.hold || null; st.queue = m.steps.map((s) => s.slice()); tip.hidden = true; stepOn();
+    if (m.hold) { say(m.name, 'ar-soft'); haptic('select'); live.textContent = m.name + '. Hold and breathe.'; }
     if (!st.seen[st.mode]) { st.seen[st.mode] = 1; track('fit_tab', { detail: 'arena_' + st.mode }); } };
-  const stepOn = () => { const s = st.queue.shift(); if (!s) { st.move = null; return; } st.from = st.pose.slice(); st.to = P[s[0]]; st.dur = calm ? 1 : s[1]; st.t0 = performance.now(); st.hit = s[2] === 'hit'; };
+  const stepOn = () => { const s = st.queue.shift(); if (!s) { st.move = null; st.idleAt = performance.now(); return; } st.from = st.pose.slice(); st.to = P[s[0]]; st.dur = calm ? 1 : s[1]; st.t0 = performance.now(); st.hit = s[2] === 'hit'; };
   let last = 0;
   const frame = (now) => { const dt = Math.min(40, now - (last || now)); last = now;
     if (st.freeze > 0) { st.freeze -= dt; st.t0 += dt; } else {
       const k = Math.min(1, (now - st.t0) / st.dur), e = st.hit ? snap(k) : ease(k);
-      for (let i = 0; i < 15; i++) st.pose[i] = st.from[i] + (st.to[i] - st.from[i]) * e;
-      if (k >= 1) { if (st.hit) { st.hit = false; land(st.move, solve(st.pose)); } if (st.queue.length) stepOn(); else if (st.move) { st.move = null; } } }
+      for (let i = 0; i < 16; i++) st.pose[i] = st.from[i] + (st.to[i] - st.from[i]) * e;
+      if (k >= 1) { if (st.hit) { st.hit = false; land(st.move, solve(st.pose)); } if (st.queue.length) stepOn(); else if (st.move) { if (st.move.hold) { aura(st.move, solve(st.pose)); root.dataset.pose = st.move.id; count(); } st.move = null; st.idleAt = now; } } }
     const yoga = st.mode === 'yoga', b = calm ? 0 : Math.sin(now / (yoga ? 1300 : 420));
     const idle = st.pose.slice(); if (!st.move && !calm) { if (yoga) { idle[2] += b * 1.2; idle[4] += b * 1.2; } else { idle[0] += b * 1.2; idle[2] += b * 2.5; idle[4] -= b * 2; idle[13] += Math.abs(Math.sin(now / 300)) * 2.2; } }
-    const J = draw(idle, b); ribbon(now, J); const tn = st.pose[14] || 0; if (tn > .45 && st.wasTurn <= .45 && !calm) pivot(J); st.wasTurn = tn;
+    const J = draw(idle, b); ribbon(now, J); const tn = st.pose[14] || 0; if (tn > .45 && st.wasTurn <= .45 && !calm) { pivot(J); if (st.move && (st.move.id === 'round' || st.move.id === 'low')) wind(J, st.move.id === 'round'); } st.wasTurn = tn;
     st.bagV += (-st.bagA * .02 - st.bagV * .045) * (dt / 16); st.bagA += st.bagV * (dt / 16); if (st.bagA > 3) { st.bagA = 3; st.bagV *= -.25; } bag.setAttribute('transform', 'rotate(' + st.bagA.toFixed(2) + ' ' + BAG.x + ' ' + BAG.y + ')');
     if (st.on) requestAnimationFrame(frame); };
-  const setMode = (mode) => { if (!MODES[mode] || mode === st.mode) return; st.mode = mode; st.next = 0; st.chain = 0; st.held = null; root.dataset.mode = mode; haptic('select');
+  const setMode = (mode) => { if (!MODES[mode] || mode === st.mode) return; root.dataset.pose = ''; st.mode = mode; st.next = 0; st.chain = 0; st.held = null; root.dataset.mode = mode; haptic('select');
     $$('[data-ar-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.arMode === mode))); $$('[data-ar-set]').forEach((s) => { s.hidden = s.dataset.arSet !== mode; });
     st.move = { name: '' }; st.queue = [[MODES[mode].rest, calm ? 1 : 520]]; stepOn(); st.move = null; combo.classList.remove('on'); tip.textContent = MODES[mode].tip; tip.hidden = false;
-    const book = $('[data-ar-book]'); book.href = '/fitness/book?pack=12&focus=' + MODES[mode].focus; call.className = 'ar-call'; };
+    book.href = '/fitness/book?pack=12&focus=' + MODES[mode].focus; call.className = 'ar-call'; };
+  // Auto play: he works through the mode's combination until the visitor takes over or presses pause.
+  const next = () => { const o = MODES[st.mode].order; go(o[st.next++ % o.length]); };
+  const setAuto = (on) => { st.auto = on; autoB.setAttribute('aria-pressed', String(on)); $('[data-ar-auto-t]').textContent = on ? 'Pause' : 'Auto play'; if (on) { tip.hidden = true; st.idleAt = 0; if (!st.seen.auto) { st.seen.auto = 1; track('fit_tab', { detail: 'arena_auto' }); } } };
+  setInterval(() => { if (!st.auto || !st.on || st.move || document.hidden) return; if (performance.now() - st.idleAt > (st.mode === 'yoga' ? 2400 : 420)) next(); }, 120);
   root.addEventListener('click', (e) => { const mv = e.target.closest('[data-ar-move]'), md = e.target.closest('[data-ar-mode]');
-    if (mv) go(mv.dataset.arMove); else if (md) setMode(md.dataset.arMode);
-    else if (e.target.closest('[data-ar-tap]')) { const o = MODES[st.mode].order; go(o[st.next++ % o.length]); }
-    else if (e.target.closest('[data-ar-again]')) { st.n = 0; pips.forEach((p) => p.classList.remove('on', 'pop')); win.hidden = true; stage.classList.remove('ar-won'); } });
+    if (e.target.closest('[data-ar-auto]')) { setAuto(!st.auto); haptic('select'); }
+    else if (mv) { setAuto(false); go(mv.dataset.arMove); } else if (md) setMode(md.dataset.arMode);
+    else if (e.target.closest('[data-ar-tap]')) { setAuto(false); next(); } });
   // The loop only runs while the arena is on screen.
   const wake = (on) => { if (on && !st.on) { st.on = true; last = 0; requestAnimationFrame(frame); } else if (!on) st.on = false; };
   if ('IntersectionObserver' in window) new IntersectionObserver((es) => wake(es[0].isIntersecting)).observe(stage); else wake(true);

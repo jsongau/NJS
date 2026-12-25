@@ -131,6 +131,7 @@ MODES=[('boxing','Boxing',[('jab','Jab'),('cross','Cross'),('hook','Hook'),('upp
        ('yoga','Yoga',[('warrior3','Warrior 3'),('cat','Cat'),('cow','Cow'),('sugar','Sugar cane')],'Slow down. She sits and breathes between shapes. Hold each one with the ring.','/fitness/mobility-and-yoga','How I coach mobility and yoga')]
 ACT='''<button type="button" class="ar-auto" data-ar-auto aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ar-ic-play" d="M8 5.500v13l11-6.500z"/><path class="ar-ic-stop" d="M7 6h3.500v12H7zM13.500 6H17v12h-3.500z"/></svg><span data-ar-auto-t>Auto play</span></button>
     <a class="ar-book" href="/fitness/book?pack=12&amp;focus=boxing" data-ar-book>Train this with me<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.500l5.500 5.500-5.500 5.500"/></svg></a>
+    <button type="button" class="ar-snd" data-ar-snd aria-pressed="true" aria-label="Sound is on. Turn it off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500h3.500L12 5.500v13l-4.500-4H4z"/><path class="ar-snd-on" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="ar-snd-off" d="M15.500 9.500l5 5M20.500 9.500l-5 5"/></svg></button>
 '''
 ui='<div class="ar-ui">\n  <div class="ar-act">\n    '+ACT+'  </div>\n  <div class="ar-tabs" role="group" aria-label="Pick what to train">'+''.join('<button type="button" data-ar-mode="%s" aria-pressed="%s">%s</button>' % (m,'true' if i==0 else 'false',n) for i,(m,n,_,_,_,_) in enumerate(MODES))+'</div>\n'
 for i,(m,n,mv,line,href,lk) in enumerate(MODES):

@@ -51,6 +51,9 @@ to the target, kicking-side arm swings down, shin lands, posture stays tall). Th
 the shin, the contact mark sits on the shin, and the standing heel lifts the right way when the foot has turned.
 A headpiece per mode marks the change of focus.
 
+Seventh pass: sound. Reused the labs' synthesized kit instead of adding audio files; a speaker toggle under the stage
+mutes it (same stored setting as the labs). Sound is on by default but silent until the first tap.
+
 ## Decisions
 - Built in SVG and plain JS, no library: it stays crawlable, weighs about 20 KB, and needs no art pipeline.
 - Rejected for now: three.js with a rigged 3D character (real fighting-game look, but 500 KB or more, a model and

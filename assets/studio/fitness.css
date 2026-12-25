@@ -2940,7 +2940,13 @@ article.nf-tile:active, article.nf-tile:hover { transform: none; border-color: v
 .ar-tip[hidden] { display: none; }
 @keyframes ar-nudge { 50% { translate: -50% 4px; } }
 /* Under the stage: auto play, and the booking link, there from the start. */
-.ar-act { display: grid; grid-template-columns: auto 1fr; gap: 8px; }
+.ar-act { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; }
+.ar-snd { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border-radius: 50%; border: 1.500px solid #121416; background: #fff; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ar-snd svg { width: 22px; height: 22px; fill: none; stroke: #121416; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .ar-snd svg path:first-child { fill: #121416; }
+.ar-snd .ar-snd-off, .ar-snd[aria-pressed="false"] .ar-snd-on { display: none; } .ar-snd[aria-pressed="false"] .ar-snd-off { display: inline; }
+.ar-snd[aria-pressed="false"] { background: #EFE7E1; } .ar-snd:focus-visible { outline: 3px solid #121416; outline-offset: 3px; }
+.ar-book { white-space: nowrap; }
+@media (max-width: 560px) { .ar-act { grid-template-columns: 1fr auto; } .ar-book { grid-column: 1 / -1; order: -1; } }
 .ar-auto, .ar-book { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; border-radius: 999px; font: 650 15px/1 var(--sans); cursor: pointer; text-decoration: none; -webkit-tap-highlight-color: transparent; }
 .ar-auto { padding: 0 18px 0 12px; border: 1.500px solid #121416; background: #fff; color: #121416; min-width: 132px; }
 .ar-auto svg { width: 20px; height: 20px; fill: #121416; } .ar-auto .ar-ic-stop, .ar-auto[aria-pressed="true"] .ar-ic-play { display: none; } .ar-auto[aria-pressed="true"] .ar-ic-stop { display: inline; }

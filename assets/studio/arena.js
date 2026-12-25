@@ -7,6 +7,7 @@
 // same segment lengths and joint offsets as the generator that drew it.
 import { track } from './track.js';
 import { haptic } from './haptics.js';
+import { SFX } from './labsfx.js';
 
 const FLOOR = 344, HX = 206, LEN = { torso: 62, ua: 30, fa: 28, th: 46, sh: 46 }, BAG = { x: 356, y: 26, face: 316 };
 // A pose: [torso, head, lead upper arm, lead forearm, rear upper arm, rear forearm, lead thigh, lead shin,
@@ -60,6 +61,8 @@ const MODES = {
 };
 for (const k in MOVES) MOVES[k].id = k;
 for (const k in P) while (P[k].length < 16) P[k].push(0);
+// Sounds come from the labs' kit (synthesized, no files). One mute setting is shared across the site.
+const SOUND = { jab: 'jab', cross: 'cross', hook: 'cross', upper: 'upper', teep: 'kick', round: 'kick', low: 'kick', knee: 'knee' };
 const rad = (a) => a * Math.PI / 180, dir = (a) => [Math.sin(rad(a)), Math.cos(rad(a))];
 const rot = (x, y, a) => [x * Math.cos(rad(a)) - y * Math.sin(rad(a)), x * Math.sin(rad(a)) + y * Math.cos(rad(a))];
 const ease = (k) => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2, snap = (k) => 1 - Math.pow(1 - k, 3);
@@ -138,10 +141,10 @@ export function mountArena() {
   const land = (m, J) => { const now = performance.now(); st.chain = now - st.last < 1500 ? st.chain + 1 : 1; st.last = now;
     const e = J[m.with] || J.lw, c = m.shin ? [(J.rk[0] + 3 * e[0]) / 4, (J.rk[1] + 3 * e[1]) / 4] : e, x = Math.min(c[0] + 12, BAG.face + 6), y = c[1];
     if (!calm) { spark(x, y, m); st.bagV -= m.power * .5; st.freeze = 40 + m.power * 3; stage.classList.remove('ar-shake'); void stage.offsetWidth; stage.classList.add('ar-shake'); }
-    haptic(m.power > 8 ? 'done' : 'tap'); say(m.name + '!'); combo.querySelector('b').textContent = st.chain; combo.classList.toggle('on', st.chain > 1); combo.classList.remove('pop'); void combo.offsetWidth; combo.classList.add('pop'); count(); };
+    haptic(m.power > 8 ? 'done' : 'tap'); SFX.play(SOUND[m.id] || 'jab', { intensity: .45 + m.power * .05 }); say(m.name + '!'); combo.querySelector('b').textContent = st.chain; combo.classList.toggle('on', st.chain > 1); combo.classList.remove('pop'); void combo.offsetWidth; combo.classList.add('pop'); count(); };
   const go = (id) => { const m = MOVES[id]; if (!m) return; if (st.move && !m.hold && st.queue.length > 1) return;
     root.dataset.pose = ''; st.move = m; st.held = m.hold || null; st.queue = m.steps.map((s) => s.slice()); tip.hidden = true; stepOn();
-    if (m.hold) { say(m.name, 'ar-soft'); haptic('select'); live.textContent = m.name + '. Hold and breathe.'; }
+    if (m.hold) { say(m.name, 'ar-soft'); haptic('select'); SFX.play('inhale', { intensity: .5, dur: 1.1 }); live.textContent = m.name + '. Hold and breathe.'; }
     if (!st.seen[st.mode]) { st.seen[st.mode] = 1; track('fit_tab', { detail: 'arena_' + st.mode }); } };
   const stepOn = () => { const s = st.queue.shift(); if (!s) { st.move = null; st.idleAt = performance.now(); return; } st.from = st.pose.slice(); st.to = P[s[0]]; st.dur = calm ? 1 : s[1]; st.t0 = performance.now(); st.hit = s[2] === 'hit'; };
   let last = 0;
@@ -149,13 +152,13 @@ export function mountArena() {
     if (st.freeze > 0) { st.freeze -= dt; st.t0 += dt; } else {
       const k = Math.min(1, (now - st.t0) / st.dur), e = st.hit ? snap(k) : ease(k);
       for (let i = 0; i < 16; i++) st.pose[i] = st.from[i] + (st.to[i] - st.from[i]) * e;
-      if (k >= 1) { if (st.hit) { st.hit = false; land(st.move, solve(st.pose)); } if (st.queue.length) stepOn(); else if (st.move) { if (st.move.hold) { aura(st.move, solve(st.pose)); root.dataset.pose = st.move.id; count(); } st.move = null; st.idleAt = now; } } }
+      if (k >= 1) { if (st.hit) { st.hit = false; land(st.move, solve(st.pose)); } if (st.queue.length) stepOn(); else if (st.move) { if (st.move.hold) { SFX.play('exhale', { intensity: .5, dur: 1.6 }); aura(st.move, solve(st.pose)); root.dataset.pose = st.move.id; count(); } st.move = null; st.idleAt = now; } } }
     const yoga = st.mode === 'yoga', b = calm ? 0 : Math.sin(now / (yoga ? 1300 : 420));
     const idle = st.pose.slice(); if (!st.move && !calm) { if (yoga) { idle[2] += b * 1.2; idle[4] += b * 1.2; } else { idle[0] += b * 1.2; idle[2] += b * 2.5; idle[4] -= b * 2; idle[13] += Math.abs(Math.sin(now / 300)) * 2.2; } }
-    const J = draw(idle, b); ribbon(now, J); const tn = st.pose[14] || 0; if (tn > .45 && st.wasTurn <= .45 && !calm) { pivot(J); if (st.move && (st.move.id === 'round' || st.move.id === 'low')) wind(J, st.move.id === 'round'); } st.wasTurn = tn;
+    const J = draw(idle, b); ribbon(now, J); const tn = st.pose[14] || 0; if (tn > .45 && st.wasTurn <= .45 && !calm) { pivot(J); if (st.move && (st.move.id === 'round' || st.move.id === 'low')) { wind(J, st.move.id === 'round'); SFX.play('whoosh', { intensity: .35 }); } } st.wasTurn = tn;
     st.bagV += (-st.bagA * .02 - st.bagV * .045) * (dt / 16); st.bagA += st.bagV * (dt / 16); if (st.bagA > 3) { st.bagA = 3; st.bagV *= -.25; } bag.setAttribute('transform', 'rotate(' + st.bagA.toFixed(2) + ' ' + BAG.x + ' ' + BAG.y + ')');
     if (st.on) requestAnimationFrame(frame); };
-  const setMode = (mode) => { if (!MODES[mode] || mode === st.mode) return; root.dataset.pose = ''; st.mode = mode; st.next = 0; st.chain = 0; st.held = null; root.dataset.mode = mode; haptic('select');
+  const setMode = (mode) => { if (!MODES[mode] || mode === st.mode) return; SFX.play(mode === 'yoga' ? 'next' : 'bell', { intensity: mode === 'yoga' ? .5 : .35 }); root.dataset.pose = ''; st.mode = mode; st.next = 0; st.chain = 0; st.held = null; root.dataset.mode = mode; haptic('select');
     $$('[data-ar-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.arMode === mode))); $$('[data-ar-set]').forEach((s) => { s.hidden = s.dataset.arSet !== mode; });
     st.move = { name: '' }; st.queue = [[MODES[mode].rest, calm ? 1 : 520]]; stepOn(); st.move = null; combo.classList.remove('on'); tip.textContent = MODES[mode].tip; tip.hidden = false;
     book.href = '/fitness/book?pack=12&focus=' + MODES[mode].focus; call.className = 'ar-call'; };
@@ -163,7 +166,10 @@ export function mountArena() {
   const next = () => { const o = MODES[st.mode].order; go(o[st.next++ % o.length]); };
   const setAuto = (on) => { st.auto = on; autoB.setAttribute('aria-pressed', String(on)); $('[data-ar-auto-t]').textContent = on ? 'Pause' : 'Auto play'; if (on) { tip.hidden = true; st.idleAt = 0; if (!st.seen.auto) { st.seen.auto = 1; track('fit_tab', { detail: 'arena_auto' }); } } };
   setInterval(() => { if (!st.auto || !st.on || st.move || document.hidden) return; if (performance.now() - st.idleAt > (st.mode === 'yoga' ? 2400 : 420)) next(); }, 120);
-  root.addEventListener('click', (e) => { const mv = e.target.closest('[data-ar-move]'), md = e.target.closest('[data-ar-mode]');
+  const sndB = $('[data-ar-snd]'), showSnd = () => { const on = !SFX.isMuted(); sndB.setAttribute('aria-pressed', String(on)); sndB.setAttribute('aria-label', on ? 'Sound is on. Turn it off' : 'Sound is off. Turn it on'); };
+  showSnd();
+  root.addEventListener('click', (e) => { SFX.unlock(); if (e.target.closest('[data-ar-snd]')) { SFX.setMuted(!SFX.isMuted()); showSnd(); haptic('select'); if (!SFX.isMuted()) SFX.play('tick'); if (!st.seen.snd) { st.seen.snd = 1; track('fit_tab', { detail: 'arena_sound' }); } return; }
+    const mv = e.target.closest('[data-ar-move]'), md = e.target.closest('[data-ar-mode]');
     if (e.target.closest('[data-ar-auto]')) { setAuto(!st.auto); haptic('select'); }
     else if (mv) { setAuto(false); go(mv.dataset.arMove); } else if (md) setMode(md.dataset.arMode);
     else if (e.target.closest('[data-ar-tap]')) { setAuto(false); next(); } });

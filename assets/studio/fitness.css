@@ -2850,8 +2850,9 @@ article.nf-tile:active, article.nf-tile:hover { transform: none; border-color: v
 .ar-tap:focus-visible { outline: 3px solid #121416; outline-offset: -6px; }
 .ar-svg, .ar-call, .ar-combo, .ar-tip { pointer-events: none; }
 .ar-svg { position: relative; z-index: 0; }
-/* Kit per mode: gloves and boots for boxing; gloves, shin pads and bare feet for kickboxing; nothing for yoga. */
-.ar .ar-hand, .ar .ar-bare, .ar .ar-pad, .ar .ar-ankle, .ar .ar-eye-shut, .ar .ar-mat, .ar .ar-sun { display: none; }
+/* Kit per mode: gloves for boxing; gloves and shin pads for kickboxing; nothing for yoga. Bare feet in every mode (Jay: no shoes). */
+.ar .ar-boot { display: none; } .ar .ar-bare { display: inline; }
+.ar .ar-hand, .ar .ar-pad, .ar .ar-ankle, .ar .ar-eye-shut, .ar .ar-mat, .ar .ar-sun { display: none; }
 .ar[data-mode="kickboxing"] .ar-boot, .ar[data-mode="yoga"] .ar-boot, .ar[data-mode="yoga"] .ar-glove, .ar[data-mode="yoga"] .ar-wrap, .ar[data-mode="yoga"] .ar-eye, .ar[data-mode="yoga"] .ar-halo, .ar[data-mode="yoga"] .ar-ropes { display: none; }
 .ar[data-mode="kickboxing"] .ar-bare, .ar[data-mode="kickboxing"] .ar-pad, .ar[data-mode="kickboxing"] .ar-ankle, .ar[data-mode="yoga"] .ar-bare, .ar[data-mode="yoga"] .ar-hand, .ar[data-mode="yoga"] .ar-eye-shut, .ar[data-mode="yoga"] .ar-mat, .ar[data-mode="yoga"] .ar-sun { display: inline; }
 .ar-bag { transition: opacity .4s, translate .6s var(--nf-ease); }

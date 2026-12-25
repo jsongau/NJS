@@ -2,6 +2,9 @@
 
 One line per working day. Detail lives in `docs/session-YYYY-MM-DD-*.md`.
 
+## 2026-12-24
+- Price at checkout: no price on the 12-pack panel, the place cards or the booking page until the last step, where a "Your price" card reveals it. One real comparison only (in-home: twelve single sessions at $250 against the pack). Gym members can switch to a pricing inquiry with a required contact box. The "Why" section on the fitness home is rewritten from sources (UCL habit study, CDC guidelines).
+
 ## 2026-12-22
 - Booking page, luxe pass: one flavor per section (day amber, place teal, time violet, focus coral, details sky), engraved corner frames, five animated section icons, pills that show what is picked, a seal on the booking panel, map emblems on the Where cards. "Pay nothing today" replaced with "No card needed" everywhere.
 - Fitness home: a single in-home session ($250) beside the 12-pack with its own booking mode, shown as a bottom-left floater; the map as a radar floater; a weekly programming widget; a new hero with three pillars and an orbit (a progress rail was tried and removed). See `docs/session-2026-12-22-one-session-rail-map.md`.

@@ -19,6 +19,7 @@ import { mountTracking, track } from './track.js';
 import { mountFitness } from './fitness.js';
 import { mountBooker } from './booker.js';
 import { mountBookFx } from './bookfx.js';
+import { mountPriceFx } from './pricefx.js';
 import { mountSwingLab } from './swinglab.js';
 import { mountComboLab } from './combolab.js';
 import { mountBreathLab } from './breathlab.js';
@@ -161,6 +162,7 @@ async function boot() {
   mountBreathLab();
   mountBooker();
   mountBookFx();
+  mountPriceFx();
   clock();
   // Logo: the j dot hops once on arrival (CSS); hovering the header logo snaps the S straight
   // (a few lines of JS inside the SVG drive that part).

@@ -109,7 +109,7 @@ export function mountBooker() {
     $('#bk-where').hidden = st.loc !== 'home';
     $('#next').disabled = st.step === 0 ? (st.hour === null || (st.loc === 'home' && !st.city)) : st.step === 2 && root.dataset.sent === '1';
     const phone = matchMedia('(max-width:760px)').matches;
-    $('#next').textContent = st.step === 2 ? (root.dataset.sent === '1' ? 'Sent' : phone ? 'Send request' : 'Send my request') : phone ? 'Continue' : st.step === 0 ? 'Continue to your focus' : 'Continue to your details';
+    $('#next').textContent = st.step === 2 ? (root.dataset.sent === '1' ? 'Sent' : root.dataset.pxMember === '1' ? 'Ask for member pricing' : phone ? 'Send request' : 'Send my request') : phone ? 'Continue' : st.step === 0 ? 'Continue to your focus' : 'Continue to your details';
     $('#back').textContent = phone ? '‹' : 'Back';
     $('#next').className = 'bk-btn ' + (st.step === 2 ? 'coral' : 'ink');
     $('#back').hidden = st.step === 0;
@@ -290,25 +290,30 @@ export function mountBooker() {
     sayErr($('#bk-email'), EMAIL.test(email) ? '' : 'Add an email I can reply to.');
     const bad = !name ? $('#bk-name') : !EMAIL.test(email) ? $('#bk-email') : null;
     if (bad) { haptic('warn'); bad.focus(); return; }
+    // Member pricing (pricefx.js sets data-px-member): the price is not shown, the request is an inquiry,
+    // and it cannot be sent until the contact box is ticked. The consent sentence is saved with the request.
+    const member = root.dataset.pxMember === '1', okBox = root.querySelector('[data-px-ok]');
+    if (member && !okBox.checked) { haptic('warn'); msg.textContent = 'Tick the box so I can reply with your member pricing.'; okBox.focus(); return; }
+    const note = ((member ? '[Member pricing inquiry. Agreed: Nathan or the gym\'s fitness manager may contact me about this request.] ' : '') + $('#bk-note').value.trim()).trim();
     const x = dates[st.date], day = x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
     const hour = typeof st.hour === 'number' ? day + 'T' + String(Math.floor(st.hour)).padStart(2, '0') + (st.hour % 1 ? ':30' : '') : undefined;
     const part = typeof st.hour === 'string' ? day + ':' + st.hour.toLowerCase() : undefined;
     const city = SOCAL.find((c) => c.name === st.city);
     const ai = root.querySelector('input[name="ai"]:checked');
     const body = {
-      door: 'train', name, email, phone: $('#bk-phone').value.trim() || null, message: $('#bk-note').value.trim() || null,
+      door: 'train', name, email, phone: $('#bk-phone').value.trim() || null, message: note || null,
       location: { brea: 'brea', rsm: 'rancho-santa-margarita', corona: 'corona', home: 'in-home', online: 'online' }[st.loc],
       city: st.loc === 'home' ? st.city : null, company_website: $('#bk-hp').value,
       meta: { entry: 'booker', pack: st.pack === '1' ? 'one-session' : '12-pack', pace: st.pack === '1' ? undefined : st.pace + 'x', promo: ((v) => /^[A-Z0-9]{3,16}$/.test(v) ? v : undefined)(($$('[data-bk-promo]').map((i) => i.value.trim().toUpperCase()).find(Boolean)) || ''), slot: hour, part,
         focus: st.focus.map((f) => Object.keys(SLUG).find((k) => SLUG[k] === f)), area: city ? city.area : undefined,
-        first: $('#bk-first').checked || undefined, ai: ai ? ai.value : undefined },
+        first: $('#bk-first').checked || undefined, ai: ai ? ai.value : undefined, member: member || undefined },
     };
     $('#next').disabled = true; $('#next').textContent = 'Sending';
     const r = await post(body);
     if (r.ok) {
       track('lead_sent', { business_type: 'train', detail: body.meta.pack + ':' + body.location });
       msg.classList.add('bk-ok');
-      msg.textContent = 'Got it, ' + name.split(/\s+/)[0] + '. Your ' + (st.pack === '1' ? 'session' : '12-pack') + ' request is in. Look for an email from me to confirm your time. If it doesn\'t show up, check spam.';
+      msg.textContent = 'Got it, ' + name.split(/\s+/)[0] + '. Your ' + (member ? 'pricing inquiry' : st.pack === '1' ? 'session request' : '12-pack request') + ' is in. Look for an email from me to confirm your time. If it doesn\'t show up, check spam.';
       root.dataset.sent = '1'; summary();
       haptic('done');
       msg.setAttribute('tabindex', '-1'); msg.focus({ preventScroll: true });

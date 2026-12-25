@@ -200,7 +200,7 @@ export const PAGES = {
     jsonld: [
       ld('ProfilePage', { mainEntity: COACH }),
       ld('Service', { name: 'Personal training packs', serviceType: 'Personal training', provider: { '@id': COACH['@id'] }, areaServed: 'Orange County, California',
-        hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Training packs', itemListElement: [{ '@type': 'Offer', price: '2400', priceCurrency: 'USD', itemOffered: { '@type': 'Service', name: 'The 12-pack: twelve private training sessions' } }] } }),
+        hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Training packs', itemListElement: [{ '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'The 12-pack: twelve private training sessions' } }] } }),
     ],
   },
   'fit-pt': fitPage('personal-training', 'Personal training', 'Personal Training for Muscle Building and Fat Loss in Orange County · NJS Fitness',
@@ -292,24 +292,24 @@ const PACK_PLACES = [
   ['brea', '#FF8A6B', '#B4472A', 'Brea · North OC', ['12 private sessions.', '3 years of gym membership.'], 'With class access, so you take my classes between sessions.', '12 private sessions', 'Start in Brea', 'loc=brea', 'where-brea', ['3', 'years'], 12, '3 years of gym membership', 'Book in Brea'],
   ['rsm', '#7FD3C8', '#1B7268', 'Rancho Santa Margarita · 9Round', ['24 private half hours.', '1 year of 9Round membership.'], 'Unlimited 9Round workouts for the full year.', '24 sessions · 30 min', 'Start at 9Round', 'loc=rancho-santa-margarita', 'where-rsm', ['1', 'year'], 24, '1 year of 9Round membership', 'Book at 9Round'],
   ['corona', '#B9A7F5', '#5B43C4', 'Corona · Inland Empire', ['12 private sessions.', '3 months of Club Studio access.'], 'Train at any Club Studio, with every class included.', '12 private sessions', 'Start in Corona', 'loc=corona&amp;dow=6', 'where-corona', ['3', 'months'], 12, '3 months of Club Studio access', 'Book in Corona'],
-  ['home', '#FFC857', '#8A5A00', 'Your place · Southern California', ['12 private sessions.', 'I bring the training to you.'], 'Home, garage gym, park or office. No commute, no excuses.', '12 sessions · $200 each', 'Start at your place', 'loc=in-home', 'where-home', ['$200', 'a session'], 12, 'In-home and on-site training', 'Book at your place'],
+  ['home', '#FFC857', '#8A5A00', 'Your place · Southern California', ['12 private sessions.', 'I bring the training to you.'], 'Home, garage gym, park or office. No commute, no excuses.', '12 private sessions', 'Start at your place', 'loc=in-home', 'where-home', ['VIP', 'house call'], 12, 'In-home and on-site training', 'Book at your place'],
 ];
 const packGx = (id, n) => (id === 'home' ? HOME_GX : HOME_ART[id][1]).replace('id="gx-' + id + '"', 'id="gx-' + id + '-pk' + n + '"').replace('url(#gx-' + id + ')', 'url(#gx-' + id + '-pk' + n + ')').replace(' data-gx="gx-' + id + '"', '');
 const packRing = (n) => { const f = (v) => v.toFixed(2); let t = ''; for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2 - Math.PI / 2, c = Math.cos(a), sn = Math.sin(a); t += '<path style="--i:' + i + '" d="M' + f(100 + 82 * c) + ' ' + f(100 + 82 * sn) + 'L' + f(100 + 94 * c) + ' ' + f(100 + 94 * sn) + '"/>'; } return '<svg class="pk-ring" viewBox="0 0 200 200" fill="none" stroke-linecap="round" stroke-width="' + (n > 12 ? 7 : 11) + '" aria-hidden="true">' + t + '</svg>'; };
 const renderPackStage = () => '<div class="pk" data-pk>' +
   '<article class="pk-stage" aria-labelledby="p12" style="--pk-c:' + PACK_PLACES[0][1] + '">' +
-  '<div class="pk-top"><h3 id="p12">The 12-pack</h3><span class="nf-tag">Once a week · $2,400 at every place</span></div>' +
+  '<div class="pk-top"><h3 id="p12">The 12-pack</h3><span class="nf-tag">Once a week · one price at every place</span></div>' +
   '<div class="pk-panes">' + PACK_PLACES.map(([id, hg, , k, h, p, note, btn, q, about, badge, n], i) => '<div class="pk-pane' + (i ? '' : ' pk-on') + '" data-pk-pane="' + id + '" style="--hg:' + hg + '">' +
     '<div class="pk-txt"><p class="pk-k">' + k + '</p><p class="pk-h"><span>' + h[0] + '</span><b>' + h[1] + '</b></p><p class="pk-p">' + p + '</p>' +
     '<ul class="pk-ul"><li>A plan built around your two goals</li><li>Your progress checked against week one</li></ul></div>' +
     '<div class="pk-side"><div class="pk-art">' + packRing(n) + packGx(id, 's') + '<span class="pk-badge"><b>' + badge[0] + '</b><small>' + badge[1] + '</small></span></div><a class="pk-about" href="/fitness#' + about + '">How it works here</a></div>' +
-    '<div class="pk-buy"><p class="pk-price"><b>$2,400</b><span>' + note + '</span></p><div class="pk-go"><a class="nf-btn pk-btn" href="/fitness/book?pack=12&amp;' + q + '">' + btn + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><small><b>No card needed.</b> I confirm by email.</small></div></div>' +
+    '<div class="pk-buy"><p class="pk-price pk-lock"><b>Your price</b><span>' + note + ' · shown at checkout</span></p><div class="pk-go"><a class="nf-btn pk-btn" href="/fitness/book?pack=12&amp;' + q + '">' + btn + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><small><b>No card needed.</b> I confirm by email.</small></div></div>' +
     '</div>').join('') + '</div>' +
-  '<div class="pk-push"><p><b>Twice a week is the foundation.</b> Same pack, six weeks.</p><a href="/fitness/book?pack=12&amp;pace=2">Train twice a week</a></div>' +
+  '<div class="pk-push"><p><b>Ready for more?</b> Same pack, twice a week, six weeks.</p><a href="/fitness/book?pack=12&amp;pace=2">Train twice a week</a></div>' +
   '</article>' +
   '<div class="pk-cards" role="group" aria-label="Pick where you train">' + PACK_PLACES.map(([id, hg, hgd, k, , , note, , q, , , , title, book], i) => '<article class="pk-card' + (i ? '' : ' pk-on') + '" data-pk-card="' + id + '" data-hg="' + hg + '" style="--hg:' + hg + ';--hgd:' + hgd + '">' +
     '<button type="button" class="pk-pick" aria-pressed="' + (i ? 'false' : 'true') + '" aria-label="' + k.split(' · ')[0] + ': show what the 12-pack includes">' + packGx(id, 'c') + '</button>' +
-    '<div class="pk-c"><p class="pk-ck">' + k + '</p><h3>' + title + '</h3><p class="pk-cp"><b>$2,400</b><span>' + note + '</span></p><a class="pk-book" href="/fitness/book?pack=12&amp;' + q + '">' + book + '</a></div></article>').join('') + '</div></div>';
+    '<div class="pk-c"><p class="pk-ck">' + k + '</p><h3>' + title + '</h3><p class="pk-cp"><span>' + note + '</span></p><a class="pk-book" href="/fitness/book?pack=12&amp;' + q + '">' + book + '</a></div></article>').join('') + '</div></div>';
 const renderCoachQa = () => '<div class="nf-faq cv-faq">' + COACH_QA.map(([q, a]) => '<details><summary>' + esc(q) + '</summary><p>' + esc(a) + '</p></details>').join('') + '</div>';
 PAGES['fit-coach'].jsonld = [ld('ProfilePage', { name: 'Nathan J. Song', mainEntity: Object.assign({}, COACH, { workLocation: Object.values(COACH_GYMS).map((g) => ({ '@type': 'ExerciseGym', name: g.name, address: { '@type': 'PostalAddress', addressLocality: g.city, addressRegion: 'CA', addressCountry: 'US' } })) }) }),
   ld('FAQPage', { mainEntity: COACH_QA.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }), crumbs('coach', 'About Nathan')];

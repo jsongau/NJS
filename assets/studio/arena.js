@@ -21,11 +21,13 @@ const P = {
   // Kicks are built the way they are thrown: step, chamber and pivot, turn the hip over, land, follow through, recoil.
   // The fifteenth number is how far the hips have turned (0 square to the bag, 1 fully turned over).
   teep0: [-4, 0, 48, 150, 26, 160, 118, 8, -6, -14, 30, 6, -8, 0, .1], teep: [-22, -4, 58, 136, 4, 146, 98, 94, -4, -8, -62, 10, 6, 2, .25], teep2: [-25, -4, 60, 134, 2, 144, 99, 97, -4, -8, -66, 10, 12, 2, .25],
-  round0: [8, 0, 50, 150, 30, 150, 28, -2, -24, -48, 0, 22, 4, 0, .1], round1: [-12, -2, 66, 138, -6, 80, 8, 2, 80, -32, 14, 30, 2, 4, .62],
-  round: [-32, -8, 76, 118, -56, -36, 2, 2, 101, 93, 18, -30, 10, 5, 1.15], round2: [-37, -10, 80, 112, -70, -56, -1, 2, 111, 107, 20, -38, 15, 5, 1.38],
+  // The round kick is thrown the Thai way: no high chamber. Step out, come up on the ball of the standing foot and turn
+  // the heel to the target, swing the leg through like a bat with the knee leading, land the shin, stay tall.
+  round0: [6, 0, 50, 152, 26, 156, 30, -4, -28, -54, 0, 30, 8, 0, .2], round1: [-2, -2, 58, 150, -10, 110, 10, -6, 52, 2, 12, 75, 12, 4, .65],
+  round: [-13, -4, 60, 152, -34, -8, 4, -6, 97, 88, 14, 2, 22, 5, 1.1], round2: [-15, -5, 62, 150, -42, -18, 2, -6, 104, 98, 14, -6, 27, 5, 1.3],
   knee0: [12, 0, 84, 84, 76, 80, 22, -2, -30, -64, 0, 40, 14, 0, .1], knee: [-12, 6, 78, 50, 70, 46, 2, 2, 118, -18, 14, 40, 62, 6, .4],
-  low0: [6, 0, 52, 148, 28, 150, 30, -2, -26, -50, 0, 24, 8, 0, .1], low1: [-4, 0, 62, 140, -4, 84, 10, 2, 50, -36, 12, 28, 8, 2, .5],
-  low: [-16, -2, 68, 126, -40, -16, 4, 2, 66, 60, 14, -18, 22, 2, .95], low2: [-18, -2, 70, 122, -46, -26, 2, 2, 72, 70, 14, -22, 26, 2, 1],
+  low0: [6, 0, 52, 150, 28, 152, 30, -4, -26, -52, 0, 28, 8, 0, .2], low1: [0, 0, 58, 150, -6, 112, 10, -6, 40, -6, 12, 70, 10, 3, .6],
+  low: [-8, -2, 60, 150, -28, -4, 6, -6, 68, 58, 14, 32, 22, 3, 1], low2: [-10, -2, 62, 148, -34, -12, 4, -6, 74, 68, 14, 24, 26, 3, 1.15],
   sit: [0, 0, 22, 64, 16, 62, 84, -82, 76, -88, 0, 0, -6, 0],
   stand: [0, 0, 6, 8, -4, 4, 3, 1, -3, -2, 0, 0, 0, 0],
   // Yoga shapes. The sixteenth number rounds the back: -1 is cat (spine to the ceiling), 1 is cow (belly drops).
@@ -42,9 +44,9 @@ const MOVES = {
   hook: { name: 'Hook', with: 'lw', power: 7, steps: [['hook0', 130], ['hook', 80, 'hit'], ['hook', 70], ['box', 240]] },
   upper: { name: 'Uppercut', with: 'rw', power: 9, steps: [['upper0', 170], ['upper', 90, 'hit'], ['upper', 90], ['box', 280]] },
   teep: { name: 'Teep', with: 'la', power: 8, steps: [['teep0', 170], ['teep', 85, 'hit'], ['teep2', 90], ['teep0', 130], ['kick', 220]] },
-  round: { name: 'Round kick', with: 'ra', power: 11, steps: [['round0', 110], ['round1', 150], ['round', 85, 'hit'], ['round2', 100], ['round1', 150], ['kick', 240]] },
+  round: { name: 'Round kick', with: 'ra', shin: 1, power: 11, steps: [['round0', 120], ['round1', 120], ['round', 80, 'hit'], ['round2', 110], ['round1', 150], ['kick', 240]] },
   knee: { name: 'Knee', with: 'rk', power: 10, steps: [['knee0', 170], ['knee', 95, 'hit'], ['knee', 110], ['kick', 280]] },
-  low: { name: 'Low kick', with: 'ra', power: 7, steps: [['low0', 100], ['low1', 130], ['low', 80, 'hit'], ['low2', 90], ['low1', 130], ['kick', 230]] },
+  low: { name: 'Low kick', with: 'ra', shin: 1, power: 7, steps: [['low0', 100], ['low1', 130], ['low', 80, 'hit'], ['low2', 90], ['low1', 130], ['kick', 230]] },
   sit: { name: 'Meditate', hold: 'sit', steps: [['sit', 900]] },
   warrior3: { name: 'Warrior 3', hold: 'warrior3', steps: [['stand', 520], ['warrior3', 1100]] },
   cat: { name: 'Cat', hold: 'cat', steps: [['table', 620], ['cat', 800]] },
@@ -92,7 +94,7 @@ export function mountArena() {
     part.torso.setAttribute('transform', tf(J.hip, t) + ' scale(' + (1 - .12 * turn).toFixed(3) + ' ' + (1 + b * .012).toFixed(4) + ')'); part.head.setAttribute('transform', tf([J.neck[0], J.neck[1] - b * .8], t + h)); tails.setAttribute('transform', 'rotate(' + (-(t + h) * .85).toFixed(1) + ' -6 -40)');
     part.lua.setAttribute('transform', tf(J.ls, -lU)); part.lfa.setAttribute('transform', tf(J.le, -lF)); part.rua.setAttribute('transform', tf(J.rs, -rU)); part.rfa.setAttribute('transform', tf(J.re, -rF));
     part.lth.setAttribute('transform', tf(J.lh, -lT)); part.lsh.setAttribute('transform', tf(J.lk, -lS)); part.rth.setAttribute('transform', tf(J.rh, -rT)); part.rsh.setAttribute('transform', tf(J.rk, -rS));
-    part.lft.setAttribute('transform', tf(J.la, lFt) + ' scale(' + fs.toFixed(2) + ' 1)'); part.rft.setAttribute('transform', tf(J.ra, rFt));
+    part.lft.setAttribute('transform', tf(J.la, fs < 0 ? -lFt : lFt) + ' scale(' + fs.toFixed(2) + ' 1)'); part.rft.setAttribute('transform', tf(J.ra, rFt));
     shadow.setAttribute('cx', J.hip[0].toFixed(1)); shadow.setAttribute('rx', (46 + (FLOOR - 100 - J.hip[1]) * -.08).toFixed(1)); return J; };
   const NS = 'http://www.w3.org/2000/svg';
   // Every strike lands with its own mark, and every yoga shape settles with its own aura.
@@ -134,7 +136,7 @@ export function mountArena() {
   // Reps are only counted to know when to nudge the booking link. Nothing is locked and nothing is promised by a number.
   const count = () => { st.n++; if (st.n === 12) { book.classList.add('ar-wake'); haptic('done'); track('fit_tab', { detail: 'arena_12' }); } };
   const land = (m, J) => { const now = performance.now(); st.chain = now - st.last < 1500 ? st.chain + 1 : 1; st.last = now;
-    const c = J[m.with] || J.lw, x = Math.min(c[0] + 12, BAG.face + 6), y = c[1];
+    const e = J[m.with] || J.lw, c = m.shin ? [(J.rk[0] + 3 * e[0]) / 4, (J.rk[1] + 3 * e[1]) / 4] : e, x = Math.min(c[0] + 12, BAG.face + 6), y = c[1];
     if (!calm) { spark(x, y, m); st.bagV -= m.power * .5; st.freeze = 40 + m.power * 3; stage.classList.remove('ar-shake'); void stage.offsetWidth; stage.classList.add('ar-shake'); }
     haptic(m.power > 8 ? 'done' : 'tap'); say(m.name + '!'); combo.querySelector('b').textContent = st.chain; combo.classList.toggle('on', st.chain > 1); combo.classList.remove('pop'); void combo.offsetWidth; combo.classList.add('pop'); count(); };
   const go = (id) => { const m = MOVES[id]; if (!m) return; if (st.move && !m.hold && st.queue.length > 1) return;

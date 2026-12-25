@@ -45,6 +45,12 @@ was declined, generic styling only). Then the lower body: the glute moved from t
 with the leg around the hip, both cheeks show, and gradients shade every limb from the front. The ponytail now hangs
 with gravity.
 
+Sixth pass, after the second push: Jay said the round kick looked detached, did not travel left to right and leaned
+too far. Rebuilt from written Muay Thai breakdowns (step out about 45 degrees, up on the ball of the foot, heel turns
+to the target, kicking-side arm swings down, shin lands, posture stays tall). The kicking foot now lies in line with
+the shin, the contact mark sits on the shin, and the standing heel lifts the right way when the foot has turned.
+A headpiece per mode marks the change of focus.
+
 ## Decisions
 - Built in SVG and plain JS, no library: it stays crawlable, weighs about 20 KB, and needs no art pipeline.
 - Rejected for now: three.js with a rigged 3D character (real fighting-game look, but 500 KB or more, a model and

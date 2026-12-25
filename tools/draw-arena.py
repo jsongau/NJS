@@ -35,7 +35,7 @@ G=lambda shade: 'url(#ar-gs)' if shade==SKIN else 'url(#ar-gs2)'
 GC=lambda shade: 'url(#ar-gc)' if shade==SKIN else 'url(#ar-gc2)'
 HAIR='#6A4028'  # brunette
 EYE='#3E8E5A'   # green, natural
-def upper(shade): return '<path d="M-6.500 0C-8.500 9-7.500 22-5 30L5 30C7.500 22 8.500 9 6.500 0A6.500 6.500 0 0 0-6.500 0z" fill="%s" %s/><path d="M2.500 5c1.500 5 1.500 11 .500 17" stroke="#fff" stroke-width="1.600" fill="none" stroke-linecap="round" opacity=".35"/>' % (G(shade),S)
+def upper(shade): return '<path d="M-6.500 0C-8.500 9-7.500 22-5 30L5 30C7.500 22 8.500 9 6.500 0A6.500 6.500 0 0 0-6.500 0z" fill="%s" %s/><path d="M2.500 5c1.500 5 1.500 11 .500 17" stroke="#fff" stroke-width="1.600" fill="none" stroke-linecap="round" opacity=".35"/><g class="ar-praj"><path d="M-7.800 9C-3 11 3 11 7.800 9L7.600 14C3 16-3 16-7.600 14z" fill="#2FB3A3" %s/><path d="M-6.500 14.500q-4 4-3.500 10M-5 15q-1 5 0 9" stroke="#2FB3A3" stroke-width="2" fill="none" stroke-linecap="round"/></g>' % (G(shade),S,S)
 def fore(shade): return ('<path d="M-5.200 0C-7 8-6 20-4.400 28L4.400 28C6 20 7 8 5.200 0A5.200 5.200 0 0 0-5.200 0z" fill="%s" %s/>' % (G(shade),S) +
   '<g class="ar-wrap" stroke="%s" stroke-width="2" stroke-linecap="round"><path d="M-4.800 17h9.600M-4.600 21h9.200"/></g>' % CREAM +
   # The glove: padded body, a separate thumb, a strapped cuff with a tab, stitching and a highlight.
@@ -76,8 +76,12 @@ head=('<path d="M-3.500-4h8.500v9h-8.500z" fill="%s" %s/>' % (SKIN,S) +
   '<path d="M-13.500-22C-14.500-35-4-41 5-39.500C14-38.500 18.500-31 18-23C20-21.500 21-18.500 19.500-16.500L18-15.500C17.500-8.500 12-3 4.500-3C-5.500-3-12.500-11-13.500-22z" fill="%s" %s/>' % (SKIN,S) +
   '<path d="M-14-22C-17-37-5-46 6-44C13-43 18-39 19-33C12-37 4-36-1-31C-3-25-6-20-9-17C-11-18-13-20-14-22z" fill="%s" %s/>' % (HAIR,S) +
   '<path d="M-8-39c5-3.500 12-4 18-1.500" stroke="#8C5A3A" stroke-width="1.600" fill="none" stroke-linecap="round"/>' +
-  '<path d="M-13.500-29C-6-35 8-36 19-31.500L19-27.500C8-31.500-4-30.500-12.500-25z" fill="%s" %s/>' % (CORAL,S) +
-  '<circle cx="-6" cy="-40.500" r="3.400" fill="%s" %s/>' % (CORAL2,S) +
+  '<path class="ar-band" d="M-13.500-29C-6-35 8-36 19-31.500L19-27.500C8-31.500-4-30.500-12.500-25z" fill="%s" %s/>' % (CORAL,S) +
+  # kickboxing: a Thai rope headband with two cords trailing from the knot
+  '<g class="ar-hp ar-hp-kick"><path d="M-13-27.500q-9-2-13 5M-13-26.500q-7 4-8 13" stroke="#2FB3A3" stroke-width="2.600" fill="none" stroke-linecap="round"/><path d="M-13-27.500q-9-2-13 5M-13-26.500q-7 4-8 13" stroke="%s" stroke-width="1" stroke-dasharray="1 3" fill="none" stroke-linecap="round" opacity=".7"/><circle cx="-13" cy="-27" r="2.800" fill="#2FB3A3" %s/><path d="M-8-30.500l3-2.500M-2-32.500l2.500-2.800M5-33l2-3M12-31.500l1.500-3" stroke="%s" stroke-width="1.200" stroke-linecap="round" opacity=".7"/></g>' % (INK,S,INK) +
+  # yoga: hair up in a bun with a lotus pin
+  '<g class="ar-hp ar-hp-yoga"><circle cx="-9" cy="-42" r="8" fill="%s" %s/><path d="M-13-45q4-3 8 0M-14-41q5 3 10 0" stroke="#8C5A3A" stroke-width="1.400" fill="none" stroke-linecap="round"/><g transform="translate(-1 -42)"><path d="M0 0C-6-3-6-9 0-11C6-9 6-3 0 0z" fill="#fff" stroke="#7A5BD0" stroke-width="1.600" stroke-linejoin="round"/><path d="M0 0C-8 0-10-5-8-9C-4-8-1-5 0 0zM0 0C8 0 10-5 8-9C4-8 1-5 0 0z" fill="#D9CCFA" stroke="#7A5BD0" stroke-width="1.600" stroke-linejoin="round"/><circle cy="-1" r="1.400" fill="#7A5BD0"/></g></g>' % (HAIR,S) +
+  '<circle class="ar-scr" cx="-6" cy="-40.500" r="3.400" fill="%s" %s/>' % (CORAL2,S) +
   '<path d="M-4.500-19c-2.500 0-3.500 3.500-1.500 6" stroke="%s" stroke-width="1.600" fill="none" stroke-linecap="round"/><circle cx="-5" cy="-11.500" r="1.500" fill="%s" stroke="%s" stroke-width="1"/>' % (INK,CREAM,INK) +
   '<circle cx="9" cy="-13.500" r="3.400" fill="%s" opacity=".35"/>' % CORAL +
   '<g class="ar-eye"><path d="M7.800-20.200q4-4 8.200-.600q-4 3.600-8.200.600z" fill="#fff"/><circle cx="12" cy="-20.300" r="2.300" fill="%s"/><circle cx="12.200" cy="-20.300" r="1.050" fill="%s"/><circle cx="12.900" cy="-21.200" r=".650" fill="#fff"/><path d="M7.500-22.500q4-3.500 8.500-.800l3.400-2.400" stroke="%s" stroke-width="1.800" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.500-27q4-2 8-.500" stroke="%s" stroke-width="1.500" fill="none" stroke-linecap="round"/></g>' % (EYE,INK,INK,'#4A2C1C') +

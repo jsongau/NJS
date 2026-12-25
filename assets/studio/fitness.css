@@ -2855,6 +2855,14 @@ article.nf-tile:active, article.nf-tile:hover { transform: none; border-color: v
 .ar .ar-hand, .ar .ar-pad, .ar .ar-ankle, .ar .ar-eye-shut, .ar .ar-mat, .ar .ar-sun { display: none; }
 .ar[data-mode="kickboxing"] .ar-boot, .ar[data-mode="yoga"] .ar-boot, .ar[data-mode="yoga"] .ar-glove, .ar[data-mode="yoga"] .ar-wrap, .ar[data-mode="yoga"] .ar-eye, .ar[data-mode="yoga"] .ar-halo, .ar[data-mode="yoga"] .ar-ropes { display: none; }
 .ar[data-mode="kickboxing"] .ar-bare, .ar[data-mode="kickboxing"] .ar-pad, .ar[data-mode="kickboxing"] .ar-ankle, .ar[data-mode="yoga"] .ar-bare, .ar[data-mode="yoga"] .ar-hand, .ar[data-mode="yoga"] .ar-eye-shut, .ar[data-mode="yoga"] .ar-mat, .ar[data-mode="yoga"] .ar-sun { display: inline; }
+/* A change of headpiece marks the change of focus: coral headband and ponytail for boxing, a Thai rope headband
+   and armbands for kickboxing, hair up with a lotus pin for yoga. */
+.ar .ar-hp, .ar .ar-praj { display: none; }
+.ar[data-mode="kickboxing"] .ar-hp-kick, .ar[data-mode="kickboxing"] .ar-praj, .ar[data-mode="yoga"] .ar-hp-yoga { display: inline; }
+.ar[data-mode="kickboxing"] .ar-band { fill: #2FB3A3; } .ar[data-mode="kickboxing"] .ar-scr { fill: #1F8A7D; }
+.ar[data-mode="yoga"] .ar-band, .ar[data-mode="yoga"] .ar-scr, .ar[data-mode="yoga"] .ar-tails { display: none; }
+.ar-hp, .ar-praj { transform-box: fill-box; transform-origin: center; animation: ar-hp .5s cubic-bezier(.3, 1.8, .5, 1) both; }
+@keyframes ar-hp { from { scale: 0; rotate: -30deg; } }
 .ar-bag { transition: opacity .4s, translate .6s var(--nf-ease); }
 .ar[data-mode="yoga"] .ar-bag { opacity: 0; translate: 120px 0; }
 .ar-halo { transform-box: fill-box; transform-origin: center; animation: ar-spin 26s linear infinite; }
@@ -2962,4 +2970,4 @@ article.nf-tile:active, article.nf-tile:hover { transform: none; border-color: v
 .ar-also span { min-width: 0; }
 @media (hover: hover) { .ar-moves button:hover { background: #FFF0EA; } }
 @media (max-width: 560px) { .ar-stage { border-radius: 24px; } .ar-call { left: 14px; top: 44px; } .ar-combo { right: 14px; top: 40px; } .ar-combo b { font-size: 32px; } .ar-moves button { font-size: 13.500px; } .ar-tabs button { font-size: 14px; } }
-@media (prefers-reduced-motion: reduce) { .ar-halo, .ar-breath, .ar-tail-a, .ar-tail-b, .ar-tip, .ar-shake .ar-svg, .ar-call.ar-in, .ar-book.ar-wake { animation: none !important; } .ar-call.ar-in { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ar-halo, .ar-breath, .ar-tail-a, .ar-tail-b, .ar-tip, .ar-shake .ar-svg, .ar-call.ar-in, .ar-book.ar-wake, .ar-hp, .ar-praj { animation: none !important; } .ar-call.ar-in { opacity: 1; } }

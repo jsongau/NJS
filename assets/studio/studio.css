@@ -2198,3 +2198,15 @@ svg.agp.agp-off, svg.agp.agp-off * { animation-play-state: paused !important; }
 
 /* WCAG 2.4.11: a focused element is never hidden under a fixed bottom bar. The bars set --bar-h. */
 html { scroll-padding-bottom: calc(var(--bar-h, 0px) + 24px); }
+
+/* ---- The two doors (2026-12-25): a way home to either side, under the hero buttons on both homes. */
+.doors { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 540px; margin-top: 22px; }
+.door { position: relative; display: grid; grid-template-columns: 42px 1fr; gap: 11px; align-items: center; min-height: 62px; padding: 9px 12px 9px 9px; border-radius: 18px; border: 1.500px solid #121416; background: #fff; color: #121416; text-decoration: none; transition: transform .12s, box-shadow .12s; }
+.door i { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 14px; font: 800 19px/1 var(--sans); font-style: normal; color: #121416; }
+.door-biz { --dc: #FF4DA6; } .door-fit { --dc: #FF8A6B; } .door i { background: var(--dc); }
+.door b { display: block; font: 700 15px/1.15 var(--sans); } .door small { display: block; margin-top: 2px; font-size: 12.500px; line-height: 1.25; color: #5A5F66; }
+.door em { position: absolute; right: 10px; top: -9px; padding: 4px 7px; border-radius: 6px; border: 1.500px solid #121416; background: var(--dc); font: 700 9.500px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; font-style: normal; color: #121416; }
+.door[data-here] { background: #121416; color: #fff; box-shadow: 0 4px 0 var(--dc); } .door[data-here] small { color: #C9CCC4; }
+.door:focus-visible { outline: 3px solid #121416; outline-offset: 3px; }
+@media (hover: hover) { .door:not([data-here]):hover { transform: translateY(-2px); box-shadow: 0 6px 0 #121416; } }
+@media (max-width: 420px) { .doors { gap: 8px; } .door { grid-template-columns: 34px 1fr; gap: 8px; padding: 8px; } .door i { width: 34px; height: 34px; border-radius: 11px; font-size: 16px; } .door b { font-size: 13.500px; } .door small { font-size: 11px; } .door em { right: 6px; font-size: 8.500px; padding: 3px 5px; } }

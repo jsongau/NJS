@@ -609,17 +609,32 @@ function renderQa(id) {
     '    </div>', '  </div>', '</section>'].join('\n');
 }
 
+// What a visitor can pick as a goal (Jay, 2026-12-25): seven of the nine. Muay Thai and Reformer Pilates keep
+// their own pages and their place in the menu but are not offered as picks, and mobility is named plainly.
+// The quick request sheet (nf-quick.html) lists the same seven: change both together.
+// Two picks are not focus.json rows, so they get no generated page: each links to a page that exists and carries
+// its own pillars and icon here. lead-intake does not list their ids yet, so the forms also write them into the message.
+const PICK_MORE = [
+  ['clubs', 'Clubs and maces', 'Steel clubs and maces for grip, rotation and strong shoulders.', '/fitness/clubs-and-maces'],
+  ['core', 'Core strength', 'A steady middle that carries into every lift, strike and stretch.', '/fitness/path'],
+];
+const PICK_P = { clubs: { main: 'strength', also: ['mobility', 'control'] }, core: { main: 'control', also: ['strength'] } };
+const PICK_ICON = {
+  clubs: '<path d="M8 58h48" opacity=".35"/><g class="nf-a-swing"><path d="M22 50L40 16" stroke-width="3"/><path class="a" d="M36 20l8-12 6 4-8 12z" stroke="none"/><path d="M36 20l8-12 6 4-8 12z"/></g><path d="M44 50L28 22" stroke-width="3" opacity=".55"/><circle cx="26" cy="18" r="6" opacity=".55"/>',
+  core: '<circle class="nf-a-breathe a" cx="32" cy="34" r="9" stroke="none" opacity=".85"/><path d="M22 10c-3 10-3 16 0 24s3 14 0 22M42 10c3 10 3 16 0 24s-3 14 0 22"/><path d="M26 26h12M25 34h14M26 42h12"/>',
+};
+const PICKS = FOCUS.filter(([id]) => id !== 'muay-thai' && id !== 'pilates').map((f) => f[0] === 'mobility' ? [f[0], 'Mobility', f[2], f[3]] : f).concat(PICK_MORE);
 function renderFocus() {
-  const card = ([id, name, line, href], i) => '      <li class="nf-fc" style="--i:' + i + '"><button type="button" class="nf-fbtn" data-focus="' + id + '" data-p="' + [PATH.focus[id].main].concat(PATH.focus[id].also).join(' ') + '" aria-pressed="false"><span class="nf-fic">' + FI(FOCUS_ICONS[id]) + '</span><b>' + esc(name) + '</b><span>' + esc(line) + '</span><i class="nf-tick" aria-hidden="true"></i></button><a class="nf-flink" href="' + href + '" aria-label="Learn more about ' + esc(name) + '">See the plan</a></li>';
+  const card = ([id, name, line, href], i) => '      <li class="nf-fc" style="--i:' + i + '"><button type="button" class="nf-fbtn" data-focus="' + id + '" data-p="' + [(PATH.focus[id] || PICK_P[id]).main].concat((PATH.focus[id] || PICK_P[id]).also).join(' ') + '" aria-pressed="false"><span class="nf-fic">' + FI(FOCUS_ICONS[id] || PICK_ICON[id]) + '</span><b>' + esc(name) + '</b><span>' + esc(line) + '</span><i class="nf-tick" aria-hidden="true"></i></button><a class="nf-flink" href="' + href + '" aria-label="Learn more about ' + esc(name) + '">See the plan</a></li>';
   return ['<section class="nf-sec" id="focus" aria-labelledby="focus-h">', '  <div class="wrap">',
     '    <div class="nf-h"><div><p class="nf-k">Your focus</p><h2 id="focus-h"><span>Two goals.</span><span>Twelve weeks.</span></h2></div><p>Pick the two goals that matter most to you. Twelve weeks on two goals gets results; spreading across five does not. I build every session around them, and you add more in your next pack.</p></div>',
-    '    <ul class="nf-focus" data-nf-focus>', ...FOCUS.map(card), '    </ul>',
+    '    <ul class="nf-focus" data-nf-focus>', ...PICKS.map(card), '    </ul>',
     '    <div class="nf-fbar" data-nf-fbar data-n="0"><svg class="nf-mini" viewBox="-40 -40 80 80" aria-hidden="true" data-nf-mini><polygon points="' + PATH.pillars.map((_, k) => wpt(k, 30).map((n, j) => Math.round((n - WC[j]) * 10) / 10).join(',')).join(' ') + '"/>' + PATH.pillars.map(([pid, name], k) => { const [x, y] = wpt(k, 30); return '<circle data-pl="' + pid + '" data-name="' + name + '" cx="' + Math.round((x - WC[0]) * 10) / 10 + '" cy="' + Math.round((y - WC[1]) * 10) / 10 + '" r="7"/>'; }).join('') + '</svg><p data-nf-fsum><b>Pick your two</b>The two goals that matter most to you. Twelve weeks, full focus.</p><a class="nf-btn nf-ink" href="/fitness/book?pack=12" data-nf-fgo>Build my 12-pack</a></div>',
     '  </div>', '</section>'].join('\n');
 }
 function renderFocusForm() {
   return '      <fieldset class="wide"><legend>Your focus <span class="nf-fine" style="font-weight:400">(pick one or two)</span></legend><div class="nf-choice nf-choice-3">' +
-    FOCUS.map(([id, name]) => '<label><input type="checkbox" name="focus" value="' + id + '"><span>' + esc(name) + '</span></label>').join('') + '</div></fieldset>';
+    PICKS.map(([id, name]) => '<label><input type="checkbox" name="focus" value="' + id + '"><span>' + esc(name) + '</span></label>').join('') + '</div></fieldset>';
 }
 
 // One gym guide: gyms as cards, grouped by region (or in Jay's order once he has ranked them), then the

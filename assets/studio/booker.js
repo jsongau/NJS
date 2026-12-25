@@ -20,7 +20,7 @@ export function mountBooker() {
   const place = (loc, dow) => Object.assign({}, PLACES[loc], (PLACES[loc].byDay || {})[dow]);
   PLACES.home = { name: 'Private, in person', days: [0, 1, 2, 3, 5, 6], parts: true, note: 'Your home, garage gym or a park near you. Pick a day and a part of the day; I reply with an exact time. A travel fee may apply.' };
   PLACES.online = { name: 'Online', days: [1, 2, 3, 5], parts: true, note: 'Pick a day and a part of the day. I reply with an exact time and a video link.' };
-  const FOCUS = ['Muscle building', 'Fat loss', 'Shoulder strength', 'Boxing', 'Kickboxing', 'Muay Thai', 'Conditioning', 'Mobility and yoga', 'Reformer Pilates'];
+  const FOCUS = ['Muscle building', 'Fat loss', 'Shoulder strength', 'Boxing', 'Kickboxing', 'Conditioning', 'Mobility', 'Clubs and maces', 'Core strength'];
   const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
   const fmt = (h) => (Math.floor(h) % 12 || 12) + ':' + String(Math.round((h % 1) * 60)).padStart(2, '0') + ' ' + (h < 12 ? 'AM' : 'PM');
   const st = { pace: '1', city: null, loc: 'brea', date: 0, hour: null, pack: '12', one: false, focus: [], step: 0 };
@@ -270,7 +270,9 @@ export function mountBooker() {
     if (i > -1) { st.date = i; st.loc = want; st.hour = null; buildDates(); setLocs(); buildDay(); }
   }
   if (q.get('pack') === '1') { st.one = true; const k = document.querySelector('.nf-bk-k'); if (k) k.textContent = 'One session · in-home training'; }
-  const SLUG = { muscle: 'Muscle building', 'fat-loss': 'Fat loss', shoulders: 'Shoulder strength', boxing: 'Boxing', kickboxing: 'Kickboxing', 'muay-thai': 'Muay Thai', conditioning: 'Conditioning', mobility: 'Mobility and yoga', pilates: 'Reformer Pilates' };
+  const SLUG = { muscle: 'Muscle building', 'fat-loss': 'Fat loss', shoulders: 'Shoulder strength', boxing: 'Boxing', kickboxing: 'Kickboxing', conditioning: 'Conditioning', mobility: 'Mobility', clubs: 'Clubs and maces', core: 'Core strength' };
+  // lead-intake does not list these two yet, so they are also written into the note.
+  const EXTRA = ['Clubs and maces', 'Core strength'];
   (q.get('focus') || '').split(',').slice(0, 2).forEach((id) => { const f = SLUG[id]; const box = f && $$('#chips input').find((i) => i.value === f); if (box) { box.checked = true; st.focus.push(f); } });
   summary();
 
@@ -294,7 +296,7 @@ export function mountBooker() {
     // and it cannot be sent until the contact box is ticked. The consent sentence is saved with the request.
     const member = root.dataset.pxMember === '1', okBox = root.querySelector('[data-px-ok]');
     if (member && !okBox.checked) { haptic('warn'); msg.textContent = 'Tick the box so I can reply with your member pricing.'; okBox.focus(); return; }
-    const note = ((member ? '[Member pricing inquiry. Agreed: Nathan or the gym\'s fitness manager may contact me about this request.] ' : '') + $('#bk-note').value.trim()).trim();
+    const note = ((member ? '[Member pricing inquiry. Agreed: Nathan or the gym\'s fitness manager may contact me about this request.] ' : '') + (st.focus.some((f) => EXTRA.includes(f)) ? '[Focus: ' + st.focus.filter((f) => EXTRA.includes(f)).join(', ') + '] ' : '') + $('#bk-note').value.trim()).trim();
     const x = dates[st.date], day = x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
     const hour = typeof st.hour === 'number' ? day + 'T' + String(Math.floor(st.hour)).padStart(2, '0') + (st.hour % 1 ? ':30' : '') : undefined;
     const part = typeof st.hour === 'string' ? day + ':' + st.hour.toLowerCase() : undefined;

@@ -28,3 +28,23 @@ Jay asked how a course seller's page gets people to checkout, and whether ours c
 
 ## Next
 - One real test lead. Then traffic: search pages, a reel from the arena. Then the events and leads dashboard.
+
+## Later the same day: hero stack, doors, and the sheet's second round
+
+**What changed**
+- Fitness hero: pack card, a small arena that plays a demo, and a pass card. Tapping the arena moves it into a `<dialog>` (`arx`) at full size, in the mode that was tapped; closing moves it back. The slot keeps its height.
+- Doors (`doors-biz.html`, `doors-fit.html`): each home links to the other; the current one is marked `data-here` (not `aria-current`, which a test reserves for the header tab).
+- Quick sheet: nine goals, up to two. Jay's list: no Muay Thai, no Reformer Pilates, "Mobility", plus two more. The two added (Clubs and maces, Core strength) were Claude's guess at "2 more modalities": confirm with Jay.
+- Places: Los Angeles (coming soon, spelled out) and "A place you choose" (was "My place").
+- Two ways out: send the request, or "Pick my day and time now" to `/fitness/book` with place and goals in the link. Los Angeles cannot be booked yet, so that button is disabled there.
+- `PICKS`, `PICK_MORE` in the builder; `FOCUS`, `SLUG`, `EXTRA` in `booker.js`. The booking page had its own nine-name list that still showed the removed goals: fixed.
+
+**Traps**
+- `leads_location_check` on the live table allows only brea, rancho-santa-margarita, corona, online. `lead-intake` accepts `in-home`, so every in-home booking fails at insert. Not fixed: needs a migration and Jay's OK. The sheet sends no `location` for its two extra places to stay clear of it; the booking page's in-home path is still broken.
+- `lead-intake` drops focus ids it does not list (`clubs`, `core`), so both forms also write those names into `message`.
+- A 44px link laid over the pill row swallowed taps on the pills: "See this place" sits in the row instead.
+
+**Next steps**
+1. Migration: add `in-home` to `leads_location_check`. Then one real test request (the table has never had a row).
+2. Add `clubs` and `core` to `FOCUS` in `lead-intake` (diff against the live function first).
+3. Pages for the two new goals, or change them once Jay confirms which two he meant.

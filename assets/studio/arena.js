@@ -1,6 +1,7 @@
 // The hero arena (2026-12-25): a jointed fighter the visitor directs. Three ways to train (boxing, kickboxing,
 // yoga), each with its own moves. Built like a small game: poses are lists of joint angles, a move is a short
 // list of poses with timings, and one loop blends between them, swings the bag on a spring and draws the hits.
+// On the fitness home she sits in the hero as a small card running a quiet demo; a tap opens the full arena in a dialog.
 // A booking link sits on the stage the whole time, and an auto play button runs the combination for you.
 // The figure is a woman (Jay's call, 2026-12-25), drawn with a ponytail, a crop top and high waisted shorts.
 // The stance is drawn in the page by the builder (partials/fitness/art/art-arena.html); this file must keep the
@@ -95,10 +96,12 @@ export function mountArena() {
   const part = {}; $$('[data-ar-p]').forEach((g) => { part[g.dataset.arP] = g; });
   const bag = $('[data-ar-bag]'), fx = $('[data-ar-fx]'), stage = $('[data-ar-stage]'), shadow = $('[data-ar-shadow]');
   const call = $('[data-ar-call]'), combo = $('[data-ar-combo]'), tip = $('[data-ar-tip]'), live = $('[data-ar-live]'), book = $('[data-ar-book]'), autoB = $('[data-ar-auto]');
-  const st = { mode: 'boxing', pose: P.box.slice(), from: P.box.slice(), to: P.box.slice(), t0: 0, dur: 1, queue: [], move: null, held: null, next: 0, n: 0, chain: 0, last: 0, bagA: 0, bagV: 0, freeze: 0, seen: {}, on: false, flip: false, trail: [], wasTurn: 0, wasSw: 0, rIn: false, lIn: false, arch: 0, auto: false, idleAt: 0 };
+  const st = { mode: 'boxing', pose: P.box.slice(), from: P.box.slice(), to: P.box.slice(), t0: 0, dur: 1, queue: [], move: null, held: null, next: 0, n: 0, chain: 0, last: 0, bagA: 0, bagV: 0, freeze: 0, seen: {}, on: false, flip: false, trail: [], wasTurn: 0, wasSw: 0, rIn: false, lIn: false, arch: 0, auto: false, idleAt: 0, demo: false };
   const fighter = $('[data-ar-fighter]'), spine = part.torso.querySelector('path'), tails = part.head.querySelector('.ar-tails'); // the ponytail hangs with gravity whatever the head does
   // Drawing order, back to front. When the hips turn over, the kicking leg comes in front of the body.
   const BACK = ['rua', 'rfa', 'rth', 'rsh', 'rft', 'torso', 'head', 'lth', 'lsh', 'lft', 'lua', 'lfa'], FRONT = ['rua', 'rfa', 'lth', 'lsh', 'lft', 'torso', 'head', 'rth', 'rsh', 'rft', 'lua', 'lfa'];
+  // In the hero she runs a quiet demo; nothing sounds, buzzes or is counted until the visitor opens the arena.
+  const sfx = (n, o) => { if (!st.demo) SFX.play(n, o); }, hap = (k) => { if (!st.demo) haptic(k); };
   const tf = (p, a) => 'translate(' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + ') rotate(' + a.toFixed(1) + ')';
   const draw = (p, breath) => { const J = solve(p), [t, h, lU, lF, rU, rF, lT, lS, rT, rS, lFt, rFt] = p; const b = breath || 0, turn = p[14] || 0, sw = p[16] || 0, c = Math.cos(turn * 2.2), fs = (c < 0 ? -1 : 1) * Math.max(.34, Math.abs(c));
     const arch = Math.round((p[15] || 0) * 20) / 20; if (arch !== st.arch) { st.arch = arch; const a = arch * 11; const h = a / 2; spine.setAttribute('d', 'M-12 2C' + (-13 + a) + ' -12 ' + (-7 + a) + ' -24 ' + (-10 + h) + ' -34C-14 -44 -15 -52 -11 -58C-5 -63 8 -63 13 -57C19 -50 18 -42 ' + (14 + h) + ' -36C' + (9 + a) + ' -30 ' + (8 + a) + ' -18 13 2z'); }
@@ -150,15 +153,15 @@ export function mountArena() {
     g.innerHTML = [[-52, 30, 0], [-24, 50, .05], [6, 58, .1], [30, 40, .16]].map(([cy, rx, d]) => '<ellipse class="ar-wind" style="--d:' + d + 's" cy="' + cy + '" rx="' + (rx * k).toFixed(0) + '" ry="' + (rx * k * .2).toFixed(0) + '"/><ellipse class="ar-wind ar-wind2" style="--d:' + (d + .05) + 's" cy="' + (cy + 5) + '" rx="' + (rx * k + 8).toFixed(0) + '" ry="' + (rx * k * .2 + 2).toFixed(0) + '"/>').join(''); fx.appendChild(g); setTimeout(() => g.remove(), 800); };
   const say = (text, cls) => { call.textContent = text; call.className = 'ar-call ar-go' + (cls ? ' ' + cls : ''); void call.offsetWidth; call.classList.add('ar-in'); };
   // Reps are only counted to know when to nudge the booking link. Nothing is locked and nothing is promised by a number.
-  const count = () => { st.n++; if (st.n === 12) { book.classList.add('ar-wake'); haptic('done'); track('fit_tab', { detail: 'arena_12' }); } };
+  const count = () => { if (st.demo) return; st.n++; if (st.n === 12) { book.classList.add('ar-wake'); hap('done'); track('fit_tab', { detail: 'arena_12' }); } };
   const land = (m, J) => { const now = performance.now(); st.chain = now - st.last < 1500 ? st.chain + 1 : 1; st.last = now;
     const e = J[m.with] || J.lw, kn = J[m.with[0] + 'k'], c = m.shin ? [(kn[0] + 3 * e[0]) / 4, (kn[1] + 3 * e[1]) / 4] : e, x = Math.min(c[0] + 12, BAG.face + 6), y = c[1];
     if (!calm) { spark(x, y, m); st.bagV -= m.power * .5; st.freeze = 40 + m.power * 3; stage.classList.remove('ar-shake'); void stage.offsetWidth; stage.classList.add('ar-shake'); }
-    haptic(m.power > 8 ? 'done' : 'tap'); SFX.play(SOUND[m.id] || 'jab', { intensity: .45 + m.power * .05 }); say(m.name + '!'); combo.querySelector('b').textContent = st.chain; combo.classList.toggle('on', st.chain > 1); combo.classList.remove('pop'); void combo.offsetWidth; combo.classList.add('pop'); count(); };
+    hap(m.power > 8 ? 'done' : 'tap'); sfx(SOUND[m.id] || 'jab', { intensity: .45 + m.power * .05 }); say(m.name + '!'); combo.querySelector('b').textContent = st.chain; combo.classList.toggle('on', st.chain > 1); combo.classList.remove('pop'); void combo.offsetWidth; combo.classList.add('pop'); count(); };
   const go = (id) => { const m = MOVES[id]; if (!m) return; if (st.move && !m.hold && st.queue.length > 1) return;
-    root.dataset.pose = ''; if (id === 'switch') { hopDust(); SFX.play('tick', { intensity: .6 }); } st.move = m; if (m.hold) { fx.querySelectorAll('.ar-aura').forEach((n) => n.remove()); const v = via(st.at || 'sit', m.hold); st.queue = v.map((n) => [n, 560, 'in']).concat([[m.hold, v.length ? 900 : 1300, v.length ? 'out' : '']]); } else { st.at = null; st.queue = m.steps.map((s) => s.slice()); } tip.hidden = true; stepOn();
-    if (m.hold) { say(m.name, 'ar-soft'); haptic('select'); SFX.play('inhale', { intensity: .5, dur: 1.1 }); live.textContent = m.name + '. Hold and breathe.'; }
-    if (!st.seen[st.mode]) { st.seen[st.mode] = 1; track('fit_tab', { detail: 'arena_' + st.mode }); } };
+    root.dataset.pose = ''; if (id === 'switch') { hopDust(); sfx('tick', { intensity: .6 }); } st.move = m; if (m.hold) { fx.querySelectorAll('.ar-aura').forEach((n) => n.remove()); const v = via(st.at || 'sit', m.hold); st.queue = v.map((n) => [n, 560, 'in']).concat([[m.hold, v.length ? 900 : 1300, v.length ? 'out' : '']]); } else { st.at = null; st.queue = m.steps.map((s) => s.slice()); } tip.hidden = true; stepOn();
+    if (m.hold) { say(m.name, 'ar-soft'); hap('select'); sfx('inhale', { intensity: .5, dur: 1.1 }); live.textContent = m.name + '. Hold and breathe.'; }
+    if (!st.demo && !st.seen[st.mode]) { st.seen[st.mode] = 1; track('fit_tab', { detail: 'arena_' + st.mode }); } };
   const stepOn = () => { const s = st.queue.shift(); if (!s) { st.move = null; st.idleAt = performance.now(); return; } st.from = st.pose.slice(); st.to = P[s[0]].slice(); st.dur = calm ? 1 : s[1]; st.t0 = performance.now(); st.hit = s[2] === 'hit'; st.ek = s[2];
     // In yoga the arms take the short way round between shapes.
     if (st.move && st.move.hold) for (let i = 2; i < 6; i++) { while (st.to[i] - st.from[i] > 180) st.to[i] -= 360; while (st.to[i] - st.from[i] < -180) st.to[i] += 360; } };
@@ -167,14 +170,14 @@ export function mountArena() {
     if (st.freeze > 0) { st.freeze -= dt; st.t0 += dt; } else {
       const k = Math.min(1, (now - st.t0) / st.dur), e = st.hit ? snap(k) : st.ek === 'in' ? k * k : st.ek === 'out' ? 1 - (1 - k) * (1 - k) : ease(k);
       for (let i = 0; i < 17; i++) st.pose[i] = st.from[i] + (st.to[i] - st.from[i]) * e;
-      if (k >= 1) { if (st.hit) { st.hit = false; land(st.move, solve(st.pose)); } if (st.queue.length) stepOn(); else if (st.move) { if (st.move.hold) { SFX.play('exhale', { intensity: .5, dur: 1.6 }); aura(st.move, solve(st.pose)); root.dataset.pose = st.move.id; st.at = st.move.hold; count(); } st.move = null; st.idleAt = now; } } }
+      if (k >= 1) { if (st.hit) { st.hit = false; land(st.move, solve(st.pose)); } if (st.queue.length) stepOn(); else if (st.move) { if (st.move.hold) { sfx('exhale', { intensity: .5, dur: 1.6 }); aura(st.move, solve(st.pose)); root.dataset.pose = st.move.id; st.at = st.move.hold; count(); } st.move = null; st.idleAt = now; } } }
     const yoga = st.mode === 'yoga', b = calm ? 0 : Math.sin(now / (yoga ? 1300 : 420));
     const idle = st.pose.slice(); if (!st.move && !calm) { if (yoga) { idle[2] += b * 1.2; idle[4] += b * 1.2; if (root.dataset.pose === 'tree') { const w = Math.sin(now / 1100); idle[0] += w * 1.3; idle[1] -= w * 1.3; idle[8] += w * .8; idle[9] += w * .8; } } else { idle[0] += b * 1.2; idle[2] += b * 2.5; idle[4] -= b * 2; idle[13] += Math.abs(Math.sin(now / 300)) * 2.2; } }
-    const J = draw(idle, b); ribbon(now, J); const tn = st.pose[14] || 0; if (tn > .45 && st.wasTurn <= .45 && !calm) { pivot(J); if (st.move && st.move.id === 'round') { wind(J, true); SFX.play('whoosh', { intensity: .35 }); } } st.wasTurn = tn;
-    const sn = st.pose[16] || 0; if (sn > .45 && st.wasSw <= .45 && !calm) { pivot(J, 'ra'); wind(J, true); SFX.play('whoosh', { intensity: .35 }); } st.wasSw = sn;
+    const J = draw(idle, b); ribbon(now, J); const tn = st.pose[14] || 0; if (tn > .45 && st.wasTurn <= .45 && !calm) { pivot(J); if (st.move && st.move.id === 'round') { wind(J, true); sfx('whoosh', { intensity: .35 }); } } st.wasTurn = tn;
+    const sn = st.pose[16] || 0; if (sn > .45 && st.wasSw <= .45 && !calm) { pivot(J, 'ra'); wind(J, true); sfx('whoosh', { intensity: .35 }); } st.wasSw = sn;
     st.bagV += (-st.bagA * .02 - st.bagV * .045) * (dt / 16); st.bagA += st.bagV * (dt / 16); if (st.bagA > 3) { st.bagA = 3; st.bagV *= -.25; } bag.setAttribute('transform', 'rotate(' + st.bagA.toFixed(2) + ' ' + BAG.x + ' ' + BAG.y + ')');
     if (st.on) requestAnimationFrame(frame); };
-  const setMode = (mode) => { if (!MODES[mode] || mode === st.mode) return; SFX.play(mode === 'yoga' ? 'next' : 'bell', { intensity: mode === 'yoga' ? .5 : .35 }); root.dataset.pose = ''; st.mode = mode; st.next = 0; st.chain = 0; st.held = null; st.at = mode === 'yoga' ? 'sit' : null; root.dataset.mode = mode; haptic('select');
+  const setMode = (mode) => { if (!MODES[mode] || mode === st.mode) return; sfx(mode === 'yoga' ? 'next' : 'bell', { intensity: mode === 'yoga' ? .5 : .35 }); root.dataset.pose = ''; st.mode = mode; st.next = 0; st.chain = 0; st.held = null; st.at = mode === 'yoga' ? 'sit' : null; root.dataset.mode = mode; hap('select');
     $$('[data-ar-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.arMode === mode))); $$('[data-ar-set]').forEach((s) => { s.hidden = s.dataset.arSet !== mode; });
     st.move = { name: '' }; st.queue = [[MODES[mode].rest, calm ? 1 : 520]]; stepOn(); st.move = null; combo.classList.remove('on'); tip.textContent = MODES[mode].tip; tip.hidden = false;
     book.href = '/fitness/book?pack=12&focus=' + MODES[mode].focus; call.className = 'ar-call'; };
@@ -182,12 +185,19 @@ export function mountArena() {
   const hopDust = () => { if (calm) return; const J = solve(st.pose), g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'ar-hit'); g.setAttribute('transform', 'translate(' + J.hip[0].toFixed(0) + ' ' + FLOOR + ')'); g.innerHTML = '<circle class="ar-dust" style="--x:-30px;--d:0s" r="6"/><circle class="ar-dust" style="--x:26px;--d:.04s" r="7"/><circle class="ar-dust" style="--x:-6px;--d:.08s" r="5"/>'; fx.appendChild(g); setTimeout(() => g.remove(), 700); };
   const next = () => { const o = MODES[st.mode].order; go(o[st.next++ % o.length]); };
   const setAuto = (on) => { st.auto = on; autoB.setAttribute('aria-pressed', String(on)); $('[data-ar-auto-t]').textContent = on ? 'Pause' : 'Auto play'; if (on) { tip.hidden = true; st.idleAt = 0; if (!st.seen.auto) { st.seen.auto = 1; track('fit_tab', { detail: 'arena_auto' }); } } };
-  setInterval(() => { if (!st.auto || !st.on || st.move || document.hidden) return; if (performance.now() - st.idleAt > (st.mode === 'yoga' ? 2400 : 420)) next(); }, 120);
+  setInterval(() => { if (!(st.auto || st.demo) || !st.on || st.move || document.hidden) return; if (performance.now() - st.idleAt > (st.mode === 'yoga' ? 2400 : st.demo ? 1500 : 420)) next(); }, 120);
+  // The hero shows the arena small. A tap on it, or on a mode plate, opens it up in a dialog with every control.
+  const dlg = document.querySelector('[data-arx]'), slot = document.querySelector('[data-arx-slot]');
+  const mini = () => root.classList.contains('ar-mini');
+  const openUp = (mode) => { if (!dlg || !dlg.showModal || dlg.open) return; slot.style.minHeight = slot.offsetHeight + 'px'; st.demo = false; root.classList.remove('ar-mini'); dlg.querySelector('[data-arx-in]').appendChild(root); dlg.showModal();
+    st.next = 0; if (mode && mode !== st.mode) setMode(mode); tip.textContent = MODES[st.mode].tip; tip.hidden = false; track('fit_tab', { detail: 'arena_open' }); haptic('select'); };
+  const shut = () => { setAuto(false); root.classList.add('ar-mini'); slot.appendChild(root); slot.style.minHeight = ''; st.demo = !calm; st.next = 0; };
+  if (dlg && slot) { dlg.addEventListener('close', shut); dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.closest('[data-arx-x]')) dlg.close(); }); st.demo = !calm; } else root.classList.remove('ar-mini');
   const sndB = $('[data-ar-snd]'), showSnd = () => { const on = !SFX.isMuted(); sndB.setAttribute('aria-pressed', String(on)); sndB.setAttribute('aria-label', on ? 'Sound is on. Turn it off' : 'Sound is off. Turn it on'); };
   showSnd();
-  root.addEventListener('click', (e) => { SFX.unlock(); if (e.target.closest('[data-ar-snd]')) { SFX.setMuted(!SFX.isMuted()); showSnd(); haptic('select'); if (!SFX.isMuted()) SFX.play('tick'); if (!st.seen.snd) { st.seen.snd = 1; track('fit_tab', { detail: 'arena_sound' }); } return; }
+  root.addEventListener('click', (e) => { if (mini()) { if (e.target.closest('a')) return; const md = e.target.closest('[data-ar-mode]'); openUp(md ? md.dataset.arMode : null); return; } SFX.unlock(); if (e.target.closest('[data-ar-snd]')) { SFX.setMuted(!SFX.isMuted()); showSnd(); hap('select'); if (!SFX.isMuted()) SFX.play('tick'); if (!st.seen.snd) { st.seen.snd = 1; track('fit_tab', { detail: 'arena_sound' }); } return; }
     const mv = e.target.closest('[data-ar-move]'), md = e.target.closest('[data-ar-mode]');
-    if (e.target.closest('[data-ar-auto]')) { setAuto(!st.auto); haptic('select'); }
+    if (e.target.closest('[data-ar-auto]')) { setAuto(!st.auto); hap('select'); }
     else if (mv) { setAuto(false); go(mv.dataset.arMove); } else if (md) setMode(md.dataset.arMode);
     else if (e.target.closest('[data-ar-tap]')) { setAuto(false); next(); } });
   // The loop only runs while the arena is on screen.

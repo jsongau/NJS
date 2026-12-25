@@ -483,7 +483,7 @@ function mountNear() {
   const homesBox = $('[data-nr-homes]', box); const mine = homesBox ? $$('.nf-nr-home', homesBox) : [];
   const homeSum = homesBox && $('[data-nr-home-sum]', homesBox); const homeSum0 = homeSum ? homeSum.textContent : '';
   const minePos = (g) => [Number(g.dataset.lat), Number(g.dataset.lng)];
-  const SPOKE = { strike: '#E0563A', pilates: '#1F8A7A', yoga: '#7A5AE0', run: '#B8730A' };
+  const SPOKE = { strike: '#E0563A', pilates: '#1F8A7A', yoga: '#7A5AE0', run: '#2E6BE6' };
   const PILLAR = [['yoga', 'mobility'], ['pilates', 'control'], ['run', 'engine'], ['strike', 'skill']];
   const mineHtml = (g) => '<p class="nf-pop-k">Home gym · I coach here</p><p class="nf-pop-n">' + g.dataset.name + '</p><p class="nf-pop-w">' + g.dataset.city + ' · ' + g.dataset.short + '</p>' +
     '<p class="nf-pop-l"><a class="nf-pop-go" href="/fitness/book?loc=' + g.dataset.slug + '">Book here</a><button type="button" data-nr-home-pin="' + g.dataset.slug + '">Measure from here</button><a href="' + g.dataset.nav + '" target="_blank" rel="noopener">Navigate</a></p>';
@@ -1044,7 +1044,7 @@ export function mountFitness() {
   const svg = (inner) => '<svg viewBox="0 0 56 56" fill="none" aria-hidden="true">' + inner + '</svg>';
   const IC = {
     me: svg('<g ' + S + '><path d="M10 40c0-7 4-11 9-11s9 4 9 11" fill="#fff"/><circle cx="19" cy="21" r="5.5" fill="#fff"/><g class="rx-a rx-jab"><path d="M33 22h7a6 6 0 0 1 6 6v5a5 5 0 0 1-5 5h-8z" fill="#FF8A6B"/><path d="M33 22v16M38 22v-3a3 3 0 0 1 6 0v4" /></g><path d="M28 30h5"/></g>'),
-    interval: svg('<g ' + S + '><path d="M24 8h8M28 8v5" /><circle cx="28" cy="31" r="15" fill="#fff"/><path d="M40 17l3-3"/><path d="M15 31h5l3-6 4 11 3-7 2 2h9" stroke="#B8730A"/><g class="rx-a rx-spin"><path d="M28 31V20" stroke="#FFC857" stroke-width="2.6"/></g><circle cx="28" cy="31" r="2" fill="#121416"/></g>'),
+    interval: svg('<g ' + S + '><path d="M24 8h8M28 8v5" /><circle cx="28" cy="31" r="15" fill="#fff"/><path d="M40 17l3-3"/><path d="M15 31h5l3-6 4 11 3-7 2 2h9" stroke="#2E6BE6"/><g class="rx-a rx-spin"><path d="M28 31V20" stroke="#FFC857" stroke-width="2.6"/></g><circle cx="28" cy="31" r="2" fill="#121416"/></g>'),
     yoga: svg('<g ' + S + '><g class="rx-a rx-breathe"><path d="M28 14c5 6 5 14 0 22-5-8-5-16 0-22z" fill="#B9A7F5"/><path d="M28 36c-9-1-14-7-15-15 8 1 13 6 15 15z" fill="#fff"/><path d="M28 36c9-1 14-7 15-15-8 1-13 6-15 15z" fill="#fff"/></g><path d="M10 40c6 5 30 5 36 0"/><path d="M28 36v6"/></g>'),
     pilates: svg('<g ' + S + '><rect x="7" y="34" width="42" height="7" rx="2.5" fill="#fff"/><path d="M11 41v5M45 41v5M7 30v-9M7 21h5"/><g class="rx-a rx-slide"><rect x="18" y="27" width="18" height="7" rx="2.5" fill="#7FD3C8"/><path d="M21 27v-4h6"/></g><path d="M40 37h5M40 38.5h5" stroke="#1F8A7D"/><path d="M36 30.500c2-2 4 2 6 0s3-1 4-.5" stroke="#1F8A7D"/></g>'),
     strike: svg('<g ' + S + '><g class="rx-a rx-jab"><path d="M16 22a10 10 0 0 1 10-10h6a9 9 0 0 1 9 9v6a8 8 0 0 1-8 8H21a5 5 0 0 1-5-5z" fill="#FF8A6B"/><path d="M16 26h8a4 4 0 0 0 0-8h-3"/><path d="M21 35v6h14v-6" fill="#fff"/><path d="M24 38h8"/></g><path d="M45 16l4-2M46 24h5M45 32l4 2" stroke="#E0563A"/></g>'),

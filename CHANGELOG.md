@@ -3,6 +3,7 @@
 One line per working day. Detail lives in `docs/session-YYYY-MM-DD-*.md`.
 
 ## 2026-12-25
+- Fitness home hero: the tap-the-bag figure became an arena. A jointed fighter you direct in three modes (boxing: jab, cross, hook, uppercut; kickboxing: teep, round kick, knee, low kick; yoga: meditate, tree, warrior), with a swinging bag, hit sparks, a hit counter and twelve pips that open a booking card. Each mode links to its own page. The orbit of jewels came off the hero; four kind links sit under the arena. Run and HIIT changed from amber to cobalt everywhere. See `docs/session-2026-12-25-hero-arena.md`.
 - Closing card on every fitness page redrawn: sunset coral, corner frame, twelve flags going up one a week (it used to show six), a second link to the coach page and three fact chips. Scene redrawn by Goldsmith as a three-act loop: a jointed runner climbs, flags rise as he passes, he cheers at the top as the sun clears the ridge.
 
 ## 2026-12-24

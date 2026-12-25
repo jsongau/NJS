@@ -131,7 +131,7 @@ const HUBS = [
 const ADDS = [
   ['mobility', 'Mobility', 'yoga', '#7A5BD0', 'a yoga studio', [['/fitness/guides/yoga-studios-socal', 'Yoga studios', 'Hot and not heated']]],
   ['control', 'Control', 'pilates', '#1F8A7D', 'a reformer Pilates studio', [['/fitness/guides/reformer-pilates-studios-socal', 'Reformer Pilates studios', 'Across LA, OC and the IE']]],
-  ['engine', 'Engine', 'run', '#B8730A', 'a run or interval studio', []],
+  ['engine', 'Engine', 'run', '#2E6BE6', 'a run or interval studio', []],
   ['skill', 'Skill', 'strike', '#E0563A', 'a boxing or Muay Thai gym', [['/fitness/guides/boxing-gyms-socal', 'Boxing gyms', 'Across LA, OC and the IE'], ['/fitness/guides/kickboxing-gyms-socal', 'Kickboxing and Muay Thai gyms', 'Across LA, OC and the IE']]],
 ];
 const HOMES = [['Brea', 'Brea', 'North OC'], ['Rancho+Santa+Margarita', 'Rancho Santa Margarita', 'South OC'], ['Corona', 'Corona', 'Inland Empire']];

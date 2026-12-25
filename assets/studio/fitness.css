@@ -2756,3 +2756,85 @@ article.nf-tile:active, article.nf-tile:hover { transform: none; border-color: v
 .mpf.mpf-on { z-index: 45; }
 @media (max-width: 1023px) { .ho-wrap { margin: 44px 0 40px; } .ho-ring { width: min(84%, 400px); } }
 @media (min-width: 1024px) { .ho-wrap { margin-bottom: 36px; } }
+
+/* ---- The closing card on every fitness page (2026-12-25), prefix fin-. Same coral, now with depth: a sunset
+   wash, the engraved corner frame, and twelve flags that go up one a week as the runner passes them. */
+.nf-final.fin { position: relative; overflow: hidden; isolation: isolate; padding: 40px 22px 34px; border-radius: 36px; text-align: center;
+  background: radial-gradient(70% 60% at 88% 18%, #FFC08A 0%, transparent 62%), radial-gradient(80% 70% at 0% 100%, #F2707F 0%, transparent 60%), linear-gradient(160deg, #FF9E7E, #FF8A6B 45%, #F9775F);
+  box-shadow: 0 50px 90px -50px rgba(180, 71, 42, .75), inset 0 1px 0 rgba(255, 255, 255, .45); }
+.nf-final.fin::before { content: ''; position: absolute; inset: 0; z-index: -1; opacity: .5; background-image: radial-gradient(rgba(18, 20, 22, .16) 1px, transparent 1.300px); background-size: 18px 18px; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 60%); mask-image: linear-gradient(180deg, transparent 0%, #000 60%); }
+.nf-final.fin::after { content: ''; position: absolute; inset: 12px; pointer-events: none; background: #121416; opacity: .8; --fr: 34px;
+  --c: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none' stroke='%23000' stroke-linecap='round'%3E%3Cpath d='M1.500 29V12A10.500 10.500 0 0 1 12 1.500h17' stroke-width='1.600'/%3E%3Cpath d='M6.500 22v-9.500a6 6 0 0 1 6-6H22' stroke-width='1'/%3E%3Ccircle cx='12.500' cy='12.500' r='1.700' fill='%23000' stroke='none'/%3E%3C/svg%3E");
+  --c2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none' stroke='%23000' stroke-linecap='round'%3E%3Cg transform='rotate(90 15 15)'%3E%3Cpath d='M1.500 29V12A10.500 10.500 0 0 1 12 1.500h17' stroke-width='1.600'/%3E%3Cpath d='M6.500 22v-9.500a6 6 0 0 1 6-6H22' stroke-width='1'/%3E%3Ccircle cx='12.500' cy='12.500' r='1.700' fill='%23000' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  --c3: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none' stroke='%23000' stroke-linecap='round'%3E%3Cg transform='rotate(180 15 15)'%3E%3Cpath d='M1.500 29V12A10.500 10.500 0 0 1 12 1.500h17' stroke-width='1.600'/%3E%3Cpath d='M6.500 22v-9.500a6 6 0 0 1 6-6H22' stroke-width='1'/%3E%3Ccircle cx='12.500' cy='12.500' r='1.700' fill='%23000' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  --c4: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none' stroke='%23000' stroke-linecap='round'%3E%3Cg transform='rotate(270 15 15)'%3E%3Cpath d='M1.500 29V12A10.500 10.500 0 0 1 12 1.500h17' stroke-width='1.600'/%3E%3Cpath d='M6.500 22v-9.500a6 6 0 0 1 6-6H22' stroke-width='1'/%3E%3Ccircle cx='12.500' cy='12.500' r='1.700' fill='%23000' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  -webkit-mask: var(--c) left top / var(--fr) var(--fr) no-repeat, var(--c2) right top / var(--fr) var(--fr) no-repeat, var(--c3) right bottom / var(--fr) var(--fr) no-repeat, var(--c4) left bottom / var(--fr) var(--fr) no-repeat;
+  mask: var(--c) left top / var(--fr) var(--fr) no-repeat, var(--c2) right top / var(--fr) var(--fr) no-repeat, var(--c3) right bottom / var(--fr) var(--fr) no-repeat, var(--c4) left bottom / var(--fr) var(--fr) no-repeat; }
+.fin-k { display: inline-block; margin: 0 0 6px !important; padding: 8px 14px; border-radius: 999px; background: rgba(18, 20, 22, .9); font: 600 11px/1 var(--mono) !important; letter-spacing: .12em; text-transform: uppercase; color: #FFE4D6 !important; }
+.fin-wide { max-width: 820px; margin: 0 auto 2px; }
+.fin-art { display: block; width: 100%; height: auto; overflow: visible; }
+.fin-go { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 22px; }
+.fin-btn { min-height: 58px; padding: 0 30px; font-size: 17px; box-shadow: 0 20px 34px -18px rgba(18, 20, 22, .9); }
+.fin-btn svg { width: 18px; height: 18px; transition: transform .25s var(--nf-ease); }
+.fin-alt { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650; color: #121416; text-underline-offset: 4px; }
+.fin-chips { list-style: none; margin: 22px auto 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.fin-chips li { padding: 9px 14px; border-radius: 999px; border: 1.500px solid rgba(18, 20, 22, .85); background: rgba(255, 243, 230, .55); font-size: 13.500px; color: #121416; }
+.fin-chips b { font-weight: 700; }
+/* The scene (Goldsmith, 2026-12-25): one 12 second loop in three acts. Act one, the climb: the runner covers the
+   path and each flag goes up as he reaches it (anticipation dip, overshoot, then the cloth settles). Act two, the
+   top: he swaps to the cheering pose, jumps with squash and stretch, the sun clears the ridge, confetti. Act three:
+   everything lets go in order and it starts again. Limbs rotate about their joints (arcs), the headband tails lag
+   the head (follow-through), and only one thing leads at a time (staging). */
+.fin-run { offset-path: path('M30 250C200 246 330 214 440 168S650 104 735 92'); offset-rotate: 0deg; animation: fin-run 12s linear infinite; }
+@keyframes fin-run { 0% { offset-distance: 0%; opacity: 0; } 2.500% { opacity: 1; } 49% { offset-distance: 100%; opacity: 1; } 50%, 100% { offset-distance: 100%; opacity: 0; } }
+.fin-lean { transform: rotate(9deg); animation: fin-bob .28s ease-in-out infinite alternate; }
+@keyframes fin-bob { from { transform: rotate(9deg) translateY(0); } to { transform: rotate(9deg) translateY(-3px); } }
+.fin-limb { stroke-width: 5.500; stroke-linecap: round; fill: none; }
+.fin-leg { transform-origin: -2px -25px; animation: fin-thigh .56s ease-in-out infinite; }
+.fin-leg-b { animation-delay: -.28s; }
+@keyframes fin-thigh { 0%, 100% { transform: rotate(-42deg); } 50% { transform: rotate(34deg); } }
+.fin-shin { transform-origin: -2px -13px; animation: fin-shin .56s ease-in-out infinite; }
+.fin-leg-b .fin-shin { animation-delay: -.28s; }
+@keyframes fin-shin { 0% { transform: rotate(18deg); } 30% { transform: rotate(6deg); } 62% { transform: rotate(92deg); } 100% { transform: rotate(18deg); } }
+.fin-arm { transform-origin: 0 -43px; animation: fin-arm .56s ease-in-out infinite; }
+.fin-arm-a { animation-delay: -.28s; }
+@keyframes fin-arm { 0%, 100% { transform: rotate(-48deg); } 50% { transform: rotate(44deg); } }
+.fin-fore { transform-origin: 0 -33px; transform: rotate(-82deg); }
+.fin-tail-a, .fin-tail-b { transform-box: fill-box; transform-origin: right center; animation: fin-tail .42s ease-in-out infinite alternate; }
+.fin-tail-b { animation-delay: -.12s; }
+@keyframes fin-tail { from { transform: rotate(-10deg); } to { transform: rotate(14deg) scaleX(.9); } }
+.fin-cheer { opacity: 0; animation: fin-cheer 12s linear infinite; }
+@keyframes fin-cheer { 0%, 48.900% { opacity: 0; } 49%, 90% { opacity: 1; } 93%, 100% { opacity: 0; } }
+.fin-jump { transform-origin: 0 0; animation: fin-jump .7s cubic-bezier(.3, 0, .3, 1) infinite; }
+@keyframes fin-jump { 0%, 100% { transform: translateY(0) scale(1.08, .9); } 18% { transform: translateY(0) scale(.96, 1.06); } 50% { transform: translateY(-15px) scale(.97, 1.04); } 86% { transform: translateY(0) scale(1.02, .98); } }
+.fin-shadow { animation: fin-shadow .7s cubic-bezier(.3, 0, .3, 1) infinite; }
+@keyframes fin-shadow { 50% { transform: scaleX(.6); opacity: .14; } }
+.fin-up { transform-origin: 0 -44px; animation: fin-up .7s ease-in-out infinite; }
+.fin-up-b { animation-delay: -.08s; }
+@keyframes fin-up { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(var(--u, -9deg)); } }
+.fin-up-b { --u: 9deg; }
+.fin-trail { stroke-dasharray: 1; animation: fin-trail 12s linear infinite; }
+@keyframes fin-trail { 0% { stroke-dashoffset: 1; opacity: 1; } 49%, 90% { stroke-dashoffset: 0; opacity: 1; } 95%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+.fin-pop { transform-origin: 0 0; transform: scale(0); animation: fin-pop 12s linear infinite; animation-delay: calc(var(--i) * .49s + .42s); }
+@keyframes fin-pop { 0% { transform: scale(1, 0); } 1.200% { transform: scale(.86, 1.22); } 2.400% { transform: scale(1.1, .92); } 3.600%, 78% { transform: scale(1); } 80% { transform: scale(1.06, .9); } 83%, 100% { transform: scale(1, 0); } }
+.fin-cloth { transform-box: fill-box; transform-origin: left center; animation: fin-cloth 1.100s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -.17s); }
+@keyframes fin-cloth { from { transform: skewY(5deg) scaleX(1); } to { transform: skewY(-8deg) scaleX(.9); } }
+.fin-tag { opacity: 0; animation: fin-tag 12s ease infinite; animation-delay: calc(var(--i) * .49s + .5s); }
+@keyframes fin-tag { 0% { opacity: 0; transform: translateY(-6px); } 3%, 80% { opacity: 1; transform: none; } 84%, 100% { opacity: 0; transform: none; } }
+.fin-laurel { transform-origin: -9px -26px; transform: scale(0); animation: fin-laurel 12s cubic-bezier(.3, 1.6, .5, 1) infinite; }
+@keyframes fin-laurel { 0%, 50% { transform: scale(0); } 55%, 88% { transform: scale(1); } 92%, 100% { transform: scale(0); } }
+.fin-sun { animation: fin-sun 12s cubic-bezier(.3, 0, .2, 1) infinite; }
+@keyframes fin-sun { 0%, 6% { transform: translate(640px, 214px) scale(.82); opacity: 0; } 20% { opacity: 1; } 52% { transform: translate(640px, 126px) scale(1.03); opacity: 1; } 58%, 88% { transform: translate(640px, 132px) scale(1); opacity: 1; } 97%, 100% { transform: translate(640px, 214px) scale(.82); opacity: 0; } }
+.fin-rays { animation: fin-spin 40s linear infinite; }
+@keyframes fin-spin { to { transform: rotate(360deg); } }
+.fin-c { opacity: 0; animation: fin-conf 12s ease-out infinite; }
+@keyframes fin-conf { 0%, 49% { transform: rotate(var(--a)) translateX(0) rotate(0deg); opacity: 0; } 50.500% { opacity: 1; } 60% { transform: rotate(var(--a)) translateX(calc(40px + var(--k) * 3px)) rotate(200deg); opacity: 1; } 72%, 100% { transform: rotate(var(--a)) translateX(calc(52px + var(--k) * 3px)) translateY(16px) rotate(320deg); opacity: 0; } }
+.fin-spark { opacity: 0; animation: fin-spark 3.600s ease-in-out infinite; animation-delay: calc(var(--i) * .6s); transform-box: fill-box; transform-origin: center; }
+@keyframes fin-spark { 0%, 100% { opacity: 0; scale: .3; } 50% { opacity: .9; scale: 1; } }
+.fin-cloud-a { animation: fin-drift 16s ease-in-out infinite alternate; } .fin-cloud-b { animation: fin-drift 22s ease-in-out infinite alternate-reverse; }
+.fin-far { animation: fin-drift 30s ease-in-out infinite alternate; transform-origin: center; }
+@keyframes fin-drift { to { transform: translateX(24px); } }
+@media (hover: hover) { .fin-btn:hover svg { transform: translateX(5px); } }
+@media (min-width: 720px) { .nf-final.fin { padding: 52px 40px 44px; } .nf-final.fin::after { inset: 16px; --fr: 44px; } }
+@media (max-width: 520px) { .fin-flag:nth-child(even):not(.fin-last) .fin-tag { display: none; } .fin-wide { margin-left: -10px; margin-right: -10px; } }
+@media (prefers-reduced-motion: reduce) { .fin-art * { animation: none !important; } .fin-pop { transform: none; } .fin-trail { stroke-dashoffset: 0; } .fin-run { offset-distance: 100%; } .fin-sun { transform: translate(640px, 96px); } .fin-c { opacity: 0; } }

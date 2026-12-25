@@ -2,6 +2,9 @@
 
 One line per working day. Detail lives in `docs/session-YYYY-MM-DD-*.md`.
 
+## 2026-12-25
+- Closing card on every fitness page redrawn: sunset coral, corner frame, twelve flags going up one a week (it used to show six), a second link to the coach page and three fact chips. Scene redrawn by Goldsmith as a three-act loop: a jointed runner climbs, flags rise as he passes, he cheers at the top as the sun clears the ridge.
+
 ## 2026-12-24
 - Price at checkout: no price on the 12-pack panel, the place cards or the booking page until the last step, where a "Your price" card reveals it. One real comparison only (in-home: twelve single sessions at $250 against the pack). Gym members can switch to a pricing inquiry with a required contact box. The "Why" section on the fitness home is rewritten from sources (UCL habit study, CDC guidelines).
 

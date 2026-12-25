@@ -39,6 +39,8 @@ const P = {
   warrior2: [0, 0, 90, 90, -90, -90, 58, 0, -48, -48, 0, -22, 6, 0],
   // Tree: the lifted foot is placed by solving for the ankle, so the sole lies on the inside of the standing thigh, toes down.
   tree: [0, 0, 177, 184, 183, 177, 63, -94, 0, 0, 90, 0, 0, 0],
+  // Poses she passes through between shapes, so one flows into the next without coming back to standing.
+  lunge: [6, 0, 176, 180, 180, 176, 50, 0, -44, -46, 0, -20, 6, 0], squat: [14, 0, 40, 70, 34, 70, 96, -70, 88, -76, 0, 0, -4, 0],
   sugar: [98, -62, 0, 0, -131, -108.5, 3, -2, -100, -240, 0, 30, -22, 0],
 };
 // A move: [pose, milliseconds, 'hit'?] steps. The step marked hit lands the strike. `with` is the joint that lands.
@@ -60,12 +62,16 @@ const MOVES = {
 const MODES = {
   boxing: { rest: 'box', order: ['jab', 'cross', 'hook', 'cross', 'jab', 'jab', 'cross', 'upper'], tip: 'Pick a punch, or tap the bag', focus: 'boxing' },
   kickboxing: { rest: 'kick', order: ['teep', 'round', 'knee', 'switch', 'teep', 'round'], tip: 'Pick a strike, or tap the bag', focus: 'kickboxing' },
-  yoga: { rest: 'sit', order: ['warrior2', 'tree', 'warrior3', 'sugar', 'sit'], tip: 'Pick a shape. Breathe with the ring', focus: 'mobility' },
+  yoga: { rest: 'sit', order: ['warrior2', 'warrior3', 'sugar', 'tree', 'sit'], tip: 'Pick a shape. Breathe with the ring', focus: 'mobility' },
 };
 for (const k in MOVES) MOVES[k].id = k;
 for (const k in P) while (P[k].length < 17) P[k].push(0);
 // Sounds come from the labs' kit (synthesized, no files). One mute setting is shared across the site.
 const SOUND = { jab: 'jab', cross: 'cross', hook: 'cross', upper: 'upper', teep: 'kick', round: 'kick', switch: 'kick', knee: 'knee' };
+// How she gets from one yoga shape to the next. Most flow straight across. Tree stands on the other leg, so it passes
+// through a high lunge to and from warrior 3 and sugar cane, and anything to or from sitting passes through a squat.
+const ONE_LEG = { warrior3: 1, sugar: 1 };
+const via = (from, to) => from === to ? [] : (from === 'sit' || to === 'sit') ? ['squat'] : ((from === 'tree' && ONE_LEG[to]) || (to === 'tree' && ONE_LEG[from])) ? ['lunge'] : [];
 const rad = (a) => a * Math.PI / 180, dir = (a) => [Math.sin(rad(a)), Math.cos(rad(a))];
 const rot = (x, y, a) => [x * Math.cos(rad(a)) - y * Math.sin(rad(a)), x * Math.sin(rad(a)) + y * Math.cos(rad(a))];
 const ease = (k) => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2, snap = (k) => 1 - Math.pow(1 - k, 3);
@@ -150,23 +156,25 @@ export function mountArena() {
     if (!calm) { spark(x, y, m); st.bagV -= m.power * .5; st.freeze = 40 + m.power * 3; stage.classList.remove('ar-shake'); void stage.offsetWidth; stage.classList.add('ar-shake'); }
     haptic(m.power > 8 ? 'done' : 'tap'); SFX.play(SOUND[m.id] || 'jab', { intensity: .45 + m.power * .05 }); say(m.name + '!'); combo.querySelector('b').textContent = st.chain; combo.classList.toggle('on', st.chain > 1); combo.classList.remove('pop'); void combo.offsetWidth; combo.classList.add('pop'); count(); };
   const go = (id) => { const m = MOVES[id]; if (!m) return; if (st.move && !m.hold && st.queue.length > 1) return;
-    root.dataset.pose = ''; if (id === 'switch') { hopDust(); SFX.play('tick', { intensity: .6 }); } st.move = m; st.held = m.hold || null; st.queue = m.steps.map((s) => s.slice()); tip.hidden = true; stepOn();
+    root.dataset.pose = ''; if (id === 'switch') { hopDust(); SFX.play('tick', { intensity: .6 }); } st.move = m; if (m.hold) { fx.querySelectorAll('.ar-aura').forEach((n) => n.remove()); const v = via(st.at || 'sit', m.hold); st.queue = v.map((n) => [n, 560, 'in']).concat([[m.hold, v.length ? 900 : 1300, v.length ? 'out' : '']]); } else { st.at = null; st.queue = m.steps.map((s) => s.slice()); } tip.hidden = true; stepOn();
     if (m.hold) { say(m.name, 'ar-soft'); haptic('select'); SFX.play('inhale', { intensity: .5, dur: 1.1 }); live.textContent = m.name + '. Hold and breathe.'; }
     if (!st.seen[st.mode]) { st.seen[st.mode] = 1; track('fit_tab', { detail: 'arena_' + st.mode }); } };
-  const stepOn = () => { const s = st.queue.shift(); if (!s) { st.move = null; st.idleAt = performance.now(); return; } st.from = st.pose.slice(); st.to = P[s[0]]; st.dur = calm ? 1 : s[1]; st.t0 = performance.now(); st.hit = s[2] === 'hit'; };
+  const stepOn = () => { const s = st.queue.shift(); if (!s) { st.move = null; st.idleAt = performance.now(); return; } st.from = st.pose.slice(); st.to = P[s[0]].slice(); st.dur = calm ? 1 : s[1]; st.t0 = performance.now(); st.hit = s[2] === 'hit'; st.ek = s[2];
+    // In yoga the arms take the short way round between shapes.
+    if (st.move && st.move.hold) for (let i = 2; i < 6; i++) { while (st.to[i] - st.from[i] > 180) st.to[i] -= 360; while (st.to[i] - st.from[i] < -180) st.to[i] += 360; } };
   let last = 0;
   const frame = (now) => { const dt = Math.min(40, now - (last || now)); last = now;
     if (st.freeze > 0) { st.freeze -= dt; st.t0 += dt; } else {
-      const k = Math.min(1, (now - st.t0) / st.dur), e = st.hit ? snap(k) : ease(k);
+      const k = Math.min(1, (now - st.t0) / st.dur), e = st.hit ? snap(k) : st.ek === 'in' ? k * k : st.ek === 'out' ? 1 - (1 - k) * (1 - k) : ease(k);
       for (let i = 0; i < 17; i++) st.pose[i] = st.from[i] + (st.to[i] - st.from[i]) * e;
-      if (k >= 1) { if (st.hit) { st.hit = false; land(st.move, solve(st.pose)); } if (st.queue.length) stepOn(); else if (st.move) { if (st.move.hold) { SFX.play('exhale', { intensity: .5, dur: 1.6 }); aura(st.move, solve(st.pose)); root.dataset.pose = st.move.id; count(); } st.move = null; st.idleAt = now; } } }
+      if (k >= 1) { if (st.hit) { st.hit = false; land(st.move, solve(st.pose)); } if (st.queue.length) stepOn(); else if (st.move) { if (st.move.hold) { SFX.play('exhale', { intensity: .5, dur: 1.6 }); aura(st.move, solve(st.pose)); root.dataset.pose = st.move.id; st.at = st.move.hold; count(); } st.move = null; st.idleAt = now; } } }
     const yoga = st.mode === 'yoga', b = calm ? 0 : Math.sin(now / (yoga ? 1300 : 420));
     const idle = st.pose.slice(); if (!st.move && !calm) { if (yoga) { idle[2] += b * 1.2; idle[4] += b * 1.2; if (root.dataset.pose === 'tree') { const w = Math.sin(now / 1100); idle[0] += w * 1.3; idle[1] -= w * 1.3; idle[8] += w * .8; idle[9] += w * .8; } } else { idle[0] += b * 1.2; idle[2] += b * 2.5; idle[4] -= b * 2; idle[13] += Math.abs(Math.sin(now / 300)) * 2.2; } }
     const J = draw(idle, b); ribbon(now, J); const tn = st.pose[14] || 0; if (tn > .45 && st.wasTurn <= .45 && !calm) { pivot(J); if (st.move && st.move.id === 'round') { wind(J, true); SFX.play('whoosh', { intensity: .35 }); } } st.wasTurn = tn;
     const sn = st.pose[16] || 0; if (sn > .45 && st.wasSw <= .45 && !calm) { pivot(J, 'ra'); wind(J, true); SFX.play('whoosh', { intensity: .35 }); } st.wasSw = sn;
     st.bagV += (-st.bagA * .02 - st.bagV * .045) * (dt / 16); st.bagA += st.bagV * (dt / 16); if (st.bagA > 3) { st.bagA = 3; st.bagV *= -.25; } bag.setAttribute('transform', 'rotate(' + st.bagA.toFixed(2) + ' ' + BAG.x + ' ' + BAG.y + ')');
     if (st.on) requestAnimationFrame(frame); };
-  const setMode = (mode) => { if (!MODES[mode] || mode === st.mode) return; SFX.play(mode === 'yoga' ? 'next' : 'bell', { intensity: mode === 'yoga' ? .5 : .35 }); root.dataset.pose = ''; st.mode = mode; st.next = 0; st.chain = 0; st.held = null; root.dataset.mode = mode; haptic('select');
+  const setMode = (mode) => { if (!MODES[mode] || mode === st.mode) return; SFX.play(mode === 'yoga' ? 'next' : 'bell', { intensity: mode === 'yoga' ? .5 : .35 }); root.dataset.pose = ''; st.mode = mode; st.next = 0; st.chain = 0; st.held = null; st.at = mode === 'yoga' ? 'sit' : null; root.dataset.mode = mode; haptic('select');
     $$('[data-ar-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.arMode === mode))); $$('[data-ar-set]').forEach((s) => { s.hidden = s.dataset.arSet !== mode; });
     st.move = { name: '' }; st.queue = [[MODES[mode].rest, calm ? 1 : 520]]; stepOn(); st.move = null; combo.classList.remove('on'); tip.textContent = MODES[mode].tip; tip.hidden = false;
     book.href = '/fitness/book?pack=12&focus=' + MODES[mode].focus; call.className = 'ar-call'; };

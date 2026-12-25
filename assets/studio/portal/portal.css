@@ -780,3 +780,34 @@ dialog.pt-gate[data-at="pick"] .pt-gate-card { grid-template-rows: minmax(0, 1fr
 .pt-sheet .pt-grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .pt-sheet .pt-in { min-width: 0; }
 @media (max-width: 380px) { .pt-sheet input[type="time"].pt-in { padding-left: 8px; padding-right: 4px; } }
+
+/* Pills, second pass (2026-12-25). One family: same height, same radius, same press. A pressed pill never changes size. */
+.pt-chip { gap: 8px; padding: 0 16px; border: 1.5px solid var(--line); background: linear-gradient(#fff, #FBF7F3); color: var(--ink);
+  box-shadow: 0 1px 0 rgba(18, 20, 22, .04), 0 6px 14px -12px rgba(18, 20, 22, .35); letter-spacing: -.005em;
+  transition: transform 140ms var(--ease), background 160ms, border-color 160ms, box-shadow 160ms, color 160ms; }
+.pt-chip:active { transform: scale(.96); }
+.pt-chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; box-shadow: 0 8px 18px -12px rgba(18, 20, 22, .7); }
+.pt-chip-k { padding: 0 16px 0 7px; }
+.pt-chip-ic { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; flex: none; color: var(--c);
+  background: color-mix(in srgb, var(--c) 14%, #fff); transition: background 160ms, color 160ms, transform 240ms cubic-bezier(.3, 1.6, .5, 1); }
+.pt-chip-ic svg { width: 16px; height: 16px; display: block; }
+.pt-chip-k[aria-pressed="true"] { background: color-mix(in srgb, var(--c) 11%, #fff); border-color: var(--c); color: var(--ink);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 16%, transparent), 0 8px 18px -14px var(--c); }
+.pt-chip-k[aria-pressed="true"] .pt-chip-ic { background: var(--c); color: #fff; transform: scale(1.06); }
+.pt-reply { gap: 6px; border: 1.5px solid rgba(255, 255, 255, .26); background: rgba(255, 255, 255, .07); letter-spacing: -.005em;
+  transition: transform 140ms var(--ease), background 160ms, border-color 160ms, color 160ms, opacity 160ms; }
+.pt-reply:active { transform: scale(.96); }
+.pt-reply[aria-pressed="true"] { box-shadow: 0 10px 22px -12px var(--signal); }
+.pt-pill { gap: 7px; padding: 5px 11px 5px 9px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); }
+.pt-pill::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #D99A1E; flex: none; }
+.pt-pill.pt-ok { background: #EAF7F3; border-color: #BFE3D9; color: #0C6B5B; }
+.pt-pill.pt-ok::before { background: #12957F; }
+.pt-xp-l { padding: 5px 11px; background: #fff; box-shadow: 0 1px 0 rgba(18, 20, 22, .06), 0 6px 14px -10px rgba(18, 20, 22, .5); }
+.pt-delta { border: 1px solid transparent; }
+.pt-delta.pt-up { border-color: #BFE3D9; }
+.pt-delta.pt-down { border-color: #F6CDBF; }
+.pt-seg { padding: 4px; box-shadow: inset 0 1px 2px rgba(0, 0, 0, .18); }
+.pt-seg button { transition: background 180ms, color 180ms, transform 140ms var(--ease); }
+.pt-seg button:active { transform: scale(.96); }
+.pt-seg button[aria-pressed="true"] { box-shadow: 0 4px 10px -6px rgba(0, 0, 0, .55); }
+@media (prefers-reduced-motion: reduce) { .pt-chip, .pt-chip-ic, .pt-reply, .pt-seg button { transition: none; transform: none !important; } }

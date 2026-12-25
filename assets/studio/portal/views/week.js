@@ -50,7 +50,7 @@ export function mount(root, ctx) {
   // One hour is 44px tall at every width, so an hour block is close to a full touch target.
   const hh = 44, px = hh / 60;
 
-  q('[data-kinds]').innerHTML = PAINT.map((k) => `<button type="button" class="pt-chip" data-paint="${k}" aria-pressed="${k === ctx.ui.paint}"><i style="background:${BLOCK[k].c}"></i>${BLOCK[k].name}</button>`).join('');
+  q('[data-kinds]').innerHTML = PAINT.map((k) => `<button type="button" class="pt-chip pt-chip-k" style="--c:${BLOCK[k].c}" data-paint="${k}" aria-pressed="${k === ctx.ui.paint}"><span class="pt-chip-ic">${BLOCK[k].ic}</span>${BLOCK[k].name}</button>`).join('');
   q('[data-kinds]').addEventListener('click', (e) => {
     const b = e.target.closest('[data-paint]'); if (!b) return;
     ctx.ui.paint = b.dataset.paint; ctx.haptic('tap');
@@ -169,7 +169,7 @@ export function mount(root, ctx) {
     const s0 = block ? String(block.start_time).slice(0, 5) : hhmm(start), e0 = block ? String(block.end_time).slice(0, 5) : hhmm(end % 1440);
     const dlg = openSheet(ctx.root, { title: block ? 'Change this block' : 'Add a block', opener, cls: 'pt-bs', body: `
       <form data-bs novalidate>
-        <div class="pt-chips" role="group" aria-label="Kind">${PAINT.map((k) => `<button type="button" class="pt-chip" data-bs-kind="${k}" aria-pressed="${k === kind}"><i style="background:${BLOCK[k].c}"></i>${BLOCK[k].name}</button>`).join('')}</div>
+        <div class="pt-chips" role="group" aria-label="Kind">${PAINT.map((k) => `<button type="button" class="pt-chip pt-chip-k" style="--c:${BLOCK[k].c}" data-bs-kind="${k}" aria-pressed="${k === kind}"><span class="pt-chip-ic">${BLOCK[k].ic}</span>${BLOCK[k].name}</button>`).join('')}</div>
         <label class="pt-f">Day <select class="pt-in" data-bs-day>${D.DAY.map((n, i) => `<option value="${i}" ${i === day ? 'selected' : ''}>${['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'][i]}</option>`).join('')}</select></label>
         <div class="pt-grid2">
           <label class="pt-f">Start <input class="pt-in" type="time" step="1800" value="${s0}" required data-bs-start></label>

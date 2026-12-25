@@ -16,11 +16,11 @@ export const KIND = {
 };
 // The kinds a client can paint. Sleep comes from the profile, so it is drawn but never painted.
 export const BLOCK = {
-  busy:   { name: 'Busy',          c: 'var(--b-busy)' },
-  free:   { name: 'Free to train', short: 'Free', c: 'var(--b-free)' },
-  travel: { name: 'Travel',        c: 'var(--b-travel)' },
-  rest:   { name: 'Rest',          c: 'var(--b-rest)' },
-  sleep:  { name: 'Sleep',         c: 'var(--b-sleep)' },
+  busy:   { name: 'Busy',          c: 'var(--b-busy)', ic: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="12" height="8.5" rx="2"/><path d="M6 5V3.6A1.1 1.1 0 0 1 7.1 2.5h1.8A1.1 1.1 0 0 1 10 3.6V5M2 9h12"/></svg>' },
+  free:   { name: 'Free to train', short: 'Free', c: 'var(--b-free)', ic: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5v3M4.3 4.8v6.4M11.7 4.8v6.4M14 6.5v3M4.3 8h7.4"/></svg>' },
+  travel: { name: 'Travel',        c: 'var(--b-travel)', ic: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2 7 9M14 2l-4.2 11.5L7 9 2.5 6.2z"/></svg>' },
+  rest:   { name: 'Rest',          c: 'var(--b-rest)', ic: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.8 9.6A5.4 5.4 0 0 1 6.4 3.2a5.4 5.4 0 1 0 6.4 6.4z"/></svg>' },
+  sleep:  { name: 'Sleep',         c: 'var(--b-sleep)', ic: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.8 9.6A5.4 5.4 0 0 1 6.4 3.2a5.4 5.4 0 1 0 6.4 6.4z"/></svg>' },
 };
 export const PAINT = ['busy', 'free', 'travel', 'rest'];
 

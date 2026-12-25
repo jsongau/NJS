@@ -7,6 +7,14 @@
 // Demo-only extras live under `demo` and are not part of the contract:
 //   demo.setRole('client' | 'coach')   the Preview ribbon's Client / Coach switch
 //   demo.failNext(code, message)       the next write throws that PortalError (for testing undo on failure)
+// and one address switch, read once when the adapter is made: ?demo=1&state=<name>
+//   empty        Ana on her first day: no homework, no check-offs, no blocks, no uploads, no messages
+//   ended        Ana's coaching has ended (profile status 'ended'): every screen is read only
+//   paused       the same frame, status 'paused'
+//   coach-empty  the coach has no clients yet (switch to Coach in the ribbon)
+//   slow         every read takes about 1.5 seconds, so the loading skeleton can be seen
+//   load-fail    the first load fails once, so "Try again" can be seen
+//   upload-fail  the first upload stops at about 62% with a lost-connection error; the retry goes through
 import { PortalError } from './errors.js';
 import { iso, addDays, weekday, toTime, dueOn, weekPct } from './derive.js';
 
@@ -92,9 +100,18 @@ function seed() {
   return { next, assignments, logs, blocks, submissions, messages, sessions, profiles, checkins: {}, invites: [], files: new Map(), order: [ANA, MARCO, LENA] };
 }
 
-export function createDemoData() {
+const stateFromAddress = () => { try { return new URLSearchParams(location.search).get('state') || ''; } catch { return ''; } };
+
+export function createDemoData(state = stateFromAddress()) {
   const S = seed();
   let session = null, role = 'client', fail = null;
+  let loadFails = state === 'load-fail' ? 1 : 0, uploadFails = state === 'upload-fail' ? 1 : 0;
+  if (state === 'empty') {
+    for (const k of ['assignments', 'logs', 'blocks', 'submissions', 'messages', 'sessions']) S[k] = S[k].filter((r) => r.client_id !== ANA);
+    S.profiles[ANA].started_on = today();
+  }
+  if (state === 'ended' || state === 'paused') S.profiles[ANA].status = state;
+  if (state === 'coach-empty') S.order = [];
   const authSubs = new Set(), msgSubs = new Set();
 
   const me = () => (role === 'coach' ? COACH : ANA);
@@ -104,6 +121,7 @@ export function createDemoData() {
   // Every call: wait like a network, be signed in, and (for writes) be online.
   async function begin(write) {
     await lag();
+    if (state === 'slow' && !write) await wait(1400);
     if (!session) throw new PortalError('auth', 'Please sign in again.');
     if (write) {
       if (typeof navigator !== 'undefined' && navigator.onLine === false) throw new PortalError('offline', 'You are offline. That did not save. Try again when you are back online.');
@@ -150,7 +168,11 @@ export function createDemoData() {
       need(p.display_name && String(p.display_name).length <= 60, 'A name is 1 to 60 letters.');
       return copy(p);
     },
-    async listAssignments(clientId) { await begin(); return copy(mine(S.assignments, who(clientId)).filter((a) => a.active)); },
+    async listAssignments(clientId) {
+      await begin();
+      if (loadFails > 0) { loadFails--; throw new PortalError('unknown', 'That did not load. Please try again.'); }
+      return copy(mine(S.assignments, who(clientId)).filter((a) => a.active));
+    },
     async listLogs({ from, to } = {}, clientId) {
       await begin();
       return copy(mine(S.logs, who(clientId)).filter((l) => (!from || l.on_date >= from) && (!to || l.on_date <= to)));
@@ -222,7 +244,10 @@ export function createDemoData() {
       if (!file || !/^(image|video)\//.test(file.type || '')) throw new PortalError('invalid', 'That file is not a photo or video.');
       if (file.size > MAX_BYTES) throw new PortalError('too_large', `That is ${(file.size / 1048576).toFixed(0)} MB. Trim it under 100 MB, or send the best 20 seconds.`);
       let p = 0;
-      while (p < 1) { await wait(120); p = Math.min(1, p + 0.04 + Math.random() * 0.09); try { onProgress?.(p); } catch { /* the screen's own error */ } }
+      while (p < 1) {
+        await wait(120); p = Math.min(1, p + 0.04 + Math.random() * 0.09); try { onProgress?.(p); } catch { /* the screen's own error */ }
+        if (uploadFails > 0 && p >= 0.6) { uploadFails--; throw new PortalError('offline', `The connection dropped at ${Math.round(Math.min(p, 0.62) * 100)}%. Nothing was lost.`); }
+      }
       const video = file.type.startsWith('video'), ext = (file.name || '').split('.').pop().toLowerCase().replace(/[^a-z0-9]/g, '') || (video ? 'mp4' : 'jpg');
       const row = { id: S.next(), client_id: ANA, assignment_id: assignment_id ? Number(assignment_id) : null, kind: kind || (video ? 'video' : 'photo'),
         storage_path: `${ANA}/${(globalThis.crypto?.randomUUID?.() || 'file-' + Date.now())}.${ext}`, bytes: file.size, mime: file.type, note: note || null,

@@ -9,6 +9,8 @@ One line per working day. Detail lives in `docs/session-YYYY-MM-DD-*.md`.
 
 ## 2026-12-24
 - Price at checkout: no price on the 12-pack panel, the place cards or the booking page until the last step, where a "Your price" card reveals it. One real comparison only (in-home: twelve single sessions at $250 against the pack). Gym members can switch to a pricing inquiry with a required contact box. The "Why" section on the fitness home is rewritten from sources (UCL habit study, CDC guidelines).
+- Coach portal: Mary's UX audit applied to the repo build (week grid on touch, one day at a time on phones, every layer a real dialog with Back, no layout shift, 12px and 44px floors, swipe to complete, quick log, day summary, offline queue for check-offs, empty, loading, failure and ended states). Not committed or pushed. Table in docs/coach-portal-ux.md, "Applied 2026-12-25".
+
 ## 2026-12-23
 - Coach portal pushed in preview mode: /fitness/portal runs on made-up data until the database is applied live (PORTAL_LIVE in assets/studio/portal/portal-config.js).
 

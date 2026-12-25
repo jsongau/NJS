@@ -85,11 +85,91 @@ Then open `http://localhost:8765/fitness/portal/?demo=1`. Any email and any 6 di
 4. High fives use `messages.kind = 'highfive'`. The pending card shows until the client high-fives back.
 5. Feedback has one stored state (`feedback_seen_at`, set by "Got it"). The "new" dot clearing after 2.5 seconds is
    kept for the visit only, not stored.
-6. The week grid still takes over touch scrolling inside the day columns (as in the prototype), and painting has
-   no keyboard path. Short calendar blocks are under 44px tall.
+6. Fixed 2026-12-25 (see "Second pass" below): the week grid no longer takes over scrolling, and the block sheet is
+   the keyboard path.
 7. Loops (clouds, flame, water) run while their screen is shown and have no pause control. Reduced motion stops all.
-8. Back does not close the focus dialog (Mary's rule 5 asks for it). Esc and the close button do.
+8. Fixed 2026-12-25: Back closes focus mode and every sheet (`modal.js`).
 9. `tools/check-headlines.mjs` reports the screen-reader-only `h1` as "overflows its box" (it is 1px by design).
 10. Not added to `tools/build-preview.mjs` `ORDER` (that list is for modules `main.js` loads) or to `CHANGELOG.md`.
 11. The roster line for a client who is not picked shows "Since <date>" or unread messages; the prototype's
     free-text line ("Kickboxing, twice a week") has no column in the contract.
+
+## Second pass, 2026-12-25: Mary's audit applied
+
+Mary audited the old one-file prototype; every defect was first reproduced and measured on this build
+(`/home/claude/jane2-before.js`, numbers in `njs-preview/jane2/before.json`). The table of what was fixed, what was
+already fine and what was left is in `docs/coach-portal-ux.md` under "Applied 2026-12-25". Nothing was committed,
+pushed or applied to a database; the data contract and everything under `supabase/` are untouched.
+
+New files
+
+```
+assets/studio/portal/modal.js     openModal(dlg, { opener, back }): showModal plus Back-closes-it (pushState, popstate) and
+                                  focus back to the opener. openSheet(root, { title, body, opener }): a bottom sheet (a card
+                                  from 700px) built on open and removed on close. Every layer goes through here.
+assets/studio/portal/gesture.js   pure decisions: hold and slop numbers, swipeDay, snap30, paintSpan, spanError, cardSwipe,
+                                  the offline queue (queuePut, queueHas) and toastSide
+tests/studio/portal-ux.test.mjs   12 tests: those functions, the demo state switches, and the audit rules that can be read
+                                  from the source (no touch-action none, hidden means hidden, no type under 12px, ...)
+```
+
+What changed, by file
+
+- `app.js`: the gate is a `<dialog>` (no Esc or Back way out; one code box instead of six). The toast lasts 6 seconds,
+  pauses while a mouse moves over it, a finger is on it or focus is in it, has a 44px Undo, is hidden for real when off,
+  and goes to the top when the bottom would cover the control just pressed. Loading shows skeleton shapes after 300ms
+  and a "Try again" card after a failed load or 10 seconds. Check-offs made offline stay on screen, wait in `ctx.queue`
+  (kept in `localStorage` on the live adapter only) and are sent on `online`; other writes still undo themselves with
+  the adapter's sentence. `ctx.frozen` is true for a client whose profile status is `ended` or `paused`.
+  `ctx.ui` is reset on every sign-in or role change (homework order, picked day, answered cards).
+- `views/week.js`: rewritten. One hour is 44px. Under 700px one day shows, with a strip of seven day buttons and a
+  sideways swipe. Touch: nothing on touch down; tap empty space for the Add block sheet; tap a block for Change or
+  Remove; press and hold 350ms then drag to paint (armed ghost, `haptic('select')`). Mouse drag paints at once.
+  A change is add plus remove, because the contract has no update.
+- `views/today.js`: rewritten around "a tap never moves the layout". The list keeps its order for the visit
+  (`ctx.ui.hwOrder`); every card has an eyebrow line (kind, Up next or Done); widgets are built once (`frame`) and
+  patched; the ring is a button that opens the day summary; swipe right completes (touch only); press and hold a
+  circle, or the three-dot button, opens Log details; three one-tap answers under feedback.
+- `views/focus.js`: view transition from the card (skipped with reduced motion or no support), a "-1" button, a tap
+  zone over the lower 60% for reps, a live status line, landscape and short-screen layouts, and no haptic when a round
+  ends on the clock (only when the client presses Next round).
+- `views/send.js`, `thread.js`, `me.js`, `progress.js`, `coach.js`: Mary's wording, the upload failure line with Try
+  again and Remove under the drop zone, sending disabled offline with its reason, empty states, chart words moved from
+  SVG to HTML, the invite sheet for a coach with no clients, Every day and Weekdays shortcuts.
+- `portal.css`: a "Second pass" block at the end. Portal-only token overrides on `body[data-page="fit-portal"]`:
+  `--ink-3: #62676D`, block fills `--b-busy #5C6167`, `--b-free #B8432C`, `--b-travel #2F6A9C`, `--b-rest #0C6B5B`,
+  `--k-nutrition #B27A0A`, and the new `--pt-focus #5B3FD6`, `--line-ui`, `--ok-ink`, `--err-ink`, `--night-ink-3`.
+  `assets/studio/studio.css` was not touched.
+- `derive.js`: `trends()` rows also carry `done` and `due`; the badge reads "150 done".
+
+Demo state switches (demo adapter only, read once from the address)
+
+```
+/fitness/portal/?demo=1&state=empty         Ana's first day: nothing assigned, nothing logged, no messages
+/fitness/portal/?demo=1&state=ended         coaching ended: every screen read only
+/fitness/portal/?demo=1&state=paused        the same frame for a paused client
+/fitness/portal/?demo=1&state=coach-empty   switch to Coach in the ribbon: no clients, the invite sheet
+/fitness/portal/?demo=1&state=slow          reads take about 1.5 seconds, so the skeleton shows
+/fitness/portal/?demo=1&state=load-fail     the first load fails once: "Try again"
+/fitness/portal/?demo=1&state=upload-fail   the first upload stops near 62%; the retry goes through
+```
+
+Drives (outside the repo, need the server on 8765)
+
+- `node /home/claude/jane-shoot.js`: the original loop, selectors updated for the deliberate changes, now 200 checks.
+  It follows the weekday: the round timer is only driven on a Tuesday (the one day shadowbox and the hip flow are
+  both due), and it does not run on a Sunday (no timed homework is due).
+- `node /home/claude/jane2-shoot.js`: 848 checks at 320x568, 360x740, 390x844, 844x390 (all touch) and 1280x860, with
+  real touch input for swipes and holds, plus the states at 390 and 320. Screenshots in `njs-preview/jane2/`.
+
+Known gaps after this pass
+
+1. Live mode is still untested by me, and the offline queue's `localStorage` path only runs there.
+2. Not done from Mary's list: the four-tab client nav and three-tab coach desk, Today's new order (it is still 2,900px
+   tall at 390), the dark theme, chart scrubbers, the expired sign-in sheet, the "Nathan updated today" pill, the
+   sending bubble for slow messages, Cancel during an upload (the contract has no abort), month days as buttons, the
+   pull-down for the day sheet, the "Week one" starter rows, and Keep/Change as two reply fields.
+3. The soreness figure is now a picture only (its parts were 19px targets); the chips are the controls.
+4. Loops still have no pause control.
+5. The toast can sit over other controls for its six seconds on a very short screen (844x390); it only avoids the one
+   just pressed.

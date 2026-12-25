@@ -108,7 +108,7 @@ export function badges(assignments, logs, submissions, today) {
     { id: 'week', name: 'Full week', on: streak(assignments, idx, today) >= 7 },
     { id: 'clip', name: 'First clip', on: (submissions || []).length > 0 },
     { id: 'reps100', name: reps ? `100 ${noun(reps.title)}` : '100 reps', on: monthTotal(reps, idx, today) >= 100 },
-    { id: 'checks150', name: '150 check-offs', on: checks >= 150 },
+    { id: 'checks150', name: '150 done', on: checks >= 150 },
   ];
 }
 
@@ -141,12 +141,14 @@ export function records(assignments, logs, today) {
 export const KINDS = ['workout', 'mobility', 'habit', 'nutrition'];
 export function trends(assignments, logs, today) {
   const idx = indexLogs(logs);
-  const win = (kind, j) => {
+  const count = (kind, j) => {
     let due = 0, done = 0;
     for (let i = 0; i < 7; i++) { const d = addDays(today, -i - 7 * j); for (const a of dueOn(assignments, d)) if (a.kind === kind) { due++; if (doneOn(idx, a, d)) done++; } }
-    return due ? Math.round((done / due) * 100) : null;
+    return { due, done };
   };
-  return KINDS.map((kind) => { const weeks = [3, 2, 1, 0].map((j) => win(kind, j)); return { kind, weeks, now: weeks[3], delta: weeks[2] === null || weeks[3] === null ? 0 : weeks[3] - weeks[2] }; })
+  const win = (kind, j) => { const c = count(kind, j); return c.due ? Math.round((c.done / c.due) * 100) : null; };
+  // done and due are the real counts behind `now` (the last 7 days), so a screen can say "9 of 9" instead of a percent.
+  return KINDS.map((kind) => { const weeks = [3, 2, 1, 0].map((j) => win(kind, j)), c = count(kind, 0); return { kind, weeks, now: weeks[3], done: c.done, due: c.due, delta: weeks[2] === null || weeks[3] === null ? 0 : weeks[3] - weeks[2] }; })
     .filter((t) => t.now !== null);
 }
 

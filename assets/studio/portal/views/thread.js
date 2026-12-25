@@ -9,7 +9,9 @@ export function drawThread(box, ctx) {
   const coach = ctx.role === 'coach', list = ctx.S.messages || [], them = coach ? ctx.S.profile.avatar : 'fox';
   box.innerHTML = list.length ? list.map((m) => { const mine = m.from_coach === coach;
     return `<div class="pt-msg ${mine ? 'pt-me' : ''} ${m.kind === 'highfive' ? 'pt-msg-hi' : ''}">${mine ? '' : avatar(them)}<p>${esc(m.body)}<small>${when(m.created_at)}</small></p></div>`; }).join('')
-    : `<p class="pt-muted" style="margin:0;font-size:14px">No messages yet.</p>`;
+    : coach ? `<p class="pt-muted" style="margin:0;font-size:14px">No messages yet. The first one can be yours.</p>`
+    // Not a stored message: a line in Nathan's voice so the screen is never blank and the box below is obvious.
+    : `<div class="pt-msg-empty">${avatar('fox')}<p>Send me a clip or a question any time. I read everything.</p></div>`;
   box.scrollTop = box.scrollHeight;
 }
 

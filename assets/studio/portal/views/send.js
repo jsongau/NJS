@@ -9,8 +9,8 @@ const MAX = 100 * 1048576;
 
 export function mount(root, ctx) {
   root.innerHTML = `
-    <h2 class="pt-h1" style="font-size:26px;margin-bottom:4px" data-up-h>Send to Nathan</h2>
-    <p class="pt-muted" style="margin:0 0 16px" data-up-lede>A form-check clip, a meal photo, anything you want eyes on. Up to 100 MB.</p>
+    <h2 class="pt-h1" style="font-size:26px;margin-bottom:4px" data-up-h>Talk to Nathan</h2>
+    <p class="pt-muted" style="margin:0 0 16px" data-up-lede>Send me a clip, a meal photo or a question. I read everything.</p>
     <div class="pt-card pt-panel" style="margin-bottom:16px">
       <h3 class="pt-h2">Messages</h3>
       <div class="pt-msgs" data-msgs aria-live="polite" tabindex="0" role="log" aria-label="Messages"></div>
@@ -21,16 +21,17 @@ export function mount(root, ctx) {
         <input type="file" accept="image/*,video/*" class="sr" data-file>
         <span data-drop-inner style="display:grid;justify-items:center;gap:10px"></span>
       </label>
+      <div class="pt-up-status" data-up-status></div>
       <div class="pt-up-form">
-        <label class="pt-f">For which homework
+        <label class="pt-f">What is this for?
           <select class="pt-in" data-up-for></select>
         </label>
         <label class="pt-f">Note for Nathan <span class="pt-muted" style="font-weight:400">optional</span>
           <textarea class="pt-in" maxlength="500" placeholder="Round 3 felt slow. Am I dropping my right hand?" data-up-note></textarea>
         </label>
         <div class="pt-bar" aria-hidden="true"><i data-up-bar></i></div>
-        <div class="pt-up-status" role="status" data-up-status></div>
         <button class="pt-btn pt-sig" type="button" data-up-send disabled>Send</button>
+        <p class="pt-up-why" data-up-why hidden>Needs a connection. I'll keep your clip here.</p>
       </div>
     </div>
     <div class="pt-sec-h"><h3 class="pt-h2">Sent</h3></div>
@@ -41,25 +42,36 @@ export function mount(root, ctx) {
 
   bindThread(q('[data-msg-form]'), q('[data-msgs]'), ctx);
 
-  const idle = () => { q('[data-drop-inner]').innerHTML = `${CAM}<b style="color:var(--ink)">Record or pick a video or photo</b><span class="pt-muted" style="font-size:13px">On a phone this opens the camera. Up to 100 MB.</span>`; };
-  const status = (msg, err) => { const st = q('[data-up-status]'); st.textContent = msg; st.classList.toggle('pt-err', !!err); };
+  const idle = () => { q('[data-drop-inner]').innerHTML = `${CAM}<b style="color:var(--ink)">Add a clip or photo</b><span class="pt-muted" style="font-size:13px">Up to 100 MB. On a phone this opens the camera.</span>`; };
+  // What happened is said right under the box that caused it. A failure is an alert and comes with its two ways on:
+  // Try again (the file and the note are still here) or Remove.
+  const status = (msg, err, retry) => {
+    const st = q('[data-up-status]');
+    st.setAttribute('role', err ? 'alert' : 'status'); st.classList.toggle('pt-err', !!err); q('[data-drop]').classList.toggle('pt-bad', !!err && !!retry);
+    st.innerHTML = msg ? `<span>${esc(msg)}</span>${retry ? '<span class="pt-up-acts"><button type="button" data-up-retry>Try again</button><button type="button" data-up-drop>Remove</button></span>' : ''}` : '';
+  };
+  const offline = () => navigator.onLine === false;
+  const canSend = () => { const off = offline(); q('[data-up-send]').disabled = !file || sending || off; q('[data-up-why]').hidden = !(off && file); };
+  function clearFile() { file = null; if (preview) { URL.revokeObjectURL(preview); preview = null; } q('[data-up-bar]').style.width = '0'; idle(); status(''); canSend(); }
 
   function draw() {
     const s = S(), coach = ctx.readOnly, who = s.profile.display_name;
-    q('[data-up-h]').textContent = coach ? `${who}'s uploads` : 'Send to Nathan';
-    q('[data-up-lede]').textContent = coach ? `What ${who} has sent, and what you said back.` : 'A form-check clip, a meal photo, anything you want eyes on. Up to 100 MB.';
-    q('[data-up-box]').hidden = coach;
+    q('[data-up-h]').textContent = coach ? `${who}'s uploads` : 'Talk to Nathan';
+    q('[data-up-lede]').textContent = coach ? `What ${who} has sent, and what you said back.` : ctx.frozen ? 'Everything you sent me, and what I said back.' : 'Send me a clip, a meal photo or a question. I read everything.';
+    q('[data-up-box]').hidden = coach || ctx.frozen; q('[data-msg-form]').hidden = ctx.frozen;
     const inp = $('input', q('[data-msg-form]')); inp.placeholder = coach ? `Reply to ${who}` : 'Message Nathan'; inp.setAttribute('aria-label', inp.placeholder);
     drawThread(q('[data-msgs]'), ctx); readThread(ctx);
     const sel = q('[data-up-for]'), want = ctx.ui.upFor ?? sel.value;
-    sel.innerHTML = '<option value="">Something else</option>' + s.assignments.map((a) => `<option value="${a.id}" ${String(want) === String(a.id) ? 'selected' : ''}>${esc(a.title)}</option>`).join('');
+    sel.innerHTML = '<option value="">Just sharing</option>' + s.assignments.map((a) => `<option value="${a.id}" ${String(want) === String(a.id) ? 'selected' : ''}>${esc(a.title)}</option>`).join('');
     ctx.ui.upFor = null;
     if (!file && !sending) idle();
+    canSend();
+    if (ctx.ui.askFocus) { ctx.ui.askFocus = false; inp.focus(); }
     q('[data-subs]').innerHTML = s.submissions.length ? s.submissions.map((x) => `<article class="pt-card pt-sub" data-sub="${x.id}"><div class="pt-thumb" data-thumb="${esc(x.storage_path)}">${isVideo(x) ? IC.play : IC.send}</div>
       <div><h4 class="pt-h3">${esc(subTitle(x, s.assignments))}</h4><p class="pt-muted">${new Date(x.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}${x.note ? ' \u00b7 ' + esc(x.note) : ''}</p>
-      <p style="margin-top:6px">${x.feedback ? `<span class="pt-pill pt-ok">${coach ? 'You replied' : 'Nathan replied'}</span>` : `<span class="pt-pill">${coach ? 'Waiting for you' : 'Waiting for Nathan'}</span>`}</p>${x.feedback ? `<div class="pt-fb">${esc(x.feedback)}</div>` : ''}
-      ${!coach && !x.feedback && !String(x.id).startsWith('tmp-') ? `<button type="button" class="pt-sub-x" data-sub-x="${x.id}">Remove</button>` : ''}</div></article>`).join('')
-      : `<p class="pt-muted" style="margin:0">${coach ? 'Nothing sent yet.' : 'Nothing sent yet. Your first clip earns a badge.'}</p>`;
+      <p style="margin-top:6px">${x.feedback ? `<span class="pt-pill pt-ok">${coach ? 'You replied' : 'Nathan replied'}</span>` : `<span class="pt-pill">${coach ? 'To answer' : 'Sent, not answered yet'}</span>`}</p>${x.feedback ? `<div class="pt-fb">${esc(x.feedback)}</div>` : ''}
+      ${!coach && !ctx.frozen && !x.feedback && !String(x.id).startsWith('tmp-') ? `<button type="button" class="pt-sub-x" data-sub-x="${x.id}">Remove</button>` : ''}</div></article>`).join('')
+      : `<p class="pt-muted" style="margin:0">${coach ? 'Nothing sent yet.' : 'Nothing sent yet. Your first clip or photo shows up here, with what I say back.'}</p>`;
     thumbs();
   }
   // Thumbnails come from links that expire, asked for once per file. A video shows its first frame and never plays here.
@@ -81,16 +93,23 @@ export function mount(root, ctx) {
     if (sending) return;
     q('[data-up-bar]').style.width = '0';
     if (!f) return;
-    if (!/^(image|video)\//.test(f.type)) { status('That file is not a photo or video.', true); ctx.haptic('warn'); return; }
-    if (f.size > MAX) { status(`That is ${(f.size / 1048576).toFixed(0)} MB. Trim it under 100 MB, or send the best 20 seconds.`, true); ctx.haptic('warn'); return; }
+    if (!/^(image|video)\//.test(f.type)) { status('I can take photos and videos. That file is something else.', true); ctx.haptic('warn'); return; }
+    if (f.size > MAX) { status(`That clip is ${(f.size / 1048576).toFixed(0)} MB. The limit is 100. Trim it to the best 20 seconds and send that.`, true); ctx.haptic('warn'); return; }
     if (preview) URL.revokeObjectURL(preview);
     file = f; preview = URL.createObjectURL(f);
     q('[data-drop-inner]').innerHTML = f.type.startsWith('video') ? `<video src="${preview}" controls playsinline muted preload="metadata"></video>` : `<img src="${preview}" alt="Your photo">`;
     status(`${f.name} \u00b7 ${(f.size / 1048576).toFixed(1)} MB. Ready.`);
-    q('[data-up-send]').disabled = false;
+    canSend();
   }
-  q('[data-up-send]').addEventListener('click', async () => {
-    if (!file || sending) return; sending = true;
+  q('[data-up-status]').addEventListener('click', (e) => {
+    if (e.target.closest('[data-up-retry]')) { ctx.haptic('tap'); send(); }
+    else if (e.target.closest('[data-up-drop]')) { ctx.haptic('tap'); clearFile(); q('[data-drop]').focus?.(); }
+  });
+  q('[data-up-send]').addEventListener('click', () => send());
+  async function send() {
+    if (!file || sending) return;
+    if (offline()) { canSend(); return; }
+    sending = true;
     const btn = q('[data-up-send]'), bar = q('[data-up-bar]'), f = file, cache = S();
     const assignment_id = q('[data-up-for]').value ? Number(q('[data-up-for]').value) : null, note = q('[data-up-note]').value.trim();
     btn.disabled = true; status('Sending\u2026 0%');
@@ -101,13 +120,14 @@ export function mount(root, ctx) {
       file = null; if (preview) { URL.revokeObjectURL(preview); preview = null; }
       q('[data-up-note]').value = ''; bar.style.width = '0'; ctx.haptic('done');
       sending = false; if (ctx.view === 'send') draw();
-      status('Sent. Nathan usually replies within a day.');
+      status('Sent. I usually reply within a day.'); canSend();
     } catch (e) {
-      // Nothing is lost: the file and the note stay, and Send works as a retry.
-      sending = false; bar.style.width = '0'; btn.disabled = false; ctx.haptic('warn');
-      status((e?.name === 'PortalError' && e.message ? e.message : 'That did not send.') + ' Your file is still here: tap Send to try again.', true);
+      // Nothing is lost: the file and the note stay, and Try again sends them.
+      sending = false; bar.style.width = '0'; ctx.haptic('warn');
+      status(e?.name === 'PortalError' && e.message ? e.message : "That didn't go through on my end. Try again in a minute.", true, true);
+      canSend(); q('[data-up-retry]')?.focus();
     }
-  });
+  }
   q('[data-subs]').addEventListener('click', (e) => {
     const b = e.target.closest('[data-sub-x]'); if (!b) return;
     const cache = S(), i = cache.submissions.findIndex((x) => String(x.id) === b.dataset.subX); if (i < 0) return;
@@ -115,5 +135,5 @@ export function mount(root, ctx) {
     ctx.attempt(() => ctx.data.removeSubmission(row.id), () => { cache.submissions.splice(i, 0, row); });
   });
 
-  return { draw };
+  return { draw, net: canSend };
 }

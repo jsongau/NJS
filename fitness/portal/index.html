@@ -27,23 +27,32 @@
   <h1 class="sr">Coaching portal</h1>
   <div class="pt-top" data-top>
     <div class="pt-ribbon" role="note" data-ribbon hidden>
-      <span><b>Preview.</b> A made-up client and made-up homework. Nothing you type leaves this page.</span>
+      <span><b>Preview.</b> <span class="pt-rib-long">A made-up client and made-up homework. Nothing you type leaves this page.</span><span class="pt-rib-short">Made-up data. Nothing leaves this page.</span></span>
       <span class="pt-seg" role="group" aria-label="See it as">
         <button type="button" data-as="client" aria-pressed="true">Client</button>
         <button type="button" data-as="coach" aria-pressed="false">Coach</button>
       </span>
     </div>
-    <div class="pt-off" role="status" data-off hidden>You are offline. Changes will not save until you are back online.</div>
+    <div class="pt-off" role="status" data-off hidden>You're offline. Check-offs are saved on this phone and will sync.</div>
   </div>
 
   <div class="pt-app">
     <nav class="pt-rail" aria-label="Portal" data-nav></nav>
     <main class="pt-main" id="pt-main">
-      <p class="pt-load" data-load>Loading your coaching.</p>
+      <div class="pt-load" data-load aria-busy="true">
+        <p class="pt-load-say" role="status">Loading your day.</p>
+        <div class="pt-skel" aria-hidden="true"><i class="pt-sk-hero"></i><i class="pt-sk-note"></i><i class="pt-sk-h"></i><i class="pt-sk-card"></i><i class="pt-sk-card"></i><i class="pt-sk-card"></i><i class="pt-sk-card"></i></div>
+      </div>
+      <div class="pt-card pt-fail" data-fail hidden>
+        <span data-fail-av></span>
+        <h2 class="pt-h2">I couldn't load your day.</h2>
+        <button type="button" class="pt-btn pt-sig" data-fail-retry>Try again</button>
+        <p class="pt-muted">Your check-offs are safe.</p>
+      </div>
       <section class="pt-view" data-view="today" aria-label="Today"></section>
       <section class="pt-view" data-view="week" aria-label="Week"></section>
       <section class="pt-view" data-view="progress" aria-label="Progress"></section>
-      <section class="pt-view" data-view="send" aria-label="Send to Nathan"></section>
+      <section class="pt-view" data-view="send" aria-label="Talk to Nathan"></section>
       <section class="pt-view" data-view="me" aria-label="Me"></section>
       <section class="pt-view" data-view="coach" aria-label="Coach desk"></section>
     </main>

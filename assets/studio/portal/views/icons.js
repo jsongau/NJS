@@ -17,7 +17,7 @@ export const KIND = {
 // The kinds a client can paint. Sleep comes from the profile, so it is drawn but never painted.
 export const BLOCK = {
   busy:   { name: 'Busy',          c: 'var(--b-busy)' },
-  free:   { name: 'Good to train', c: 'var(--b-free)' },
+  free:   { name: 'Free to train', short: 'Free', c: 'var(--b-free)' },
   travel: { name: 'Travel',        c: 'var(--b-travel)' },
   rest:   { name: 'Rest',          c: 'var(--b-rest)' },
   sleep:  { name: 'Sleep',         c: 'var(--b-sleep)' },
@@ -34,7 +34,7 @@ export const feelFace = (f, sel) => `<svg viewBox="0 0 56 56" aria-hidden="true"
 
 export const SORE = [['shoulders', 'Shoulders'], ['chest', 'Chest'], ['arms', 'Arms'], ['core', 'Core'], ['hips', 'Hips'], ['quads', 'Quads'], ['calves', 'Calves']];
 export const SORE_C = ['#E9E1D8', '#FFC2AF', '#E8634A'];
-export const SORE_L = ['fine', 'a bit sore', 'very sore'];
+export const SORE_L = ['fine', 'a bit', 'very'];
 const BODY = {
   arms: '<rect x="17" y="58" width="13" height="52" rx="6.5"/><rect x="90" y="58" width="13" height="52" rx="6.5"/>',
   shoulders: '<ellipse cx="35" cy="50" rx="13" ry="10"/><ellipse cx="85" cy="50" rx="13" ry="10"/>',
@@ -44,7 +44,7 @@ const BODY = {
   quads: '<rect x="41" y="130" width="17" height="40" rx="8.5"/><rect x="62" y="130" width="17" height="40" rx="8.5"/>',
   calves: '<rect x="43" y="172" width="13" height="32" rx="6.5"/><rect x="64" y="172" width="13" height="32" rx="6.5"/>',
 };
-export const bodyFig = (m) => `<svg viewBox="0 0 120 210" role="group" aria-label="Body map"><circle cx="60" cy="20" r="14" fill="#E9E1D8"/><rect x="54" y="32" width="12" height="10" fill="#E9E1D8"/>
+export const bodyFig = (m) => `<svg class="pt-body" viewBox="0 0 120 210" aria-hidden="true"><circle cx="60" cy="20" r="14" fill="#E9E1D8"/><rect x="54" y="32" width="12" height="10" fill="#E9E1D8"/>
   ${Object.entries(BODY).map(([k, sh]) => `<g data-sore="${k}" fill="${SORE_C[m[k] || 0]}" stroke="#fff" stroke-width="2">${sh}</g>`).join('')}</svg>`;
 
 export const medal = (c1, c2, icon, id) => `<svg viewBox="0 0 60 68" aria-hidden="true"><defs><linearGradient id="pt-m${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient><clipPath id="pt-mc${id}"><circle cx="30" cy="40" r="22"/></clipPath></defs>
@@ -61,3 +61,6 @@ export const cup = (c1, c2, id) => `<svg viewBox="0 0 40 40" aria-hidden="true">
 export const HAND = '<svg class="pt-hand" viewBox="0 0 48 48" aria-hidden="true"><g fill="#FFD27A" stroke="#121416" stroke-width="1.6" stroke-linejoin="round"><rect x="12" y="9" width="6" height="20" rx="3"/><rect x="19" y="4" width="6" height="24" rx="3"/><rect x="26" y="6" width="6" height="22" rx="3"/><rect x="33" y="11" width="6" height="18" rx="3"/><path d="M12 24h27v8a12 12 0 0 1-12 12h-3a12 12 0 0 1-12-12z"/><path d="M12 31l-6-6a3 3 0 0 1 4-4l4 4"/></g></svg>';
 export const CAM = '<svg class="pt-cam" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="6" y="18" width="52" height="34" rx="9" fill="#121416"/><path d="M22 18l4-7h12l4 7" fill="#121416"/><circle cx="32" cy="34" r="11" fill="#2A2E35"/><g class="pt-lens"><circle cx="32" cy="34" r="7" fill="#FF8A6B"/><circle cx="29.5" cy="31.5" r="2" fill="#fff" opacity=".8"/></g><circle cx="49" cy="25" r="2" fill="#FF8A6B"/></svg>';
 export const REST_ART = '<svg class="pt-empty-art" viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="60" cy="80" rx="44" ry="6" fill="var(--surface-2)"/><path d="M24 70 q36 -40 72 0z" fill="#E5DDFB"/><circle cx="84" cy="26" r="12" fill="#2B2F4A"/><circle cx="89" cy="22" r="11" fill="var(--surface)"/><g class="pt-star"><path d="M30 20 l2 5 5 1 -5 2 -2 5 -2 -5 -5 -2 5 -1z" fill="#F0A93B"/></g><text x="56" y="44" font-size="16" fill="#4B4F70" font-family="Geist, sans-serif">z z</text></svg>';
+// A check-off that is saved on this phone and not sent yet.
+export const CLOUD_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h9.5a4 4 0 0 0 1.8-7.6M15.6 8.2A5.5 5.5 0 0 0 5.4 10 4 4 0 0 0 7 18"/><path d="M4 4l16 16"/></svg>';
+export const MORE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>';

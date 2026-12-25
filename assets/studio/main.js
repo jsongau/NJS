@@ -17,6 +17,7 @@ import { mountAgentPage } from './agentpage.js';
 import { $ } from './util.js';
 import { mountTracking, track } from './track.js';
 import { mountFitness } from './fitness.js';
+import { mountQuick } from './quick.js';
 import { mountArena } from './arena.js';
 import { mountBooker } from './booker.js';
 import { mountBookFx } from './bookfx.js';
@@ -162,6 +163,7 @@ async function boot() {
   mountComboLab();
   mountBreathLab();
   mountArena();
+  mountQuick();
   mountBooker();
   mountBookFx();
   mountPriceFx();

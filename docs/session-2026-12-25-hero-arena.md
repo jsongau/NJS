@@ -54,6 +54,17 @@ A headpiece per mode marks the change of focus.
 Seventh pass: sound. Reused the labs' synthesized kit instead of adding audio files; a speaker toggle under the stage
 mutes it (same stored setting as the labs). Sound is on by default but silent until the first tap.
 
+Eighth pass: Jay said the round kick's leg still faced the wrong way. Cause: the glute is drawn on the back of the
+thigh, so a horizontal leg showed the seat hanging underneath. Fix: once the hip has turned, the kicking thigh and shin
+are mirrored along their own axis (`ar-over`), which rolls the seat to the top and shows the inside of the thigh.
+The low kick became a switch kick (hop, swap feet, lead leg thrown; a seventeenth pose number turns the hips the other
+way). Yoga is now warrior 2, tree, warrior 3, sugar cane; cat and cow are gone. Her hair stays the same in every mode
+and yoga adds gold (headband, lotus, bangles, arm cuff, anklet). The mode switch became three illustrated plates.
+A crash shipped to preview only: `sw` was read before it was declared, which froze every move until fixed.
+
+Ninth pass: feet redrawn (heel, arch, ball, big toe with nail, ankle bone). Tree pose re-posed by solving for the
+ankle so the sole rests on the inner thigh above the knee; a slow sway, gripping toes, and a vine-and-leaf aura.
+
 ## Decisions
 - Built in SVG and plain JS, no library: it stays crawlable, weighs about 20 KB, and needs no art pipeline.
 - Rejected for now: three.js with a rigged 3D character (real fighting-game look, but 500 KB or more, a model and

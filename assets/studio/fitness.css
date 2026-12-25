@@ -2855,12 +2855,13 @@ article.nf-tile:active, article.nf-tile:hover { transform: none; border-color: v
 .ar .ar-hand, .ar .ar-pad, .ar .ar-ankle, .ar .ar-eye-shut, .ar .ar-mat, .ar .ar-sun { display: none; }
 .ar[data-mode="kickboxing"] .ar-boot, .ar[data-mode="yoga"] .ar-boot, .ar[data-mode="yoga"] .ar-glove, .ar[data-mode="yoga"] .ar-wrap, .ar[data-mode="yoga"] .ar-eye, .ar[data-mode="yoga"] .ar-halo, .ar[data-mode="yoga"] .ar-ropes { display: none; }
 .ar[data-mode="kickboxing"] .ar-bare, .ar[data-mode="kickboxing"] .ar-pad, .ar[data-mode="kickboxing"] .ar-ankle, .ar[data-mode="yoga"] .ar-bare, .ar[data-mode="yoga"] .ar-hand, .ar[data-mode="yoga"] .ar-eye-shut, .ar[data-mode="yoga"] .ar-mat, .ar[data-mode="yoga"] .ar-sun { display: inline; }
-/* A change of headpiece marks the change of focus: coral headband and ponytail for boxing, a Thai rope headband
-   and armbands for kickboxing, hair up with a lotus pin for yoga. */
+/* Her hair never changes. The kit marks the change of focus: coral headband for boxing; a teal rope headband and
+   armbands for kickboxing; a gold headband with a lotus, gold bangles, an arm cuff and an anklet for yoga. */
 .ar .ar-hp, .ar .ar-praj { display: none; }
 .ar[data-mode="kickboxing"] .ar-hp-kick, .ar[data-mode="kickboxing"] .ar-praj, .ar[data-mode="yoga"] .ar-hp-yoga { display: inline; }
 .ar[data-mode="kickboxing"] .ar-band { fill: #2FB3A3; } .ar[data-mode="kickboxing"] .ar-scr { fill: #1F8A7D; }
-.ar[data-mode="yoga"] .ar-band, .ar[data-mode="yoga"] .ar-scr, .ar[data-mode="yoga"] .ar-tails { display: none; }
+.ar[data-mode="yoga"] .ar-band, .ar[data-mode="yoga"] .ar-scr { fill: #EDBE4B; }
+.ar .ar-gold { display: none; } .ar[data-mode="yoga"] .ar-gold { display: inline; animation: ar-hp .5s cubic-bezier(.3, 1.8, .5, 1) both; transform-box: fill-box; transform-origin: center; }
 .ar-hp, .ar-praj { transform-box: fill-box; transform-origin: center; animation: ar-hp .5s cubic-bezier(.3, 1.8, .5, 1) both; }
 @keyframes ar-hp { from { scale: 0; rotate: -30deg; } }
 .ar-bag { transition: opacity .4s, translate .6s var(--nf-ease); }
@@ -2904,6 +2905,15 @@ article.nf-tile:active, article.nf-tile:hover { transform: none; border-color: v
 .ar-wind2 { stroke: var(--fxc); stroke-width: 2.200; stroke-dasharray: 30 400; }
 @keyframes ar-wind { from { stroke-dashoffset: 60; opacity: 0; } 20% { opacity: 1; } to { stroke-dashoffset: -300; opacity: 0; } }
 .ar-piv .ar-piv2 { stroke: var(--fxc); animation-delay: .08s; }
+.ar-root { stroke-width: 2.400; stroke-dasharray: 60; animation: ar-beam 2.200s ease-out both; }
+.ar-aura .ar-vine { stroke: #2F8F5B; stroke-width: 2.600; stroke-dasharray: 280; animation: ar-vine 3.400s ease-out var(--d, 0s) both; }
+@keyframes ar-vine { from { stroke-dashoffset: 280; opacity: 0; } 12% { opacity: 1; } 55% { stroke-dashoffset: 0; } 85% { opacity: 1; } to { stroke-dashoffset: 0; opacity: 0; } }
+.ar-aura .ar-leaf { fill: #BDE8C8; stroke: #2F8F5B; stroke-width: 1.600; animation: ar-leaf 3s cubic-bezier(.3, 1.6, .5, 1) var(--d, 0s) both; transform-box: fill-box; transform-origin: left center; }
+@keyframes ar-leaf { from { scale: 0; opacity: 0; } 18% { scale: 1.15; opacity: 1; } 28% { scale: 1; } 80% { opacity: 1; } to { opacity: 0; } }
+.ar-aura-tree .ar-root { stroke: #2F8F5B; }
+/* Toes: a slow grip and release on the mat in yoga. */
+.ar[data-mode="yoga"] .ar-toes { transform-box: fill-box; transform-origin: left center; animation: ar-toes 3.600s ease-in-out infinite; }
+@keyframes ar-toes { 0%, 100% { transform: none; } 50% { transform: rotate(-5deg) scaleX(1.05); } }
 /* Auras: one per yoga shape, drawn around her once she settles. */
 .ar-aura * { fill: none; stroke: var(--fxc); stroke-linecap: round; stroke-linejoin: round; }
 .ar-aura .ar-tw { fill: #fff; stroke: var(--fxc); animation-duration: 1.400s; }
@@ -2959,11 +2969,32 @@ article.nf-tile:active, article.nf-tile:hover { transform: none; border-color: v
 @media (hover: hover) { .ar-book:hover svg { translate: 3px 0; } }
 /* Controls under the card: what to train, then the moves, then one line and a link to that page. */
 .ar-ui { display: grid; gap: 10px; }
-.ar-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: 999px; background: #121416; }
-.ar-tabs button { min-height: 44px; padding: 0 8px; border: 0; border-radius: 999px; background: none; font: 650 15px/1 var(--sans); color: #C9CCC4; cursor: pointer; transition: background .25s, color .2s; }
-.ar-tabs button[aria-pressed="true"] { background: #FF8A6B; color: #121416; }
-.ar[data-mode="kickboxing"] .ar-tabs button[aria-pressed="true"] { background: #7FD3C8; } .ar[data-mode="yoga"] .ar-tabs button[aria-pressed="true"] { background: #B9A7F5; }
-.ar-tabs button:focus-visible, .ar-moves button:focus-visible { outline: 3px solid #121416; outline-offset: 2px; }
+/* The mode switch: three plates, each with its own drawing and colour. The chosen one lifts, fills and plays. */
+.ar-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.ar-tab { --tc: #FF8A6B; --tw: #FFE9E1; position: relative; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 8px; min-height: 56px; padding: 6px 10px 6px 6px; border-radius: 18px; border: 1.500px solid #121416; background: #fff; font: 700 15px/1.1 var(--sans); letter-spacing: -.01em; color: #121416; text-align: left; cursor: pointer; overflow: hidden; box-shadow: 0 4px 0 #121416; transition: transform .12s, box-shadow .12s, background .25s; -webkit-tap-highlight-color: transparent; }
+.ar-tab-kickboxing { --tc: #2FB3A3; --tw: #DDF3EF; } .ar-tab-yoga { --tc: #7A5BD0; --tw: #EAE3FB; }
+.ar-tab svg { width: 42px; height: 42px; padding: 5px; border-radius: 13px; background: var(--tw); box-sizing: border-box; overflow: visible; transition: background .25s; }
+.ar-tab svg .f { fill: var(--tc); stroke: #121416; stroke-width: 1.800; stroke-linejoin: round; } .ar-tab svg .d { fill: #121416; stroke: #121416; stroke-width: 1.800; stroke-linejoin: round; }
+.ar-tab svg .l, .ar-tab svg .h, .ar-ti-fx { fill: none; stroke: #121416; stroke-width: 1.600; stroke-linecap: round; stroke-linejoin: round; } .ar-tab svg .h { stroke: #fff; opacity: .7; }
+.ar-ti { transform-box: fill-box; transform-origin: center; } .ar-ti-fx { opacity: 0; }
+.ar-tab::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: 5px; height: 3px; border-radius: 2px; background: #121416; scale: 0 1; transition: scale .3s var(--nf-ease); }
+.ar-tab:active { transform: translateY(4px); box-shadow: 0 0 0 #121416; }
+.ar-tab[aria-pressed="true"] { background: linear-gradient(160deg, color-mix(in srgb, var(--tc) 55%, #fff), var(--tc)); box-shadow: 0 4px 0 #121416, 0 16px 24px -16px var(--tc); }
+.ar-tab[aria-pressed="true"]::after { scale: 1 1; }
+.ar-tab[aria-pressed="true"] svg { background: #fff; } .ar-tab[aria-pressed="true"] .ar-ti-fx { opacity: 1; }
+.ar-tab-yoga[aria-pressed="true"] { color: #fff; } .ar-tab-yoga[aria-pressed="true"]::after { background: #fff; }
+.ar-tab[aria-pressed="true"] .ar-ti-box { animation: ar-ti-box 1.400s ease-in-out infinite; } .ar-tab[aria-pressed="true"] .ar-ti-kick { animation: ar-ti-kick 1.600s ease-in-out infinite; transform-origin: 20% 20%; }
+.ar-tab[aria-pressed="true"] .ar-ti-yoga .p2 { animation: ar-ti-p2 3s ease-in-out infinite; transform-box: fill-box; transform-origin: right bottom; } .ar-tab[aria-pressed="true"] .ar-ti-yoga .p3 { animation: ar-ti-p3 3s ease-in-out infinite; transform-box: fill-box; transform-origin: left bottom; }
+@keyframes ar-ti-box { 0%, 60%, 100% { transform: none; } 70% { transform: translateX(-3px); } 80% { transform: translateX(4px) scale(1.06); } }
+@keyframes ar-ti-kick { 0%, 55%, 100% { transform: none; } 68% { transform: rotate(14deg); } 80% { transform: rotate(-16deg); } }
+@keyframes ar-ti-p2 { 50% { transform: rotate(-12deg); } } @keyframes ar-ti-p3 { 50% { transform: rotate(12deg); } }
+@media (hover: hover) { .ar-tab:hover svg { background: color-mix(in srgb, var(--tc) 30%, #fff); } }
+@media (max-width: 560px) { .ar-tabs { gap: 6px; } .ar-tab { grid-template-columns: 1fr; justify-items: center; gap: 4px; padding: 8px 4px 12px; text-align: center; font-size: 13px; min-height: 76px; } .ar-tab svg { width: 38px; height: 38px; } }
+/* The leg that kicks turns over with the hip: the side stripe gives way to the inside of the thigh. */
+.ar .ar-inn { display: none; } .ar .ar-over .ar-inn { display: inline; } .ar .ar-over .ar-out { display: none; }
+.ar-swap { fill: none; stroke: #121416; stroke-width: 2.600; stroke-linecap: round; stroke-linejoin: round; animation: ar-streak .45s ease-out both; }
+.ar-sweep2 { stroke: #121416; stroke-width: 3; opacity: .6; animation-delay: .05s; }
+.ar-tab:focus-visible, .ar-moves button:focus-visible { outline: 3px solid #121416; outline-offset: 2px; }
 .ar-set { display: grid; gap: 8px; } .ar-set[hidden] { display: none; }
 .ar-moves { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 8px; }
 .ar-moves button { min-height: 50px; padding: 0 6px; border-radius: 16px; border: 1.500px solid #121416; background: #fff; font: 650 15px/1.1 var(--sans); color: #121416; cursor: pointer; box-shadow: 0 4px 0 #121416; transition: transform .08s, box-shadow .08s, background .2s; }
@@ -2975,5 +3006,5 @@ article.nf-tile:active, article.nf-tile:hover { transform: none; border-color: v
 .ar-also .nf-kx { width: 40px; height: 40px; border-radius: 13px; }
 .ar-also span { min-width: 0; }
 @media (hover: hover) { .ar-moves button:hover { background: #FFF0EA; } }
-@media (max-width: 560px) { .ar-stage { border-radius: 24px; } .ar-call { left: 14px; top: 44px; } .ar-combo { right: 14px; top: 40px; } .ar-combo b { font-size: 32px; } .ar-moves button { font-size: 13.500px; } .ar-tabs button { font-size: 14px; } }
-@media (prefers-reduced-motion: reduce) { .ar-halo, .ar-breath, .ar-tail-a, .ar-tail-b, .ar-tip, .ar-shake .ar-svg, .ar-call.ar-in, .ar-book.ar-wake, .ar-hp, .ar-praj { animation: none !important; } .ar-call.ar-in { opacity: 1; } }
+@media (max-width: 560px) { .ar-stage { border-radius: 24px; } .ar-call { left: 14px; top: 44px; } .ar-combo { right: 14px; top: 40px; } .ar-combo b { font-size: 32px; } .ar-moves button { font-size: 13.500px; } }
+@media (prefers-reduced-motion: reduce) { .ar-halo, .ar-breath, .ar-tail-a, .ar-tail-b, .ar-tip, .ar-shake .ar-svg, .ar-call.ar-in, .ar-book.ar-wake, .ar-hp, .ar-praj, .ar-ti, .ar-ti .f, .ar-toes { animation: none !important; } .ar-call.ar-in { opacity: 1; } }

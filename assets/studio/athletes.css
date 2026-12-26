@@ -48,10 +48,12 @@
 .ath-deck[data-live] .ath-pane:not(.is-on):nth-child(odd) { --ath-tilt: -1.5deg; }
 .ath-deck[data-live] .ath-pane:not(.is-on) .ath-go { pointer-events: none; }
 .ath-cov { display: block; width: 100%; height: 190px; }
-.ath-cov-ring { transform-origin: 980px 160px; animation: ath-turn 40s linear infinite; }
-.ath-cov-bag { transform-origin: 167px 0; animation: ath-sway 3.6s ease-in-out infinite; }
-@keyframes ath-turn { to { transform: rotate(360deg); } }
-@keyframes ath-sway { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+.ath-cov-bag { transform-origin: 700px 0; animation: ath-sway 4.2s ease-in-out infinite; }
+.ath-cov-lotus { transform-origin: 700px 222px; animation: ath-breathe 6s ease-in-out infinite; }
+.ath-tw { transform-box: fill-box; transform-origin: 50% 50%; animation: ath-tw 3.4s ease-in-out infinite; }
+@keyframes ath-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.045); } }
+@keyframes ath-tw { 0%, 100% { opacity: .15; transform: scale(.6) rotate(0); } 50% { opacity: 1; transform: scale(1) rotate(45deg); } }
+@keyframes ath-sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
 .ath-pane-b { position: relative; flex: 1; padding: 0 26px 26px; display: flex; flex-direction: column; align-items: flex-start; }
 .ath-pane-face, .ath-ava { display: grid; place-items: center; width: 116px; height: 116px; margin-top: -58px; border-radius: 30px; border: 3px solid var(--ink); background: var(--ath-w); box-shadow: 5px 5px 0 var(--ink); overflow: hidden; }
 .ath-pane-face svg, .ath-ava svg { width: 70%; height: 70%; } .ath-pane-face img, .ath-ava img, .ath-ring-f img, .ath-mini img { width: 100%; height: 100%; object-fit: cover; }
@@ -202,3 +204,5 @@ body .ath-hero .btn-lime:hover, body .ath-pro .btn-lime:hover { background: line
 .ath-hero .ath-pane:not(.ath-open-pane) { color: var(--ink-2); }
 .ath-cta .ath-go-2 { margin-top: 0; min-height: 52px; }
 .ath-rings[hidden] { display: none; }
+.ath-open-art { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.ath-open-pane { position: relative; overflow: hidden; } .ath-open-pane .ath-pane-b { position: relative; }

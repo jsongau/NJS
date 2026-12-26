@@ -2460,3 +2460,7 @@ footer:not(.nf-foot) a.ft-door { margin-top: 16px; }
 .top .mn-ath .mn-ath-p { font-size: 14px; line-height: 1.45; color: #D9CBD3; opacity: 1; }
 .mn-ath-go { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; border-radius: 999px; background: linear-gradient(100deg, #FF5FA4, #FF9A78); color: #1B0E19; font-weight: 700; }
 .mn-ath-arr { width: 16px; height: 16px; }
+.mn-ath-art { position: absolute; right: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+.mn-ath-art .ath-tw { transform-box: fill-box; transform-origin: 50% 50%; animation: mn-ath-tw 3.4s ease-in-out infinite; }
+@keyframes mn-ath-tw { 0%, 100% { opacity: .2; transform: scale(.6); } 50% { opacity: 1; transform: scale(1) rotate(45deg); } }
+.mn-ath > span { position: relative; }

@@ -3,6 +3,7 @@
 One line per working day. Detail lives in `docs/session-YYYY-MM-DD-*.md`.
 
 ## 2026-12-26
+- Header back to the logo and wordmark; the switch between Fitness and Studio moved to both footers, Fitness first.
 - Portal preview opens signed in as the made-up client, with the Client and Coach switch, instead of a sign-in box.
 - Fitness footer: the page-wide name removed, every row on one grid, a drawing and colour per column. Ask floater: the NJ mark as its avatar and a "Sign me up" path with one door per place.
 - Los Angeles added for search and AI answers: service areas in the page data, the home title and description, a visible question and answer, the footer, and a new llms.txt.

@@ -3495,3 +3495,7 @@ html:has(.gd-toc) { scroll-padding-top: 150px; }
 @media (max-width: 1023px) { .ft3 .ft-head, .ft3 .ft-cols, .ft3 .ft-base { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; } .ft3 .ft-brand, .ft3 .ft-act { grid-column: 1 / -1; } .ft3 .ft-act { padding-top: 22px; } .ft3 .ft-col:nth-child(n+3) { border-top: 3px solid var(--cc); } .ft3 .ft-col:nth-child(3) { padding-left: 0; } .ft3 .ft-base .ft-door { grid-column: 1; } .ft3 .ft-base .ft-up { grid-column: 2; } .nf-foot.ft3 .ft-base .legal { grid-column: 1 / -1; grid-row: 2; margin-top: 18px; } }
 @media (max-width: 719px) { .ft3 .ft-col, .ft3 .ft-col + .ft-col { padding: 18px 0 4px; } .nf-foot.ft3 h3 { font-size: 17px; gap: 10px; } .nf-foot.ft3 h3 i { width: 38px; height: 38px; border-radius: 12px; } .nf-foot.ft3 h3 i svg { width: 30px; height: 30px; } .ft3 .ft-head, .ft3 .ft-cols, .ft3 .ft-base { column-gap: 16px; } }
 @media (prefers-reduced-motion: reduce) { .nf-foot.ft3 h3 i { transition: none; } }
+
+/* The fitness footer's last row: the two-side switch, the back-to-top button, then the small print under them. */
+.ft3 .ft-base .ft-sw { grid-column: 1 / 4; } .ft3 .ft-base .ft-up { grid-column: 4; justify-self: end; } .nf-foot.ft3 .ft-base .legal { grid-column: 1 / -1; grid-row: 2; margin-top: 20px; max-width: 110ch; }
+@media (max-width: 1023px) { .ft3 .ft-base .ft-sw { grid-column: 1 / -1; } .ft3 .ft-base .ft-up { grid-column: 1 / -1; grid-row: 3; justify-self: start; margin-top: 16px; } }

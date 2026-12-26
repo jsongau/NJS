@@ -2345,7 +2345,6 @@ body[data-mode="fitness"] .ask { --ak: #FF8A6B; }
    The chip for the side you are on is the dark one. The wordmark text is gone: the chips name both sides. */
 .mode.md { display: inline-flex; gap: 8px; padding: 0; border: 0; background: none; border-radius: 0; }
 .mode.md::before { content: none; }
-.top .logo span:not(.logo-m) { display: none; }
 .md-a, .mode.md a { --dc: #FF4DA6; display: inline-flex; align-items: center; justify-content: flex-start; gap: 9px; min-height: 46px; padding: 5px 14px 5px 5px; border-radius: 15px; background: #fff; color: #121416; font: inherit; text-align: left; box-shadow: 0 0 0 1px rgba(18, 20, 22, .1), 0 3px 0 var(--dc); transition: transform .25s cubic-bezier(.2, .9, .3, 1.2), box-shadow .25s; }
 .mode.md a.md-fit { --dc: #FF8A6B; }
 .md-a i { display: block; flex: none; width: 36px; height: 36px; } .md-a i svg { display: block; width: 36px; height: 36px; overflow: visible; } .md-a .dr-bg { fill: var(--dc); }
@@ -2438,3 +2437,12 @@ body[data-mode="fitness"] .ask-av-s { stroke: #FF8A6B; } body[data-mode="fitness
 @keyframes ask-av-hop { 0%, 82%, 100% { transform: translateY(0); } 89% { transform: translateY(-4px); } 95% { transform: translateY(0) scale(1.2, .8); } }
 @media (prefers-reduced-motion: reduce) { .ask-av-d { animation: none; } }
 .ask-av-m svg rect:first-child { stroke: rgba(255, 255, 255, .22); stroke-width: 1.500; }
+
+/* 2026-12-26: the header is back to the logo and its wordmark; the switch between the two sides lives in both footers (.ft-sw). */
+@media (max-width: 859px) { .top .logo span:not(.logo-m) { display: block; } .top .logo small { display: none; } }
+@media (max-width: 369px) { .top .logo span:not(.logo-m) { display: none; } }
+footer .mode.md.ft-sw { display: flex; flex-wrap: wrap; gap: 10px; }
+footer .mode.md.ft-sw a { display: inline-flex; min-height: 54px; padding: 6px 16px 6px 6px; gap: 10px; border-radius: 16px; }
+footer .ft-sw .md-a i, footer .ft-sw .md-a i svg { width: 40px; height: 40px; } footer .ft-sw .md-a b { font-size: 14.500px; } footer .ft-sw .md-a u { display: inline; } footer .ft-sw .md-a small { display: block; font-size: 11.500px; }
+footer .ft-sw-row { grid-column: 1 / -1; }
+@media (max-width: 479px) { footer .mode.md.ft-sw a { flex: 1 1 100%; } }

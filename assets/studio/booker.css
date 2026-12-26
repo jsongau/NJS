@@ -744,3 +744,4 @@ button.bkc-d[aria-pressed="true"] { background: #121416; color: #fff; opacity: 1
 @media (max-width: 560px) { .bk .pack.dark { grid-template-columns: 1fr; } .bk .pack.dark .bk-n { grid-row: auto; } .bk .pack.dark h3, .bk .pack.dark p:not(.bk-n), .bk .pack.dark .weeks { grid-column: 1; } }
 .bk .bkp { padding: 14px 22px 4px; min-height: 0; } .bkp-top { margin-bottom: 8px; }
 .px .px-price .px-mgr { margin: 6px 0 0; } .px .px-mem { margin-top: 10px; }
+@media (max-width: 560px) { .bk .bkp { padding: 12px 12px 4px; } .bkp-rail { gap: 4px; } }

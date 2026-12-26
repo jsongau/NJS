@@ -168,7 +168,7 @@ const jewel = (ic) => (ic.startsWith('kx-') ? '<span class="mn-ico mn-kx">' + ki
 const fitCols = (id) => FIT[id].map(([h, items]) => '<div class="mn-col"><p class="mn-hd">' + esc(h) + '</p><ul>' + items.map((x) => link(...x)).join('') + '</ul></div>').join('');
 // The 12-pack card that closes the training panel: once a week is the pack, twice a week is the push.
 const packCard = '<aside class="mn-feat mn-pack"><p class="mn-kick">The 12-pack</p><p class="mn-pack-n">12<small>private sessions</small></p>' +
-  '<p class="mn-p">Once a week, built around the focus you pick. <b>Twice a week is the foundation:</b> two fixed days turn training into discipline.</p>' +
+  '<p class="mn-p">Private sessions, one a week, built around the focus you pick. <b>Train with me at a gym</b> and your membership comes with the pack.</p>' +
   '<a class="btn btn-lime mn-go" href="/fitness/book?pack=12">Book your first session</a><p class="mn-fine">No card needed. I confirm by email.</p></aside>';
 
 function teachPanel() {

@@ -77,3 +77,22 @@ Jay sent the same section twice and said it was still not fixed. The first time 
 **Fix:** the arena's four are now `arena-ring`, `arena-spin`, `arena-pop`, `arena-rise`. Two older doubles in `studio.css` from November (`draw`, `sweep`, redefined for the icon hovers) became `gi-draw` and `gi-sweep`. `tests/studio/css-keyframes.test.mjs` fails on any repeat.
 
 **Lesson for the next session:** when Jay sends a screenshot with a short complaint, look at the whole screenshot for what is visibly wrong before reading the words narrowly.
+
+## Night: habit guide, Open times, hero cards, arena prompt, member switch
+
+**Built (committed on branch `habit`, not pushed at the time of writing)**
+- `/fitness/notes/habit-guide`: why a habit, five steps, why a membership alone is not enough, what a coach changes, is it worth the money (with a "keep your money when" list), what we do not know, seven sources. Sources read this day: Lally 2010 (abstract and UCL news page), Gollwitzer and Sheeran 2006 (abstract and the authors' later summaries), DellaVigna and Malmendier 2006, Carrera and others (gym incentives trial), Fisher and others 2022, CDC adult overview.
+- The gym study's figures differ between the working paper (7,978 members, 4.8 visits) and the published paper (7,752 members, 4.3 visits). The page says "about 7,750" and "about four times a month".
+- "Why it works" on the home page: four tiles, an if-then plan (weekday and part of day; the link carries only `dow`). `booker.js` now honours `dow` without `loc`.
+- Open times restyle; the dark mock-up on the left looked like a second widget and was replaced by four steps.
+- Hero stack: 12-pack card as a strip above the arena; booking card "Book now", chips "Pick a focus", "Pick a place".
+- Arena panel: auto play on open, `.is-on` on the move in play, a booking prompt after eight moves.
+- Quick sheet: member switch.
+
+**Declined**
+- "Use hypnosis and hypno suggestion throughout the whole site to ensure sign up." Not done. Covert suggestion is meant to get round a visitor's judgment, which is against the honest-copy rule, and there is no good evidence it works. The guide persuades with sources, specifics and a plain "when not to".
+- "Train immediately" on the booking card: Jay confirms times by email, so the card does not promise it.
+
+**Asked for, needs a plan and Jay's answers first**
+- A sweepstakes funnel (enter to win a friends and family discount). Open questions: the prize and its real value, how many winners, dates, who can enter, how the winner is drawn. Needs official rules and a "no purchase necessary" line; California regulates sweepstakes, so the rules should be checked by a lawyer. It also needs a new lead door (database and function).
+- A member path on the booking page itself (a third choice beside "The 12-pack" and "One session").

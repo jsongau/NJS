@@ -251,6 +251,8 @@ export const PAGES = {
     capWord(guideN('pilates')) + ' reformer Pilates studios across Los Angeles, Orange County and the Inland Empire, with what each offers and its official link.', null),
   'fit-note-warmup': fitPage('notes/warm-up', 'Warm-up', 'A Ten Minute Warm-Up That Works: Four Parts, With Sources · NJS Fitness',
     'A four-part warm-up for lifting and striking, and what the research says about warm-ups, injuries and static stretching.', null),
+  'fit-note-habit': fitPage('notes/habit-guide', 'The habit guide', 'How to Build a Training Habit, and What a Coach Adds: A Sourced Guide · NJS Fitness',
+    'Why a habit matters more than motivation, five steps to build one, why a gym membership alone often is not enough, what a coach changes, and when paying for one makes sense. Six sources, all linked.', null),
   'fit-note-fixed': fitPage('notes/fixed-day', 'A fixed day', 'Why a Fixed Training Day Works: What a UCL Habit Study Found · NJS Fitness',
     'Why your session sits on the same day every week: what a University College London study found about repetition, missed days and consistency.', null),
   'fit-note-one': fitPage('notes/start-with-one', 'Start with one', 'One Session a Week, Then Two: What the CDC Recommends for Adults · NJS Fitness',
@@ -341,6 +343,7 @@ const note = (key, slug, name, headline) => { PAGES[key].jsonld = [ld('Article',
   { '@type': 'ListItem', position: 1, name: 'Fitness', item: SITE + '/fitness' }, { '@type': 'ListItem', position: 2, name: "Coach's notes", item: SITE + '/fitness/notes' }, { '@type': 'ListItem', position: 3, name, item: SITE + '/fitness/' + slug }] })]; };
 PAGES['fit-notes'].jsonld = [crumbs('notes', "Coach's notes")];
 note('fit-note-warmup', 'notes/warm-up', 'Warm-up', 'A ten minute warm-up in four parts');
+note('fit-note-habit', 'notes/habit-guide', 'The habit guide', 'How to build a training habit, and what a coach adds');
 note('fit-note-fixed', 'notes/fixed-day', 'A fixed day', 'A fixed day beats a good intention');
 note('fit-note-one', 'notes/start-with-one', 'Start with one', 'Start with one session a week, add a second');
 note('fit-note-twelve', 'notes/twelve-weeks', 'Twelve weeks', 'Why the pack is twelve weeks');

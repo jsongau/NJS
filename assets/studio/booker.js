@@ -269,6 +269,8 @@ export function mountBooker() {
     if (i < 0) i = dates.findIndex((x) => avail(want, x.getDay()));
     if (i > -1) { st.date = i; st.loc = want; st.hour = null; buildDates(); setLocs(); buildDay(); }
   }
+  // A weekday with no place (the if-then plan on the fitness home): open on the next such day and leave the place to pick.
+  if (!want && !slot && !partSet && /^[0-6]$/.test(q.get('dow') || '')) { const i = dates.findIndex((x) => x.getDay() === +q.get('dow')); if (i > -1) { st.date = i; st.hour = null; buildDates(); buildDay(); } }
   if (q.get('pack') === '1') { st.one = true; const k = document.querySelector('.nf-bk-k'); if (k) k.textContent = 'One session · in-home training'; }
   const SLUG = { muscle: 'Muscle building', 'fat-loss': 'Fat loss', shoulders: 'Shoulder strength', boxing: 'Boxing', kickboxing: 'Kickboxing', conditioning: 'Conditioning', mobility: 'Mobility', clubs: 'Clubs and maces', core: 'Core strength' };
   // lead-intake does not list these two yet, so they are also written into the note.

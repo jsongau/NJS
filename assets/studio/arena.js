@@ -153,14 +153,16 @@ export function mountArena() {
     g.innerHTML = [[-52, 30, 0], [-24, 50, .05], [6, 58, .1], [30, 40, .16]].map(([cy, rx, d]) => '<ellipse class="ar-wind" style="--d:' + d + 's" cy="' + cy + '" rx="' + (rx * k).toFixed(0) + '" ry="' + (rx * k * .2).toFixed(0) + '"/><ellipse class="ar-wind ar-wind2" style="--d:' + (d + .05) + 's" cy="' + (cy + 5) + '" rx="' + (rx * k + 8).toFixed(0) + '" ry="' + (rx * k * .2 + 2).toFixed(0) + '"/>').join(''); fx.appendChild(g); setTimeout(() => g.remove(), 800); };
   const say = (text, cls) => { call.textContent = text; call.className = 'ar-call ar-go' + (cls ? ' ' + cls : ''); void call.offsetWidth; call.classList.add('ar-in'); };
   // Reps are only counted to know when to nudge the booking link. Nothing is locked and nothing is promised by a number.
-  const count = () => { if (st.demo) return; st.n++; if (st.n === 12) { book.classList.add('ar-wake'); hap('done'); track('fit_tab', { detail: 'arena_12' }); } };
+  const count = () => { if (st.demo) return; st.n++; st.open++; if (st.open === 8 && dlg && dlg.open && !st.asked) { st.asked = true; setAuto(false); ask.querySelector('a').href = book.href; ask.hidden = false; track('fit_tab', { detail: 'arena_ask' }); }
+    if (st.n === 12) { book.classList.add('ar-wake'); hap('done'); track('fit_tab', { detail: 'arena_12' }); } };
   const land = (m, J) => { const now = performance.now(); st.chain = now - st.last < 1500 ? st.chain + 1 : 1; st.last = now;
     const e = J[m.with] || J.lw, kn = J[m.with[0] + 'k'], c = m.shin ? [(kn[0] + 3 * e[0]) / 4, (kn[1] + 3 * e[1]) / 4] : e, x = Math.min(c[0] + 12, BAG.face + 6), y = c[1];
     if (!calm) { spark(x, y, m); st.bagV -= m.power * .5; st.freeze = 40 + m.power * 3; stage.classList.remove('ar-shake'); void stage.offsetWidth; stage.classList.add('ar-shake'); }
     hap(m.power > 8 ? 'done' : 'tap'); sfx(SOUND[m.id] || 'jab', { intensity: .45 + m.power * .05 }); say(m.name + '!'); combo.querySelector('b').textContent = st.chain; combo.classList.toggle('on', st.chain > 1); combo.classList.remove('pop'); void combo.offsetWidth; combo.classList.add('pop'); count(); };
   const go = (id) => { const m = MOVES[id]; if (!m) return; if (st.move && !m.hold && st.queue.length > 1) return;
+    root.querySelectorAll('[data-ar-move]').forEach((b) => b.classList.toggle('is-on', b.dataset.arMove === id));
     root.dataset.pose = ''; if (id === 'switch') { hopDust(); sfx('tick', { intensity: .6 }); } st.move = m; if (m.hold) { fx.querySelectorAll('.ar-aura').forEach((n) => n.remove()); const v = via(st.at || 'sit', m.hold); st.queue = v.map((n) => [n, 560, 'in']).concat([[m.hold, v.length ? 900 : 1300, v.length ? 'out' : '']]); } else { st.at = null; st.queue = m.steps.map((s) => s.slice()); } tip.hidden = true; stepOn();
-    if (m.hold) { say(m.name, 'ar-soft'); hap('select'); sfx('inhale', { intensity: .5, dur: 1.1 }); live.textContent = m.name + '. Hold and breathe.'; }
+    if (m.hold) { count(); say(m.name, 'ar-soft'); hap('select'); sfx('inhale', { intensity: .5, dur: 1.1 }); live.textContent = m.name + '. Hold and breathe.'; }
     if (!st.demo && !st.seen[st.mode]) { st.seen[st.mode] = 1; track('fit_tab', { detail: 'arena_' + st.mode }); } };
   const stepOn = () => { const s = st.queue.shift(); if (!s) { st.move = null; st.idleAt = performance.now(); return; } st.from = st.pose.slice(); st.to = P[s[0]].slice(); st.dur = calm ? 1 : s[1]; st.t0 = performance.now(); st.hit = s[2] === 'hit'; st.ek = s[2];
     // In yoga the arms take the short way round between shapes.
@@ -189,13 +191,18 @@ export function mountArena() {
   // The hero shows the arena small. A tap on it, or on a mode plate, opens it up in a dialog with every control.
   const dlg = document.querySelector('[data-arx]'), slot = document.querySelector('[data-arx-slot]');
   const mini = () => root.classList.contains('ar-mini');
+  // After a few moves in the panel, one prompt to book. It never counts taps against sessions, and shows once per opening.
+  const ask = document.createElement('div'); ask.className = 'ar-ask'; ask.hidden = true; ask.innerHTML = '<p>Feels good on a screen.<small>It is better on a real bag, with me holding it.</small></p><a href="/fitness/book?pack=12" data-qk-open data-ar-ask-go>Book now</a><button type="button" data-ar-ask-x>Keep playing</button>'; stage.appendChild(ask);
   const openUp = (mode) => { if (!dlg || !dlg.showModal || dlg.open) return; slot.style.minHeight = slot.offsetHeight + 'px'; st.demo = false; root.classList.remove('ar-mini'); dlg.querySelector('[data-arx-in]').appendChild(root); dlg.showModal();
-    st.next = 0; if (mode && mode !== st.mode) setMode(mode); tip.textContent = MODES[st.mode].tip; tip.hidden = false; track('fit_tab', { detail: 'arena_open' }); haptic('select'); };
-  const shut = () => { setAuto(false); root.classList.add('ar-mini'); slot.appendChild(root); slot.style.minHeight = ''; st.demo = !calm; st.next = 0; };
+    st.next = 0; st.open = 0; st.asked = false; ask.hidden = true; if (mode && mode !== st.mode) setMode(mode); tip.textContent = MODES[st.mode].tip; tip.hidden = false; track('fit_tab', { detail: 'arena_open' }); haptic('select');
+    // It plays by itself as soon as it opens, and stops the moment the visitor picks a move.
+    if (!calm) setAuto(true); };
+  const shut = () => { setAuto(false); ask.hidden = true; root.querySelectorAll('[data-ar-move].is-on').forEach((b) => b.classList.remove('is-on')); root.classList.add('ar-mini'); slot.appendChild(root); slot.style.minHeight = ''; st.demo = !calm; st.next = 0; };
   if (dlg && slot) { dlg.addEventListener('close', shut); dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.closest('[data-arx-x]')) dlg.close(); }); st.demo = !calm; } else root.classList.remove('ar-mini');
   const sndB = $('[data-ar-snd]'), showSnd = () => { const on = !SFX.isMuted(); sndB.setAttribute('aria-pressed', String(on)); sndB.setAttribute('aria-label', on ? 'Sound is on. Turn it off' : 'Sound is off. Turn it on'); };
   showSnd();
-  root.addEventListener('click', (e) => { if (mini()) { if (e.target.closest('a')) return; const md = e.target.closest('[data-ar-mode]'); openUp(md ? md.dataset.arMode : null); return; } SFX.unlock(); if (e.target.closest('[data-ar-snd]')) { SFX.setMuted(!SFX.isMuted()); showSnd(); hap('select'); if (!SFX.isMuted()) SFX.play('tick'); if (!st.seen.snd) { st.seen.snd = 1; track('fit_tab', { detail: 'arena_sound' }); } return; }
+  root.addEventListener('click', (e) => { if (e.target.closest('[data-ar-ask-x]')) { ask.hidden = true; return; } if (e.target.closest('[data-ar-ask-go]')) { if (dlg && dlg.open) dlg.close(); return; }
+    if (mini()) { if (e.target.closest('a')) return; const md = e.target.closest('[data-ar-mode]'); openUp(md ? md.dataset.arMode : null); return; } SFX.unlock(); if (e.target.closest('[data-ar-snd]')) { SFX.setMuted(!SFX.isMuted()); showSnd(); hap('select'); if (!SFX.isMuted()) SFX.play('tick'); if (!st.seen.snd) { st.seen.snd = 1; track('fit_tab', { detail: 'arena_sound' }); } return; }
     const mv = e.target.closest('[data-ar-move]'), md = e.target.closest('[data-ar-mode]');
     if (e.target.closest('[data-ar-auto]')) { setAuto(!st.auto); hap('select'); }
     else if (mv) { setAuto(false); go(mv.dataset.arMove); } else if (md) setMode(md.dataset.arMode);

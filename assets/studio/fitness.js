@@ -1104,3 +1104,16 @@ export function mountFitness() {
   }
 })();
 
+
+// "Why it works": the if-then plan. Picking a day and a part of the day rewrites the sentence and the booking link.
+// Nothing is stored or sent; the link carries only the weekday.
+(() => {
+  const box = document.querySelector('[data-wy]'); if (!box) return;
+  const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const d = box.querySelector('[data-wy-d]'), p = box.querySelector('[data-wy-p]'), go = box.querySelector('[data-wy-go]');
+  const press = (grp, btn) => grp.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+  box.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.d !== undefined) { press(b.parentElement, b); d.textContent = DAYS[+b.dataset.d]; go.href = '/fitness/book?pack=12&dow=' + b.dataset.d; }
+    else if (b.dataset.p) { press(b.parentElement, b); p.textContent = b.dataset.p; }
+    try { haptic('tick'); } catch (x) {} });
+})();

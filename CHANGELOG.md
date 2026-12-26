@@ -3,6 +3,7 @@
 One line per working day. Detail lives in `docs/session-YYYY-MM-DD-*.md`.
 
 ## 2026-12-25
+- Fitness home: "Why it works" rebuilt (four tiles into a new sourced habit guide, an if-then plan that opens booking on the chosen weekday); Open times restyled with four steps in place of the mock-up; the 12-pack card moved clear of the arena; the booking card reads "Book now"; the arena panel auto plays, lights the move in play and prompts to book after a few moves; a member switch on the request sheet.
 - Fix: the "Why a fixed day" drawing (and other older drawings) played the arena's animations, because four animation names were defined twice. Renamed the arena's, fixed two older doubles on the Studio side, and added a test that fails on any repeated name.
 - Ask floaters: a guided talk with tappable choices that ends on one suggestion (on Fitness it opens the request sheet with two goals and the place filled in). Three new coach's notes (fixed day, start with one, twelve weeks) behind the "Why it works" cards, which used to link off the site.
 - Both homes: an ask floater bottom right (written answers shown as a chat, marked "Not a live AI yet"), replacing the portal card on Fitness; a demos floater bottom left on Studio. The two door cards got animated drawings. Fitness hero: a new booking card that clears the mode plates, the three plate icons redrawn (glove, bare foot on a pad, nine petal lotus), and the sub-menu with icons, an ink chip for the current section and a scroll line.

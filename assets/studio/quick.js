@@ -24,8 +24,12 @@ export function mountQuick() {
   const sync = () => { const wh = picked(whereB) || whereB[0].dataset, loc = wh.v || wh.book || '', fo = goals().map((b) => b.dataset.v);
     full.href = '/fitness/book?pack=12' + (loc ? '&loc=' + loc : '') + (fo.length ? '&focus=' + fo.join(',') : '');
     const shut = !!wh.area; full.setAttribute('aria-disabled', String(shut)); fullT.textContent = shut ? 'Los Angeles is not open to book yet' : 'Pick my day and time now';
-    see.style.visibility = wh.see ? '' : 'hidden'; if (wh.see) see.href = '#' + wh.see; };
+    see.style.visibility = wh.see ? '' : 'hidden'; if (wh.see) see.href = '#' + wh.see;
+    // Member pricing only makes sense at one of the three gyms.
+    const gym = ['brea', 'rancho-santa-margarita', 'corona'].includes(wh.v); memL.classList.toggle('off', !gym); memB.disabled = !gym; if (!gym) memB.checked = false;
+    send.firstChild.textContent = memB.checked ? 'Ask for member pricing' : 'Send my request'; };
   let invite = false;
+  const memL = $('[data-qk-mem]'), memB = memL.querySelector('input'); memB.addEventListener('change', () => { haptic('tick'); sync(); });
   const open = (href) => { const u = new URL(href, location.href), fs = (u.searchParams.get('focus') || '').split(',').map((x) => FOCUS[x]).filter(Boolean).slice(0, 2), lc = u.searchParams.get('loc'); invite = u.searchParams.get('invite') === '1'; form.hidden = false; pass.hidden = true; err.textContent = '';
     focusB.forEach((b) => b.setAttribute('aria-pressed', String(fs.includes(b.dataset.v)))); const wb = lc && whereB.find((b) => (b.dataset.v || b.dataset.book) === lc); if (wb) only(whereB, wb); sync();
     dlg.showModal(); track('book_step', { detail: 'quick_open' }); haptic('select'); };
@@ -46,12 +50,13 @@ export function mountQuick() {
     // no location, with the place written into the message, so the request still lands.
     const more = fo.filter((x) => x.x).map((x) => x.n);
     const where = (wh.own ? ' Place: one they choose (home, office or a park).' : wh.area ? ' Place: Los Angeles, which is coming soon.' : '') + (more.length ? ' Focus also: ' + more.join(', ') + '.' : '') + (invite ? ' Asked for a client portal invite.' : '');
+    const member = memB.checked && !memB.disabled;
     const body = { door: 'train', name, email, phone: phone || null, location: wh.v || null, city: null, company_website: String(d.get('company_website') || ''),
-      message: '[Quick request from the fitness home. No day or time picked yet: reply to set one.' + where + ']', page: location.pathname, referrer: document.referrer || null,
-      meta: { entry: 'hero_card', pack: '12-pack', focus: fo.some((x) => !x.x) ? fo.filter((x) => !x.x).map((x) => x.v) : undefined, area: wh.area || undefined } };
+      message: (member ? '[Member pricing inquiry. Agreed: Nathan or the gym\'s fitness manager may contact me about this request.] ' : '') + '[Quick request from the fitness home. No day or time picked yet: reply to set one.' + where + ']', page: location.pathname, referrer: document.referrer || null,
+      meta: { entry: 'hero_card', pack: '12-pack', focus: fo.some((x) => !x.x) ? fo.filter((x) => !x.x).map((x) => x.v) : undefined, area: wh.area || undefined, member: member || undefined } };
     send.disabled = true; const label = send.firstChild.textContent; send.firstChild.textContent = 'Sending';
     let ok = false, status = 0; try { const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); status = r.status; ok = r.ok; } catch (x) { /* offline or blocked */ }
-    send.disabled = false; send.firstChild.textContent = label;
+    send.disabled = false; send.firstChild.textContent = label; sync();
     if (!ok) { err.textContent = status === 429 ? 'That is a few requests in a row. Give it ten minutes, or use the full booking page.' : 'That did not send. Check your connection and try again, or use the full booking page.'; haptic('warn'); return; }
     track('lead_sent', { business_type: 'train', detail: '12-pack:' + (wh.v || (wh.own ? 'own-place' : 'la')) }); track('book_step', { detail: 'quick_sent' }); haptic('done');
     $('[data-qk-what]').textContent = 'Sent: ' + (fo.length ? fo.map((x) => x.n).join(' and ') + ', ' : '') + wh.n; form.hidden = true; pass.hidden = false; form.reset(); $('[data-qk-done]').focus(); });

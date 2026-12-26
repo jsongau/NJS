@@ -41,14 +41,18 @@ const ORG = {
 };
 const ld = (type, extra) => ({ '@context': 'https://schema.org', '@type': type, ...extra });
 
+// The questions on the fitness home, read from the page itself so the search data cannot drift from what a visitor sees.
+const HOME_FIT_FAQ = ld('FAQPage', { mainEntity: [...readFileSync(join(ROOT, 'partials/studio/pages/fitness.html'), 'utf8').matchAll(/<details><summary>(.*?)<\/summary><p>(.*?)<\/p><\/details>/g)].map((m) => ({ '@type': 'Question', name: m[1], acceptedAnswer: { '@type': 'Answer', text: m[2].replace(/<[^>]+>/g, '') } })) });
 // NJS Fitness: one coach entity shared by every fitness page.
 const COACH = {
   '@type': 'Person', '@id': SITE + '/fitness#coach', name: 'Nathan J. Song', sameAs: ['https://www.instagram.com/natejsong/'], alternateName: ['Nathan Song', 'Jiaming Song'], givenName: 'Nathan', familyName: 'Song', jobTitle: ['Kickboxing coach', 'Boxing coach', 'Personal trainer'],
-  description: 'Nathan J. Song, also known as Nathan Song and Jiaming Song, is a kickboxing and boxing coach and personal trainer in Orange County and the Inland Empire, California.',
+  description: 'Nathan J. Song, also known as Nathan Song and Jiaming Song, is a kickboxing and boxing coach and personal trainer in Orange County, the Inland Empire and Los Angeles, California.',
   url: SITE + '/fitness/coach',
   knowsAbout: ['Personal training', 'Muscle building', 'Fat loss', 'Steel club training', 'Steel mace training', 'Boxing', 'Kickboxing', 'Muay Thai', 'Yoga', 'Reformer Pilates'],
-  areaServed: ['Brea, CA', 'Rancho Santa Margarita, CA', 'Corona, CA', 'Orange County, California', 'Inland Empire, California'],
+  areaServed: ['Brea, CA', 'Rancho Santa Margarita, CA', 'Corona, CA', 'Orange County, California', 'Inland Empire, California', 'Los Angeles County, California', 'East Los Angeles, CA', 'Whittier, CA'],
 };
+// Where the fitness side is offered: the three gym regions, plus Los Angeles County (in-home and online today; a gym there is coming).
+const FIT_AREAS = ['Orange County, California', 'Inland Empire, California', 'Los Angeles County, California'];
 const crumbs = (slug, name) => ld('BreadcrumbList', { itemListElement: [
   { '@type': 'ListItem', position: 1, name: 'Fitness', item: SITE + '/fitness' },
   { '@type': 'ListItem', position: 2, name, item: SITE + '/fitness/' + slug },
@@ -65,7 +69,7 @@ function fitPage(slug, name, title, description, service, parent) {
     out: 'fitness/' + slug + '/index.html', path: '/fitness/' + slug, nav: null, mode: 'fitness',
     title, description, og_title: title.replace(/ · NJS Fitness$/, ''), og_description: description,
     skip_href: '#top', skip_text: 'Skip to the page',
-    jsonld: service ? [ld('Service', { name: service, serviceType: service, provider: COACH, areaServed: 'Orange County, California', url: SITE + '/fitness/' + slug }), crumbs(slug, name)] : null,
+    jsonld: service ? [ld('Service', { name: service, serviceType: service, provider: COACH, areaServed: FIT_AREAS, url: SITE + '/fitness/' + slug }), crumbs(slug, name)] : null,
   };
 }
 
@@ -192,14 +196,15 @@ export const PAGES = {
   }])),
   fitness: {
     out: 'fitness/index.html', path: '/fitness', nav: null, mode: 'fitness',
-    title: 'Nathan J. Song · Personal Trainer in Orange County · NJS Fitness',
-    description: 'Personal training with Nathan J. Song (Nathan Song, Jiaming Song): functional mobility, dynamic striking, fat loss and muscle building. Twelve private sessions.',
+    title: 'Nathan J. Song · Personal Trainer in Orange County and Los Angeles',
+    description: 'Private training with Nathan J. Song (Nathan Song, Jiaming Song) in Orange County, the Inland Empire and Los Angeles: striking, strength and mobility.',
     og_title: 'NJS Fitness: a strong mind needs a strong body',
     og_description: 'Twelve private sessions with Nathan J. Song: functional mobility, dynamic striking, fat loss and muscle building. Book a time in Brea, Rancho Santa Margarita or Corona.',
     skip_href: '#packs', skip_text: 'Skip to the packs',
     jsonld: [
       ld('ProfilePage', { mainEntity: COACH }),
-      ld('Service', { name: 'Personal training packs', serviceType: 'Personal training', provider: { '@id': COACH['@id'] }, areaServed: 'Orange County, California',
+      HOME_FIT_FAQ,
+      ld('Service', { name: 'Personal training packs', serviceType: 'Personal training', provider: { '@id': COACH['@id'] }, areaServed: FIT_AREAS,
         hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Training packs', itemListElement: [{ '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'The 12-pack: twelve private training sessions' } }] } }),
     ],
   },
@@ -290,8 +295,9 @@ const coachWeek = () => [1, 2, 3, 4, 5, 6, 0].map((d) => ({ d, items: Object.key
   const all = set.concat((g.also || {})[d] || []);
   return all.length ? { id, g, all, priv: g.sched.includes(d) } : null; }).filter(Boolean) }));
 const COACH_QA = [
-  ['Who is Nathan J. Song?', 'Nathan J. Song is a kickboxing and boxing coach and personal trainer in Orange County and the Inland Empire, California. He trains functional mobility and dynamic striking, with experience in fat loss and muscle building, and teaches steel clubs and maces.'],
+  ['Who is Nathan J. Song?', 'Nathan J. Song is a kickboxing and boxing coach and personal trainer in Orange County, the Inland Empire and Los Angeles, California. He trains functional mobility and dynamic striking, with experience in fat loss and muscle building, and teaches steel clubs and maces.'],
   ['Are Nathan Song and Jiaming Song the same coach?', 'Yes. Nathan J. Song is also known as Nathan Song and Jiaming Song. All three names are the same coach.'],
+  ['Does Nathan J. Song train people in Los Angeles?', 'Yes. Today that is in-home training at the client\'s residence across East Los Angeles, or online by live video. A Los Angeles gym is coming soon; until then the closest gym is in North Orange County.'],
   ['Where does Nathan J. Song coach?', 'He coaches at ' + Object.values(COACH_GYMS).map((g) => g.name === '9Round RSM' ? '9Round in Rancho Santa Margarita' : g.name).join(', ').replace(/, ([^,]*)$/, ' and $1') + ', and offers in-home sessions across Southern California and live sessions online.'],
   ['When are his classes?', coachWeek().map((r) => WEEKDAYS[r.d] + ': ' + r.items.map((x) => x.g.name + ', ' + x.all.map((a) => a[0]).join(' and ')).join('; ') + '.').join(' ') + ' Times are Pacific. Private sessions run around the classes and on other days by request.'],
   ['What does Nathan J. Song teach?', 'Private one-on-one training in boxing, kickboxing and Muay Thai, steel clubs and maces, muscle building, fat loss, conditioning, mobility and yoga, and reformer Pilates while he completes his certification.'],

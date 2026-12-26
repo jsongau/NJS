@@ -3,6 +3,7 @@
 One line per working day. Detail lives in `docs/session-YYYY-MM-DD-*.md`.
 
 ## 2026-12-26
+- Los Angeles added for search and AI answers: service areas in the page data, the home title and description, a visible question and answer, the footer, and a new llms.txt.
 - Fitness home reordered after a flow audit (coach before open times, "Where I train" off the page, "Between our sessions" as a strip without boxes); in-home is "Your residence" everywhere, with no park or office; Los Angeles can be requested and points to North OC; fitness menu remade with its own drawings.
 - Fitness home: "Why it works" left the page and became a top-left floater into the habit guide; Instagram (natejsong) in the footer with YouTube and Facebook marked soon.
 - 12-pack header: the paragraph and list became three steps (assess, coach, program) with their own drawings, revealed on scroll and picked by tap; "Studios near me" replaces "vouch for"; the 12-pack hero card no longer mentions the single session.

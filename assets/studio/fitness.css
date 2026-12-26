@@ -3616,3 +3616,16 @@ html:has(.gd-toc) { scroll-padding-top: 150px; }
 .nf-bk-art .bkw { display: grid; align-content: center; height: 100%; } .bkw-plate, .bkw-key, .nf-bk-art .bkw { max-width: 340px; } .bkw-hd { margin: 0 0 12px; }
 @media (max-width: 560px) { .bh .bkw-sug { gap: 6px; } .bh .bkw-sug button { padding: 8px 10px; border-radius: 16px; } .bh .bkw-sug b { font-size: 12.500px; } .bh .bkw-sug small { font-size: 8.500px; letter-spacing: .04em; } .bh-when { font-size: 17px; } }
 .bh .bkw-sug button[aria-pressed="true"] { background: #121416; } .bh .bkw-sug button.is-hint:not([aria-pressed="true"]) { background: #FFF3EE; }
+
+/* The closing card, slim (.fin2): one band about a third the old height. Words left, flags right, soft wash, no frame. */
+.nf-final.fin.fin2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.150fr); align-items: center; gap: 12px 40px; padding: 30px 44px; border-radius: 40px; text-align: left; background: linear-gradient(100deg, #FFE3D6 0%, #FFC9B4 55%, #FFB199 100%); box-shadow: 0 30px 50px -40px rgba(168, 67, 31, .55); }
+.nf-final.fin.fin2::before, .nf-final.fin.fin2::after { content: none; }
+.fin2 .fin-k { padding: 0; background: none; color: #A8431F !important; letter-spacing: .14em; margin: 0 0 12px !important; }
+.nf-final.fin2 h2 { font-size: clamp(26px, 3.100vw, 44px); line-height: 1.04; } .nf-final.fin2 p { margin: 12px 0 20px; max-width: 30em; font-size: 16px; }
+.fin2 .fin-go { justify-content: flex-start; } .fin2 .fin-btn { min-height: 52px; padding: 0 24px; font-size: 16px; }
+.fin2 .fin-wide { max-width: none; margin: 0; }
+@media (max-width: 899px) { .nf-final.fin.fin2 { grid-template-columns: 1fr; padding: 24px 22px 26px; border-radius: 30px; } .fin2 .fin-wide { order: -1; max-width: 520px; margin: 0 auto; } }
+
+/* Open times: a day the picked gym does not take stays in its tile, greyed (so the row of seven never reflows when the gym changes). */
+.nf-day.nf-day-off, .nf-day.nf-day-off:hover { background: repeating-linear-gradient(135deg, #F3EDE7 0 6px, #EDE6DE 6px 12px); opacity: .5; cursor: default; } .nf-day.nf-day-off b { color: var(--ink-3); } .nf-day.nf-day-off .nf-day-n { background: none; color: var(--ink-3); }
+@media (min-width: 900px) { .nf-final.fin.fin2 { grid-template-columns: minmax(0, 1.150fr) minmax(0, 1fr); } } .nf-final.fin2 h2 { font-size: clamp(24px, 2.700vw, 40px); }

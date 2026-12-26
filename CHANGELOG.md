@@ -3,6 +3,8 @@
 One line per working day. Detail lives in `docs/session-YYYY-MM-DD-*.md`.
 
 ## 2026-12-26
+- Open times: seven day tiles for every gym (closed days greyed); intro and steps rewritten around the action.
+- Online bookable every day; questions section and its FAQ data off the fitness home; closing card slimmed to one band.
 - Booking panel: the Focus row is a menu too, so goals can be picked without going to step 2.
 - NJS Athletes, wave 1: the roster at `/fitness/athletes` (night and rose, swipe deck, face strip, discipline tabs, shuffle) opens with spot 001; athlete and guest-instructor pages are built only for a published row; a featured card and two links in the fitness mega nav. No athlete data in the repo yet, no payments. `docs/njs-athletes.md`.
 - Booking hero third pass: headline is "Where do you want to train?", day suggestions under the places, columns end together. Mojo rule added: no tagline imperatives.

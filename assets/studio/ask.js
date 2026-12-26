@@ -11,7 +11,7 @@ function pop(box, btn, card, onOpen) {
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && !card.hidden) { set(false); btn.focus({ preventScroll: true }); } });
   addEventListener('pointerdown', (e) => { if (!card.hidden && !box.contains(e.target)) set(false); });
   let timer = 0;
-  const shy = () => { if (!card.hidden) return; box.classList.remove('shy'); const r = btn.querySelector('.ask-disc').getBoundingClientRect(); if (!r.width) return;
+  const shy = () => { if (!card.hidden) return; box.classList.remove('shy'); const r = (btn.querySelector('.ask-disc') || btn).getBoundingClientRect(); if (!r.width) return;
     const under = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2).find((el) => !box.contains(el));
     if (under && under.closest('a, button, input, select, textarea, summary, label')) box.classList.add('shy'); };
   addEventListener('scroll', () => { clearTimeout(timer); timer = setTimeout(shy, 180); }, { passive: true }); addEventListener('resize', shy);

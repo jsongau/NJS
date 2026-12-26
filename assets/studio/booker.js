@@ -3,7 +3,7 @@
 // live on the place buttons in nf-booker.html (data-price, data-total), never in this script.
 // Day rules (places.js): Brea and Club Studio Corona take bookings every day, with set hours on Thursday
 // (Brea) and Tuesday and Saturday (Corona) and a part of the day by request otherwise. 9Round is Mon, Tue,
-// Wed and Fri only. Private in person is every day but Thursday; online is Mon, Tue, Wed and Fri. Markup: partials/fitness/nf-booker.html. Styles: booker.css (scoped to .bk).
+// Wed and Fri only. Private in person is every day but Thursday; online is every day (Jay, 2026-12-26: it is live video, so any day works). Markup: partials/fitness/nf-booker.html. Styles: booker.css (scoped to .bk).
 import { track } from './track.js';
 import { haptic } from './haptics.js';
 import { GYMS, PARTS, gymMode } from './places.js';
@@ -19,7 +19,7 @@ export function mountBooker() {
   // A place's schedule for one weekday: its byDay entry, when it has one, over its usual hours.
   const place = (loc, dow) => Object.assign({}, PLACES[loc], (PLACES[loc].byDay || {})[dow]);
   PLACES.home = { name: 'Private, in person', days: [0, 1, 2, 3, 5, 6], parts: true, note: 'Your home or garage gym. Pick a day and a part of the day; I reply with an exact time. A travel fee may apply.' };
-  PLACES.online = { name: 'Online', days: [1, 2, 3, 5], parts: true, note: 'Pick a day and a part of the day. I reply with an exact time and a video link.' };
+  PLACES.online = { name: 'Online', days: [0, 1, 2, 3, 4, 5, 6], parts: true, note: 'Pick a day and a part of the day. I reply with an exact time and a video link.' };
   const FOCUS = ['Muscle building', 'Fat loss', 'Shoulder strength', 'Boxing', 'Kickboxing', 'Conditioning', 'Mobility', 'Clubs and maces', 'Core strength'];
   const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
   const fmt = (h) => (Math.floor(h) % 12 || 12) + ':' + String(Math.round((h % 1) * 60)).padStart(2, '0') + ' ' + (h < 12 ? 'AM' : 'PM');

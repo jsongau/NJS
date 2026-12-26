@@ -41,8 +41,8 @@ function thursdays(now = new Date()) {
 // The gyms with a set schedule, in the order the calendar shows them.
 const CAL_LOCS = ['brea', 'rsm', 'corona'];
 // The days the calendar offers for a gym, from tomorrow: the booking step takes no same-day requests, so a
-// time picked here always exists there. A gym open every day shows the next seven days; 9Round shows its
-// next four.
+// time picked here always exists there. A gym open every day has seven open days; 9Round has four (the tiles
+// still show all seven, with the others greyed).
 function gymDays(loc, now = new Date()) {
   const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
   const want = GYMS[loc].days.length === 7 ? 7 : 4;
@@ -68,10 +68,16 @@ function mountCalendar(form) {
   let loc = 'brea', list = gymDays(loc, now), day = 0, hour = null;
   const mode = () => (list[day] ? gymMode(loc, list[day].getDay()) : null);
 
+  // Always the next seven days, in the same seven tiles (Jay, 2026-12-26): a day this gym does not take is greyed, not dropped, so the
+  // row keeps its shape when the gym changes. data-i is still the index into the gym's own list of open days.
   const drawDays = () => {
-    days.innerHTML = list.map((x, i) => '<button type="button" class="nf-day" aria-pressed="' + (i === day) + '" data-i="' + i + '"><small>' + DOW[x.getDay()] + '</small><b>' + x.getDate() + '</b><small>' + MON[x.getMonth()] + '</small><small class="nf-day-n">' + (gymMode(loc, x.getDay()) === 'sched' ? gymOpen(loc, x, now) + ' open' : 'Request') + '</small></button>').join('');
-    days.dataset.n = list.length;
+    const week = Array.from({ length: 7 }, (_, k) => new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1 + k));
+    days.innerHTML = week.map((x) => { const i = list.findIndex((y) => iso(y) === iso(x)), top = '<small>' + DOW[x.getDay()] + '</small><b>' + x.getDate() + '</b><small>' + MON[x.getMonth()] + '</small>';
+      return i < 0 ? '<button type="button" class="nf-day nf-day-off" disabled aria-label="' + DOW[x.getDay()] + ' ' + MON[x.getMonth()] + ' ' + x.getDate() + ', not at this gym">' + top + '<small class="nf-day-n">Closed</small></button>'
+        : '<button type="button" class="nf-day" aria-pressed="' + (i === day) + '" data-i="' + i + '">' + top + '<small class="nf-day-n">' + (gymMode(loc, x.getDay()) === 'sched' ? gymOpen(loc, x, now) + ' open' : 'Request') + '</small></button>'; }).join('');
+    days.dataset.n = 7;
   };
+
   const drawSlots = () => {
     const d = list[day];
     if (!d) { slots.innerHTML = '<li class="nf-fine" style="grid-column:1/-1">No set hours in the next weeks. <a href="/fitness/book?loc=' + GYMS[loc].slug + '">Send a request</a> and I reply with a time.</li>'; return; }

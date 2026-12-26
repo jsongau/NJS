@@ -204,7 +204,6 @@ export const PAGES = {
     skip_href: '#packs', skip_text: 'Skip to the packs',
     jsonld: [
       ld('ProfilePage', { mainEntity: COACH }),
-      HOME_FIT_FAQ,
       ld('Service', { name: 'Personal training packs', serviceType: 'Personal training', provider: { '@id': COACH['@id'] }, areaServed: FIT_AREAS,
         hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Training packs', itemListElement: [{ '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'The 12-pack: twelve private training sessions' } }] } }),
     ],

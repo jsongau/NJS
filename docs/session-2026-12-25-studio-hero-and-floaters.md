@@ -96,3 +96,12 @@ Jay sent the same section twice and said it was still not fixed. The first time 
 **Asked for, needs a plan and Jay's answers first**
 - A sweepstakes funnel (enter to win a friends and family discount). Open questions: the prize and its real value, how many winners, dates, who can enter, how the winner is drawn. Needs official rules and a "no purchase necessary" line; California regulates sweepstakes, so the rules should be checked by a lawyer. It also needs a new lead door (database and function).
 - A member path on the booking page itself (a third choice beside "The 12-pack" and "One session").
+
+## Late: backend wave, the featured card, the voice rule
+
+- Database: `leads_location_check` now allows `in-home` (migration `20261226025223_leads_location_in_home.sql`, applied and committed). Before this an in-home request passed the function and was rejected by the table.
+- `lead-intake` v8 deployed (focus ids `clubs`, `core`). The live v7 was compared with the repo first: identical.
+- Still unproven: a real request landing in `leads` (0 rows). The workspace cannot reach the function; Jay sends one from the live site.
+- 12-pack hero card is the featured offer, not the only one (seal, "Also: one session, member pricing").
+- Voice: Jay rejected "one fixed day" as machine talk. Rule and word list are in `docs/MOJO-MEMORY.md`. Copy now goes to Jay as before and after rows; nothing in the first table of twelve was applied yet.
+- Mojo's check of that table against his own memory withdrew three rows: "program" and "programming" stay (Jay's 2026-12-22 rule), and "I show up at your door" breaks "name the service".

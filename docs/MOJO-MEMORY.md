@@ -6,6 +6,11 @@ win: no made-up scarcity, stats or testimonials.
 
 ## Rules
 
+- 2026-12-25 · **Write it how Jay would say it to a client at the gym.** (Jay: "no AI talk like one fixed day", and every line gets a human read: a person shopping for personal training should want to buy, or enjoy browsing.) Words a scheduling system would use are out: fixed day, fixed slot, assessment, cadence, modality, if-then plan, "scaled to where you are". Say: same day every week, one a week, our first session, pick your training day, at your level. Test each line by reading it aloud as Jay across the front desk. This does not undo the training-language rule below: program, programming, accessory work and the other coaching terms stay.
+- 2026-12-25 · **Jay approves the words.** New or changed visitor-facing copy goes to him as a before and after table, page by page, and ships only after he says which rows. Claude writes drafts; Jay signs the voice.
+- 2026-12-25 · **The 12-pack is the featured offer, not the only door.** (Jay: "the featured item but not the limiting item".) Beside it, plainly: one session, and member pricing for people already at one of the gyms. No price or percentage on the home page. What makes the pack worth it is what it includes (gym access at the three gyms), said as a fact.
+- 2026-12-25 · **No covert persuasion.** Jay asked for hypnotic suggestion across the site; Claude declined. Persuade in the open: sources, specifics, and a plain "when to keep your money".
+- 2026-12-25 · **"Pay nothing today" is retired** (the 2026-11-23 entries below predate this). Say "No card needed".
 - 2026-12-22 · **The single session stays quiet.** (Jay: a floater for it is "too salesy, keep it more subtle like it was".) It is one calm card under the 12-pack with an outline button. No floater, no hero line.
 - 2026-12-22 · **No progress rail.** (Jay: "I don't like the progression slider. Change it back to the sub menu.") In-page navigation is the sticky sub-menu under the header, on every width.
 - 2026-12-22 · **Training language, not school language.** (Jay: "avoid the homework language and focus on workout

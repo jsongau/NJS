@@ -10,6 +10,7 @@ import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 // search. v4 (2026-11-12): one pack only (12-pack); the free trial was dropped before launch.
 // v5 (2026-11-27, in-home page): ZIP, where they train, what they have, a "flexible" time, and a
 // follow-up call (`action: "optin"`) from the thank-you page that adds contact choices to the same row.
+// v8 (2026-12-25): focus ids `clubs` and `core` (clubs and maces, core strength). Built on the deployed v7.
 // v7 (2026-12-22): pack `one-session` (a single in-home session) and `meta.promo` (3 to 16 capital letters
 // and digits). Built on the deployed v6, which the repo had fallen behind again.
 // v6 (2026-12-07, region rankings): door `sponsor` from /fitness/guides/feature-your-studio, with
@@ -39,7 +40,7 @@ const AREAS = ["North OC", "Central OC", "South OC", "East LA", "Inland Empire"]
 const PARTS = ["morning", "midday", "evening"];
 const AI = ["business", "job", "later"];
 const PACE = ["1x", "2x"];
-const FOCUS = ["muscle", "fat-loss", "shoulders", "boxing", "kickboxing", "muay-thai", "conditioning", "mobility", "pilates"];
+const FOCUS = ["muscle", "fat-loss", "shoulders", "boxing", "kickboxing", "muay-thai", "conditioning", "mobility", "pilates", "clubs", "core"];
 const TIMES = ["weekday-mornings", "weekday-midday", "weekday-evenings", "weekends", "flexible"];
 const ENTRIES = ["hero_card", "goal_grid", "form", "calendar", "pack", "booker", "inhome"];
 const SPOTS = ["home", "garage", "building", "park", "unsure"];

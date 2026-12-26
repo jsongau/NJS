@@ -3287,3 +3287,13 @@ html:has(.gd-toc) { scroll-padding-top: 150px; }
 .qk-mem.off { opacity: .45; cursor: default; }
 @media (max-width: 560px) { .qk-f input { height: 46px; } .qk-form { gap: 10px; } .qk-cols, .qk-col { gap: 10px; } .qk-col:last-child { gap: 7px; } .qk-pl { min-height: 46px; } .qk-mem { min-height: 46px; } .qk-mem small { font-size: 11px; } }
 @media (max-width: 560px) { .qk-in { max-height: 96dvh; } }
+
+/* The 12-pack card as the value offer: a seal in place of the ring. No price and no percentage here (price shows on the last booking step only). */
+.hs-val { padding-right: 96px; } .hs-val .hs-s { font-size: 13px; }
+.hs-pack svg.hs-seal { width: 78px; height: 78px; right: 10px; overflow: visible; }
+.hs-seal-r { transform-origin: 40px 40px; animation: hs-seal-turn 24s linear infinite; }
+@keyframes hs-seal-turn { to { transform: rotate(360deg); } }
+@media (max-width: 1023px) { .hs-val { padding-right: 74px; } .hs-val .hs-s { font-size: 11.500px; } .hs-pack svg.hs-seal { width: 62px; height: 62px; right: 8px; } }
+@media (prefers-reduced-motion: reduce) { .hs-seal-r { animation: none; } }
+.hs-val .hs-s i { font-style: normal; color: #BDB8AE; font-size: .92em; }
+@media (max-width: 1023px) { .hs-val { height: 100px; } .hs-val .hs-s { font-size: 11px; line-height: 1.15; } .hs-val b { font-size: 40px; } }

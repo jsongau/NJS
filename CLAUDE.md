@@ -130,6 +130,7 @@ pages are exempt.
   knows comes from `agents.gen.ts`, written by `tools/build-pages.mjs` from `agents.json`: after changing an
   agent's facts, rebuild and redeploy the function. Deploy with JWT checks off (it does its own).
 - Before deploying an edge function, fetch the deployed source and diff it against the repo file. The repo has fallen behind the live `lead-intake` twice (v5, v6); deploy only a file built on what is live.
+- The portal's preview opens already signed in as the made-up client (Jay, 2026-12-26: show the platform, not a sign-in box): `data-demo.js` starts with a session, and `?state=signed-out` starts at the sign-in step for testing. The ribbon and its Client and Coach switch stay.
 - Coach portal (`/fitness/portal`, waves in `docs/coach-portal.md`): invite-only client accounts (`coach_invites`,
   `coach_clients`, `client_profiles`), homework (`assignments`, `assignment_logs`), schedule blocks (`client_blocks`) and
   uploads (`submissions`, private bucket `coach-uploads`). A client reads and writes only their own rows; a coach is a row

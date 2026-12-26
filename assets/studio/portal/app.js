@@ -319,7 +319,9 @@ codeIn.addEventListener('input', async () => {
   G.flow = false;
 });
 const pickedKey = (id) => 'njs-portal-picked:' + id;
-const firstRun = (id) => { if (ctx.demo) return true; try { return localStorage.getItem(pickedKey(id)) !== '1'; } catch { return false; } };
+// In the preview the avatar step shows only after the sign-in step was used, not when it opens already signed in.
+let demoDirect = false;
+const firstRun = (id) => { if (ctx.demo) return !demoDirect; try { return localStorage.getItem(pickedKey(id)) !== '1'; } catch { return false; } };
 async function afterCode(session) {
   if (!session) throw new Error('no session');
   codeIn.removeAttribute('aria-invalid');
@@ -430,7 +432,7 @@ async function boot() {
   });
   let session = null;
   try { session = await ctx.data.getSession(); } catch (e) { ctx.toast(say(e)); }
-  if (session) await enter(session); else showGate('email');
+  if (session) { demoDirect = ctx.demo; await enter(session); demoDirect = false; } else showGate('email');
   // Coming back to the tab: ask the adapter again, so a reply from the other side is there.
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && enteredKey && ctx.S.ready && !$('dialog[open]', root)) ctx.load(true).then(ctx.redraw, () => {}); });
   let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (ctx.view === 'today' && ctx.S.ready) ctx.views.today.hero?.(); }, 150); });

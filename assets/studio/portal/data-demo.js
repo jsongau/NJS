@@ -104,7 +104,9 @@ const stateFromAddress = () => { try { return new URLSearchParams(location.searc
 
 export function createDemoData(state = stateFromAddress()) {
   const S = seed();
-  let session = null, role = 'client', fail = null;
+  // The preview opens already signed in as the made-up client, so a visitor sees the platform, not a sign-in box
+  // (Jay, 2026-12-26). ?state=signed-out starts at the sign-in step instead, for testing it.
+  let session = state === 'signed-out' ? null : { email: 'ana@example.com' }, role = 'client', fail = null;
   let loadFails = state === 'load-fail' ? 1 : 0, uploadFails = state === 'upload-fail' ? 1 : 0;
   if (state === 'empty') {
     for (const k of ['assignments', 'logs', 'blocks', 'submissions', 'messages', 'sessions']) S[k] = S[k].filter((r) => r.client_id !== ANA);

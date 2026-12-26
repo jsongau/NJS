@@ -3,6 +3,7 @@
 One line per working day. Detail lives in `docs/session-YYYY-MM-DD-*.md`.
 
 ## 2026-12-26
+- Open times: the gym tabs now name the gym (UFC Gym, 9Round, Club Studio) with our emblem for each.
 - Booking page: the week plate replaces the dark clock, a progress rail says what is done and what is next, picking a place leads to the times. Brea 6 AM class removed. "Why it works" tab now sits above the sub-menu.
 - Footers: one drawn card to the other side on each (Studio on the fitness footer, Fitness on the Studio footer).
 - Booking page: "Open the calendar" opens a month view (eight weeks ahead, a dot per place open each day, the pack's weeks counted on the right).

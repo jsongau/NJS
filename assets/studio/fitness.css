@@ -3543,3 +3543,9 @@ html:has(.gd-toc) { scroll-padding-top: 150px; }
 .bkw-key { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; }
 .bkw-key li { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px rgba(18, 20, 22, .08); font: 600 12px/1 var(--sans); color: var(--ink); transition: opacity .25s; } .bkw-key u { width: 8px; height: 8px; border-radius: 50%; } .bkw-key li.is-off { opacity: .32; }
 @media (prefers-reduced-motion: reduce) { .bkw-hub { animation: none; } .bkw-mark, .bkw-arc { transition: none; } }
+
+/* Open times: the gym tabs carry the gym's name and our own emblem for it (Jay, 2026-12-26). Plain text names, no gym logos. */
+.nf-locs-g button { grid-template-columns: 44px 1fr; column-gap: 12px; min-height: 68px; } .nf-locs-g button::before { content: none; display: none; }
+.nf-locs-g button i { grid-row: 1 / 3; display: block; width: 44px; height: 44px; } .nf-locs-g button i svg { display: block; width: 44px; height: 44px; }
+.nf-locs-g button b { font-size: 16px; letter-spacing: -.015em; } .nf-locs-g button small { font-size: 11.500px; }
+@media (max-width: 480px) { .nf-locs-g button { grid-template-columns: 1fr; justify-items: center; text-align: center; row-gap: 3px; padding: 10px 6px; } .nf-locs-g button i { grid-row: auto; width: 34px; height: 34px; } .nf-locs-g button i svg { width: 34px; height: 34px; } .nf-locs-g button b { font-size: 13.500px; } .nf-locs-g button small { font-size: 10px; } }

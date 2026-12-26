@@ -1127,6 +1127,7 @@ function expand(text, seen = []) {
     if (m[1] === 'nf-near-art') return artNear();
     if (m[1].startsWith('nf-gx-')) return packGx(m[1].slice(6), 'bk');
     if (m[1].startsWith('nf-gw-')) return packGx(m[1].slice(6), 'wh');
+    if (m[1].startsWith('nf-gc-')) return packGx(m[1].slice(6), 'cal');
     if (m[1] === 'nf-hero-orbit') { const LINK = { strike: '/fitness/striking', pilates: '/fitness/reformer-pilates', yoga: '/fitness/mobility-and-yoga', run: '/fitness/conditioning' }; return '<div class="ho" data-ho><div class="ho-ring">' + Object.keys(KIND_NAME).map((k, i) => '<button type="button" class="ho-t ho-' + i + '" data-ho-k="' + k + '" data-ho-name="' + KIND_NAME[k] + '" data-ho-add="' + ADDS[k] + '" data-ho-href="' + LINK[k] + '" aria-label="' + KIND_NAME[k] + ': ' + ADDS[k].toLowerCase() + '">' + kindJewel(k) + '</button>').join('') + '</div><p class="ho-cap" data-ho-cap hidden></p></div>'; }
     if (m[1] === 'nf-hero-also') { const L = { strike: ['/fitness/striking', 'Striking'], pilates: ['/fitness/reformer-pilates', 'Pilates'], yoga: ['/fitness/mobility-and-yoga', 'Yoga'], run: ['/fitness/conditioning', 'Cardio'] }; return '<nav class="ar-also" aria-label="Everything I coach">' + Object.keys(KIND_NAME).map((k) => '<a class="nf-top-' + k + '" href="' + L[k][0] + '">' + kindJewel(k) + '<span>' + L[k][1] + '</span></a>').join('') + '</nav>'; }
     if (m[1] === 'nf-coach-qa') return renderCoachQa();

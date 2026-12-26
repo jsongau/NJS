@@ -43,7 +43,7 @@ const ld = (type, extra) => ({ '@context': 'https://schema.org', '@type': type, 
 
 // NJS Fitness: one coach entity shared by every fitness page.
 const COACH = {
-  '@type': 'Person', '@id': SITE + '/fitness#coach', name: 'Nathan J. Song', alternateName: ['Nathan Song', 'Jiaming Song'], givenName: 'Nathan', familyName: 'Song', jobTitle: ['Kickboxing coach', 'Boxing coach', 'Personal trainer'],
+  '@type': 'Person', '@id': SITE + '/fitness#coach', name: 'Nathan J. Song', sameAs: ['https://www.instagram.com/natejsong/'], alternateName: ['Nathan Song', 'Jiaming Song'], givenName: 'Nathan', familyName: 'Song', jobTitle: ['Kickboxing coach', 'Boxing coach', 'Personal trainer'],
   description: 'Nathan J. Song, also known as Nathan Song and Jiaming Song, is a kickboxing and boxing coach and personal trainer in Orange County and the Inland Empire, California.',
   url: SITE + '/fitness/coach',
   knowsAbout: ['Personal training', 'Muscle building', 'Fat loss', 'Steel club training', 'Steel mace training', 'Boxing', 'Kickboxing', 'Muay Thai', 'Yoga', 'Reformer Pilates'],
@@ -688,6 +688,21 @@ const ASK = {
   biz: { name: 'Ask the studio', hello: 'Ask about cost, timing or who owns what. These are answers I wrote; a live assistant is not switched on yet.',
     flow: ASK_FLOW_BIZ, qa: FAQ, foot: '<button type="button" class="ask-go" data-call="ask" data-ask-shut>Book a 20-minute call</button><a class="ask-alt" href="#build" data-ask-shut>Build my plan first</a>' },
 };
+// Social links (fitness footer). One row per network in partials/fitness/social.json: [id, name, handle, url].
+// A row with no url is shown as "soon" and is not a link: never point at a profile that does not exist yet.
+const SOCIAL = JSON.parse(readFileSync(join(ROOT, 'partials/fitness/social.json'), 'utf8'));
+const SOCIAL_IC = {
+  instagram: '<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.6" cy="7.4" r=".9" fill="currentColor" stroke="none"/>',
+  youtube: '<rect x="3" y="6" width="18" height="12" rx="4"/><path d="M10.4 9.6v4.8l4.2-2.400z" fill="currentColor" stroke="none"/>',
+  facebook: '<circle cx="12" cy="12" r="8.500"/><path d="M13.6 20v-6.200h2.200M13.600 13.800v-3a1.800 1.800 0 0 1 1.800-1.800h.8M10.800 13.800h2.800"/>',
+};
+function renderSocial() {
+  return '        <ul class="ft-soc" aria-label="Follow my training">' + SOCIAL.map(([id, name, handle, url]) => {
+    const ic = '<svg viewBox="0 0 24 24" aria-hidden="true">' + (SOCIAL_IC[id] || '') + '</svg>';
+    return url ? '<li><a href="' + esc(url) + '" rel="me noopener" target="_blank" class="ft-s ft-s-' + id + '">' + ic + '<span><b>' + esc(name) + '</b><small>' + esc(handle) + '</small></span></a></li>'
+      : '<li><span class="ft-s ft-s-soon">' + ic + '<span><b>' + esc(name) + '</b><small>Soon</small></span></span></li>';
+  }).join('') + '</ul>';
+}
 function renderAsk(k) {
   const a = ASK[k];
   return ['<div class="ask ask-' + k + '" data-ask="' + k + '">',
@@ -1086,6 +1101,7 @@ function expand(text, seen = []) {
     if (m[1] === 'fit-goals') return renderGoals();
     if (m[1] === 'nf-focus') return renderFocus();
     if (m[1] === 'nf-focus-form') return renderFocusForm();
+    if (m[1] === 'nf-social') return renderSocial();
     if (m[1] === 'ask-fit') return renderAsk('fit');
     if (m[1] === 'ask-biz') return renderAsk('biz');
     if (m[1] === 'nf-quick-goals') return PICKS.map(([id, name]) => '          <button type="button" class="qk-goal" data-v="' + id + '"' + (PICK_P[id] ? ' data-x="1"' : '') + ' data-n="' + esc(name) + '" aria-pressed="false"><i>' + FI(FOCUS_ICONS[id] || PICK_ICON[id]) + '</i><span>' + esc(name) + '</span></button>').join('\n');

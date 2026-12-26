@@ -3,6 +3,7 @@
 One line per working day. Detail lives in `docs/session-YYYY-MM-DD-*.md`.
 
 ## 2026-12-26
+- Fitness home: "Why it works" left the page and became a top-left floater into the habit guide; Instagram (natejsong) in the footer with YouTube and Facebook marked soon.
 - 12-pack header: the paragraph and list became three steps (assess, coach, program) with their own drawings, revealed on scroll and picked by tap; "Studios near me" replaces "vouch for"; the 12-pack hero card no longer mentions the single session.
 - Fitness footer redesigned: a card with the logo lockup, the booking button, regions, three link columns, the Studio door and a back-to-top button.
 - Fitness home: the hero fighter roams at random across boxing, kickboxing and yoga, flowing from one move into the next; the Featured seal redrawn and animated; the sub-menu is a dock on a ruler whose end cap names the next section and becomes the booking button only after the last one.

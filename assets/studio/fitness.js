@@ -1124,7 +1124,7 @@ export function mountFitness() {
   const nav = document.querySelector('.sn-dock'); if (!nav) return;
   const next = nav.querySelector('[data-sn-next]'); if (!next) return;
   const k = next.querySelector('[data-sn-k]'), t = next.querySelector('[data-sn-t]');
-  const links = [...nav.querySelectorAll('a')].filter((a) => a !== next);
+  const links = [...nav.querySelectorAll('a')].filter((a) => a !== next && (a.getAttribute('href') || '')[0] === '#');
   const set = () => {
     const i = links.findIndex((a) => a.hasAttribute('aria-current'));
     const n = links[i + 1];

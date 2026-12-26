@@ -104,7 +104,7 @@ export function mountBooker() {
     $('#bk-pace').dataset.pace = st.pace;
     $('#bk-pace-p').textContent = once ? 'One session a week for twelve weeks. A steady pace that fits a full schedule.' : 'Two sessions a week for six weeks. Two set days a week, and going stops being a decision.';
     set('#s-pack', packName, '');
-    set('#s-focus', st.focus.join(' + '), 'Pick in step 2');
+    set('#s-focus', st.focus.join(' + '), 'Pick up to two');
     { const tt = (placeBtn && (one ? placeBtn.dataset.oneTotal : placeBtn.dataset.total)) || 'By email'; const est = !!GYMS[st.loc] && !one && /^\$/.test(tt), was = $('#s-total').textContent, now = (est ? 'about ' : '') + tt; if (was !== now) { $('#s-total').textContent = ''; if (est) { const sm = document.createElement('small'); sm.textContent = 'about '; $('#s-total').append(sm); } $('#s-total').append(tt); } }
     $('#bk-price').textContent = (placeBtn && (one ? placeBtn.dataset.onePrice : placeBtn.dataset.price)) || '';
     // Who closes (Jay, 2026-12-26): a 12-pack at a gym is set up by the gym's own team; one session, in-home and online are paid to Jay.
@@ -164,12 +164,15 @@ export function mountBooker() {
     w.innerHTML = Object.keys(SQN).filter((k) => PLACES[k]).map((k) => opt(k, SQN[k] + (avail(k, dow) ? '' : ' (not on ' + DOW[dow] + ')'), { sel: k === st.loc, off: !avail(k, dow) })).join('');
     d.innerHTML = dates.map((y, i) => opt(i, DOW[y.getDay()] + ', ' + MON[y.getMonth()] + ' ' + y.getDate() + (avail(st.loc, y.getDay()) ? '' : ' (other places)'), { sel: i === st.date })).join('');
     $('#s-day').textContent = DOW[dow] + ' ' + MON[x.getMonth()] + ' ' + x.getDate();
+    // Focus is a menu too: picking a goal ticks the same box step 2 has (two at most; a third replaces the oldest), picking it again unticks it.
+    const fq = $('[data-sq="focus"]'); if (fq) fq.innerHTML = opt('', st.focus.length === 2 ? 'Change your two goals' : st.focus.length ? 'Add a second goal' : 'Pick up to two goals', { sel: true, off: true }) + FOCUS.map((f) => opt(f, (st.focus.includes(f) ? '\u2713 ' : '') + f + (st.focus.includes(f) ? ' (tap to remove)' : ''))).join('');
     const at = atNow(); if (at) { $('#s-when').textContent = DOW[dow] + ' ' + MON[x.getMonth()] + ' ' + x.getDate() + ', about ' + at; $('#held').textContent = 'Requested: ' + DOW[dow] + ' ' + MON[x.getMonth()] + ' ' + x.getDate() + ', about ' + at + ', ' + PLACES[st.loc].name + '. I confirm the exact time by email.'; }
     const src = $$('#rows button[data-h], #rows button[data-part]'), list = src.length ? src : $$('#tiles button[data-h], #tiles button[data-part]');
     t.innerHTML = opt('', list.length ? 'Choose a time' : 'No set times this day', { sel: st.hour === null, off: true }) + list.map((b) => { const v = b.dataset.part ? 'p:' + b.dataset.part : 'h:' + b.dataset.h; return opt(v, b.dataset.part ? b.dataset.part + ' (I reply with a time)' : fmt(+b.dataset.h), { sel: st.hour !== null && (b.dataset.part ? st.hour === b.dataset.part : +b.dataset.h === st.hour) }); }).join('');
   }
   root.addEventListener('change', (e) => { const q = e.target.closest('[data-at]'); if (!q || typeof st.hour !== 'string') return; haptic('select'); st.at = q.value ? { part: st.hour, t: q.value } : null; buildDay(); summary(); });
   root.addEventListener('change', (e) => { const q = e.target.closest('[data-sq]'); if (!q) return; const v = q.value, k = q.dataset.sq;
+    if (k === 'focus') { const box = $$('#chips input').find((i) => i.value === v); if (box) box.click(); else sideSync(); return; }
     const b = k === 'where' ? $('.locs button[data-loc="' + v + '"]') : k === 'day' ? $('#dates .date[data-i="' + v + '"]') : (v.startsWith('p:') ? ($('#rows button[data-part="' + v.slice(2) + '"]') || $('#tiles button[data-part="' + v.slice(2) + '"]')) : ($('#rows button[data-h="' + v.slice(2) + '"]') || $('#tiles button[data-h="' + v.slice(2) + '"]')));
     if (b && !b.disabled) { sideQuiet = true; b.click(); sideQuiet = false; } else sideSync(); });
   let sideQuiet = false;
@@ -178,7 +181,7 @@ export function mountBooker() {
   function progSync() {
     const bar = $('[data-bkp]'); if (!bar || !dates.length) return;
     const sent = root.dataset.sent === '1', nm = $('#bk-name'), em = $('#bk-email');
-    const done = { day: true, place: !!st.loc && !(st.loc === 'home' && !st.city), time: st.hour !== null, focus: st.hour !== null && (st.focus.length > 0 || st.step > 1), you: sent || (st.hour !== null && !!(nm && nm.value.trim()) && !!(em && EMAIL.test(em.value.trim()))) };
+    const done = { day: true, place: !!st.loc && !(st.loc === 'home' && !st.city), time: st.hour !== null, focus: st.focus.length > 0 || (st.hour !== null && st.step > 1), you: sent || (st.hour !== null && !!(nm && nm.value.trim()) && !!(em && EMAIL.test(em.value.trim()))) };
     const n = PROG.filter((x) => done[x[0]]).length, next = PROG.find((x) => !done[x[0]]);
     if (!bar.firstChild) bar.innerHTML = '<div class="bkp-top"><b data-bkp-n></b><span data-bkp-next></span></div><div class="bkp-rail" role="group" aria-label="Your progress">' + PROG.map((x, i) => '<button type="button" data-bkp-go="' + i + '"><i></i><span>' + x[1] + '</span></button>').join('') + '</div>';
     $('[data-bkp-n]').textContent = sent ? 'Request sent' : n + ' of 5 done';

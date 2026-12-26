@@ -48,3 +48,6 @@ Jay asked how a course seller's page gets people to checkout, and whether ours c
 1. Migration: add `in-home` to `leads_location_check`. Then one real test request (the table has never had a row).
 2. Add `clubs` and `core` to `FOCUS` in `lead-intake` (diff against the live function first).
 3. Pages for the two new goals, or change them once Jay confirms which two he meant.
+
+## Evening: the sheet's second look
+Jay, from a screenshot of the live sheet: not so boxy, sleeker, no pills. Soft filled tiles (no ink borders or hard shadows inside the sheet), goal tiles with the picker's icons built through `<!--@nf-quick-goals-->` from `PICKS`, two-line place tiles, two columns at laptop sizes. Two faults found in his screenshot and fixed: the sheet was taller than a 610px-high window, and the scrolling box took focus and drew an outline around the whole sheet. Still open: the pass card's buttons keep the outlined look; the in-home database check.

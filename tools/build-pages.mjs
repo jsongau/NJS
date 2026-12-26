@@ -1015,6 +1015,7 @@ function expand(text, seen = []) {
     if (m[1] === 'fit-goals') return renderGoals();
     if (m[1] === 'nf-focus') return renderFocus();
     if (m[1] === 'nf-focus-form') return renderFocusForm();
+    if (m[1] === 'nf-quick-goals') return PICKS.map(([id, name]) => '          <button type="button" class="qk-goal" data-v="' + id + '"' + (PICK_P[id] ? ' data-x="1"' : '') + ' data-n="' + esc(name) + '" aria-pressed="false"><i>' + FI(FOCUS_ICONS[id] || PICK_ICON[id]) + '</i><span>' + esc(name) + '</span></button>').join('\n');
     if (m[1].startsWith('nf-tiles-')) return renderTiles(m[1].slice(9));
     if (m[1].startsWith('nf-fart-')) return renderFocusArt(m[1].slice(8));
     if (m[1].startsWith('nf-wheel-')) return renderWheel(m[1].slice(9));

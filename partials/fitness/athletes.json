@@ -1,6 +1,23 @@
 {
-  "_readme": "NJS Athletes. This repo is public and Vercel serves this file, so an athlete goes in here only after their written release. A page is built only when published is true. Shape: no, slug, name, first, published, disciplines[], goal, coach_note, photo, season{name,week,weeks,done,planned}, journal[], videos[], photos[], milestones[]. See docs/njs-athletes.md.",
+  "_readme": "NJS Athletes. This repo is public and Vercel serves this file, so an athlete goes in here only after their written release. A page is built only when published is true. Shape: no, slug, name, first, published, disciplines[], goal, coach_note, photo, season{name,week,weeks,done,planned}, journal[], videos[], photos[], milestones[]. See docs/njs-athletes.md. \"sponsor\": true shows the sponsor buttons and sheet (a request through lead-intake, never a charge). \"tiers\" are [amount or \"session\", name, line].",
   "open_spots": 5,
-  "sponsor": false,
-  "athletes": []
+  "sponsor": true,
+  "athletes": [],
+  "tiers": [
+    [
+      15,
+      "Post-workout photo",
+      "A photo from right after the session, sent to you."
+    ],
+    [
+      25,
+      "Post-workout video",
+      "A short video from right after the session, sent to you."
+    ],
+    [
+      "session",
+      "A full session",
+      "You choose what the session trains. I confirm the price by email."
+    ]
+  ]
 }

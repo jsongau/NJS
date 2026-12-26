@@ -25,7 +25,7 @@ Video log (YouTube, loaded only when played), Photos, Milestones, and the season
 
 9. Look (2026-12-26): a night stage lit in rose with champagne hairlines; cards float on a rose glow. Rose belongs to this section only. Glamour is in the light and the type, never in how a person is shown.
 10. Guest instructors: a row with `role: "instructor"` is an instructor Jay features (number `G01`...). Their card offers their own booking link (`book_url`) and "Buy <name> a session" with Jay. Needs their written OK like any athlete, and their studio's name follows the gym-name rule.
-11. Sponsor buttons render only when `athletes.json` has `"sponsor": true`. Leave it false until payments are live.
+11. Sponsoring is on (`"sponsor": true`, 2026-12-26) as a **request, never a charge**: the sheet (`athSponsorSheet`, `[data-ath-sp]`) posts to `lead-intake` with door `sponsor`, everything in `message`, empty `meta`, and Jay replies with a payment link. Three modes: an athlete (tiers from `"tiers"`), a guest instructor (a private session), and `gift` (someone the sponsor names: the "Who belongs on my roster?" card, `#sponsor`). Never say a payment was taken. The line "final once paid" is Jay's policy and still needs a lawyer's read. Events: `sponsor_click` and `lead_sent` with the mode only, never a name.
 
 ## Files
 | What | Where |

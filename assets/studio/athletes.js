@@ -1,4 +1,6 @@
-// NJS Athletes: the roster picker and an athlete's page. Reads the page, never sends anything.
+// NJS Athletes: the roster deck, an athlete's page, and the sponsor sheet. The sheet is the only part that sends
+// anything: a sponsorship request through lead-intake, the same way the booking forms do. Events carry no names.
+import { track } from './track.js';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
@@ -15,7 +17,8 @@ if (sel) {
     cards.forEach((x) => x.classList.toggle('is-on', x === c));
     rings.forEach((r) => (r.dataset.athRing === c.dataset.athCard ? r.setAttribute('aria-current', 'true') : r.removeAttribute('aria-current')));
     const list = live(); const at = list.indexOf(c);
-    $('[data-ath-count]', sel).textContent = c.dataset.athCard === 'open' ? 'Your spot' : (at + 1) + ' of ' + list.filter((x) => x.dataset.athCard !== 'open').length;
+    const real = (x) => /^\d+$/.test(x.dataset.athCard);
+    $('[data-ath-count]', sel).textContent = c.dataset.athCard === 'open' ? 'Your spot' : c.dataset.athCard === 'gift' ? 'Sponsor a spot' : (list.filter(real).indexOf(c) + 1) + ' of ' + list.filter(real).length;
     $$('[data-ath-go]', sel).forEach((b) => { b.disabled = +b.dataset.athGo < 0 ? at === 0 : at === list.length - 1; });
     const r = rings.find((x) => x.getAttribute('aria-current')); if (r) r.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: calm ? 'auto' : 'smooth' });
   };
@@ -36,7 +39,7 @@ if (sel) {
   // Shuffle: the faces flash in turn, then the deck lands on someone new.
   const shuf = $('[data-ath-shuf]', sel);
   shuf.addEventListener('click', () => {
-    const pool = live().filter((c) => c !== on && c.dataset.athCard !== 'open'); if (!pool.length) return;
+    const pool = live().filter((c) => c !== on && /^\d+$/.test(c.dataset.athCard)); if (!pool.length) return;
     const win = pool[Math.floor(Math.random() * pool.length)];
     shuf.classList.remove('ath-spin'); void shuf.offsetWidth; shuf.classList.add('ath-spin');
     if (calm) { show(win); return; }
@@ -65,3 +68,49 @@ if (share) share.addEventListener('click', async () => {
   const url = location.origin + location.pathname;
   try { if (navigator.share) await navigator.share({ title: document.title, url }); else { await navigator.clipboard.writeText(url); share.textContent = 'Link copied'; setTimeout(() => { share.textContent = 'Share'; }, 1600); } } catch { /* closed the sheet */ }
 });
+
+// The sponsor sheet. A button with data-ath-sponsor opens it for an athlete, a guest instructor, or (mode "gift")
+// someone the sponsor names. It sends a request; Jay replies with a payment link. Nothing is charged here.
+const sheet = $('[data-ath-sp]');
+if (sheet) {
+  const ENDPOINT = 'https://cedunmyttprzgslthuyk.supabase.co/functions/v1/lead-intake';
+  const form = $('[data-ath-sp-form]', sheet); const done = $('[data-ath-sp-done]', sheet); const err = $('[data-ath-sp-err]', sheet);
+  const their = $('[data-ath-sp-their]', sheet); const tiers = $('[data-ath-sp-tiers]', sheet); const focus = $('[data-ath-sp-focus]', sheet);
+  let ctx = { mode: 'gift', who: '' };
+  const sync = () => { const t = form.elements.tier && [...form.querySelectorAll('[name=tier]')].find((r) => r.checked); focus.hidden = !(ctx.mode !== 'athlete' || (t && t.value === 'session')); };
+  const open = (mode, who, wants) => {
+    ctx = { mode, who: who || '' }; form.hidden = false; done.hidden = true; err.textContent = '';
+    their.hidden = mode !== 'gift'; tiers.hidden = mode !== 'athlete';
+    $('[data-ath-sp-h]', sheet).textContent = mode === 'gift' ? 'Who are you putting on my roster?' : mode === 'instructor' ? 'Buy ' + who + ' a session' : 'Sponsor ' + who;
+    $('[data-ath-sp-lede]', sheet).textContent = mode === 'gift' ? 'You sponsor their first private session with me. I reach out to them, we train, and their page begins.' : mode === 'instructor' ? 'You sponsor a private session with me for ' + who + '. I coach it, film it and post it on their page.' : 'Pick what you want to back. ' + who.split(' ')[0] + ' sends your reward after the session.';
+    if (wants) { const o = [...form.elements.focus.options].find((x) => x.text.toLowerCase() === wants.toLowerCase()); if (o) form.elements.focus.value = o.text; }
+    sync(); if (!sheet.open) sheet.showModal(); track('sponsor_click', { detail: mode });
+  };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-ath-sponsor]'); if (!b) return;
+    e.preventDefault(); open(b.dataset.mode || 'gift', b.dataset.who, b.dataset.wants);
+  });
+  form.addEventListener('change', sync);
+  form.addEventListener('input', () => { err.textContent = ''; });
+  $$('[data-ath-sp-close]', sheet).forEach((b) => b.addEventListener('click', () => sheet.close()));
+  sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.close(); });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault(); const d = new FormData(form);
+    const name = String(d.get('name') || '').trim(); const email = String(d.get('email') || '').trim(); const whom = ctx.mode === 'gift' ? String(d.get('their') || '').trim() : ctx.who;
+    if (ctx.mode === 'gift' && !whom) { err.textContent = 'Add their name so I know who you are sponsoring.'; form.elements.their.focus(); return; }
+    if (!name) { err.textContent = 'Add your name.'; form.elements.name.focus(); return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.textContent = 'Add an email I can send the payment link to.'; form.elements.email.focus(); return; }
+    const tier = ctx.mode === 'athlete' ? form.querySelector('[name=tier]:checked') : null;
+    const what = tier ? tier.dataset.label : 'A private session';
+    const note = String(d.get('note') || '').trim();
+    const message = '[Sponsorship request from the roster. For: ' + whom + ' (' + (ctx.mode === 'gift' ? 'someone they know, not on the roster yet' : ctx.mode) + '). What: ' + what + '.' + (focus.hidden ? '' : ' Session focus: ' + d.get('focus') + '.') + ' Show sponsor name on the page: ' + (d.get('anon') ? 'no' : 'yes') + '. Reply with a payment link; nothing was charged.]' + (note ? ' Note for them: ' + note : '');
+    const send = $('[data-ath-sp-send]', sheet); send.disabled = true; const label = send.firstChild.textContent; send.firstChild.textContent = 'Sending';
+    let ok = false, status = 0;
+    try { const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ door: 'sponsor', name, email, phone: null, location: null, city: null, company_website: String(d.get('company_website') || ''), message, page: location.pathname, referrer: document.referrer || null, meta: {} }) }); status = r.status; ok = r.ok; } catch (x) { /* offline or blocked */ }
+    send.disabled = false; send.firstChild.textContent = label;
+    if (!ok) { err.textContent = status === 429 ? 'That is a few requests in a row. Give it ten minutes and send it again.' : 'That did not send. Check your connection and try again.'; return; }
+    track('lead_sent', { business_type: 'sponsor', detail: 'roster:' + ctx.mode });
+    $('[data-ath-sp-thanks]', sheet).textContent = 'You are in ' + (whom.split(' ')[0] || 'their') + "'s corner."; form.hidden = true; done.hidden = false; form.reset(); $('[data-ath-sp-thanks]', sheet).focus();
+  });
+  if (location.hash === '#sponsor' && $('[data-ath-card="gift"]')) { const c = $('[data-ath-card="gift"]'); requestAnimationFrame(() => c.scrollIntoView({ block: 'center', inline: 'center' })); }
+}

@@ -251,6 +251,12 @@ export const PAGES = {
     capWord(guideN('pilates')) + ' reformer Pilates studios across Los Angeles, Orange County and the Inland Empire, with what each offers and its official link.', null),
   'fit-note-warmup': fitPage('notes/warm-up', 'Warm-up', 'A Ten Minute Warm-Up That Works: Four Parts, With Sources · NJS Fitness',
     'A four-part warm-up for lifting and striking, and what the research says about warm-ups, injuries and static stretching.', null),
+  'fit-note-fixed': fitPage('notes/fixed-day', 'A fixed day', 'Why a Fixed Training Day Works: What a UCL Habit Study Found · NJS Fitness',
+    'Why your session sits on the same day every week: what a University College London study found about repetition, missed days and consistency.', null),
+  'fit-note-one': fitPage('notes/start-with-one', 'Start with one', 'One Session a Week, Then Two: What the CDC Recommends for Adults · NJS Fitness',
+    'The CDC guideline for adults (strength work on two days, 150 minutes of movement) and how one coached session a week builds toward it.', null),
+  'fit-note-twelve': fitPage('notes/twelve-weeks', 'Twelve weeks', 'Why Twelve Weeks: The 66 Day Habit Finding and a Weekly Session · NJS Fitness',
+    'Where the twelve week pack comes from: a UCL study found a new habit took 66 days on average, and why a weekly session gets more room.', null),
   'fit-note-bands': fitPage('notes/band-workouts', 'Band workouts', 'A Full Resistance Band Workout, and Whether Bands Build Strength · NJS Fitness',
     'A six-move resistance band workout for home or travel, and what a review of seven studies found when bands were compared with weights.', null),
   'fit-note-ac': fitPage('notes/ac-joint', 'AC joint', 'A Sore AC Joint: What Helps, Where Acupuncture Fits, and When to Train · NJS Fitness',
@@ -335,6 +341,9 @@ const note = (key, slug, name, headline) => { PAGES[key].jsonld = [ld('Article',
   { '@type': 'ListItem', position: 1, name: 'Fitness', item: SITE + '/fitness' }, { '@type': 'ListItem', position: 2, name: "Coach's notes", item: SITE + '/fitness/notes' }, { '@type': 'ListItem', position: 3, name, item: SITE + '/fitness/' + slug }] })]; };
 PAGES['fit-notes'].jsonld = [crumbs('notes', "Coach's notes")];
 note('fit-note-warmup', 'notes/warm-up', 'Warm-up', 'A ten minute warm-up in four parts');
+note('fit-note-fixed', 'notes/fixed-day', 'A fixed day', 'A fixed day beats a good intention');
+note('fit-note-one', 'notes/start-with-one', 'Start with one', 'Start with one session a week, add a second');
+note('fit-note-twelve', 'notes/twelve-weeks', 'Twelve weeks', 'Why the pack is twelve weeks');
 note('fit-note-bands', 'notes/band-workouts', 'Band workouts', 'A full resistance band workout');
 note('fit-note-recovery', 'notes/recovery-room', 'Recovery room', 'The recovery room: what each tool is and what the research says');
 note('fit-note-ac', 'notes/ac-joint', 'AC joint', 'A sore AC joint: what helps and where acupuncture fits');
@@ -634,6 +643,33 @@ function renderFocus() {
 }
 // The ask floater (bottom right on both homes): questions with answers Jay wrote, shown as a chat. It is scripted and
 // says so; never call it live until a model is wired in. Studio answers are the FAQ, so they cannot drift from it.
+// The guided talk in the ask floater (2026-12-25): a few questions answered by tapping a choice, two to five choices
+// each, ending on one suggestion and real links. Each node: say (lines, {a} {b} {place} {biz} filled from the picks),
+// then opts ([label, next node, values to remember]) or acts ([label, kind, target]; kind is quick, call, link or go).
+// It is scripted: nothing typed, nothing sent, and it must only say what the site already says.
+const ASK_FLOW_FIT = {
+  start: { say: ['Hi, Nathan here, in writing. These are answers I wrote; a live assistant is not switched on yet.', 'What are you here for?'],
+    opts: [['Get stronger or leaner', 'body'], ['Learn to box or kick', 'strike'], ['Move better', 'move'], ['Just looking', 'look']] },
+  body: { say: ['Which sounds more like you?'], opts: [['Build muscle', 'exp', { f: 'muscle,core', a: 'muscle building', b: 'core strength' }], ['Lose fat', 'exp', { f: 'fat-loss,conditioning', a: 'fat loss', b: 'conditioning' }], ['Both', 'exp', { f: 'muscle,fat-loss', a: 'muscle building', b: 'fat loss' }]] },
+  strike: { say: ['Hands only, or hands and legs?'], opts: [['Boxing', 'exp', { f: 'boxing,conditioning', a: 'boxing', b: 'conditioning' }], ['Kickboxing', 'exp', { f: 'kickboxing,mobility', a: 'kickboxing', b: 'mobility' }], ['Not sure yet', 'exp', { f: 'boxing,kickboxing', a: 'boxing', b: 'kickboxing' }]] },
+  move: { say: ['Where do you want it most?'], opts: [['Hips and back', 'exp', { f: 'mobility,core', a: 'mobility', b: 'core strength' }], ['Shoulders', 'exp', { f: 'shoulders,clubs', a: 'shoulder strength', b: 'clubs and maces' }], ['All over', 'exp', { f: 'mobility,conditioning', a: 'mobility', b: 'conditioning' }]] },
+  exp: { say: ['Have you worked with a coach before?'], opts: [['Never', 'where', { x: 'Good. We start with how you move and build from there.' }], ['A while ago', 'where', { x: 'Then week one is finding where you are now.' }], ['I train now', 'where', { x: 'Then I look for the point where you stop, and we work past it.' }]] },
+  where: { say: ['{x}', 'Where would you want to train?'], opts: [['North OC', 'plan', { l: 'brea', place: 'in North OC' }], ['South OC', 'plan', { l: 'rancho-santa-margarita', place: 'in South OC' }], ['Inland Empire', 'plan', { l: 'corona', place: 'in the Inland Empire' }], ['Online', 'plan', { l: 'online', place: 'online by live video' }], ['A place I choose', 'plan', { l: 'in-home', place: 'at a place you choose' }]] },
+  plan: { say: ['Here is where I would start you: {a} and {b}, once a week for twelve weeks, {place}.', 'You can change either goal. No card needed; I confirm by email.'],
+    acts: [['Send this as my request', 'quick', '/fitness/book?pack=12&loc={l}&focus={f}'], ['Pick a day and time now', 'link', '/fitness/book?pack=12&loc={l}&focus={f}'], ['Start over', 'go', 'start']] },
+  look: { say: ['No problem. Here is what people open first.'], acts: [['See the 12-pack', 'link', '#packs'], ['Studios I recommend near you', 'link', '/fitness/guides/near-me'], ['Help me pick a start', 'go', 'start2']] },
+  start2: { say: ['What are you here for?'], opts: [['Get stronger or leaner', 'body'], ['Learn to box or kick', 'strike'], ['Move better', 'move']] },
+};
+const ASK_FLOW_BIZ = {
+  start: { say: ['Hi, Nathan here, in writing. These are answers I wrote; a live assistant is not switched on yet.', 'What do you run?'],
+    opts: [['A gym or studio', 'need', { biz: 'a gym or studio' }], ['A clinic or practice', 'need', { biz: 'a clinic or practice' }], ['A shop or restaurant', 'need', { biz: 'a shop or restaurant' }], ['A service business', 'need', { biz: 'a service business' }], ['Something else', 'need', { biz: 'your business' }]] },
+  need: { say: ['Got it: {biz}. What would help most right now?'], opts: [['More leads', 'leads'], ['Booking and payments', 'book'], ['A portal for my clients', 'portal'], ['An AI agent', 'agent'], ['Not sure yet', 'unsure']] },
+  leads: { say: ['Start with a lead funnel: one page, one offer, one form.', 'I built an example for a made-up kickboxing gym. Nothing you type there is sent.'], acts: [['Open the example funnel', 'link', '/funnels/gym-free-week'], ['Book a 20-minute call', 'call', ''], ['Start over', 'go', 'start']] },
+  book: { say: ['That is a site with online booking and deposits.', 'Build a rough plan here and you will see which plan it lands in.'], acts: [['Build my plan', 'link', '#build'], ['Book a 20-minute call', 'call', ''], ['Start over', 'go', 'start']] },
+  portal: { say: ['Try the portal builder demo: pick what your clients see and watch the phone update.', 'The business in it is made up.'], acts: [['Open the portal demo', 'link', '/showcase#sc-portal'], ['Book a 20-minute call', 'call', ''], ['Start over', 'go', 'start']] },
+  agent: { say: ['The Front-desk agent is the one to look at first.', 'It sits on your website chat, answers the everyday questions in answers you wrote, and books the visit into your calendar.'], acts: [['Meet the Front-desk agent', 'link', '/agents/frontdesk'], ['See all nine', 'link', '/crew'], ['Book a 20-minute call', 'call', ''], ['Start over', 'go', 'start']] },
+  unsure: { say: ['Then the 20-minute call is the right start.', 'You do not need to know what you want first. The call and the audit sort out what is worth building.'], acts: [['Book a 20-minute call', 'call', ''], ['Build a rough plan first', 'link', '#build'], ['Start over', 'go', 'start']] },
+};
 const ASK = {
   fit: { name: 'Ask Nathan', hello: 'Ask me about training with me. These are answers I wrote; a live assistant is not switched on yet.',
     qa: [
@@ -644,16 +680,19 @@ const ASK = {
       ['Do I pay on the site?', 'No. No card needed. You send a request and I confirm by email.'],
       ['Is there a client portal?', 'It is in preview: homework you check off, your week, and my notes on your form videos. Accounts are by invite from me, and sign-in is not open yet.'],
     ],
+    flow: ASK_FLOW_FIT,
     foot: '<a class="ask-go" href="/fitness/book?pack=12" data-qk-open data-ask-shut>Book your first session</a><a class="ask-alt" href="/fitness/portal">Try the client portal preview</a>' },
   biz: { name: 'Ask the studio', hello: 'Ask about cost, timing or who owns what. These are answers I wrote; a live assistant is not switched on yet.',
-    qa: FAQ, foot: '<button type="button" class="ask-go" data-call="ask" data-ask-shut>Book a 20-minute call</button><a class="ask-alt" href="#build" data-ask-shut>Build my plan first</a>' },
+    flow: ASK_FLOW_BIZ, qa: FAQ, foot: '<button type="button" class="ask-go" data-call="ask" data-ask-shut>Book a 20-minute call</button><a class="ask-alt" href="#build" data-ask-shut>Build my plan first</a>' },
 };
 function renderAsk(k) {
   const a = ASK[k];
   return ['<div class="ask ask-' + k + '" data-ask="' + k + '">',
     '  <section class="ask-card" id="ask-card" role="dialog" aria-labelledby="ask-h" hidden>',
-    '    <header class="ask-hd"><span class="ask-av" aria-hidden="true">N</span><p><b id="ask-h">' + esc(a.name) + '</b><small>Answers written by Nathan. Not a live AI yet.</small></p><button type="button" class="ask-x" data-ask-close aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></header>',
+    '    <header class="ask-hd"><span class="ask-av" aria-hidden="true">N</span><p><b id="ask-h">' + esc(a.name) + '</b><small>Answers written by Nathan. Not a live AI yet.</small></p><button type="button" class="ask-x ask-re" data-ask-restart aria-label="Start over"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.600-3.700M3 2.500v3h3" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="ask-x" data-ask-close aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></header>',
     '    <div class="ask-log" data-ask-log aria-live="polite"><p class="ask-m ask-a">' + esc(a.hello) + '</p></div>',
+    '    <script type="application/json" data-ask-flow>' + JSON.stringify(a.flow).replace(/</g, '\\u003c') + '</script>',
+    '    <p class="ask-ql">Common questions</p>',
     '    <div class="ask-qs" data-ask-qs>' + a.qa.map(([q, an]) => '<button type="button" data-a="' + esc(an).replace(/"/g, '&quot;') + '">' + esc(q) + '</button>').join('') + '</div>',
     '    <footer class="ask-ft">' + a.foot + '</footer>',
     '  </section>',

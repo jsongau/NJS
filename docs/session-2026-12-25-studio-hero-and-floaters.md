@@ -49,3 +49,21 @@
 1. Plan for Fitness as the default home.
 2. Portal go-live, the `in-home` check on `leads`, and `clubs` and `core` in `lead-intake` (all still open).
 3. Jay to read the six fitness answers in `ASK.fit`.
+
+## Night: the agent with choices, and the three notes
+
+**What changed**
+- Jay: the agent needs choices and should talk to people. `ASK_FLOW_FIT` and `ASK_FLOW_BIZ` in the builder, run by `ask.js`: each node says one or two lines, then offers two to five choices or a set of links. Picks live in a variable for the visit only. The Fitness talk ends by opening the quick sheet through `?focus=a,b&loc=`, which `quick.js` now reads.
+- Research used: quick-reply guidance (two to five options, no typing for questions with predictable answers, short messages in sequence, a way back). Sources were vendor guides and a HubSpot write-up, so treat them as practice notes, not evidence.
+- Jay: the links on the "Why it works" cards must be our own pages. Both outside links worked; they were replaced with three notes that carry the source link. Sources read on this date: the UCL News page on the Lally habit study, and the CDC adult activity overview.
+
+**Decided**
+- Still scripted, still labelled "Not a live AI yet".
+- Each note states what its source did not test (the habit study followed daily behaviours people chose, not weekly training).
+
+**Jay has not checked**
+- Every line of the two talks, and on the notes the "what I do with it" steps (including the weeks 1 to 4, 5 to 8, 9 to 12 split) and the ask-your-doctor line. Claude wrote them.
+
+**Traps**
+- Only three paths through the talks were run in a browser. A choice whose next node is missing would stop the talk silently.
+- The Fitness talk can suggest "a place you choose", which books as in-home: still rejected by `leads_location_check` on the booking page.

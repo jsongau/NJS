@@ -3,6 +3,7 @@
 One line per working day. Detail lives in `docs/session-YYYY-MM-DD-*.md`.
 
 ## 2026-12-25
+- Ask floaters: a guided talk with tappable choices that ends on one suggestion (on Fitness it opens the request sheet with two goals and the place filled in). Three new coach's notes (fixed day, start with one, twelve weeks) behind the "Why it works" cards, which used to link off the site.
 - Both homes: an ask floater bottom right (written answers shown as a chat, marked "Not a live AI yet"), replacing the portal card on Fitness; a demos floater bottom left on Studio. The two door cards got animated drawings. Fitness hero: a new booking card that clears the mode plates, the three plate icons redrawn (glove, bare foot on a pad, nine petal lotus), and the sub-menu with icons, an ink chip for the current section and a scroll line.
 - Studio home hero: the last headline line on a pink block, three cards (example funnel, an agent, the demo portal) in place of the wireframe, the sentence picker and live preview in their own band with the nine agents beside it. Fitness home: the map floater moved bottom left, a client portal floater bottom right (preview and "Ask for an invite"; sign-in is not open), "Client portal" in the About menu.
 - Quick request sheet, second look: soft tiles with icons in place of outlined pills, two-line place tiles, two columns on laptops so it no longer scrolls; the goals are built from the picker's list.

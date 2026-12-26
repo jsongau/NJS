@@ -2329,3 +2329,14 @@ body[data-mode="fitness"] .ask { --ak: #FF8A6B; }
 @keyframes sn-prog { to { transform: scaleX(1); } }
 @media (max-width: 859px) { .subnav a { min-height: 44px; padding: 0 12px 0 10px; font-size: 13.500px; } .subnav a:last-child { margin-left: 4px; } }
 @media (prefers-reduced-motion: reduce) { .subnav a, .subnav a svg { transition: none; } .subnav a[aria-current]::after { animation: none; } }
+
+/* The guided talk in the ask floater: choices sit in the conversation, the common questions in a quiet row below. */
+.ask-hd { grid-template-columns: 44px minmax(0, 1fr) 44px 44px; gap: 10px; padding-right: 6px; } .ask-re { opacity: .75; } .ask-re:hover { opacity: 1; }
+.ask-ch { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; padding: 2px 0 4px 12%; animation: ask-in .3s both; }
+.ask-ch > * { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 14px; border: 0; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1.500px #121416; font: 650 14px/1.15 var(--sans); color: #121416; text-decoration: none; text-align: center; cursor: pointer; transition: background .2s, color .2s, transform .12s; }
+.ask-ch > *:hover { background: #121416; color: #fff; } .ask-ch > *:active { transform: scale(.97); } .ask-ch > *:focus-visible { outline: 3px solid var(--ak); outline-offset: 2px; }
+.ask-ch .ask-main { background: var(--ak); box-shadow: none; color: var(--on-signal, #121416); font-weight: 700; flex: 1 1 100%; } body[data-mode="fitness"] .ask-ch .ask-main { color: #121416; } .ask-ch .ask-main:hover { background: var(--ak); filter: brightness(1.06); }
+.ask-ch .ask-quiet { box-shadow: none; background: none; color: #6E6862; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; } .ask-ch .ask-quiet:hover { background: none; color: #121416; }
+.ask-card { grid-template-rows: auto minmax(0, 1fr) auto auto auto; height: min(600px, calc(100dvh - 130px)); }
+.ask-ql { margin: 0; padding: 8px 14px 0; border-top: 1px solid rgba(18, 20, 22, .08); font: 600 9.500px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #8A8480; max-width: none; }
+.ask-qs { border-top: 0; padding-top: 6px; } .ask-qs button { min-height: 44px; font-size: 13px; }

@@ -26,8 +26,8 @@ export function mountQuick() {
     const shut = !!wh.area; full.setAttribute('aria-disabled', String(shut)); fullT.textContent = shut ? 'Los Angeles is not open to book yet' : 'Pick my day and time now';
     see.style.visibility = wh.see ? '' : 'hidden'; if (wh.see) see.href = '#' + wh.see; };
   let invite = false;
-  const open = (href) => { const u = new URL(href, location.href), f = FOCUS[u.searchParams.get('focus') || '']; invite = u.searchParams.get('invite') === '1'; form.hidden = false; pass.hidden = true; err.textContent = '';
-    pick(focusB, f || ''); sync();
+  const open = (href) => { const u = new URL(href, location.href), fs = (u.searchParams.get('focus') || '').split(',').map((x) => FOCUS[x]).filter(Boolean).slice(0, 2), lc = u.searchParams.get('loc'); invite = u.searchParams.get('invite') === '1'; form.hidden = false; pass.hidden = true; err.textContent = '';
+    focusB.forEach((b) => b.setAttribute('aria-pressed', String(fs.includes(b.dataset.v)))); const wb = lc && whereB.find((b) => (b.dataset.v || b.dataset.book) === lc); if (wb) only(whereB, wb); sync();
     dlg.showModal(); track('book_step', { detail: 'quick_open' }); haptic('select'); };
   const close = () => { if (dlg.open) dlg.close(); };
   // Openers: the hero's booking button and the arena's booking link. Modified clicks keep the browser's own behaviour.

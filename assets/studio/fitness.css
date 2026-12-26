@@ -3604,3 +3604,15 @@ html:has(.gd-toc) { scroll-padding-top: 150px; }
 @media (max-width: 1279px) { .bh-locs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .bh-go { min-height: 60px; padding: 8px 12px 8px 16px; border-radius: 16px; } .bh-go b { font-size: 14px; } .bh-go small { font-size: 11px; } .bh-go svg { width: 30px; height: 30px; padding: 7px; } }
 #book.nf-sec { padding-bottom: 44px; }
+
+/* Booking hero, third pass (Jay, 2026-12-26: too much empty space, and "Start with where" read as AI copy). The headline is the question
+   the buttons answer; the day suggestions sit in the left column under the places, so both columns are full and end together. */
+.nf-hero.sub.bh { padding-top: 26px; padding-bottom: 16px; } .nf-hero.sub.bh > .wrap { align-items: stretch; }
+.bh .nf-bk-k { margin-top: 16px; } .nf-hero.sub.bh h1.nf-bk-h1.bh-q { margin-top: 10px; font-size: clamp(30px, 4.6vw, 64px); line-height: 1; }
+.bh-locs { margin-top: 24px; } .bh-when { margin: 22px 0 10px; font: 750 20px/1.1 var(--sans); letter-spacing: -.02em; color: var(--ink); }
+.bh .bkw-sug { max-width: none; margin: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } .bh .bkw-sug button { min-height: 60px; padding: 8px 20px; border-radius: 999px; background: #fff; }
+.bh .bkw-sug b { font-size: 15px; } .bh .bkw-sug small { font-size: 10px; }
+.bh-fine { margin: 12px 0 0; font-size: 13.500px; color: var(--ink-3); }
+.nf-bk-art .bkw { display: grid; align-content: center; height: 100%; } .bkw-plate, .bkw-key, .nf-bk-art .bkw { max-width: 340px; } .bkw-hd { margin: 0 0 12px; }
+@media (max-width: 560px) { .bh .bkw-sug { gap: 6px; } .bh .bkw-sug button { padding: 8px 10px; border-radius: 16px; } .bh .bkw-sug b { font-size: 12.500px; } .bh .bkw-sug small { font-size: 8.500px; letter-spacing: .04em; } .bh-when { font-size: 17px; } }
+.bh .bkw-sug button[aria-pressed="true"] { background: #121416; } .bh .bkw-sug button.is-hint:not([aria-pressed="true"]) { background: #FFF3EE; }

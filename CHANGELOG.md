@@ -3,6 +3,7 @@
 One line per working day. Detail lives in `docs/session-YYYY-MM-DD-*.md`.
 
 ## 2026-12-26
+- Booking hero third pass: headline is "Where do you want to train?", day suggestions under the places, columns end together. Mojo rule added: no tagline imperatives.
 - Booking page void audit: steps size to their content, wide pack card, fuller hero grid, tighter rail and price card.
 - Week plate second pass (turns to the picked day, three suggestions, no card); booking hero spacing; booking wording pass from research, logged in Mojo memory.
 - Booking hero remade: shorter, with five place buttons that start the booking beside the week plate.

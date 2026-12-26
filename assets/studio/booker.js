@@ -23,7 +23,7 @@ export function mountBooker() {
   const FOCUS = ['Muscle building', 'Fat loss', 'Shoulder strength', 'Boxing', 'Kickboxing', 'Conditioning', 'Mobility', 'Clubs and maces', 'Core strength'];
   const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
   const fmt = (h) => (Math.floor(h) % 12 || 12) + ':' + String(Math.round((h % 1) * 60)).padStart(2, '0') + ' ' + (h < 12 ? 'AM' : 'PM');
-  const st = { pace: '1', city: null, loc: 'brea', date: 0, hour: null, pack: '12', one: false, focus: [], step: 0 };
+  const st = { pace: '1', city: null, loc: 'brea', date: 0, hour: null, at: null, pack: '12', one: false, focus: [], step: 0 };
   const DAYS_PL = ['Sundays', 'Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays'];
   const SOON = { 4: 'Not on Thursdays', 0: 'Weekdays only', 6: 'Weekdays only' };
   const avail = (loc, dow) => (GYMS[loc] ? gymMode(loc, dow) : PLACES[loc].days.includes(dow) ? 'parts' : null);
@@ -52,13 +52,19 @@ export function mountBooker() {
     const on = ['brea', 'rsm', 'corona', 'online', 'home'].filter((k) => avail(k, w)).map((k) => NICK[k]);
     $('#day-avail').textContent = on.length === 5 ? 'Every place is open' : DAYS_PL[w] + ': ' + on.slice(0, -1).join(', ') + ' or ' + on[on.length - 1];
   }
+  const PART_H = { Morning: [7, 11], Midday: [11, 15], Evening: [15, 20] };
+  const fmt15 = (h) => (Math.floor(h) % 12 || 12) + ':' + String(Math.round((h % 1) * 60)).padStart(2, '0') + ' ' + (h < 12 ? 'AM' : 'PM');
+  const atNow = () => (typeof st.hour === 'string' && st.at && st.at.part === st.hour ? st.at.t : null);
   function buildDay() {
     const x = dates[st.date], p = place(st.loc, x.getDay());
     $('#dayname').innerHTML = '<span class="nw">' + DOW[x.getDay()] + ', ' + MON[x.getMonth()] + ' ' + x.getDate() + ' ·</span> <span class="nw">' + p.name + '</span>';
     $('#daynote').textContent = isParts() ? (GYMS[st.loc] ? 'I\'m at ' + p.name + ' by request on ' + DAYS_PL[x.getDay()] + '. Pick a part of the day; I reply with an exact time.' : p.note) : p.note;
     if (isParts()) {
-      $('#rows').innerHTML = PARTS.map(([k, t]) => '<li class="row part"><time>' + k.toUpperCase().slice(0, 3) + '</time><div class="cell"><button type="button" class="blk bk-open" data-part="' + k + '" aria-pressed="' + (st.hour === k) + '">' + k + ' · ' + t + '<em>Request</em></button></div></li>').join('');
-      $('#tiles').innerHTML = PARTS.map(([k, t]) => '<button type="button" class="tile bk-open" data-part="' + k + '" aria-pressed="' + (st.hour === k) + '"><b>' + k + '</b><small>' + t + '</small></button>').join('');
+      // By request (2026-12-26): one short row. Pick the part of the day, then, if they want, a start time in 15 minute steps.
+      const on = typeof st.hour === 'string' ? st.hour : null, at = atNow(), R = on && PART_H[on];
+      const pick = '<label class="pp-at' + (on ? '' : ' is-off') + '"><span>' + (on ? 'Preferred start' : 'Then pick a start time') + '</span><select data-at aria-label="Preferred start time"' + (on ? '' : ' disabled') + '><option value="">' + (on ? 'Any time in the ' + on.toLowerCase() : 'Pick a part of the day first') + '</option>' + (R ? Array.from({ length: (R[1] - R[0]) * 4 }, (_, i) => fmt15(R[0] + i / 4)).map((v) => '<option' + (v === at ? ' selected' : '') + '>' + v + '</option>').join('') : '') + '</select><small>Every 15 minutes. I confirm the exact time by email.</small></label>';
+      $('#rows').innerHTML = '<li class="pp"><div class="pp-seg">' + PARTS.map(([k, t]) => '<button type="button" class="pp-b bk-open" data-part="' + k + '" aria-pressed="' + (st.hour === k) + '"><b>' + k + '</b><small>' + t + '</small></button>').join('') + '</div>' + pick + '</li>';
+      $('#tiles').innerHTML = PARTS.map(([k, t]) => '<button type="button" class="tile bk-open" data-part="' + k + '" aria-pressed="' + (st.hour === k) + '"><b>' + k + '</b><small>' + t + '</small></button>').join('') + '<div class="pp-m">' + pick + '</div>';
       return;
     }
     $('#tiles').innerHTML = p.hours.filter((h) => !Object.values(p.blocks).some((b, i) => { const s0 = +Object.keys(p.blocks)[i]; return h > s0 && h < s0 + b[2]; })).map((h) => {
@@ -83,7 +89,6 @@ export function mountBooker() {
   }
   function summary() {
     wheelSync();
-    progSync();
     const p = PLACES[st.loc], x = dates[st.date];
     const set = (id, v, empty) => { const e = $(id); e.textContent = v || empty; e.classList.toggle('bk-empty', !v); };
     set('#s-where', st.loc === 'home' && st.city ? 'Private · ' + st.city : p.name, 'Choose a gym');
@@ -127,6 +132,7 @@ export function mountBooker() {
     $('#review').innerHTML = st.hour === null ? '' : '<dl><div><dt>When</dt><dd>' + when + '</dd></div><div><dt>Where</dt><dd>' + (st.loc === 'home' ? 'Private, in person · ' + (st.city || '') : p.name) + '</dd></div><div><dt>Session</dt><dd>' + 'The 12-pack + AI session' + '</dd></div><div><dt>Focus</dt><dd>' + (st.focus.join(' + ') || 'We pick together') + '</dd></div></dl><button type="button" class="linkish" data-edit>Change</button>';
     root.dataset.step = st.step;
     $$('[data-pin]').forEach((a) => a.classList.toggle('bk-on', a.dataset.pin === st.loc));
+    sideSync(); progSync();
   }
   // One way to change step: move, scroll the panel top into view if it is above the screen, and put focus
   // on the new step's heading so a screen reader and the keyboard start there (no scroll from the focus).
@@ -145,10 +151,29 @@ export function mountBooker() {
   // Leading the visitor on (2026-12-26): picking a place brings the times into view and pulses them; the progress rail under the
   // step tabs says how much is done and what is next, and each part of it jumps there. Nothing here changes what is booked.
   function lead(name) {
+    if (sideQuiet) return;
     const room = $('[data-bx="' + name + '"]'); if (!room) return;
     const r = room.getBoundingClientRect(); if (r.top < 90 || r.bottom > innerHeight) room.scrollIntoView({ block: r.height > innerHeight - 120 ? 'start' : 'center', behavior: calmNow() ? 'auto' : 'smooth' });
     room.classList.remove('bx-nudge'); void room.offsetWidth; room.classList.add('bx-nudge'); setTimeout(() => room.classList.remove('bx-nudge'), 1600);
   }
+  // Quick picks in the booking panel (2026-12-26): the Where, Day and First session rows are also native menus, so a visitor can
+  // finish step 1 without scrolling. Each menu presses the same button the page has; it holds no state of its own.
+  const SQN = { brea: 'UFC Gym Brea', rsm: '9Round RSM', corona: 'Club Studio Corona', online: 'Online, live video', home: 'In-home, your residence' };
+  function sideSync() {
+    const w = $('[data-sq="where"]'), d = $('[data-sq="day"]'), t = $('[data-sq="time"]'); if (!w || !d || !t || !dates.length) return;
+    const x = dates[st.date], dow = x.getDay(), opt = (v, label, o) => '<option value="' + v + '"' + (o && o.sel ? ' selected' : '') + (o && o.off ? ' disabled' : '') + '>' + label + '</option>';
+    w.innerHTML = Object.keys(SQN).filter((k) => PLACES[k]).map((k) => opt(k, SQN[k] + (avail(k, dow) ? '' : ' (not on ' + DOW[dow] + ')'), { sel: k === st.loc, off: !avail(k, dow) })).join('');
+    d.innerHTML = dates.map((y, i) => opt(i, DOW[y.getDay()] + ', ' + MON[y.getMonth()] + ' ' + y.getDate() + (avail(st.loc, y.getDay()) ? '' : ' (other places)'), { sel: i === st.date })).join('');
+    $('#s-day').textContent = DOW[dow] + ' ' + MON[x.getMonth()] + ' ' + x.getDate();
+    const at = atNow(); if (at) { $('#s-when').textContent = DOW[dow] + ' ' + MON[x.getMonth()] + ' ' + x.getDate() + ', about ' + at; $('#held').textContent = 'Requested: ' + DOW[dow] + ' ' + MON[x.getMonth()] + ' ' + x.getDate() + ', about ' + at + ', ' + PLACES[st.loc].name + '. I confirm the exact time by email.'; }
+    const src = $$('#rows button[data-h], #rows button[data-part]'), list = src.length ? src : $$('#tiles button[data-h], #tiles button[data-part]');
+    t.innerHTML = opt('', list.length ? 'Choose a time' : 'No set times this day', { sel: st.hour === null, off: true }) + list.map((b) => { const v = b.dataset.part ? 'p:' + b.dataset.part : 'h:' + b.dataset.h; return opt(v, b.dataset.part ? b.dataset.part + ' (I reply with a time)' : fmt(+b.dataset.h), { sel: st.hour !== null && (b.dataset.part ? st.hour === b.dataset.part : +b.dataset.h === st.hour) }); }).join('');
+  }
+  root.addEventListener('change', (e) => { const q = e.target.closest('[data-at]'); if (!q || typeof st.hour !== 'string') return; haptic('select'); st.at = q.value ? { part: st.hour, t: q.value } : null; buildDay(); summary(); });
+  root.addEventListener('change', (e) => { const q = e.target.closest('[data-sq]'); if (!q) return; const v = q.value, k = q.dataset.sq;
+    const b = k === 'where' ? $('.locs button[data-loc="' + v + '"]') : k === 'day' ? $('#dates .date[data-i="' + v + '"]') : (v.startsWith('p:') ? ($('#rows button[data-part="' + v.slice(2) + '"]') || $('#tiles button[data-part="' + v.slice(2) + '"]')) : ($('#rows button[data-h="' + v.slice(2) + '"]') || $('#tiles button[data-h="' + v.slice(2) + '"]')));
+    if (b && !b.disabled) { sideQuiet = true; b.click(); sideQuiet = false; } else sideSync(); });
+  let sideQuiet = false;
   const PROG = [['day', 'Day', 0, 'Pick a day'], ['place', 'Place', 0, 'Pick a place'], ['time', 'Time', 0, 'Pick a time'], ['focus', 'Focus', 1, 'Pick your focus'], ['you', 'Details', 2, 'Add your name and email']];
   let progWas = -1;
   function progSync() {
@@ -235,7 +260,7 @@ export function mountBooker() {
       setTimeout(() => { dlg.close(); const c = $('#dates .date[aria-pressed="true"]'); if (c) c.scrollIntoView({ block: 'nearest', inline: 'center' }); }, 260);
     });
   })();
-  $('#dates').addEventListener('click', (e) => { const b = e.target.closest('.date'); if (!b) return; haptic('tap'); st.date = +b.dataset.i; st.hour = null; buildDates(); setLocs(); buildDay(); summary(); const c = $('#dates .date[aria-pressed="true"]'); if (c) c.scrollIntoView({ block: 'nearest', inline: 'nearest' }); });
+  $('#dates').addEventListener('click', (e) => { const b = e.target.closest('.date'); if (!b) return; haptic('tap'); st.date = +b.dataset.i; st.hour = null; buildDates(); setLocs(); buildDay(); summary(); const c = $('#dates .date[aria-pressed="true"]'), sp = c && c.parentNode; if (c && (c.offsetLeft - sp.offsetLeft < sp.scrollLeft || c.offsetLeft - sp.offsetLeft + c.offsetWidth > sp.scrollLeft + sp.clientWidth)) sp.scrollLeft = c.offsetLeft - sp.offsetLeft - 8; });
   let opener = null;
   function slotClick(e) {
     const b = e.target.closest('button.bk-open'); if (!b) return;
@@ -393,7 +418,7 @@ export function mountBooker() {
     // and it cannot be sent until the contact box is ticked. The consent sentence is saved with the request.
     const member = root.dataset.pxMember === '1', okBox = root.querySelector('[data-px-ok]');
     if (member && !okBox.checked) { haptic('warn'); msg.textContent = 'Tick the box so I can reply with your member pricing.'; okBox.focus(); return; }
-    const note = ((member ? '[Member pricing inquiry. Agreed: Nathan or the gym\'s fitness manager may contact me about this request.] ' : '') + (st.focus.some((f) => EXTRA.includes(f)) ? '[Focus: ' + st.focus.filter((f) => EXTRA.includes(f)).join(', ') + '] ' : '') + $('#bk-note').value.trim()).trim();
+    const note = ((atNow() ? '[Preferred start: ' + atNow() + '] ' : '') + (member ? '[Member pricing inquiry. Agreed: Nathan or the gym\'s fitness manager may contact me about this request.] ' : '') + (st.focus.some((f) => EXTRA.includes(f)) ? '[Focus: ' + st.focus.filter((f) => EXTRA.includes(f)).join(', ') + '] ' : '') + $('#bk-note').value.trim()).trim();
     const x = dates[st.date], day = x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
     const hour = typeof st.hour === 'number' ? day + 'T' + String(Math.floor(st.hour)).padStart(2, '0') + (st.hour % 1 ? ':30' : '') : undefined;
     const part = typeof st.hour === 'string' ? day + ':' + st.hour.toLowerCase() : undefined;

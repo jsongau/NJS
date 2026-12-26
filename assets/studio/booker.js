@@ -44,7 +44,7 @@ export function mountBooker() {
       const ok = !!avail(b.dataset.loc, w);
       b.disabled = !ok; b.classList.toggle('na', !ok);
       const small = b.querySelector('[data-s]');
-      small.textContent = !ok ? (SOON[w] || 'Not this day') : b.dataset.loc === 'corona' ? (avail('corona', w) === 'sched' ? 'Set hours' : 'Request a time') : b.dataset.loc === 'brea' ? (w === 4 ? 'Thursday schedule' : 'Request a time') : b.dataset.loc === 'rsm' ? 'Half hours' : b.dataset.loc === 'home' ? 'In-home training' : 'Live video';
+      small.textContent = !ok ? (SOON[w] || 'Not this day') : b.dataset.loc === 'corona' ? (avail('corona', w) === 'sched' ? 'Set hours' : 'Request a time') : b.dataset.loc === 'brea' ? (w === 4 ? 'Thursday schedule' : 'Request a time') : b.dataset.loc === 'rsm' ? 'Half-hour sessions' : b.dataset.loc === 'home' ? 'In-home training' : 'Live video';
     });
     if (!avail(st.loc, w)) { const first = $$('.locs button.loc').find((b) => !b.disabled); st.loc = first.dataset.loc; }
     $$('.locs button.loc').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.loc === st.loc)));
@@ -115,7 +115,7 @@ export function mountBooker() {
     $('#bk-where').hidden = st.loc !== 'home';
     $('#next').disabled = st.step === 0 ? (st.hour === null || (st.loc === 'home' && !st.city)) : st.step === 2 && root.dataset.sent === '1';
     const phone = matchMedia('(max-width:760px)').matches;
-    $('#next').textContent = st.step === 2 ? (root.dataset.sent === '1' ? 'Sent' : root.dataset.pxMember === '1' ? 'Ask for member pricing' : phone ? 'Send request' : 'Send my request') : phone ? 'Continue' : st.step === 0 ? 'Continue to your focus' : 'Continue to your details';
+    $('#next').textContent = st.step === 2 ? (root.dataset.sent === '1' ? 'Sent' : root.dataset.pxMember === '1' ? 'Ask for member pricing' : phone ? 'Send request' : 'Send my request') : st.step === 0 ? (phone ? 'Next: your focus' : 'Continue to your focus') : (phone ? 'Next: your details' : 'Continue to your details');
     $('#back').textContent = phone ? '‹' : 'Back';
     $('#next').className = 'bk-btn ' + (st.step === 2 ? 'coral' : 'ink');
     $('#back').hidden = st.step === 0;
@@ -201,31 +201,46 @@ export function mountBooker() {
   // The week plate in the page header (2026-12-26): seven segments, one per weekday. A tap picks the next such day; hover or focus
   // previews it in the hub. The dots and the lit place names come from the same avail() the strip uses.
   const bkw = document.querySelector('[data-bkw]'), WK = ['brea', 'rsm', 'corona', 'home', 'online'], LONGD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-  let bkwTurn = null;
-  function wheelShow(w, live) {
+  let bkwTurn = null, bkwTour = 0, bkwSug = [];
+  function wheelShow(w, live, label) {
     if (!bkw) return; const i = dates.findIndex((x) => x.getDay() === w), x = dates[i], on = WK.filter((k) => avail(k, w));
-    bkw.querySelector('[data-bkw-k]').textContent = live ? 'First session' : 'Next ' + LONGD[w];
+    bkw.querySelector('[data-bkw-k]').textContent = label || (live ? 'First session' : 'Next ' + LONGD[w]);
     bkw.querySelector('[data-bkw-day]').textContent = DOW[w]; bkw.querySelector('[data-bkw-date]').textContent = x ? MON[x.getMonth()] + ' ' + x.getDate() : '';
     bkw.querySelector('[data-bkw-n]').textContent = on.length === WK.length ? 'Every place' : on.length + ' places';
     [...bkw.querySelectorAll('[data-bkw-key] li')].forEach((li) => li.classList.toggle('is-off', !on.includes(li.dataset.k)));
+  }
+  // Three suggestions, worked out from the schedule: the soonest day, the first day every place takes bookings, the first Saturday.
+  function wheelSuggest() {
+    const box = bkw.querySelector('[data-bkw-sug]'); if (!box) return;
+    const all = dates.findIndex((x) => WK.every((k) => avail(k, x.getDay()))), sat = dates.findIndex((x) => x.getDay() === 6);
+    bkwSug = [['Soonest', 0], all > 0 ? ['Every place open', all] : null, sat > 0 && sat !== all ? ['Weekend', sat] : null].filter(Boolean);
+    box.innerHTML = bkwSug.map(([t, i], n) => '<button type="button" data-bkw-go="' + i + '" data-n="' + n + '" aria-pressed="' + (i === st.date) + '"><small>' + t + '</small><b>' + DOW[dates[i].getDay()] + ' ' + MON[dates[i].getMonth()] + ' ' + dates[i].getDate() + '</b></button>').join('');
   }
   function wheelSync() {
     if (!bkw || !dates.length) return; const w = dates[st.date].getDay();
     [...bkw.querySelectorAll('.bkw-seg')].forEach((g) => { const d = +g.dataset.bkwD, sel = d === w; g.setAttribute('aria-pressed', sel);
       [...g.querySelectorAll('.bkw-dot')].forEach((c) => c.classList.toggle('is-off', !avail(c.dataset.k, d)));
-      if (sel) { const to = +g.dataset.mid; if (bkwTurn === null) bkwTurn = to; else { let dlt = ((to - bkwTurn) % 360 + 540) % 360 - 180; bkwTurn += dlt; } bkw.querySelector('[data-bkw-mark]').style.rotate = bkwTurn + 'deg'; } });
+      // The plate turns the short way round, so the picked day comes to rest under the marker.
+      if (sel) { const to = +g.dataset.mid; if (bkwTurn === null) bkwTurn = to; else bkwTurn += ((to - bkwTurn) % 360 + 540) % 360 - 180; bkw.style.setProperty('--turn', (-bkwTurn) + 'deg'); } });
+    if (!bkwSug.length) wheelSuggest(); [...bkw.querySelectorAll('[data-bkw-go]')].forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.bkwGo === st.date)));
     bkw.classList.add('is-live'); wheelShow(w, true);
   }
   if (bkw) {
-    const pick = (g) => { const w = +g.dataset.bkwD, i = dates.findIndex((x) => x.getDay() === w); if (i < 0) return; haptic('select'); st.date = i; st.hour = null; buildDates(); setLocs(); buildDay(); summary();
+    const quiet = () => { if (bkwTour) { clearInterval(bkwTour); bkwTour = 0; } [...bkw.querySelectorAll('.is-hint')].forEach((b) => b.classList.remove('is-hint')); };
+    const go = (i) => { if (i < 0) return; quiet(); haptic('select'); st.date = i; st.hour = null; buildDates(); setLocs(); buildDay(); summary();
       const c = $('#dates .date[aria-pressed="true"]'); if (c) c.parentNode.scrollLeft = c.offsetLeft - c.parentNode.offsetLeft - 8; };
-    bkw.addEventListener('click', (e) => { const g = e.target.closest('.bkw-seg'); if (g) pick(g); });
+    const pick = (g) => go(dates.findIndex((x) => x.getDay() === +g.dataset.bkwD));
+    bkw.addEventListener('click', (e) => { const g = e.target.closest('.bkw-seg'); if (g) return pick(g); const b = e.target.closest('[data-bkw-go]'); if (b) go(+b.dataset.bkwGo); });
     bkw.addEventListener('keydown', (e) => { const g = e.target.closest('.bkw-seg'); if (!g) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(g); }
       if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); const all = [...bkw.querySelectorAll('.bkw-seg')], n = all[(all.indexOf(g) + (e.key === 'ArrowRight' ? 1 : 6)) % 7]; n.focus(); } });
-    bkw.addEventListener('pointerover', (e) => { const g = e.target.closest('.bkw-seg'); if (g && e.pointerType === 'mouse') wheelShow(+g.dataset.bkwD, +g.dataset.bkwD === dates[st.date].getDay()); });
-    bkw.addEventListener('focusin', (e) => { const g = e.target.closest('.bkw-seg'); if (g) wheelShow(+g.dataset.bkwD, +g.dataset.bkwD === dates[st.date].getDay()); });
+    const peek = (e) => { quiet(); const g = e.target.closest('.bkw-seg'), b = e.target.closest('[data-bkw-go]'); if (g) wheelShow(+g.dataset.bkwD, +g.dataset.bkwD === dates[st.date].getDay()); else if (b) wheelShow(dates[+b.dataset.bkwGo].getDay(), false, b.querySelector('small').textContent); };
+    bkw.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') peek(e); });
+    bkw.addEventListener('focusin', peek);
     const back = () => wheelShow(dates[st.date].getDay(), true);
-    bkw.querySelector('.bkw-plate').addEventListener('pointerleave', back); bkw.addEventListener('focusout', back);
+    bkw.addEventListener('pointerleave', back); bkw.addEventListener('focusout', back);
+    // Until the visitor touches it, the hub walks through the suggestions, one every few seconds. It only previews: nothing is picked.
+    if (!calmNow()) { let n = 0; setTimeout(() => { if (bkwTour === -1) return; bkwTour = setInterval(() => { if (!bkwSug.length || document.hidden) return; const sg = bkwSug[n++ % bkwSug.length], b = bkw.querySelector('[data-bkw-go="' + sg[1] + '"]');
+      [...bkw.querySelectorAll('.is-hint')].forEach((x) => x.classList.remove('is-hint')); if (b) b.classList.add('is-hint'); wheelShow(dates[sg[1]].getDay(), sg[1] === st.date, sg[0]); }, 3200); }, 2400); }
   }
   // The month calendar (2026-12-26): the same days as the strip, laid out as a month. Each day carries a dot per place open
   // that weekday, in that place's map colour; the column on the right counts the pack's weeks from the day picked.

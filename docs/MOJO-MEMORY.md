@@ -62,6 +62,20 @@ win: no made-up scarcity, stats or testimonials.
 - 2026-11-23 · **Name the service.** "In-home training", not "I come to you". See
   `docs/research/2026-11-23-pt-professional-language.md`.
 
+## Booking page wording (researched 2026-12-26, applied to `/fitness/book`)
+
+Jay asked for research on how booking pages for classes and personal training should be worded. What the sources agree on, and what each one changed here:
+
+- **A button says what happens when it is pressed.** Not the visitor's end goal, not "Submit", not a bare "Continue". Sources: Smashing Magazine, "How To Improve Your Microcopy" (smashingmagazine.com/2024/06/how-improve-microcopy-ux-writing-tips-non-ux-writers); CMSWire, "Tips for Writing Microcopy That Converts"; Deliveroo Design, "How to write better calls to action" (the label should match the title of the screen it opens). Applied: the phone buttons read "Next: your focus" and "Next: your details" where they used to read "Continue"; the last one stays "Send my request".
+- **Write the button in the visitor's own voice.** "Send my request", "Pick my day and time now". Source: the same Smashing Magazine piece ("Save my spot" over "Save your spot"). Already our habit; keep it.
+- **Before committing, a visitor silently asks four things: what happens next, can I undo this, is this safe, will I lose my work.** Source: Userpilot, "Microcopy UX" (userpilot.com/blog/microcopy-ux). Applied: a line above the send button says it is a request and nothing is booked or charged until the time is confirmed; "What happens next" stays as three short steps.
+- **People hold back from booking a new trainer because they do not know what the session will be like.** Source: PocketSuite, "5 Tips to Get Booked from a Fitness Training Consultation". Applied: the Train step now says the first session opens with a movement check (a thing the 12-pack section already says).
+- **Booking copy has one job: remove the next objection.** Source: Practice Better, "7 CTA swaps for wellness practitioners". Applied: each section's small line answers one doubt (any day suits, pending until confirmed, estimate the gym confirms).
+- **Put the reassurance beside the field or the button it belongs to; say why you want a phone number.** Sources: freeCodeCamp, "How to boost conversions with UX-focused microcopy"; Pixelform, "Form copywriting". Applied: the phone field says it is only used for this request.
+- **Every field removed raises completion.** Source: Nielsen Norman Group, "Web Form Design" (nngroup.com/articles/web-form-design). Applied: the AI session picker came off the form the same day. Next candidate to cut: the promo field on phones.
+
+Not used: figures quoted by blogs without the study behind them (button lift percentages). Do not put them in copy or in a pitch.
+
 ## Research behind the rules (read 2026-11-23)
 
 | Finding | Source |

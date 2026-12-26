@@ -3565,3 +3565,29 @@ html:has(.gd-toc) { scroll-padding-top: 150px; }
 #booker { scroll-margin-top: 92px; }
 @media (max-width: 560px) { .bh-locs { grid-template-columns: 1fr 1fr; gap: 8px; } .bh-locs button { min-height: 60px; padding: 8px 10px 8px 8px; gap: 9px; border-radius: 16px; } .bh-locs i, .bh-locs i svg { width: 36px; height: 36px; } .bh-locs b { font-size: 14px; } .bh-locs small { font-size: 11px; } }
 @media (prefers-reduced-motion: reduce) { .bh-skip svg { animation: none; } .bh-locs button { transition: none; } }
+
+/* The week plate, second pass (2026-12-26): no card around it, the ring turns so the picked day rests under the marker, pill segments,
+   three suggestions, a quiet key. And room in the booking hero: wider gaps, one top line for both columns. */
+.nf-hero.sub.bh { padding-top: 40px; padding-bottom: 34px; } .nf-hero.sub.bh > .wrap { align-items: start; column-gap: clamp(32px, 5vw, 84px); }
+.nf-hero.sub.bh h1.nf-bk-h1 { margin-top: 22px; } .bh .nf-lede { margin-top: 20px; } .bh-locs { margin-top: 30px; gap: 12px; } .bh-skip { margin-top: 18px; }
+.bh-locs button { border-radius: 999px; padding: 8px 22px 8px 9px; min-height: 64px; box-shadow: 0 0 0 1px rgba(18, 20, 22, .07), 0 16px 24px -22px rgba(18, 20, 22, .5); }
+.nf-bk-art .bkw { max-width: 400px; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+.bkw-hd { display: grid; gap: 8px; justify-content: start; margin: 4px 0 18px; } .bkw-hd b { font: 800 26px/1.05 var(--sans); letter-spacing: -.035em; }
+.bkw-plate { max-width: 360px; margin: 0; filter: drop-shadow(0 30px 34px rgba(18, 20, 22, .16)); }
+.bkw-disc { stroke: rgba(18, 20, 22, .07); }
+.bkw-ring { transform-box: view-box; transform-origin: 180px 180px; rotate: var(--turn, 0deg); transition: rotate 1s cubic-bezier(.25, 1.25, .35, 1); }
+.bkw-arc { stroke: #F4EBDD; stroke-width: 40; stroke-linecap: round; }
+.bkw-seg text { transform-box: fill-box; transform-origin: center; rotate: calc(var(--turn, 0deg) * -1); transition: rotate 1s cubic-bezier(.25, 1.25, .35, 1), fill .2s; font-size: 12px; }
+@media (hover: hover) { .bkw-seg:hover .bkw-arc { stroke: #FBDDB0; stroke-width: 43; } } .bkw-seg:focus-visible .bkw-arc { stroke: #FBDDB0; stroke-width: 43; }
+.bkw-seg[aria-pressed="true"] .bkw-arc { stroke: #121416; stroke-width: 44; }
+.bkw .bkw-mark { opacity: 1; rotate: none; transition: none; transform-origin: 180px 30px; } .bkw.is-live .bkw-mark { animation: bkw-tap 1s ease-out; }
+@keyframes bkw-tap { 0% { translate: 0 -5px; } 40% { translate: 0 2px; } 100% { translate: 0 0; } }
+.bkw-mid b { font-size: 36px; } .bkw-mid em { background: #FFE9E1; color: #A8431F; }
+.bkw-sug { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 22px 0 0; max-width: 360px; min-height: 58px; }
+.bkw-sug button { display: grid; gap: 5px; align-content: center; min-height: 58px; padding: 8px 12px; border: 0; border-radius: 18px; background: rgba(255, 255, 255, .7); box-shadow: 0 0 0 1px rgba(18, 20, 22, .07); color: var(--ink); font: inherit; text-align: left; cursor: pointer; transition: translate .25s cubic-bezier(.2, 1.3, .3, 1), background .25s, box-shadow .25s; -webkit-tap-highlight-color: transparent; }
+.bkw-sug small { font: 600 9.500px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #A8431F; white-space: nowrap; } .bkw-sug b { font: 700 13.500px/1 var(--sans); letter-spacing: -.01em; white-space: nowrap; }
+@media (hover: hover) { .bkw-sug button:hover { translate: 0 -2px; background: #fff; } } .bkw-sug button.is-hint { background: #fff; box-shadow: 0 0 0 1px rgba(18, 20, 22, .07), 0 3px 0 #FF8A6B; }
+.bkw-sug button[aria-pressed="true"] { background: #121416; color: #fff; box-shadow: 0 3px 0 #FF8A6B; } .bkw-sug button[aria-pressed="true"] small { color: #FFB9A3; } .bkw-sug button:focus-visible { outline: 3px solid #121416; outline-offset: 2px; }
+.bkw-key { justify-content: flex-start; gap: 6px 14px; margin-top: 16px; max-width: 360px; } .bkw-key li { padding: 0; background: none; box-shadow: none; font: 500 12px/1.2 var(--sans); color: var(--ink-2); } .bkw-key u { width: 7px; height: 7px; }
+@media (prefers-reduced-motion: reduce) { .bkw-ring, .bkw-seg text { transition: none; } .bkw.is-live .bkw-mark { animation: none; } }
+.bkw-plate, .bkw-sug, .bkw-key { max-width: 336px; } .nf-bk-art .bkw { max-width: 336px; margin-left: auto; } .bkw-sug { margin-top: 18px; } .bkw-hd { margin-bottom: 14px; }

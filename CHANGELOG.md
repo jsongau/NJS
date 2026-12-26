@@ -3,6 +3,7 @@
 One line per working day. Detail lives in `docs/session-YYYY-MM-DD-*.md`.
 
 ## 2026-12-26
+- Week plate second pass (turns to the picked day, three suggestions, no card); booking hero spacing; booking wording pass from research, logged in Mojo memory.
 - Booking hero remade: shorter, with five place buttons that start the booking beside the week plate.
 - Booking: shorter panel, no AI bonus; gym 12-packs are handed to the gym's team (estimate price, share notice, new thank-you, "Ask for the manager special"); one session, in-home and online still pay Jay.
 - Booking: the panel's Where, Day and First session rows are menus; by-request days are one short row with a start time menu in 15 minute steps.

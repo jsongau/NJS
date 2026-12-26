@@ -734,3 +734,4 @@ button.bkc-d[aria-pressed="true"] { background: #121416; color: #fff; opacity: 1
 .px .px-now .px-est { margin-left: auto; margin-right: 10px; } .px .px-now .px-est:not([hidden]) + b { margin-left: 0; }
 .bk .bk-total #s-total small { font: 600 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #C9CDD3; vertical-align: middle; margin-right: 4px; }
 .bk[data-pay="gym"] .sum .pend { display: none; }
+.bk .bk-agree.bk-safe { margin-top: 8px; color: var(--ink-3); } .bk[data-px-member="1"] .bk-agree.bk-safe { display: block; }

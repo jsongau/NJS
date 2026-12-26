@@ -72,6 +72,7 @@ other audiences; they justify a choice, they are not proof of a result here.
 
 ## Where the rules are applied
 
+- Fitness home, the example-week note on 16 pages, the fixed-day note and the booking page: nine rows approved by Jay on 2026-12-25 (rows 2, 3 and 11 of the first table were withdrawn, see the session doc).
 - `/fitness/book`: headline, lede, three facts, button labels, booking panel button (2026-11-23).
 - `/fitness` home calendar: "Book this time" (2026-11-23).
 - `/`: two hero paths with one line saying which is for whom (2026-11-23, see

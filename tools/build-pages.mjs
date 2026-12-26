@@ -253,7 +253,7 @@ export const PAGES = {
     'A four-part warm-up for lifting and striking, and what the research says about warm-ups, injuries and static stretching.', null),
   'fit-note-habit': fitPage('notes/habit-guide', 'The habit guide', 'How to Build a Training Habit, and What a Coach Adds: A Sourced Guide · NJS Fitness',
     'Why a habit matters more than motivation, five steps to build one, why a gym membership alone often is not enough, what a coach changes, and when paying for one makes sense. Six sources, all linked.', null),
-  'fit-note-fixed': fitPage('notes/fixed-day', 'A fixed day', 'Why a Fixed Training Day Works: What a UCL Habit Study Found · NJS Fitness',
+  'fit-note-fixed': fitPage('notes/fixed-day', 'Same day, every week', 'Why a Fixed Training Day Works: What a UCL Habit Study Found · NJS Fitness',
     'Why your session sits on the same day every week: what a University College London study found about repetition, missed days and consistency.', null),
   'fit-note-one': fitPage('notes/start-with-one', 'Start with one', 'One Session a Week, Then Two: What the CDC Recommends for Adults · NJS Fitness',
     'The CDC guideline for adults (strength work on two days, 150 minutes of movement) and how one coached session a week builds toward it.', null),
@@ -317,7 +317,7 @@ const renderPackStage = () => '<div class="pk" data-pk>' +
   '<div class="pk-top"><h3 id="p12">The 12-pack</h3><span class="nf-tag">Once a week · one price at every place</span></div>' +
   '<div class="pk-panes">' + PACK_PLACES.map(([id, hg, , k, h, p, note, btn, q, about, badge, n], i) => '<div class="pk-pane' + (i ? '' : ' pk-on') + '" data-pk-pane="' + id + '" style="--hg:' + hg + '">' +
     '<div class="pk-txt"><p class="pk-k">' + k + '</p><p class="pk-h"><span>' + h[0] + '</span><b>' + h[1] + '</b></p><p class="pk-p">' + p + '</p>' +
-    '<ul class="pk-ul"><li>A plan built around your two goals</li><li>Your progress checked against week one</li></ul></div>' +
+    '<ul class="pk-ul"><li>A plan built around your two goals</li><li>We re-test what we tested in week one</li></ul></div>' +
     '<div class="pk-side"><div class="pk-art">' + packRing(n) + packGx(id, 's') + '<span class="pk-badge"><b>' + badge[0] + '</b><small>' + badge[1] + '</small></span></div><a class="pk-about" href="/fitness#' + about + '">How it works here</a></div>' +
     '<div class="pk-buy"><p class="pk-price pk-lock"><b>Your price</b><span>' + note + ' · shown at checkout</span></p><div class="pk-go"><a class="nf-btn pk-btn" href="/fitness/book?pack=12&amp;' + q + '">' + btn + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><small><b>No card needed.</b> I confirm by email.</small></div></div>' +
     '</div>').join('') + '</div>' +
@@ -344,7 +344,7 @@ const note = (key, slug, name, headline) => { PAGES[key].jsonld = [ld('Article',
 PAGES['fit-notes'].jsonld = [crumbs('notes', "Coach's notes")];
 note('fit-note-warmup', 'notes/warm-up', 'Warm-up', 'A ten minute warm-up in four parts');
 note('fit-note-habit', 'notes/habit-guide', 'The habit guide', 'How to build a training habit, and what a coach adds');
-note('fit-note-fixed', 'notes/fixed-day', 'A fixed day', 'A fixed day beats a good intention');
+note('fit-note-fixed', 'notes/fixed-day', 'Same day, every week', 'The same day every week beats a good intention');
 note('fit-note-one', 'notes/start-with-one', 'Start with one', 'Start with one session a week, add a second');
 note('fit-note-twelve', 'notes/twelve-weeks', 'Twelve weeks', 'Why the pack is twelve weeks');
 note('fit-note-bands', 'notes/band-workouts', 'Band workouts', 'A full resistance band workout');

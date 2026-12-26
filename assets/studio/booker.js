@@ -95,7 +95,7 @@ export function mountBooker() {
     root.dataset.one = one ? '1' : '';
     $('#bk-pace').hidden = one;
     $('#bk-pace').dataset.pace = st.pace;
-    $('#bk-pace-p').textContent = once ? 'One session a week for twelve weeks. A steady pace that fits a full schedule.' : 'Two sessions a week for six weeks. Two fixed days turn training into discipline.';
+    $('#bk-pace-p').textContent = once ? 'One session a week for twelve weeks. A steady pace that fits a full schedule.' : 'Two sessions a week for six weeks. Two set days a week, and going stops being a decision.';
     set('#s-pack', packName, '');
     set('#s-focus', st.focus.join(' + '), 'Pick in step 2');
     $('#s-total').textContent = (placeBtn && (one ? placeBtn.dataset.oneTotal : placeBtn.dataset.total)) || 'By email';

@@ -82,6 +82,8 @@ export function mountBooker() {
     $('#rows').innerHTML = out.join('');
   }
   function summary() {
+    wheelSync();
+    progSync();
     const p = PLACES[st.loc], x = dates[st.date];
     const set = (id, v, empty) => { const e = $(id); e.textContent = v || empty; e.classList.toggle('bk-empty', !v); };
     set('#s-where', st.loc === 'home' && st.city ? 'Private · ' + st.city : p.name, 'Choose a gym');
@@ -139,7 +141,60 @@ export function mountBooker() {
   }
   document.addEventListener('click', (e) => { if (e.target.closest('[data-edit]')) { haptic('tap'); goStep(0); } });
   $('.area svg').addEventListener('click', (e) => { const a = e.target.closest('[data-pin]'); if (!a) return; e.preventDefault(); haptic('tap'); { let i = st.date; while (!avail(a.dataset.pin, dates[i].getDay())) i = (i + 1) % dates.length; if (i !== st.date) { st.date = i; buildDates(); setLocs(); } } st.loc = a.dataset.pin; st.hour = null; setLocs(); $$('.locs button.loc').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.loc === st.loc))); buildDay(); summary(); if (a.dataset.city) setCity(a.dataset.city, a.dataset.city); const land = a.dataset.pin === 'home' ? $('#bk-where') : $('.cal'); land.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
-  $('.locs').addEventListener('click', (e) => { const b = e.target.closest('button.loc'); if (!b) return; haptic('tap'); st.loc = b.dataset.loc; st.hour = null; $$('.locs button.loc').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); buildDay(); summary(); });
+  $('.locs').addEventListener('click', (e) => { const b = e.target.closest('button.loc'); if (!b) return; haptic('tap'); st.loc = b.dataset.loc; st.hour = null; $$('.locs button.loc').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); buildDay(); summary(); lead('time'); });
+  // Leading the visitor on (2026-12-26): picking a place brings the times into view and pulses them; the progress rail under the
+  // step tabs says how much is done and what is next, and each part of it jumps there. Nothing here changes what is booked.
+  function lead(name) {
+    const room = $('[data-bx="' + name + '"]'); if (!room) return;
+    const r = room.getBoundingClientRect(); if (r.top < 90 || r.bottom > innerHeight) room.scrollIntoView({ block: r.height > innerHeight - 120 ? 'start' : 'center', behavior: calmNow() ? 'auto' : 'smooth' });
+    room.classList.remove('bx-nudge'); void room.offsetWidth; room.classList.add('bx-nudge'); setTimeout(() => room.classList.remove('bx-nudge'), 1600);
+  }
+  const PROG = [['day', 'Day', 0, 'Pick a day'], ['place', 'Place', 0, 'Pick a place'], ['time', 'Time', 0, 'Pick a time'], ['focus', 'Focus', 1, 'Pick your focus'], ['you', 'Details', 2, 'Add your name and email']];
+  let progWas = -1;
+  function progSync() {
+    const bar = $('[data-bkp]'); if (!bar || !dates.length) return;
+    const sent = root.dataset.sent === '1', nm = $('#bk-name'), em = $('#bk-email');
+    const done = { day: true, place: !!st.loc && !(st.loc === 'home' && !st.city), time: st.hour !== null, focus: st.hour !== null && (st.focus.length > 0 || st.step > 1), you: sent || (st.hour !== null && !!(nm && nm.value.trim()) && !!(em && EMAIL.test(em.value.trim()))) };
+    const n = PROG.filter((x) => done[x[0]]).length, next = PROG.find((x) => !done[x[0]]);
+    if (!bar.firstChild) bar.innerHTML = '<div class="bkp-top"><b data-bkp-n></b><span data-bkp-next></span></div><div class="bkp-rail" role="group" aria-label="Your progress">' + PROG.map((x, i) => '<button type="button" data-bkp-go="' + i + '"><i></i><span>' + x[1] + '</span></button>').join('') + '</div>';
+    $('[data-bkp-n]').textContent = sent ? 'Request sent' : n + ' of 5 done';
+    $('[data-bkp-next]').textContent = sent ? 'I confirm by email.' : next ? 'Next: ' + (next[0] === 'place' && st.loc === 'home' ? 'Add your ZIP or city' : next[3]).toLowerCase() : 'Ready: send your request';
+    $$('[data-bkp-go]').forEach((b, i) => { const k = PROG[i][0]; b.classList.toggle('is-done', !!done[k]); b.classList.toggle('is-next', !sent && !!next && next[0] === k); b.disabled = PROG[i][2] > 0 && st.hour === null; });
+    if (progWas > -1 && n > progWas) { bar.classList.remove('bkp-tick'); void bar.offsetWidth; bar.classList.add('bkp-tick'); }
+    if (progWas > -1 && done.time && !bar.dataset.t) { ['#next', '#sum-next'].forEach((q) => { const b = $(q); if (b) { b.classList.remove('bk-ready'); void b.offsetWidth; b.classList.add('bk-ready'); } }); }
+    bar.dataset.t = done.time ? '1' : ''; progWas = n; const sm = $('[data-bkp-mini]'); if (sm) sm.style.setProperty('--p', n / 5);
+  }
+  root.addEventListener('click', (e) => { const b = e.target.closest('[data-bkp-go]'); if (!b) return; const x = PROG[+b.dataset.bkpGo]; haptic('tap'); goStep(x[2]); if (x[2] === 0) lead(x[0]); });
+  root.addEventListener('input', (e) => { if (e.target.id === 'bk-name' || e.target.id === 'bk-email') progSync(); });
+  // The week plate in the page header (2026-12-26): seven segments, one per weekday. A tap picks the next such day; hover or focus
+  // previews it in the hub. The dots and the lit place names come from the same avail() the strip uses.
+  const bkw = document.querySelector('[data-bkw]'), WK = ['brea', 'rsm', 'corona', 'home', 'online'], LONGD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  let bkwTurn = null;
+  function wheelShow(w, live) {
+    if (!bkw) return; const i = dates.findIndex((x) => x.getDay() === w), x = dates[i], on = WK.filter((k) => avail(k, w));
+    bkw.querySelector('[data-bkw-k]').textContent = live ? 'First session' : 'Next ' + LONGD[w];
+    bkw.querySelector('[data-bkw-day]').textContent = DOW[w]; bkw.querySelector('[data-bkw-date]').textContent = x ? MON[x.getMonth()] + ' ' + x.getDate() : '';
+    bkw.querySelector('[data-bkw-n]').textContent = on.length === WK.length ? 'Every place' : on.length + ' places';
+    [...bkw.querySelectorAll('[data-bkw-key] li')].forEach((li) => li.classList.toggle('is-off', !on.includes(li.dataset.k)));
+  }
+  function wheelSync() {
+    if (!bkw || !dates.length) return; const w = dates[st.date].getDay();
+    [...bkw.querySelectorAll('.bkw-seg')].forEach((g) => { const d = +g.dataset.bkwD, sel = d === w; g.setAttribute('aria-pressed', sel);
+      [...g.querySelectorAll('.bkw-dot')].forEach((c) => c.classList.toggle('is-off', !avail(c.dataset.k, d)));
+      if (sel) { const to = +g.dataset.mid; if (bkwTurn === null) bkwTurn = to; else { let dlt = ((to - bkwTurn) % 360 + 540) % 360 - 180; bkwTurn += dlt; } bkw.querySelector('[data-bkw-mark]').style.rotate = bkwTurn + 'deg'; } });
+    bkw.classList.add('is-live'); wheelShow(w, true);
+  }
+  if (bkw) {
+    const pick = (g) => { const w = +g.dataset.bkwD, i = dates.findIndex((x) => x.getDay() === w); if (i < 0) return; haptic('select'); st.date = i; st.hour = null; buildDates(); setLocs(); buildDay(); summary();
+      const c = $('#dates .date[aria-pressed="true"]'); if (c) c.parentNode.scrollLeft = c.offsetLeft - c.parentNode.offsetLeft - 8; };
+    bkw.addEventListener('click', (e) => { const g = e.target.closest('.bkw-seg'); if (g) pick(g); });
+    bkw.addEventListener('keydown', (e) => { const g = e.target.closest('.bkw-seg'); if (!g) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(g); }
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); const all = [...bkw.querySelectorAll('.bkw-seg')], n = all[(all.indexOf(g) + (e.key === 'ArrowRight' ? 1 : 6)) % 7]; n.focus(); } });
+    bkw.addEventListener('pointerover', (e) => { const g = e.target.closest('.bkw-seg'); if (g && e.pointerType === 'mouse') wheelShow(+g.dataset.bkwD, +g.dataset.bkwD === dates[st.date].getDay()); });
+    bkw.addEventListener('focusin', (e) => { const g = e.target.closest('.bkw-seg'); if (g) wheelShow(+g.dataset.bkwD, +g.dataset.bkwD === dates[st.date].getDay()); });
+    const back = () => wheelShow(dates[st.date].getDay(), true);
+    bkw.querySelector('.bkw-plate').addEventListener('pointerleave', back); bkw.addEventListener('focusout', back);
+  }
   // The month calendar (2026-12-26): the same days as the strip, laid out as a month. Each day carries a dot per place open
   // that weekday, in that place's map colour; the column on the right counts the pack's weeks from the day picked.
   (() => {

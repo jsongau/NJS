@@ -1,5 +1,5 @@
 // NJS Fitness pages (2026-11-09, v3): the Thursday calendar, the start bar and the booking request.
-// The calendar shows Jay's Thursday at Brea: classes at 6 AM and 6 PM, booked hours from his current
+// The calendar shows Jay's Thursday at Brea: a class at 6 PM (the 6 AM class ended 2026-12-26), booked hours from his current
 // clients, everything else open. Until live availability ships (wave F3), the open hours are a
 // request: Jay confirms each one by email. The request goes to lead-intake as a "train" lead.
 import { $, $$ } from './util.js';

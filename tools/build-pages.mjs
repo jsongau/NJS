@@ -1196,7 +1196,7 @@ export function renderPage(id) {
   const cur = Object.fromEntries(['plans', 'build', 'work', 'care', 'crew'].map((t) => ['cur_' + t, page.nav === t ? ' aria-current="page"' : '']));
   const fit = page.mode === 'fitness';
   const mode = { brand: fit ? 'NJS Fitness' : 'NJS Studio', mode: fit ? 'fitness' : 'business',
-    biz_href: fit ? '/' : page.path, fit_href: '/fitness',
+    biz_href: fit ? '/' : page.path, fit_href: '/fitness', home_href: fit ? '/fitness' : '/',
     biz_cur: fit ? '' : ' aria-current="true"', fit_cur: fit ? ' aria-current="true"' : '' };
   const axCss = (page.agent && existsSync(join(ROOT, 'assets/studio/agentx/' + page.agent + '.css')) ? '\n<link rel="stylesheet" href="/assets/studio/agentx/' + page.agent + '.css">' : '') + (page.agent && existsSync(join(ROOT, 'assets/studio/agentx/' + page.agent + '.deep.css')) ? '\n<link rel="stylesheet" href="/assets/studio/agentx/' + page.agent + '.deep.css">' : '');
   const extra = { extra_css: page.css ? '<link rel="stylesheet" href="/assets/studio/' + page.css + '.css">' + (page.showcase ? page.showcase.filter((n) => existsSync(join(ROOT, 'assets/studio/showcase/' + n + '.css'))).map((n) => '\n<link rel="stylesheet" href="/assets/studio/showcase/' + n + '.css">').join('') : '') + (page.agent ? '\n<link rel="stylesheet" href="/assets/studio/agent-themes.css">' : '') + axCss : fit ? '<link rel="stylesheet" href="/assets/studio/fitness.css">' + (id === 'fit-book' ? '\n<link rel="stylesheet" href="/assets/studio/booker.css">' : '') : '' };

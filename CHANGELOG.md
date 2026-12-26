@@ -2,6 +2,9 @@
 
 One line per working day. Detail lives in `docs/session-YYYY-MM-DD-*.md`.
 
+## 2026-12-26
+- Header: the Business and Fitness switch is now two door chips (the door cards left both heroes); the logo goes to the current side's home. Fitness hero: 12-pack card with a rosette seal, booking card moved off the bag.
+
 ## 2026-12-25
 - Backend: `leads` accepts in-home, `lead-intake` v8 (clubs, core). Copy: nine lines Jay approved reworded in his spoken voice ("one a week", "pick your training day", "the same day every week"); the 12-pack hero card is the featured offer with a seal.
 - Fitness home: "Why it works" rebuilt (four tiles into a new sourced habit guide, an if-then plan that opens booking on the chosen weekday); Open times restyled with four steps in place of the mock-up; the 12-pack card moved clear of the arena; the booking card reads "Book now"; the arena panel auto plays, lights the move in play and prompts to book after a few moves; a member switch on the request sheet.

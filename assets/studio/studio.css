@@ -2340,3 +2340,25 @@ body[data-mode="fitness"] .ask { --ak: #FF8A6B; }
 .ask-card { grid-template-rows: auto minmax(0, 1fr) auto auto auto; height: min(600px, calc(100dvh - 130px)); }
 .ask-ql { margin: 0; padding: 8px 14px 0; border-top: 1px solid rgba(18, 20, 22, .08); font: 600 9.500px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #8A8480; max-width: none; }
 .ask-qs { border-top: 0; padding-top: 6px; } .ask-qs button { min-height: 44px; font-size: 13px; }
+
+/* Header switch as two door chips (Jay, 2026-12-26): the door cards left the heroes and replaced the plain toggle.
+   The chip for the side you are on is the dark one. The wordmark text is gone: the chips name both sides. */
+.mode.md { display: inline-flex; gap: 8px; padding: 0; border: 0; background: none; border-radius: 0; }
+.mode.md::before { content: none; }
+.top .logo span:not(.logo-m) { display: none; }
+.md-a, .mode.md a { --dc: #FF4DA6; display: inline-flex; align-items: center; justify-content: flex-start; gap: 9px; min-height: 46px; padding: 5px 14px 5px 5px; border-radius: 15px; background: #fff; color: #121416; font: inherit; text-align: left; box-shadow: 0 0 0 1px rgba(18, 20, 22, .1), 0 3px 0 var(--dc); transition: transform .25s cubic-bezier(.2, .9, .3, 1.2), box-shadow .25s; }
+.mode.md a.md-fit { --dc: #FF8A6B; }
+.md-a i { display: block; flex: none; width: 36px; height: 36px; } .md-a i svg { display: block; width: 36px; height: 36px; overflow: visible; } .md-a .dr-bg { fill: var(--dc); }
+.md-a b { display: block; font: 700 14px/1.1 var(--sans); letter-spacing: -.01em; } .md-a u { text-decoration: none; }
+.md-a small { display: block; margin-top: 2px; font-size: 11px; line-height: 1.15; color: #5A5F66; }
+.mode.md a[aria-current] { background: #121416; color: #fff; box-shadow: 0 3px 0 var(--dc), 0 12px 18px -14px rgba(18, 20, 22, .8); } .mode.md a[aria-current] small { color: #C9CDD3; }
+.mode.md a:not([aria-current]) .dr-bag, .mode.md a:not([aria-current]) .dr-glove, .mode.md a:not([aria-current]) .dr-hit, .mode.md a:not([aria-current]) .dr-t1, .mode.md a:not([aria-current]) .dr-t2, .mode.md a:not([aria-current]) .dr-cur, .mode.md a:not([aria-current]) .dr-sp { animation-play-state: paused; }
+@media (hover: hover) { .mode.md a:not([aria-current]):hover { transform: translateY(-2px); color: #121416; box-shadow: 0 0 0 1px rgba(18, 20, 22, .1), 0 5px 0 var(--dc); } .mode.md a:not([aria-current]):hover * { animation-play-state: running; } }
+.mode.md a:focus-visible { outline: 3px solid #121416; outline-offset: 3px; }
+@media (max-width: 1499px) { .md-a small { display: none; } .mode.md a { min-height: 42px; padding: 4px 12px 4px 4px; gap: 8px; border-radius: 13px; } .md-a i, .md-a i svg { width: 32px; height: 32px; } .md-a b { font-size: 13.500px; } }
+@media (max-width: 1099px) { .md-a u { display: none; } .mode.md { gap: 6px; } .mode.md a { padding-right: 10px; gap: 6px; } .md-a i, .md-a i svg { width: 28px; height: 28px; } .mode.md a { min-height: 38px; } .md-a b { font-size: 13px; } }
+@media (max-width: 859px) { .top .wrap > .mode.md { display: inline-flex; } .top .wrap > .mode.md a { min-height: 40px; padding: 4px 10px 4px 4px; font-size: 13px; } }
+@media (max-width: 399px) { .top .wrap > .mode.md a { padding: 4px 8px 4px 4px; gap: 5px; } .md-a i, .md-a i svg { width: 24px; height: 24px; } .md-a b { font-size: 12.500px; } }
+@media (prefers-reduced-motion: reduce) { .md-a, .md-a * { animation: none !important; transition: none !important; } }
+@media (max-width: 859px) { .top .wrap > .mode.md a { min-height: 44px; } }
+@media (max-width: 359px) { .top .wrap > .mode.md { gap: 4px; } .top .wrap > .mode.md a:not([aria-current]) { min-width: 44px; padding: 4px; justify-content: center; } .top .wrap > .mode.md a:not([aria-current]) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .top .wrap > .mode.md a { position: relative; } .md-a i, .md-a i svg { width: 28px; height: 28px; } }

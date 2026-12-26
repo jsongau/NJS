@@ -3297,3 +3297,19 @@ html:has(.gd-toc) { scroll-padding-top: 150px; }
 @media (prefers-reduced-motion: reduce) { .hs-seal-r { animation: none; } }
 .hs-val .hs-s i { font-style: normal; color: #BDB8AE; font-size: .92em; }
 @media (max-width: 1023px) { .hs-val { height: 100px; } .hs-val .hs-s { font-size: 11px; line-height: 1.15; } .hs-val b { font-size: 40px; } }
+
+/* 12-pack card, third pass (Jay, 2026-12-26: better card, a far better seal): a rosette with a banner and tails, the other ways in as two quiet chips. */
+.hs-pack.hs-val { width: 376px; height: 132px; padding: 15px 108px 14px 20px; grid-template-columns: auto 1fr; grid-template-rows: auto auto 1fr; column-gap: 14px; row-gap: 0; background: radial-gradient(120% 140% at 100% 0, #2A2420 0, #17191C 46%, #121416 100%); box-shadow: 0 0 0 1px rgba(255, 255, 255, .07) inset, 8px 9px 0 #2FB3A3; }
+.hs-pack.hs-val b { grid-row: 2; font-size: 60px; line-height: .84; background: linear-gradient(180deg, #fff 30%, #FFC9B8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hs-pack.hs-val .hs-s { grid-row: 2; font-size: 14.500px; line-height: 1.18; color: #fff; font-weight: 600; }
+.hs-alt { grid-column: 1 / 3; grid-row: 3; align-self: end; display: flex; gap: 6px; } .hs-alt i { font: 600 10px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; font-style: normal; color: #C9CDD3; padding: 6px 8px 5px; border-radius: 7px; background: rgba(255, 255, 255, .08); white-space: nowrap; }
+.hs-alt::before { content: 'Also'; align-self: center; font: 600 10px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #8A8F96; }
+.hs-pack svg.hs-seal { width: 92px; height: 106px; right: 8px; top: 50%; translate: 0 -46%; rotate: 8deg; filter: drop-shadow(0 4px 0 rgba(0, 0, 0, .35)); }
+.hs-seal-r { transform-origin: 40px 40px; animation: hs-seal-turn 30s linear infinite; }
+.hs-seal-s { transform-box: fill-box; transform-origin: center; animation: hs-seal-star 3.200s ease-in-out infinite; }
+@keyframes hs-seal-star { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12) rotate(8deg); } }
+.hs { padding-top: 150px; }
+/* The booking card hangs off the arena's right edge, so the bag stays in view. */
+.hs-pass { right: calc(-1 * clamp(8px, (100vw - 1200px) / 2 - 16px, 108px)); bottom: 132px; width: 214px; }
+@media (max-width: 1023px) { .hs { padding-top: 118px; } .hs-pack.hs-val { width: 286px; height: 106px; padding: 11px 80px 10px 14px; } .hs-alt::before { content: none; } .hs-alt { gap: 4px; } .hs-pack.hs-val b { font-size: 44px; } .hs-pack.hs-val .hs-s { font-size: 12px; } .hs-alt i { font-size: 8.500px; padding: 5px 6px 4px; } .hs-alt::before { font-size: 8.500px; } .hs-pack svg.hs-seal { width: 72px; height: 83px; right: 6px; } .hs-pass { right: 0; width: 170px; } .hs-t1 { top: 96px; } }
+@media (prefers-reduced-motion: reduce) { .hs-seal-r, .hs-seal-s { animation: none; } }

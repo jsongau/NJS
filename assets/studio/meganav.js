@@ -149,7 +149,7 @@ const FIT = {
   ],
   'f-about': [
     ['The coach', [['/fitness/coach', 'user', 'About Nathan', 'Functional mobility, dynamic striking, clubs and maces'], ['/fitness/path', 'chart', 'The path', 'Strength, engine, mobility, control and skill'], ['/fitness#faq', 'msg', 'Questions', 'Membership, mixing focuses, how you pay'], ['/fitness/portal', 'user', 'Client portal', 'Homework and feedback between sessions. A preview for now']]],
-    ['Where I train', [['/fitness/book?loc=brea', 'pin', 'Brea', 'North OC'], ['/fitness/book?loc=rancho-santa-margarita', 'pin', 'Rancho Santa Margarita', 'South OC'], ['/fitness/book?loc=corona', 'pin', 'Corona', 'Inland Empire'], ['/fitness/book?loc=in-home', 'home', 'In-home training', 'Home, office or a park in Southern California']]],
+    ['Where I train', [['/fitness/book?loc=brea', 'pin', 'Brea', 'North OC'], ['/fitness/book?loc=rancho-santa-margarita', 'pin', 'Rancho Santa Margarita', 'South OC'], ['/fitness/book?loc=corona', 'pin', 'Corona', 'Inland Empire'], ['/fitness/book?loc=in-home', 'home', 'In-home training', 'At your residence in Southern California']]],
   ],
 };
 // What I teach: three hubs. [id, hub page, name, line, kind jewel or icon, pages]

@@ -18,7 +18,7 @@ export function mountBooker() {
   const PLACES = { rsm: GYMS.rsm, brea: GYMS.brea, corona: GYMS.corona };
   // A place's schedule for one weekday: its byDay entry, when it has one, over its usual hours.
   const place = (loc, dow) => Object.assign({}, PLACES[loc], (PLACES[loc].byDay || {})[dow]);
-  PLACES.home = { name: 'Private, in person', days: [0, 1, 2, 3, 5, 6], parts: true, note: 'Your home, garage gym or a park near you. Pick a day and a part of the day; I reply with an exact time. A travel fee may apply.' };
+  PLACES.home = { name: 'Private, in person', days: [0, 1, 2, 3, 5, 6], parts: true, note: 'Your home or garage gym. Pick a day and a part of the day; I reply with an exact time. A travel fee may apply.' };
   PLACES.online = { name: 'Online', days: [1, 2, 3, 5], parts: true, note: 'Pick a day and a part of the day. I reply with an exact time and a video link.' };
   const FOCUS = ['Muscle building', 'Fat loss', 'Shoulder strength', 'Boxing', 'Kickboxing', 'Conditioning', 'Mobility', 'Clubs and maces', 'Core strength'];
   const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
@@ -48,7 +48,7 @@ export function mountBooker() {
     });
     if (!avail(st.loc, w)) { const first = $$('.locs button.loc').find((b) => !b.disabled); st.loc = first.dataset.loc; }
     $$('.locs button.loc').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.loc === st.loc)));
-    const NICK = { brea: 'Brea', rsm: '9Round', corona: 'Corona', online: 'online', home: 'your place' };
+    const NICK = { brea: 'Brea', rsm: '9Round', corona: 'Corona', online: 'online', home: 'your residence' };
     const on = ['brea', 'rsm', 'corona', 'online', 'home'].filter((k) => avail(k, w)).map((k) => NICK[k]);
     $('#day-avail').textContent = on.length === 5 ? 'Every place is open' : DAYS_PL[w] + ': ' + on.slice(0, -1).join(', ') + ' or ' + on[on.length - 1];
   }

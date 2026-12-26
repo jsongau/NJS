@@ -6,6 +6,7 @@ win: no made-up scarcity, stats or testimonials.
 
 ## Rules
 
+- 2026-12-26 · **In-home means your residence.** (Jay: "i prefer they choose their place rather than a park".) Say "Your residence", "your home or garage gym", "in-home training". Never offer a park or an office.
 - 2026-12-26 · **"Studios near me", never "vouch for".** (Jay: "it should be studio near me or something and not vouch for".) A link to the map says "Studios near me"; in a sentence it is "a studio near you". This replaces "studios he vouches for" in the 2026-12-22 entry below.
 - 2026-12-26 · **The 12-pack card does not mention the single session.** (Jay.) Member pricing may sit beside it; the one session keeps to its own quiet card.
 - 2026-12-25 · **Write it how Jay would say it to a client at the gym.** (Jay: "no AI talk like one fixed day", and every line gets a human read: a person shopping for personal training should want to buy, or enjoy browsing.) Words a scheduling system would use are out: fixed day, fixed slot, assessment, cadence, modality, if-then plan, "scaled to where you are". Say: same day every week, one a week, our first session, pick your training day, at your level. Test each line by reading it aloud as Jay across the front desk. This does not undo the training-language rule below: program, programming, accessory work and the other coaching terms stay.

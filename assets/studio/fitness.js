@@ -1054,10 +1054,10 @@ export function mountFitness() {
   const BOOK2 = ['/fitness/book?pack=12&pace=2', 'Add this session'];
   const MAP = (k) => ['/fitness/guides/near-me?show=' + k, 'Studios near me'];
   const SEE = [
-    ['You fade late in the round', 'interval', [['#FFC857', 'interval', 'Interval class', 'Threshold work to raise your work capacity.', MAP('run')], ['#FF8A6B', 'strike', 'My conditioning class', 'Rounds at fight pace, coached by me.', ['/fitness#where', 'Where I teach']]]],
+    ['You fade late in the round', 'interval', [['#FFC857', 'interval', 'Interval class', 'Threshold work to raise your work capacity.', MAP('run')], ['#FF8A6B', 'strike', 'My conditioning class', 'Rounds at fight pace, coached by me.', ['/fitness#packs', 'Where I teach']]]],
     ['Hips and shoulders are tight', 'yoga', [['#B9A7F5', 'yoga', 'Yoga class', 'End range for the hips and shoulders I flagged.', MAP('yoga')], ['#D9B99B', 'club', 'Steel clubs with me', 'Loaded rotation so the new range holds.', BOOK2]]],
     ['Your core gives out first', 'pilates', [['#7FD3C8', 'pilates', 'Reformer Pilates', 'Core control under spring load.', MAP('pilates')], ['#FF8A6B', 'me', 'Carries and anti-rotation with me', 'Bracing under load, cued rep by rep.', BOOK2]]],
-    ['Your footwork breaks down', 'strike', [['#FF8A6B', 'strike', 'My striking class', 'More rounds on the footwork we drilled.', ['/fitness#where', 'Where I teach']], ['#FFC857', 'me', 'Pad rounds with me', 'Angles and exits at speed, one on one.', BOOK2]]],
+    ['Your footwork breaks down', 'strike', [['#FF8A6B', 'strike', 'My striking class', 'More rounds on the footwork we drilled.', ['/fitness#packs', 'Where I teach']], ['#FFC857', 'me', 'Pad rounds with me', 'Angles and exits at speed, one on one.', BOOK2]]],
     ['Your strength has stalled', 'lift', [['#D9B99B', 'lift', 'A lift I write for you', 'Progressive overload, on the membership in your pack.', null], ['#FF8A6B', 'me', 'A heavy day with me', 'Top sets spotted, form held to standard.', BOOK2]]],
   ];
   const DAYS = ['Thursday', 'Saturday'];

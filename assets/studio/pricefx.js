@@ -32,7 +32,7 @@ export function mountPriceFx() {
     if (!on) { px.classList.remove('px-go'); shown = ''; return; }
     if (key === shown) return; shown = key;
     $('[data-px-place]').textContent = '· ' + loc.querySelector('b').textContent;
-    const lines = one ? [['One private session at your place', '']] : [[d.pxN || '12 private sessions', ''], d.pxInc ? [d.pxInc, member ? 'You have it' : 'Included'] : null, ['A 30-minute AI session with me', 'Bonus']].filter(Boolean);
+    const lines = one ? [['One private session at your residence', '']] : [[d.pxN || '12 private sessions', ''], d.pxInc ? [d.pxInc, member ? 'You have it' : 'Included'] : null, ['A 30-minute AI session with me', 'Bonus']].filter(Boolean);
     $('[data-px-lines]').innerHTML = lines.map(([a, b], i) => '<li style="--i:' + i + '"><span>' + a + '</span>' + (b ? '<em>' + b + '</em>' : '') + '</li>').join('');
     const was = !one && !member && d.pxWas;
     $('[data-px-was]').hidden = !was; $('[data-px-keep]').hidden = !was; $('[data-px-off]').hidden = !was;

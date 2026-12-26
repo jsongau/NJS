@@ -23,7 +23,7 @@ export function mountQuick() {
   const see = $('[data-qk-see]'), fullT = $('[data-qk-full-t]');
   const sync = () => { const wh = picked(whereB) || whereB[0].dataset, loc = wh.v || wh.book || '', fo = goals().map((b) => b.dataset.v);
     full.href = '/fitness/book?pack=12' + (loc ? '&loc=' + loc : '') + (fo.length ? '&focus=' + fo.join(',') : '');
-    const shut = !!wh.area; full.setAttribute('aria-disabled', String(shut)); fullT.textContent = shut ? 'Los Angeles is not open to book yet' : 'Pick my day and time now';
+    full.setAttribute('aria-disabled', 'false'); fullT.textContent = wh.area ? 'Pick a time in North OC for now' : 'Pick my day and time now';
     see.style.visibility = wh.see ? '' : 'hidden'; if (wh.see) see.href = '#' + wh.see;
     // Member pricing only makes sense at one of the three gyms.
     const gym = ['brea', 'rancho-santa-margarita', 'corona'].includes(wh.v); memL.classList.toggle('off', !gym); memB.disabled = !gym; if (!gym) memB.checked = false;
@@ -49,7 +49,7 @@ export function mountQuick() {
     // Two places have no location value the database accepts (a place they choose, and LA before it opens): they go as
     // no location, with the place written into the message, so the request still lands.
     const more = fo.filter((x) => x.x).map((x) => x.n);
-    const where = (wh.own ? ' Place: one they choose (home, office or a park).' : wh.area ? ' Place: Los Angeles, which is coming soon.' : '') + (more.length ? ' Focus also: ' + more.join(', ') + '.' : '') + (invite ? ' Asked for a client portal invite.' : '');
+    const where = (wh.own ? ' Place: their residence (in-home training).' : wh.area ? ' Place: Los Angeles, which is coming soon. North OC is the closest gym for now, or in-home at their residence.' : '') + (more.length ? ' Focus also: ' + more.join(', ') + '.' : '') + (invite ? ' Asked for a client portal invite.' : '');
     const member = memB.checked && !memB.disabled;
     const body = { door: 'train', name, email, phone: phone || null, location: wh.v || null, city: null, company_website: String(d.get('company_website') || ''),
       message: (member ? '[Member pricing inquiry. Agreed: Nathan or the gym\'s fitness manager may contact me about this request.] ' : '') + '[Quick request from the fitness home. No day or time picked yet: reply to set one.' + where + ']', page: location.pathname, referrer: document.referrer || null,

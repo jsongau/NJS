@@ -1138,3 +1138,22 @@ export function mountFitness() {
   new MutationObserver(set).observe(nav, { subtree: true, attributes: true, attributeFilter: ['aria-current'] });
   set();
 })();
+
+// The 12-pack header: three steps (assess, coach, program) as tabs over one pane. When it scrolls into view it walks
+// through them once; any click, key or hover on it hands control to the visitor. Without script all three panes show.
+(() => {
+  const root = document.querySelector('[data-pk3]'); if (!root) return;
+  const tabs = [...root.querySelectorAll('[data-pk3-t]')], panes = [...root.querySelectorAll('[data-pk3-p]')];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let timer = 0, mine = false;
+  const show = (i, focus) => { tabs.forEach((t, n) => { t.setAttribute('aria-selected', String(n === i)); t.tabIndex = n === i ? 0 : -1; }); panes.forEach((p, n) => { if (n === i) p.removeAttribute('data-off'); else p.setAttribute('data-off', ''); }); root.style.setProperty('--pk3', String(i)); if (focus) tabs[i].focus(); };
+  const stop = () => { mine = true; clearTimeout(timer); root.classList.remove('is-auto'); };
+  root.classList.add('is-live'); show(0);
+  tabs.forEach((t, i) => { t.addEventListener('click', () => { stop(); show(i); window.njsHaptic && window.njsHaptic('select'); });
+    t.addEventListener('keydown', (e) => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); stop(); show((i + d + tabs.length) % tabs.length, true); }); });
+  root.addEventListener('pointerenter', () => { if (matchMedia('(hover: hover)').matches) stop(); });
+  if (!('IntersectionObserver' in window)) { root.classList.add('is-in'); return; }
+  new IntersectionObserver((es, io) => { if (!es[0].isIntersecting) return; io.disconnect(); root.classList.add('is-in'); if (calm) return;
+    root.classList.add('is-auto'); let i = 0; const step = () => { if (mine) return; i++; if (i > 2) { timer = setTimeout(() => { if (!mine) { show(0); root.classList.remove('is-auto'); } }, 3200); return; } show(i); timer = setTimeout(step, 3200); }; timer = setTimeout(step, 3400);
+  }, { threshold: .6 }).observe(root);
+})();

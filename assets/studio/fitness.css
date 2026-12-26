@@ -3332,3 +3332,44 @@ html:has(.gd-toc) { scroll-padding-top: 150px; }
 @media (hover: hover) { .hs-pack.hs-val:hover .hs-seal-r { animation-duration: 6s; } .hs-pack.hs-val:hover .hs-seal-txt { animation-duration: 5s; } }
 @media (max-width: 1023px) { .hs-pack.hs-val { width: 292px; padding-right: 86px; } .hs-pack svg.hs-seal { width: 84px; height: 96px; right: 0; } }
 @media (prefers-reduced-motion: reduce) { .hs-seal, .hs-seal * { animation: none !important; } }
+
+/* The fitness footer (Jay, 2026-12-26: show the logo, stronger, sleeker, cleaner). One card: the lockup, the offer and where I train on
+   the left, three link columns on the right; under it the door to the Studio, the small print and a way back up. */
+.nf-foot.ft2 { border-top: 0; padding: 28px 0 calc(104px + env(safe-area-inset-bottom)); font-size: 15px; }
+.nf-foot.ft2 .wrap { display: block; }
+.ft-card { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); gap: 12px 36px; padding: 40px 44px; border-radius: 32px; background: #fff; box-shadow: 0 0 0 1px rgba(18, 20, 22, .08), 0 6px 0 rgba(18, 20, 22, .06), 0 40px 60px -44px rgba(18, 20, 22, .5); position: relative; overflow: hidden; }
+.ft-card::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: linear-gradient(90deg, #FF8A6B, #FFB199 40%, #2FB3A3 70%, #7A5BD0); }
+.nf-foot.ft2 a { display: inline-flex; padding: 0; }
+.ft-logo { align-items: center; gap: 14px; color: var(--ink); text-decoration: none; } .nf-foot.ft2 .ft-logo:hover { text-decoration: none; }
+.ft-logo svg { flex: none; width: 60px; height: 60px; overflow: visible; filter: drop-shadow(0 4px 0 rgba(18, 20, 22, .12)); transition: rotate .4s cubic-bezier(.2, 1.4, .3, 1); }
+.ft-logo b { display: block; font: 800 26px/1 var(--sans); letter-spacing: -.03em; } .ft-logo small { display: block; margin-top: 5px; font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.ft-dot { transform-box: fill-box; transform-origin: center; animation: ft-dot 3.400s ease-in-out infinite; }
+@keyframes ft-dot { 0%, 80%, 100% { transform: translateY(0); } 88% { transform: translateY(-5px); } 94% { transform: translateY(0) scale(1.25, .8); } }
+.ft-brand p { margin: 18px 0 0; max-width: 30ch; font-size: 16px; line-height: 1.45; color: var(--ink-2); }
+.ft-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 22px; } .ft-cta span { font-size: 13.500px; color: var(--ink-2); } .ft-cta .btn { min-height: 48px; padding: 0 22px; align-items: center; }
+.ft-where { display: flex; flex-wrap: wrap; gap: 6px; margin: 22px 0 0; padding: 0; list-style: none; } .ft-where li { padding: 7px 10px 6px; border-radius: 9px; background: #F6F1EC; font: 600 10.500px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.ft-col { display: flex; flex-direction: column; align-items: flex-start; padding-top: 8px; }
+.nf-foot.ft2 h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; padding-bottom: 12px; width: 100%; border-bottom: 1px solid var(--line); font: 600 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
+.nf-foot.ft2 h3 svg { width: 18px; height: 18px; fill: none; stroke: #E0603F; stroke-width: 1.800; stroke-linecap: round; stroke-linejoin: round; }
+.nf-foot.ft2 .ft-col a { position: relative; align-items: center; min-height: 36px; padding: 0 18px 0 0; color: var(--ink-2); font-weight: 500; text-decoration: none; transition: color .2s, translate .25s cubic-bezier(.2, .9, .25, 1); }
+.ft-col a::after { content: ''; position: absolute; right: 0; top: 50%; width: 12px; height: 12px; translate: -6px -50%; opacity: 0; background: #E0603F; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h13M13 6.500l5.500 5.500-5.500 5.500'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h13M13 6.500l5.500 5.500-5.500 5.500'/%3E%3C/svg%3E") center / contain no-repeat; transition: opacity .2s, translate .25s; }
+@media (hover: hover) { .nf-foot.ft2 .ft-col a:hover { color: var(--ink); translate: 3px 0; text-decoration: none; } .ft-col a:hover::after { opacity: 1; translate: 0 -50%; } .ft-logo:hover svg { rotate: -6deg; } }
+.ft-base { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 20px 28px; align-items: center; margin-top: 22px; padding: 0 8px; }
+.nf-foot.ft2 .ft-door { --dc: #FF4DA6; align-items: center; gap: 10px; min-height: 52px; padding: 6px 14px 6px 6px; border-radius: 16px; background: #fff; color: #121416; text-decoration: none; box-shadow: 0 0 0 1px rgba(18, 20, 22, .1), 0 3px 0 var(--dc); transition: transform .25s cubic-bezier(.2, .9, .3, 1.2), box-shadow .25s; }
+.ft-door i, .ft-door i svg { display: block; width: 40px; height: 40px; overflow: visible; } .ft-door .dr-bg { fill: var(--dc); }
+.ft-door b { display: block; font: 700 14.500px/1.1 var(--sans); } .ft-door small { display: block; margin-top: 2px; font-size: 11.500px; color: #5A5F66; white-space: nowrap; }
+.ft-go { width: 18px; height: 18px; margin-left: 4px; fill: none; stroke: #121416; stroke-width: 2.200; stroke-linecap: round; stroke-linejoin: round; transition: translate .25s; }
+@media (hover: hover) { .nf-foot.ft2 .ft-door:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(18, 20, 22, .1), 0 5px 0 var(--dc); text-decoration: none; } .ft-door:hover .ft-go { translate: 3px 0; } }
+.nf-foot.ft2 .legal { margin: 0; font-size: 12px; line-height: 1.55; color: var(--ink-3); max-width: 86ch; }
+.nf-foot.ft2 .ft-up { align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 16px; background: #121416; transition: translate .25s; } .ft-up svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 2.400; stroke-linecap: round; stroke-linejoin: round; }
+@media (hover: hover) { .nf-foot.ft2 .ft-up:hover { translate: 0 -3px; } }
+.nf-foot.ft2 a:focus-visible { outline: 3px solid #121416; outline-offset: 3px; border-radius: 8px; }
+@media (max-width: 1023px) { .ft-card { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 30px 28px; gap: 26px 24px; } .ft-brand { grid-column: 1 / -1; } .ft-brand p { max-width: 44ch; } .ft-base { grid-template-columns: 1fr auto; } .nf-foot.ft2 .legal { grid-column: 1 / -1; grid-row: 2; } }
+@media (max-width: 719px) { .nf-foot.ft2 { padding-top: 16px; } .ft-card { grid-template-columns: 1fr 1fr; padding: 26px 20px; border-radius: 26px; gap: 22px 16px; } .ft-col:last-of-type { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; } .ft-col:last-of-type h3 { grid-column: 1 / -1; } .nf-foot.ft2 .ft-col a { min-height: 44px; } .ft-logo svg { width: 52px; height: 52px; } .ft-logo b { font-size: 23px; } .ft-cta .btn { flex: 1 1 100%; justify-content: center; } }
+@media (prefers-reduced-motion: reduce) { .ft-dot { animation: none; } .nf-foot.ft2 a, .nf-foot.ft2 a::after, .ft-logo svg { transition: none; } }
+.nf-foot.ft2 .legal { grid-column: auto; border-top: 0; padding-top: 0; }
+.nf-foot.ft2 .ft-cta .btn { padding: 0 24px; }
+@media (max-width: 1023px) { .nf-foot.ft2 .legal { grid-column: 1 / -1; } }
+@media (max-width: 719px) { .nf-foot.ft2 { padding-bottom: calc(168px + env(safe-area-inset-bottom)); } }
+@media (max-width: 1023px) { .ft-base { grid-template-columns: minmax(0, 1fr) auto; } .nf-foot.ft2 .ft-door { min-width: 0; } }
+@media (max-width: 399px) { .ft-door small { white-space: normal; } .ft-card { padding: 24px 16px; } }

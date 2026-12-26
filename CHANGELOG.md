@@ -3,6 +3,7 @@
 One line per working day. Detail lives in `docs/session-YYYY-MM-DD-*.md`.
 
 ## 2026-12-26
+- Fitness footer redesigned: a card with the logo lockup, the booking button, regions, three link columns, the Studio door and a back-to-top button.
 - Fitness home: the hero fighter roams at random across boxing, kickboxing and yoga, flowing from one move into the next; the Featured seal redrawn and animated; the sub-menu is a dock on a ruler whose end cap names the next section and becomes the booking button only after the last one.
 - Header: the Business and Fitness switch is now two door chips (the door cards left both heroes); the logo goes to the current side's home. Fitness hero: 12-pack card with a rosette seal, booking card moved off the bag.
 

@@ -1052,7 +1052,7 @@ export function mountFitness() {
     club: svg('<g ' + S + '><path d="M28 8v3"/><g class="rx-a rx-swing"><path d="M28 11v10"/><path d="M24 21h8l3 21a7 7 0 0 1-14 0z" fill="#D9B99B"/><path d="M23.500 30h9M22.500 37h11"/></g><path d="M12 48c8-3 24-3 32 0" stroke="#8A6A45"/></g>'),
   };
   const BOOK2 = ['/fitness/book?pack=12&pace=2', 'Add this session'];
-  const MAP = (k) => ['/fitness/guides/near-me?show=' + k, 'Studios I vouch for'];
+  const MAP = (k) => ['/fitness/guides/near-me?show=' + k, 'Studios near me'];
   const SEE = [
     ['You fade late in the round', 'interval', [['#FFC857', 'interval', 'Interval class', 'Threshold work to raise your work capacity.', MAP('run')], ['#FF8A6B', 'strike', 'My conditioning class', 'Rounds at fight pace, coached by me.', ['/fitness#where', 'Where I teach']]]],
     ['Hips and shoulders are tight', 'yoga', [['#B9A7F5', 'yoga', 'Yoga class', 'End range for the hips and shoulders I flagged.', MAP('yoga')], ['#D9B99B', 'club', 'Steel clubs with me', 'Loaded rotation so the new range holds.', BOOK2]]],

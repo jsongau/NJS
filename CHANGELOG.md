@@ -3,6 +3,7 @@
 One line per working day. Detail lives in `docs/session-YYYY-MM-DD-*.md`.
 
 ## 2026-12-26
+- Booking page void audit: steps size to their content, wide pack card, fuller hero grid, tighter rail and price card.
 - Week plate second pass (turns to the picked day, three suggestions, no card); booking hero spacing; booking wording pass from research, logged in Mojo memory.
 - Booking hero remade: shorter, with five place buttons that start the booking beside the week plate.
 - Booking: shorter panel, no AI bonus; gym 12-packs are handed to the gym's team (estimate price, share notice, new thank-you, "Ask for the manager special"); one session, in-home and online still pay Jay.

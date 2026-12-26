@@ -3591,3 +3591,16 @@ html:has(.gd-toc) { scroll-padding-top: 150px; }
 .bkw-key { justify-content: flex-start; gap: 6px 14px; margin-top: 16px; max-width: 360px; } .bkw-key li { padding: 0; background: none; box-shadow: none; font: 500 12px/1.2 var(--sans); color: var(--ink-2); } .bkw-key u { width: 7px; height: 7px; }
 @media (prefers-reduced-motion: reduce) { .bkw-ring, .bkw-seg text { transition: none; } .bkw.is-live .bkw-mark { animation: none; } }
 .bkw-plate, .bkw-sug, .bkw-key { max-width: 336px; } .nf-bk-art .bkw { max-width: 336px; margin-left: auto; } .bkw-sug { margin-top: 18px; } .bkw-hd { margin-bottom: 14px; }
+
+/* Void audit, booking hero: the place buttons fill their column in three even columns and the jump link is the sixth tile, so no cell
+   and no strip under the buttons is left empty; the plate is a little smaller so both columns end close together. */
+.nf-hero.sub.bh { padding-bottom: 22px; } .nf-hero.sub.bh > .wrap { column-gap: clamp(28px, 4vw, 64px); } .bh .nf-lede { max-width: none; }
+.bh-locs { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; } .bh-locs button { padding-right: 14px; }
+.bh-go { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 64px; padding: 8px 18px 8px 22px; border-radius: 999px; box-shadow: inset 0 0 0 1.500px rgba(18, 20, 22, .16); color: var(--ink); text-decoration: none; transition: translate .25s cubic-bezier(.2, 1.3, .3, 1), background .2s; }
+.bh-go span { display: grid; gap: 3px; } .bh-go b { font: 750 16px/1.1 var(--sans); letter-spacing: -.015em; } .bh-go small { font: 500 12.500px/1.2 var(--sans); color: var(--ink-3); }
+.bh-go svg { flex: none; width: 34px; height: 34px; padding: 8px; border-radius: 50%; background: #121416; fill: none; stroke: #FF8A6B; stroke-width: 2.400; stroke-linecap: round; stroke-linejoin: round; }
+@media (hover: hover) { .bh-go:hover { translate: 0 -3px; background: #fff; } } .bh-go:focus-visible { outline: 3px solid #121416; outline-offset: 3px; }
+.bkw-plate, .bkw-sug, .bkw-key, .nf-bk-art .bkw { max-width: 312px; } .bkw-sug { margin-top: 14px; gap: 6px; } .bkw-sug button { padding: 8px 9px; min-height: 54px; } .bkw-sug b { font-size: 12.500px; } .bkw-key { margin-top: 12px; }
+@media (max-width: 1279px) { .bh-locs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .bh-go { min-height: 60px; padding: 8px 12px 8px 16px; border-radius: 16px; } .bh-go b { font-size: 14px; } .bh-go small { font-size: 11px; } .bh-go svg { width: 30px; height: 30px; padding: 7px; } }
+#book.nf-sec { padding-bottom: 44px; }

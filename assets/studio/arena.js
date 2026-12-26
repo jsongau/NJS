@@ -159,14 +159,16 @@ export function mountArena() {
     const e = J[m.with] || J.lw, kn = J[m.with[0] + 'k'], c = m.shin ? [(kn[0] + 3 * e[0]) / 4, (kn[1] + 3 * e[1]) / 4] : e, x = Math.min(c[0] + 12, BAG.face + 6), y = c[1];
     if (!calm) { spark(x, y, m); st.bagV -= m.power * .5; st.freeze = 40 + m.power * 3; stage.classList.remove('ar-shake'); void stage.offsetWidth; stage.classList.add('ar-shake'); }
     hap(m.power > 8 ? 'done' : 'tap'); sfx(SOUND[m.id] || 'jab', { intensity: .45 + m.power * .05 }); say(m.name + '!'); combo.querySelector('b').textContent = st.chain; combo.classList.toggle('on', st.chain > 1); combo.classList.remove('pop'); void combo.offsetWidth; combo.classList.add('pop'); count(); };
-  const go = (id) => { const m = MOVES[id]; if (!m) return; if (st.move && !m.hold && st.queue.length > 1) return;
+  const go = (id, lead) => { const m = MOVES[id]; if (!m) return; if (st.move && !m.hold && st.queue.length > 1) return;
     root.querySelectorAll('[data-ar-move]').forEach((b) => b.classList.toggle('is-on', b.dataset.arMove === id));
-    root.dataset.pose = ''; if (id === 'switch') { hopDust(); sfx('tick', { intensity: .6 }); } st.move = m; if (m.hold) { fx.querySelectorAll('.ar-aura').forEach((n) => n.remove()); const v = via(st.at || 'sit', m.hold); st.queue = v.map((n) => [n, 560, 'in']).concat([[m.hold, v.length ? 900 : 1300, v.length ? 'out' : '']]); } else { st.at = null; st.queue = m.steps.map((s) => s.slice()); } tip.hidden = true; stepOn();
+    root.dataset.pose = ''; if (id === 'switch') { hopDust(); sfx('tick', { intensity: .6 }); } st.move = m; if (m.hold) { fx.querySelectorAll('.ar-aura').forEach((n) => n.remove()); const v = via(st.at || 'sit', m.hold); st.queue = v.map((n) => [n, 560, 'in']).concat([[m.hold, v.length ? 900 : 1300, v.length ? 'out' : '']]); } else { st.at = null; st.queue = (lead ? [[lead, 460, 'lead']] : []).concat(m.steps.map((s) => s.slice())); } tip.hidden = true; stepOn();
     if (m.hold) { count(); say(m.name, 'ar-soft'); hap('select'); sfx('inhale', { intensity: .5, dur: 1.1 }); live.textContent = m.name + '. Hold and breathe.'; }
     if (!st.demo && !st.seen[st.mode]) { st.seen[st.mode] = 1; track('fit_tab', { detail: 'arena_' + st.mode }); } };
-  const stepOn = () => { const s = st.queue.shift(); if (!s) { st.move = null; st.idleAt = performance.now(); return; } st.from = st.pose.slice(); st.to = P[s[0]].slice(); st.dur = calm ? 1 : s[1]; st.t0 = performance.now(); st.hit = s[2] === 'hit'; st.ek = s[2];
+  const stepOn = () => { const s = st.queue.shift(); if (!s) { st.move = null; st.idleAt = performance.now(); return; } if (st.norm) { st.pose = P[st.norm].slice(); st.norm = null; } st.from = st.pose.slice(); st.to = P[s[0]].slice(); st.dur = calm ? 1 : s[1]; st.t0 = performance.now(); st.hit = s[2] === 'hit'; st.ek = s[2];
     // In yoga the arms take the short way round between shapes.
-    if (st.move && st.move.hold) for (let i = 2; i < 6; i++) { while (st.to[i] - st.from[i] > 180) st.to[i] -= 360; while (st.to[i] - st.from[i] < -180) st.to[i] += 360; } };
+    if (st.move && st.move.hold) for (let i = 2; i < 6; i++) { while (st.to[i] - st.from[i] > 180) st.to[i] -= 360; while (st.to[i] - st.from[i] < -180) st.to[i] += 360; }
+    // Crossing from a yoga shape into a strike: every joint takes the short way to the guard, then the angles are put back to the pose's own numbers.
+    if (s[2] === 'lead') { for (let i = 0; i < 14; i++) { while (st.to[i] - st.from[i] > 180) st.to[i] -= 360; while (st.to[i] - st.from[i] < -180) st.to[i] += 360; } st.norm = s[0]; } };
   let last = 0;
   const frame = (now) => { const dt = Math.min(40, now - (last || now)); last = now;
     if (st.freeze > 0) { st.freeze -= dt; st.t0 += dt; } else {
@@ -185,9 +187,17 @@ export function mountArena() {
     book.href = '/fitness/book?pack=12&focus=' + MODES[mode].focus; call.className = 'ar-call'; };
   // Auto play: he works through the mode's combination until the visitor takes over or presses pause.
   const hopDust = () => { if (calm) return; const J = solve(st.pose), g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'ar-hit'); g.setAttribute('transform', 'translate(' + J.hip[0].toFixed(0) + ' ' + FLOOR + ')'); g.innerHTML = '<circle class="ar-dust" style="--x:-30px;--d:0s" r="6"/><circle class="ar-dust" style="--x:26px;--d:.04s" r="7"/><circle class="ar-dust" style="--x:-6px;--d:.08s" r="5"/>'; fx.appendChild(g); setTimeout(() => g.remove(), 700); };
-  const next = () => { const o = MODES[st.mode].order; go(o[st.next++ % o.length]); };
+  // In the hero she roams: any move from any of the three, picked at random, flowing from one into the next
+  // (an uppercut into warrior 3) without going back to a rest pose in between. The panel keeps each mode's own order.
+  const ALL = Object.keys(MODES).flatMap((md) => [...new Set(MODES[md].order)].filter((id) => id !== 'sit').map((id) => [md, id]));
+  const flip = (mode) => { st.mode = mode; st.next = 0; st.chain = 0; st.held = null; root.dataset.mode = mode; root.dataset.pose = ''; combo.classList.remove('on'); fx.querySelectorAll('.ar-aura').forEach((n) => n.remove());
+    $$('[data-ar-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.arMode === mode))); $$('[data-ar-set]').forEach((x) => { x.hidden = x.dataset.arSet !== mode; }); tip.textContent = MODES[mode].tip; book.href = '/fitness/book?pack=12&focus=' + MODES[mode].focus; };
+  const roam = () => { let pick; do { pick = ALL[Math.floor(Math.random() * ALL.length)]; } while (pick[1] === st.roamed); st.roamed = pick[1];
+    const [md, id] = pick, changed = md !== st.mode; if (changed) { flip(md); if (md === 'yoga') st.at = 'guard'; }
+    go(id, changed && md !== 'yoga' ? MODES[md].rest : null); };
+  const next = () => { if (st.demo) return roam(); const o = MODES[st.mode].order; go(o[st.next++ % o.length]); };
   const setAuto = (on) => { st.auto = on; autoB.setAttribute('aria-pressed', String(on)); $('[data-ar-auto-t]').textContent = on ? 'Pause' : 'Auto play'; if (on) { tip.hidden = true; st.idleAt = 0; if (!st.seen.auto) { st.seen.auto = 1; track('fit_tab', { detail: 'arena_auto' }); } } };
-  setInterval(() => { if (!(st.auto || st.demo) || !st.on || st.move || document.hidden) return; if (performance.now() - st.idleAt > (st.mode === 'yoga' ? 2400 : st.demo ? 1500 : 420)) next(); }, 120);
+  setInterval(() => { if (!(st.auto || st.demo) || !st.on || st.move || document.hidden) return; if (performance.now() - st.idleAt > (st.mode === 'yoga' ? (st.demo ? 1900 : 2400) : st.demo ? 900 : 420)) next(); }, 120);
   // The hero shows the arena small. A tap on it, or on a mode plate, opens it up in a dialog with every control.
   const dlg = document.querySelector('[data-arx]'), slot = document.querySelector('[data-arx-slot]');
   const mini = () => root.classList.contains('ar-mini');

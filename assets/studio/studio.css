@@ -2362,3 +2362,24 @@ body[data-mode="fitness"] .ask { --ak: #FF8A6B; }
 @media (prefers-reduced-motion: reduce) { .md-a, .md-a * { animation: none !important; transition: none !important; } }
 @media (max-width: 859px) { .top .wrap > .mode.md a { min-height: 44px; } }
 @media (max-width: 359px) { .top .wrap > .mode.md { gap: 4px; } .top .wrap > .mode.md a:not([aria-current]) { min-width: 44px; padding: 4px; justify-content: center; } .top .wrap > .mode.md a:not([aria-current]) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .top .wrap > .mode.md a { position: relative; } .md-a i, .md-a i svg { width: 28px; height: 28px; } }
+
+/* The fitness home's sub-menu as a dock (Jay, 2026-12-26: the join with the hero should feel measured, and the booking
+   button looked random). A pill sits on a ruler that fills as the page scrolls; its end cap names the next section and
+   only becomes the booking button after the last one. */
+.subnav.sn-dock { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; border: 0; padding: 10px 0; margin: 6px 0 0; }
+.subnav.sn-dock.stuck { box-shadow: none; }
+.subnav.sn-dock::before { content: ''; position: absolute; z-index: -1; left: 0; right: 0; top: 50%; height: 9px; translate: 0 -50%; background: repeating-linear-gradient(90deg, rgba(18, 20, 22, .28) 0 1px, transparent 1px 12px), linear-gradient(rgba(18, 20, 22, .14), rgba(18, 20, 22, .14)) 0 50% / 100% 1px no-repeat; -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.subnav.sn-dock::after { top: 50%; bottom: auto; height: 3px; translate: 0 -50%; z-index: -1; border-radius: 2px; }
+.subnav.sn-dock .wrap { width: fit-content; max-width: calc(100% - 32px); padding: 6px; gap: 2px; border-radius: 22px; background: rgba(255, 255, 255, .94); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 0 0 1px rgba(18, 20, 22, .1), 0 4px 0 rgba(18, 20, 22, .08), 0 22px 30px -22px rgba(18, 20, 22, .55); }
+.sn-lab { flex: none; align-self: center; padding: 0 12px 0 14px; margin-right: 4px; font: 600 10px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); border-right: 1px solid var(--line); height: 22px; display: inline-flex; align-items: center; white-space: nowrap; }
+.subnav.sn-dock a { border-radius: 16px; }
+body .subnav.sn-dock a.sn-next { margin-left: 8px; min-width: 176px; justify-content: space-between; gap: 10px; padding: 0 6px 0 14px; background: #121416; color: #fff; font-weight: 700; box-shadow: none; filter: none; transition: background .3s, color .3s; }
+body .subnav.sn-dock a.sn-next small { font: 600 9.500px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--signal); margin-right: auto; }
+body .subnav.sn-dock a.sn-next span { margin-right: auto; }
+body .subnav.sn-dock a.sn-next::after { width: 32px; height: 32px; flex: none; border-radius: 11px; background: var(--signal); -webkit-mask: none; mask: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23121416' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v13M6.500 12.500l5.500 5.500 5.500-5.500'/%3E%3C/svg%3E"); background-size: 16px; background-position: center; background-repeat: no-repeat; transition: rotate .35s cubic-bezier(.2, .9, .25, 1), translate .25s; }
+body .subnav.sn-dock a.sn-next.is-book { background: var(--signal); color: #121416; } body .subnav.sn-dock a.sn-next.is-book small { color: #121416; opacity: .7; }
+body .subnav.sn-dock a.sn-next.is-book::after { background-color: #121416; rotate: -90deg; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FF8A6B' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v13M6.500 12.500l5.500 5.500 5.500-5.500'/%3E%3C/svg%3E"); }
+@media (hover: hover) { body .subnav.sn-dock a.sn-next:hover { background: #121416; filter: none; } body .subnav.sn-dock a.sn-next:hover::after { translate: 0 2px; } body .subnav.sn-dock a.sn-next.is-book:hover { background: var(--signal); } body .subnav.sn-dock a.sn-next.is-book:hover::after { translate: 2px 0; } }
+@media (max-width: 1179px) { .sn-lab { display: none; } }
+@media (max-width: 859px) { .subnav.sn-dock { padding: 8px 0; } .subnav.sn-dock .wrap { max-width: calc(100% - 20px); border-radius: 20px; } body .subnav.sn-dock a.sn-next { display: none; } }
+@media (prefers-reduced-motion: reduce) { body .subnav.sn-dock a.sn-next, body .subnav.sn-dock a.sn-next::after { transition: none; } }

@@ -3313,3 +3313,22 @@ html:has(.gd-toc) { scroll-padding-top: 150px; }
 .hs-pass { right: calc(-1 * clamp(8px, (100vw - 1200px) / 2 - 16px, 108px)); bottom: 132px; width: 214px; }
 @media (max-width: 1023px) { .hs { padding-top: 118px; } .hs-pack.hs-val { width: 286px; height: 106px; padding: 11px 80px 10px 14px; } .hs-alt::before { content: none; } .hs-alt { gap: 4px; } .hs-pack.hs-val b { font-size: 44px; } .hs-pack.hs-val .hs-s { font-size: 12px; } .hs-alt i { font-size: 8.500px; padding: 5px 6px 4px; } .hs-alt::before { font-size: 8.500px; } .hs-pack svg.hs-seal { width: 72px; height: 83px; right: 6px; } .hs-pass { right: 0; width: 170px; } .hs-t1 { top: 96px; } }
 @media (prefers-reduced-motion: reduce) { .hs-seal-r, .hs-seal-s { animation: none; } }
+
+/* The seal, fourth pass (Jay, 2026-12-26: animated, higher quality, a lot cooler): pleats turn one way, a line of type the other,
+   a glint crosses the medallion, the tails sway, three sparks twinkle. */
+.hs-pack.hs-val { width: 396px; padding-right: 122px; }
+.hs-pack svg.hs-seal { width: 116px; height: 132px; right: 2px; top: 50%; translate: 0 -47%; rotate: 9deg; filter: drop-shadow(0 5px 0 rgba(0, 0, 0, .4)) drop-shadow(0 12px 14px rgba(0, 0, 0, .35)); animation: hs-seal-in .7s cubic-bezier(.2, 1.4, .3, 1) .3s both; }
+.hs-seal-r, .hs-seal-dots, .hs-seal-txt { transform-box: view-box; transform-origin: 50px 46px; }
+.hs-seal-r { animation: hs-seal-turn 36s linear infinite; } .hs-seal-dots { animation: hs-seal-turn 50s linear infinite reverse; } .hs-seal-txt { animation: hs-seal-turn 22s linear infinite reverse; }
+.hs-seal-s { transform-box: fill-box; transform-origin: center; animation: hs-seal-pulse 3.600s ease-in-out infinite; }
+.hs-seal-sh { animation: hs-seal-glint 4.800s ease-in-out infinite; }
+.hs-seal-tl, .hs-seal-tr { transform-box: view-box; transform-origin: 50px 70px; animation: hs-seal-sway 4.200s ease-in-out infinite; } .hs-seal-tr { animation-delay: -.6s; animation-direction: reverse; }
+.hs-seal-k { transform-box: fill-box; transform-origin: center; animation: hs-seal-twinkle 2.800s ease-in-out infinite; } .hs-seal-k2 { animation-delay: -.9s; } .hs-seal-k3 { animation-delay: -1.8s; }
+@keyframes hs-seal-in { from { opacity: 0; scale: .4; rotate: -40deg; } to { opacity: 1; scale: 1; rotate: 9deg; } }
+@keyframes hs-seal-pulse { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.14) rotate(10deg); } }
+@keyframes hs-seal-glint { 0%, 55% { transform: skewX(-20deg) translateX(0); } 85%, 100% { transform: skewX(-20deg) translateX(150px); } }
+@keyframes hs-seal-sway { 0%, 100% { transform: rotate(-2.500deg); } 50% { transform: rotate(3deg); } }
+@keyframes hs-seal-twinkle { 0%, 100% { transform: scale(.3) rotate(0); opacity: 0; } 50% { transform: scale(1) rotate(45deg); opacity: 1; } }
+@media (hover: hover) { .hs-pack.hs-val:hover .hs-seal-r { animation-duration: 6s; } .hs-pack.hs-val:hover .hs-seal-txt { animation-duration: 5s; } }
+@media (max-width: 1023px) { .hs-pack.hs-val { width: 292px; padding-right: 86px; } .hs-pack svg.hs-seal { width: 84px; height: 96px; right: 0; } }
+@media (prefers-reduced-motion: reduce) { .hs-seal, .hs-seal * { animation: none !important; } }

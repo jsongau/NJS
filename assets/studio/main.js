@@ -86,7 +86,8 @@ function phoneMenu() {
 function subNav() {
   const nav = $('#subnav');
   if (!nav) return;
-  const links = [...nav.querySelectorAll('a')];
+  // The end cap on the fitness home's dock (`[data-sn-next]`) points at the next section: it is not a section link itself.
+  const links = [...nav.querySelectorAll('a:not([data-sn-next])')];
   const targets = links.map((a) => document.getElementById(a.getAttribute('href').slice(1)));
   nav.addEventListener('click', (e) => {
     const a = e.target.closest('a');

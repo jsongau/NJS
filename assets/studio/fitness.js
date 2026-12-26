@@ -1117,3 +1117,24 @@ export function mountFitness() {
     else if (b.dataset.p) { press(b.parentElement, b); p.textContent = b.dataset.p; }
     try { haptic('tick'); } catch (x) {} });
 })();
+
+// The sub-menu's end cap on the fitness home: it names the next section and takes you there, and only after the
+// last section does it become the booking button. Without script it stays a plain booking link.
+(() => {
+  const nav = document.querySelector('.sn-dock'); if (!nav) return;
+  const next = nav.querySelector('[data-sn-next]'); if (!next) return;
+  const k = next.querySelector('[data-sn-k]'), t = next.querySelector('[data-sn-t]');
+  const links = [...nav.querySelectorAll('a')].filter((a) => a !== next);
+  const set = () => {
+    const i = links.findIndex((a) => a.hasAttribute('aria-current'));
+    const n = links[i + 1];
+    const book = !n;
+    const label = book ? 'Book a time' : n.textContent.trim();
+    if (t.textContent !== label) t.textContent = label;
+    k.textContent = book ? 'Ready?' : (i < 0 ? 'Start' : 'Next');
+    next.setAttribute('href', book ? '/fitness/book?pack=12' : n.getAttribute('href'));
+    next.classList.toggle('is-book', book);
+  };
+  new MutationObserver(set).observe(nav, { subtree: true, attributes: true, attributeFilter: ['aria-current'] });
+  set();
+})();

@@ -2210,3 +2210,43 @@ html { scroll-padding-bottom: calc(var(--bar-h, 0px) + 24px); }
 .door:focus-visible { outline: 3px solid #121416; outline-offset: 3px; }
 @media (hover: hover) { .door:not([data-here]):hover { transform: translateY(-2px); box-shadow: 0 6px 0 #121416; } }
 @media (max-width: 420px) { .doors { gap: 8px; } .door { grid-template-columns: 34px 1fr; gap: 8px; padding: 8px; } .door i { width: 34px; height: 34px; border-radius: 11px; font-size: 16px; } .door b { font-size: 13.500px; } .door small { font-size: 11px; } .door em { right: 6px; font-size: 8.500px; padding: 3px 5px; } }
+
+/* ===== Home hero, 2026-12-25: three things I build as a stack of cards beside the headline; the sentence picker
+   and its live preview move to a band of their own right under it (prefix hx-, hero-try). ===== */
+.hero h1 .ln-c { display: block; width: fit-content; margin-top: .08em; padding: .02em .16em .1em; border-radius: .16em; background: var(--signal); color: var(--on-signal, #121416); }
+.hero h1 .ln-c .w { background: none; color: inherit; padding: 0; }
+[data-page="home"] .hero-grid { align-items: center; }
+.hx { position: relative; height: 470px; min-width: 0; }
+.hx-c { position: absolute; display: block; text-decoration: none; color: var(--ink); transition: transform .35s cubic-bezier(.2, .9, .25, 1); }
+.hx-f { display: block; height: 100%; border-radius: 22px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(18, 20, 22, .08), 12px 14px 0 var(--hc), 0 34px 50px -28px rgba(18, 20, 22, .5); }
+.hx-f img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; } .hx-funnel .hx-f { background: #F4F2EE; padding: 30px 0 0 6px; }
+.hx-t { position: absolute; display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 13px; border-radius: 11px; background: #121416; font: 700 13px/1 var(--sans); letter-spacing: .01em; color: #fff; white-space: nowrap; box-shadow: 0 8px 16px -8px rgba(18, 20, 22, .6); }
+.hx-t em { font: 600 9.500px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; font-style: normal; color: #C9CCC4; }
+.hx-funnel { --hc: #FF8FC2; left: 0; top: 14px; width: 62%; height: 262px; rotate: -4deg; } .hx-funnel .hx-t { left: -10px; top: -14px; }
+.hx-agent { --hc: #FFC46B; right: 0; top: 96px; width: 47%; height: 290px; rotate: 3.500deg; z-index: 1; } .hx-agent .hx-t { right: -8px; top: -14px; } .hx-agent img { object-position: center; }
+.hx-portal { --hc: #7AA2FF; left: 14%; bottom: 0; width: 46%; height: 236px; rotate: -1.500deg; z-index: 2; } .hx-portal .hx-t { left: -12px; bottom: -12px; }
+.hx-c:hover, .hx-c:focus-visible { transform: translateY(-8px) scale(1.02); z-index: 3; } .hx-c:focus-visible { outline: 0; } .hx-c:focus-visible .hx-f { box-shadow: 0 0 0 3px #121416, 12px 14px 0 var(--hc); }
+.hx-sp { position: absolute; width: 26px; height: 26px; fill: var(--signal); pointer-events: none; animation: hx-tw 3.200s ease-in-out infinite; } .hx-sp1 { right: 30%; top: 0; fill: #FFC46B; } .hx-sp2 { right: 4%; bottom: 8%; width: 20px; height: 20px; animation-delay: 1.300s; }
+@keyframes hx-tw { 50% { scale: .6; opacity: .5; rotate: 40deg; } }
+.hero-try { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; margin-top: 64px; }
+.hero-try-copy { min-width: 0; padding-top: 56px; } .hero-try .madlib { margin: 14px 0 0; }
+@media (max-width: 1023px) {
+  .hero-copy > .eyebrow, .hero-copy > h1 { order: 0; }
+  .hx { order: 0; height: auto; aspect-ratio: 1 / .92; max-width: 520px; width: 100%; margin: 6px auto 30px; }
+  .hx-funnel { height: 52%; } .hx-agent { height: 58%; top: 20%; } .hx-portal { height: 48%; }
+  .hero-try { grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 40px; }
+  .hero-try-copy { padding-top: 0; } .hero-copy > .doors { order: 3; }
+}
+@media (prefers-reduced-motion: reduce) { .hx-c { transition: none; } .hx-sp { animation: none; } }
+
+/* The agents grid beside the live preview (prefix hc-): nine portraits, each a link to that agent's page. */
+.hc { margin-top: 44px; } .hc-g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; max-width: 520px; }
+.hc-a { position: relative; display: grid; grid-template-columns: 52px 1fr; align-items: center; gap: 10px; min-height: 64px; padding: 6px 10px 6px 6px; border-radius: 16px; background: var(--surface, #fff); box-shadow: 0 0 0 1px rgba(18, 20, 22, .07); color: var(--ink); text-decoration: none; transition: transform .25s cubic-bezier(.2, .9, .25, 1), box-shadow .25s; animation: hc-in .5s both; animation-delay: calc(var(--i) * 50ms + 200ms); }
+.hc-a img { display: block; width: 52px; height: 52px; border-radius: 12px; object-fit: cover; transition: scale .25s; }
+.hc-a b { font: 650 13.500px/1.15 var(--sans); letter-spacing: -.01em; }
+.hc-a:hover, .hc-a:focus-visible { transform: translateY(-4px); box-shadow: 0 0 0 1px rgba(18, 20, 22, .1), 0 16px 26px -16px rgba(18, 20, 22, .5); outline: 0; } .hc-a:hover img { scale: 1.08; } .hc-a:focus-visible { box-shadow: 0 0 0 3px var(--ink); }
+@keyframes hc-in { from { opacity: 0; transform: translateY(10px); } }
+@media (max-width: 1023px) { .hero-try-copy { display: contents; } .hero-try-copy > .kick, .hero-try .madlib { order: 1; } .hero-try .stage { order: 2; margin-bottom: 0; } .hc { order: 3; margin-top: 8px; } .hc-g { max-width: none; gap: 8px; } }
+@media (max-width: 480px) { .hc-a { grid-template-columns: 1fr; justify-items: center; gap: 4px; padding: 8px 4px; text-align: center; } .hc-a b { font-size: 12px; } }
+@media (prefers-reduced-motion: reduce) { .hc-a { animation: none; transition: none; } }
+@media (min-width: 1024px) { .hc { margin-top: 52px; } .hc-g { max-width: none; gap: 12px; } .hc-a { grid-template-columns: 64px 1fr; min-height: 80px; padding: 8px 12px 8px 8px; border-radius: 18px; } .hc-a img { width: 64px; height: 64px; border-radius: 14px; } .hc-a b { font-size: 15px; } }

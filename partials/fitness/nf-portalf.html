@@ -1,0 +1,24 @@
+<!-- Portal floater (2026-12-25), bottom right on the fitness home; the map floater moved to the left. Accounts are by
+     invite and sign-in is not open yet, so this never says "sign in" or "create an account": it shows the preview and
+     takes an invite request through the quick sheet. Change the wording only when the portal backend is live. -->
+<div class="cpf" data-cpf>
+  <div class="cpf-card" id="cpf-card" role="dialog" aria-labelledby="cpf-h" hidden>
+    <button type="button" class="cpf-x" data-cpf-close aria-label="Close the portal card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <p class="nf-k">Client portal · Preview</p>
+    <h2 id="cpf-h">Your training, between sessions.</h2>
+    <ul class="cpf-l"><li><i>1</i>Homework you check off in one tap</li><li><i>2</i>Your week, with sleep and busy hours blocked out</li><li><i>3</i>My notes on your form videos</li></ul>
+    <p class="cpf-p">Accounts are by invite from me, and sign-in is not open yet. You can try the preview now.</p>
+    <a class="cpf-a" href="/fitness/book?pack=12&amp;invite=1" data-qk-open data-cpf-ask>Ask for an invite<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="cpf-b" href="/fitness/portal">Try the preview</a>
+  </div>
+  <button type="button" class="cpf-btn" data-cpf-btn aria-expanded="false" aria-controls="cpf-card">
+    <span class="cpf-lbl"><b>Client portal</b><small>Between sessions</small></span>
+    <svg class="cpf-disc" viewBox="0 0 72 72" fill="none" aria-hidden="true">
+      <circle cx="36" cy="36" r="35" fill="#121416"/>
+      <circle class="cpf-ring" cx="36" cy="36" r="29" stroke="#FF8A6B" stroke-width="3" stroke-linecap="round" stroke-dasharray="182" stroke-dashoffset="182" transform="rotate(-90 36 36)"/>
+      <rect x="23" y="20" width="26" height="33" rx="6" fill="#F6F3EE"/><rect x="30" y="16" width="12" height="8" rx="3" fill="#FF8A6B"/>
+      <path class="cpf-t1" d="M28 32l2.500 2.500 4.500-5" stroke="#1F8A7D" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 32h7" stroke="#121416" stroke-width="2.600" stroke-linecap="round"/>
+      <path class="cpf-t2" d="M28 43l2.500 2.500 4.500-5" stroke="#1F8A7D" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 43h7" stroke="#121416" stroke-width="2.600" stroke-linecap="round"/>
+    </svg>
+  </button>
+</div>

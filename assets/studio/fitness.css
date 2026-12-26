@@ -3121,3 +3121,29 @@ html:has(dialog.arx[open]) { overflow: hidden; }
 @media (max-width: 560px) { .qk { width: 100%; margin: auto 0 0; } .qk-in { border-radius: 26px 26px 0 0; box-shadow: none; padding: 10px 16px 14px; max-height: 94dvh; } .qk-grab { display: block; } .qk[open] .qk-in { animation-name: qk-up; } .qk-form h2 { font-size: 21px; } .qk-x { top: 14px; right: 6px; } .qk-form { gap: 12px; } .qk-cols, .qk-col { gap: 12px; } .qk-col:last-child { gap: 8px; } .qk-f input { height: 48px; } .qk-send { min-height: 52px; } .qk-goal { min-height: 44px; } .qk-pl { min-height: 48px; padding-right: 6px; column-gap: 8px; } .qk-pl b { font-size: 12.500px; letter-spacing: -.02em; } }
 @media (max-width: 380px) { .qk-goal { font-size: 11.500px; grid-template-columns: 18px 1fr; gap: 5px; padding-inline: 6px; } .qk-goal .nf-fi { width: 18px; height: 18px; } .qk-pl b { font-size: 12.500px; } }
 @media (prefers-reduced-motion: reduce) { .qk-goal, .qk-pl, .qk-send { transition: none; } }
+
+/* Floaters, 2026-12-25: the map sits bottom left, the client portal bottom right (prefix cpf-). */
+.mpf { right: auto; left: max(16px, env(safe-area-inset-left)); justify-items: start; } .mpf.mpf-shy:not(.mpf-on) { translate: -46px 0; } .mpf-btn { flex-direction: row-reverse; }
+@media (min-width: 1024px) { .mpf { right: auto; left: 24px; } }
+.cpf { position: fixed; z-index: 37; right: max(16px, env(safe-area-inset-right)); bottom: calc(96px + env(safe-area-inset-bottom)); display: grid; justify-items: end; gap: 12px; transition: translate .3s ease, opacity .3s; }
+.cpf.cpf-on { z-index: 45; } .cpf.cpf-shy:not(.cpf-on) { translate: 46px 0; opacity: .55; }
+.cpf-btn { display: flex; align-items: center; gap: 10px; padding: 0; border: 0; background: none; cursor: pointer; color: var(--ink); -webkit-tap-highlight-color: transparent; }
+.cpf-disc { display: block; width: 52px; height: 52px; border-radius: 50%; box-shadow: 0 14px 30px -12px rgba(18, 20, 22, .6), 0 0 0 4px rgba(255, 255, 255, .9); transition: scale .2s; } .cpf-btn:active .cpf-disc { scale: .95; }
+.cpf-btn:focus-visible { outline: 0; } .cpf-btn:focus-visible .cpf-disc { box-shadow: 0 0 0 3px #fff, 0 0 0 6px #121416; }
+.cpf-ring { animation: cpf-ring 5s ease-in-out infinite; } .cpf-t1, .cpf-t2 { stroke-dasharray: 12; stroke-dashoffset: 12; animation: cpf-tick 5s ease-out infinite; } .cpf-t2 { animation-delay: .7s; }
+@keyframes cpf-ring { 0% { stroke-dashoffset: 182; } 55%, 90% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 182; } }
+@keyframes cpf-tick { 0%, 12% { stroke-dashoffset: 12; } 28%, 90% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 12; } }
+.cpf-lbl { display: none; }
+.cpf-card { position: relative; width: min(340px, calc(100vw - 24px)); padding: 20px 20px 18px; border-radius: 26px; border: 1px solid var(--line); background: var(--surface, #fff); box-shadow: 0 30px 70px -28px rgba(18, 20, 22, .55); animation: mpf-in .3s cubic-bezier(.2, .9, .25, 1) both; transform-origin: 100% 100%; }
+.cpf-card[hidden] { display: none; }
+.cpf-x { position: absolute; right: 8px; top: 8px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: var(--ink-3); cursor: pointer; } .cpf-x svg { width: 18px; height: 18px; }
+.cpf-card .nf-k { margin: 0; } .cpf-card h2 { margin: 8px 30px 0 0; font: 700 23px/1.1 var(--sans); letter-spacing: -.035em; }
+.cpf-l { display: grid; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; } .cpf-l li { display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: center; font-size: 14.500px; line-height: 1.3; color: var(--ink); }
+.cpf-l i { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 8px; background: #FFE9E1; font: 700 11px/1 var(--mono); font-style: normal; color: #A3331C; }
+.cpf-p { margin: 12px 0 0; font-size: 13.500px; line-height: 1.45; color: var(--ink-3); }
+.cpf-a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; margin-top: 14px; border-radius: 16px; background: linear-gradient(180deg, #FF9A7E, #FF7A57); font: 700 15.500px/1 var(--sans); color: #121416; text-decoration: none; } .cpf-a svg { width: 18px; height: 18px; }
+.cpf-b { display: flex; align-items: center; justify-content: center; min-height: 46px; margin-top: 8px; border-radius: 16px; background: #F3EDE7; font: 650 14.500px/1 var(--sans); color: #121416; text-decoration: none; }
+.cpf-a:focus-visible, .cpf-b:focus-visible, .cpf-x:focus-visible { outline: 3px solid #121416; outline-offset: 2px; }
+@media (min-width: 1024px) { .cpf { right: 24px; bottom: 24px; } .cpf-disc { width: 64px; height: 64px; } .cpf-lbl { display: grid; gap: 3px; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface, #fff); box-shadow: 0 12px 26px -16px rgba(18, 20, 22, .45); text-align: left; } .cpf-lbl b { font: 650 14px/1 var(--sans); } .cpf-lbl small { font: 500 10px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); } .cpf-on .cpf-lbl { display: none; } }
+@media (hover: hover) { .cpf-btn:hover .cpf-disc { scale: 1.06; } }
+@media (prefers-reduced-motion: reduce) { .cpf *, .cpf { animation: none !important; transition: none !important; } .cpf-ring, .cpf-t1, .cpf-t2 { stroke-dashoffset: 0; } }

@@ -25,7 +25,8 @@ export function mountQuick() {
     full.href = '/fitness/book?pack=12' + (loc ? '&loc=' + loc : '') + (fo.length ? '&focus=' + fo.join(',') : '');
     const shut = !!wh.area; full.setAttribute('aria-disabled', String(shut)); fullT.textContent = shut ? 'Los Angeles is not open to book yet' : 'Pick my day and time now';
     see.style.visibility = wh.see ? '' : 'hidden'; if (wh.see) see.href = '#' + wh.see; };
-  const open = (href) => { const u = new URL(href, location.href), f = FOCUS[u.searchParams.get('focus') || '']; form.hidden = false; pass.hidden = true; err.textContent = '';
+  let invite = false;
+  const open = (href) => { const u = new URL(href, location.href), f = FOCUS[u.searchParams.get('focus') || '']; invite = u.searchParams.get('invite') === '1'; form.hidden = false; pass.hidden = true; err.textContent = '';
     pick(focusB, f || ''); sync();
     dlg.showModal(); track('book_step', { detail: 'quick_open' }); haptic('select'); };
   const close = () => { if (dlg.open) dlg.close(); };
@@ -44,7 +45,7 @@ export function mountQuick() {
     // Two places have no location value the database accepts (a place they choose, and LA before it opens): they go as
     // no location, with the place written into the message, so the request still lands.
     const more = fo.filter((x) => x.x).map((x) => x.n);
-    const where = (wh.own ? ' Place: one they choose (home, office or a park).' : wh.area ? ' Place: Los Angeles, which is coming soon.' : '') + (more.length ? ' Focus also: ' + more.join(', ') + '.' : '');
+    const where = (wh.own ? ' Place: one they choose (home, office or a park).' : wh.area ? ' Place: Los Angeles, which is coming soon.' : '') + (more.length ? ' Focus also: ' + more.join(', ') + '.' : '') + (invite ? ' Asked for a client portal invite.' : '');
     const body = { door: 'train', name, email, phone: phone || null, location: wh.v || null, city: null, company_website: String(d.get('company_website') || ''),
       message: '[Quick request from the fitness home. No day or time picked yet: reply to set one.' + where + ']', page: location.pathname, referrer: document.referrer || null,
       meta: { entry: 'hero_card', pack: '12-pack', focus: fo.some((x) => !x.x) ? fo.filter((x) => !x.x).map((x) => x.v) : undefined, area: wh.area || undefined } };

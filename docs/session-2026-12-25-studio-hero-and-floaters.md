@@ -1,0 +1,25 @@
+# 2026-12-25: Studio home hero, portal floater
+
+## What changed and why
+- **Studio hero** (`partials/studio/hero.html`, `.hx-*`, `.hero-try`, `.hc-*` in `studio.css`). Jay asked what happened to the hero concept he had seen. It was never built. Now: `what to build.` on a signal block, three cards of real things on the site, and the picker plus `#stage` moved into a band under the hero with the nine agent portraits beside it (Jay: fill the empty space).
+- **Floaters on the fitness home.** Jay asked for the map on the left and, on the right, an agent that gets visitors to create an account and sign in. The map moved. The right one is a card, not an AI.
+
+## Decided
+- No "sign in" or "create an account" wording anywhere. Checked the live database on this date: only `bookings`, `lead_funnel`, `leads`, `studio_events`, `studio_funnel_7d` exist. None of the coach portal tables are applied, and `/fitness/portal` is a demo with made-up data. The portal is also invite-only by design (`docs/coach-portal.md`, rule 7).
+- So the floater offers "Try the preview" and "Ask for an invite" (opens the quick sheet; `?invite=1` adds "Asked for a client portal invite." to the lead message). The menu says "Client portal".
+- The highlighter on the Studio headline reverses the earlier "no highlighter" call (the Wave 1 comment in `studio.css`). Jay saw it in the concept and asked for it.
+- The funnel card is cropped so "Only a few spots left" and "Limited spots" do not show; "9 AI agents" was left out of the copy.
+
+## Rejected or not done
+- A live AI agent in the floater: needs a plan and `ANTHROPIC_API_KEY`.
+- A sign-in link in the top bar.
+
+## Traps
+- At the top of the fitness home on a 900px-high window the sticky sub-menu sits over both floaters until the page scrolls. It was already so for the map floater.
+- `blueprint.js` rewrites each `.ln` of the h1 into word spans: a highlight has to be a whole `.ln`, not a tag inside one.
+
+## Next steps
+1. Portal go-live: apply `20261222160000_coach_portal.sql`, then Jay's five dashboard steps in `docs/coach-portal.md`. Only then change the floater and menu to "Sign in".
+2. Decide invite-only or open sign-up (recommendation: keep invite-only).
+3. Migration: add `in-home` to `leads_location_check`; add `clubs` and `core` to `FOCUS` in `lead-intake`.
+4. About 150px of empty space remains under the agent tiles on wide screens.

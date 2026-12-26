@@ -36,7 +36,7 @@
     <nav class="mn" aria-label="Main"><ul class="mn-list" id="mn-list" data-mn-set="fit"><li class="mn-item" data-nav="f-pt"><a class="mn-top" href="/fitness/personal-training">Personal training</a><button type="button" class="mn-caret" aria-expanded="false" aria-controls="mn-p-f-pt" aria-label="More in Personal training"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="mn-panel" id="mn-p-f-pt" hidden></div></li><li class="mn-item" data-nav="f-teach"><a class="mn-top" href="/fitness#focus">What I teach</a><button type="button" class="mn-caret" aria-expanded="false" aria-controls="mn-p-f-teach" aria-label="More in What I teach"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="mn-panel" id="mn-p-f-teach" hidden></div></li><li class="mn-item" data-nav="f-guide"><a class="mn-top" href="/fitness/guides">Nathan's guide</a><button type="button" class="mn-caret" aria-expanded="false" aria-controls="mn-p-f-guide" aria-label="More in Nathan's guide"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="mn-panel" id="mn-p-f-guide" hidden></div></li><li class="mn-item" data-nav="f-free"><a class="mn-top" href="/fitness/notes">Practice free</a><button type="button" class="mn-caret" aria-expanded="false" aria-controls="mn-p-f-free" aria-label="More in Practice free"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="mn-panel" id="mn-p-f-free" hidden></div></li><li class="mn-item" data-nav="f-about"><a class="mn-top" href="/fitness/coach">About</a><button type="button" class="mn-caret" aria-expanded="false" aria-controls="mn-p-f-about" aria-label="More in About"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="mn-panel" id="mn-p-f-about" hidden></div></li></ul><a class="btn btn-lime mn-cta" href="/fitness/book"><span>Book<span class="cta-x"> a time</span></span></a><button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="m-menu" aria-label="Menu"><i></i><i></i></button></nav>
   </div>
   <nav class="m-menu" id="m-menu" aria-label="Pages" hidden>
-    <a href="/fitness">Fitness home</a><a href="/fitness/personal-training">Personal training</a><a href="/fitness/striking">Striking</a><a href="/fitness/clubs-and-maces">Clubs and maces</a><a href="/fitness/yoga-and-pilates">Yoga and Pilates</a><a href="/fitness/guides/near-me">Studios near me</a><a href="/fitness/guides">Gym guides</a><a href="/fitness/notes">Coach's notes</a><a href="/fitness/coach">About Nathan</a>
+    <a href="/fitness">Fitness home</a><a href="/fitness/personal-training">Personal training</a><a href="/fitness/striking">Striking</a><a href="/fitness/clubs-and-maces">Clubs and maces</a><a href="/fitness/yoga-and-pilates">Yoga and Pilates</a><a href="/fitness/guides/near-me">Studios near me</a><a href="/fitness/guides">Gym guides</a><a href="/fitness/notes">Coach's notes</a><a href="/fitness/coach">About Nathan</a><a href="/fitness/portal">Client portal</a>
     <a class="btn btn-lime" href="/fitness/book">Book a time</a>
   </nav>
 </header>
@@ -493,6 +493,30 @@
       <g class="mpf-pin mpf-p3"><circle cx="24" cy="53" r="3.6" fill="#B9A7F5"/></g>
       <g class="mpf-pin mpf-p4"><circle cx="17" cy="26" r="3.6" fill="#FFC857"/></g>
       <circle cx="36" cy="36" r="4.4" fill="#F6F3EE"/><circle cx="36" cy="36" r="2" fill="#FF8A6B"/>
+    </svg>
+  </button>
+</div>
+<!-- Portal floater (2026-12-25), bottom right on the fitness home; the map floater moved to the left. Accounts are by
+     invite and sign-in is not open yet, so this never says "sign in" or "create an account": it shows the preview and
+     takes an invite request through the quick sheet. Change the wording only when the portal backend is live. -->
+<div class="cpf" data-cpf>
+  <div class="cpf-card" id="cpf-card" role="dialog" aria-labelledby="cpf-h" hidden>
+    <button type="button" class="cpf-x" data-cpf-close aria-label="Close the portal card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <p class="nf-k">Client portal · Preview</p>
+    <h2 id="cpf-h"><span class="ph">Your training,</span> <span class="ph">between sessions.</span></h2>
+    <ul class="cpf-l"><li><i>1</i>Homework you check off in one tap</li><li><i>2</i>Your week, with sleep and busy hours blocked out</li><li><i>3</i>My notes on your form videos</li></ul>
+    <p class="cpf-p">Accounts are by invite from me, and sign-in is not open yet. You can try the preview now.</p>
+    <a class="cpf-a" href="/fitness/book?pack=12&amp;invite=1" data-qk-open data-cpf-ask>Ask for an invite<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="cpf-b" href="/fitness/portal">Try the preview</a>
+  </div>
+  <button type="button" class="cpf-btn" data-cpf-btn aria-expanded="false" aria-controls="cpf-card">
+    <span class="cpf-lbl"><b>Client portal</b><small>Between sessions</small></span>
+    <svg class="cpf-disc" viewBox="0 0 72 72" fill="none" aria-hidden="true">
+      <circle cx="36" cy="36" r="35" fill="#121416"/>
+      <circle class="cpf-ring" cx="36" cy="36" r="29" stroke="#FF8A6B" stroke-width="3" stroke-linecap="round" stroke-dasharray="182" stroke-dashoffset="182" transform="rotate(-90 36 36)"/>
+      <rect x="23" y="20" width="26" height="33" rx="6" fill="#F6F3EE"/><rect x="30" y="16" width="12" height="8" rx="3" fill="#FF8A6B"/>
+      <path class="cpf-t1" d="M28 32l2.500 2.500 4.500-5" stroke="#1F8A7D" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 32h7" stroke="#121416" stroke-width="2.600" stroke-linecap="round"/>
+      <path class="cpf-t2" d="M28 43l2.500 2.500 4.500-5" stroke="#1F8A7D" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 43h7" stroke="#121416" stroke-width="2.600" stroke-linecap="round"/>
     </svg>
   </button>
 </div>

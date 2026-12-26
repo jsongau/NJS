@@ -3,6 +3,7 @@
 One line per working day. Detail lives in `docs/session-YYYY-MM-DD-*.md`.
 
 ## 2026-12-25
+- Studio home hero: the last headline line on a pink block, three cards (example funnel, an agent, the demo portal) in place of the wireframe, the sentence picker and live preview in their own band with the nine agents beside it. Fitness home: the map floater moved bottom left, a client portal floater bottom right (preview and "Ask for an invite"; sign-in is not open), "Client portal" in the About menu.
 - Quick request sheet, second look: soft tiles with icons in place of outlined pills, two-line place tiles, two columns on laptops so it no longer scrolls; the goals are built from the picker's list.
 - Fitness home hero: the arena sits in a stack of cards and opens as a full panel when tapped; the Studio and Fitness homes each got a pair of doors to the other. Quick request sheet: nine goals shared with the picker and the booking page (no Muay Thai or Reformer Pilates, "Mobility", plus Clubs and maces and Core strength), places add Los Angeles (coming soon) and "A place you choose", a second button opens booking with the picks filled in, and "See this place" jumps to that gym.
 - Fitness home: "Book your first session" and the arena's booking link now open a quick request sheet (focus, place, name, email) that ends on a pass with what happens next. No backend change. See `docs/session-2026-12-25-quick-request.md`.

@@ -131,7 +131,7 @@ export function mountBooker() {
     $('#review').innerHTML = st.hour === null ? '' : '<dl><div><dt>When</dt><dd>' + when + '</dd></div><div><dt>Where</dt><dd>' + (st.loc === 'home' ? 'Private, in person · ' + (st.city || '') : p.name) + '</dd></div><div><dt>Session</dt><dd>' + (one ? 'One in-home session' : 'The 12-pack') + '</dd></div><div><dt>Focus</dt><dd>' + (st.focus.join(' + ') || 'We pick together') + '</dd></div></dl><button type="button" class="linkish" data-edit>Change</button>';
     root.dataset.step = st.step;
     $$('[data-pin]').forEach((a) => a.classList.toggle('bk-on', a.dataset.pin === st.loc));
-    sideSync(); progSync();
+    sideSync(); progSync(); heroSync();
   }
   // One way to change step: move, scroll the panel top into view if it is above the screen, and put focus
   // on the new step's heading so a screen reader and the keyboard start there (no scroll from the focus).
@@ -190,6 +190,14 @@ export function mountBooker() {
   }
   root.addEventListener('click', (e) => { const b = e.target.closest('[data-bkp-go]'); if (!b) return; const x = PROG[+b.dataset.bkpGo]; haptic('tap'); goStep(x[2]); if (x[2] === 0) lead(x[0]); });
   root.addEventListener('input', (e) => { if (e.target.id === 'bk-name' || e.target.id === 'bk-email') progSync(); });
+  // The place buttons in the page header (2026-12-26): a tap picks that place, moves to its next open day if today's day is not
+  // one, and brings the times into view. They mirror st.loc; they hold no state of their own.
+  const bh = document.querySelector('[data-bh]');
+  function heroSync() { if (bh) [...bh.querySelectorAll('[data-bh-loc]')].forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.bhLoc === st.loc))); }
+  if (bh) bh.addEventListener('click', (e) => { const b = e.target.closest('[data-bh-loc]'); if (!b || !PLACES[b.dataset.bhLoc]) return; haptic('select');
+    const loc = b.dataset.bhLoc; let i = st.date, n = 0; while (!avail(loc, dates[i].getDay()) && n++ < dates.length) i = (i + 1) % dates.length;
+    st.date = i; st.loc = loc; st.hour = null; goStep(0); buildDates(); setLocs(); $$('.locs button.loc').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.loc === loc))); buildDay(); summary();
+    lead(loc === 'home' && !st.city ? 'place' : 'time'); });
   // The week plate in the page header (2026-12-26): seven segments, one per weekday. A tap picks the next such day; hover or focus
   // previews it in the hub. The dots and the lit place names come from the same avail() the strip uses.
   const bkw = document.querySelector('[data-bkw]'), WK = ['brea', 'rsm', 'corona', 'home', 'online'], LONGD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];

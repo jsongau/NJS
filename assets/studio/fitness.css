@@ -2866,9 +2866,9 @@ article.nf-tile:active, article.nf-tile:hover { transform: none; border-color: v
 @keyframes ar-hp { from { scale: 0; rotate: -30deg; } }
 .ar-bag { transition: opacity .4s, translate .6s var(--nf-ease); }
 .ar[data-mode="yoga"] .ar-bag { opacity: 0; translate: 120px 0; }
-.ar-halo { transform-box: fill-box; transform-origin: center; animation: ar-spin 26s linear infinite; }
+.ar-halo { transform-box: fill-box; transform-origin: center; animation: arena-spin 26s linear infinite; }
 .ar-halo-b { animation-duration: 40s; animation-direction: reverse; }
-@keyframes ar-spin { to { transform: rotate(360deg); } }
+@keyframes arena-spin { to { transform: rotate(360deg); } }
 .ar-breath { transform-box: fill-box; transform-origin: center; animation: ar-breath 5.200s ease-in-out infinite; }
 @keyframes ar-breath { 0%, 100% { transform: scale(.86); opacity: .25; } 50% { transform: scale(1.12); opacity: .7; } }
 .ar-tail-a, .ar-tail-b { transform-box: fill-box; transform-origin: right top; animation: ar-tail .5s ease-in-out infinite alternate; }
@@ -2877,8 +2877,8 @@ article.nf-tile:active, article.nf-tile:hover { transform: none; border-color: v
 .ar[data-mode="yoga"] .ar-tail-a, .ar[data-mode="yoga"] .ar-tail-b { animation-duration: 2.400s; }
 /* Hits. Each strike has its own mark (HIT in arena.js); the mode sets the colour. */
 .ar { --fxc: #FF8A6B; } .ar[data-mode="kickboxing"] { --fxc: #2FB3A3; } .ar[data-mode="yoga"] { --fxc: #7A5BD0; }
-.ar-hit .ar-ring { fill: none; stroke: #121416; stroke-width: 3; animation: ar-ring .42s ease-out both; } .ar-hit .ar-ring2 { stroke: var(--fxc); animation-delay: .09s; }
-@keyframes ar-ring { from { transform: scale(.4); opacity: 1; } to { transform: scale(3.4); opacity: 0; } }
+.ar-hit .ar-ring { fill: none; stroke: #121416; stroke-width: 3; animation: arena-ring .42s ease-out both; } .ar-hit .ar-ring2 { stroke: var(--fxc); animation-delay: .09s; }
+@keyframes arena-ring { from { transform: scale(.4); opacity: 1; } to { transform: scale(3.4); opacity: 0; } }
 .ar-hit .ar-star { fill: #FFF3E6; stroke: #121416; stroke-width: 2.400; stroke-linejoin: round; animation: ar-star .3s cubic-bezier(.3, 1.8, .5, 1) both; }
 @keyframes ar-star { from { transform: scale(0) rotate(-30deg); } 60% { transform: scale(calc(var(--s, 1) * 1.25)) rotate(8deg); opacity: 1; } to { transform: scale(calc(var(--s, 1) * .9)) rotate(14deg); opacity: 0; } }
 .ar-hit .ar-ray { stroke: #121416; stroke-width: 3.400; stroke-linecap: round; fill: none; transform: rotate(var(--a)) translateX(14px); animation: ar-ray .36s ease-out both; }
@@ -2888,8 +2888,8 @@ article.nf-tile:active, article.nf-tile:hover { transform: none; border-color: v
 @keyframes ar-streak { from { transform: translateX(14px); opacity: 1; } to { transform: translateX(-16px); opacity: 0; } }
 .ar-cres { fill: var(--fxc); stroke: #121416; stroke-width: 2.400; stroke-linejoin: round; transform-origin: -30px 0; animation: ar-cres .4s cubic-bezier(.2, .9, .3, 1) both; }
 @keyframes ar-cres { from { transform: rotate(-70deg) scale(.6); opacity: 0; } 35% { opacity: 1; } to { transform: rotate(40deg) scale(1.1); opacity: 0; } }
-.ar-rise path { stroke: #121416; stroke-width: 3.400; stroke-linecap: round; animation: ar-rise .45s ease-out both; }
-@keyframes ar-rise { from { transform: translateY(14px); opacity: 1; } to { transform: translateY(-26px); opacity: 0; } }
+.ar-rise path { stroke: #121416; stroke-width: 3.400; stroke-linecap: round; animation: arena-rise .45s ease-out both; }
+@keyframes arena-rise { from { transform: translateY(14px); opacity: 1; } to { transform: translateY(-26px); opacity: 0; } }
 .ar-tw { fill: var(--fxc); stroke: #121416; stroke-width: 1.600; stroke-linejoin: round; transform-box: fill-box; transform-origin: center; animation: ar-tw .7s ease-out var(--d, 0s) both; }
 @keyframes ar-tw { from { scale: 0; rotate: -40deg; opacity: 0; } 40% { scale: 1.2; opacity: 1; } to { scale: .6; rotate: 40deg; opacity: 0; } }
 .ar-push { fill: none; stroke: #121416; stroke-width: 3; animation: ar-push .5s ease-out var(--d, 0s) both; }
@@ -2944,8 +2944,8 @@ article.nf-tile:active, article.nf-tile:hover { transform: none; border-color: v
 .ar-combo.on { opacity: 1; }
 .ar-combo b { font: 800 44px/1 var(--sans); letter-spacing: -.05em; font-style: italic; color: #121416; }
 .ar-combo span { font: 700 10px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #121416; }
-.ar-combo.pop b { animation: ar-pop .3s cubic-bezier(.3, 1.8, .5, 1); display: inline-block; }
-@keyframes ar-pop { from { transform: scale(1.6); } }
+.ar-combo.pop b { animation: arena-pop .3s cubic-bezier(.3, 1.8, .5, 1); display: inline-block; }
+@keyframes arena-pop { from { transform: scale(1.6); } }
 .ar-tip { position: absolute; left: 50%; top: 18px; translate: -50% 0; z-index: 2; margin: 0; padding: 8px 14px; border-radius: 999px; background: rgba(18, 20, 22, .9); font: 600 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #FFF3E6; white-space: nowrap; animation: ar-nudge 1.600s ease-in-out infinite; }
 .ar-tip[hidden] { display: none; }
 @keyframes ar-nudge { 50% { translate: -50% 4px; } }

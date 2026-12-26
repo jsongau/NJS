@@ -908,14 +908,14 @@ footer .legal { grid-column: 1 / -1; font-size: 12px; color: var(--ink-3); borde
 @keyframes click { 0%, 100% { transform: none; } 40% { transform: translate(-3px, -2px); } 55% { transform: translate(-3px, -2px) scale(.85); } }
 :is(.ml-tile, .ind-tile, .card, .pl, .ml-plan, .slot, .ag, .mn-link, .mn-plan):is(:hover, .gi-on) .gi[data-i="plan_grow"] .m { animation: slide 1000ms var(--ease-io) infinite; }
 @keyframes slide { 0%, 100% { transform: none; } 50% { transform: translate(2px, 2px); } }
-:is(.ml-tile, .ind-tile, .card, .pl, .ml-plan, .slot, .ag, .mn-link, .mn-plan):is(:hover, .gi-on) .gi .d { animation: draw 900ms var(--ease-out) both; }
-@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+:is(.ml-tile, .ind-tile, .card, .pl, .ml-plan, .slot, .ag, .mn-link, .mn-plan):is(:hover, .gi-on) .gi .d { animation: gi-draw 900ms var(--ease-out) both; }
+@keyframes gi-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 :is(.ml-tile, .ind-tile, .card, .pl, .ml-plan, .slot, .ag, .mn-link, .mn-plan):is(:hover, .gi-on) .gi :is(.b1, .b2, .b3) { transform-origin: 50% 100%; animation: grow 900ms var(--ease-out) both; }
 :is(.ml-tile, .ind-tile, .card, .pl, .ml-plan, .slot, .ag, .mn-link, .mn-plan):is(:hover, .gi-on) .gi .b2 { animation-delay: 90ms; }
 :is(.ml-tile, .ind-tile, .card, .pl, .ml-plan, .slot, .ag, .mn-link, .mn-plan):is(:hover, .gi-on) .gi .b3 { animation-delay: 180ms; }
 @keyframes grow { from { transform: scaleY(.25); } to { transform: none; } }
-:is(.ml-tile, .ind-tile, .card, .pl, .ml-plan, .slot, .ag, .mn-link, .mn-plan):is(:hover, .gi-on) .gi[data-i="search"] .m { animation: sweep 1100ms var(--ease-io) infinite; }
-@keyframes sweep { 0%, 100% { transform: none; } 33% { transform: translate(-2px, -1px); } 66% { transform: translate(2px, -2px); } }
+:is(.ml-tile, .ind-tile, .card, .pl, .ml-plan, .slot, .ag, .mn-link, .mn-plan):is(:hover, .gi-on) .gi[data-i="search"] .m { animation: gi-sweep 1100ms var(--ease-io) infinite; }
+@keyframes gi-sweep { 0%, 100% { transform: none; } 33% { transform: translate(-2px, -1px); } 66% { transform: translate(2px, -2px); } }
 :is(.ml-tile, .ind-tile, .card, .pl, .ml-plan, .slot, .ag, .mn-link, .mn-plan):is(:hover, .gi-on) .gi[data-i="card"] .m { animation: swipe 900ms var(--ease-io) infinite; }
 @keyframes swipe { 0%, 100% { transform: none; } 50% { transform: translateX(3px) rotate(-4deg); } }
 :is(.ml-tile, .ind-tile, .card, .pl, .ml-plan, .slot, .ag, .mn-link, .mn-plan):is(:hover, .gi-on) .gi[data-i="user"] .m { animation: nod 900ms var(--ease-io) infinite; }
@@ -1428,7 +1428,7 @@ body[data-mode="fitness"] .subnav { background: rgba(250, 246, 242, .92); }
 .lg-hit { display: inline-flex; align-items: center; gap: 4px; font: 700 11px/1 var(--mono); letter-spacing: .08em; color: var(--signal-ink); }
 .lg-hit svg { width: 12px; height: 12px; }
 .lg-hit svg path { stroke-dasharray: 1; stroke-dashoffset: 0; }
-.bt:hover .lg-hit svg path { animation: draw 500ms var(--ease-out) both; animation-delay: calc(var(--j) * 60ms); }
+.bt:hover .lg-hit svg path { animation: gi-draw 500ms var(--ease-out) both; animation-delay: calc(var(--j) * 60ms); }
 .bt-more { margin: 10px 20px 0; align-self: flex-start; border: 0; background: none; padding: 6px 0; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .bt-tear { position: relative; margin: 18px 0 0; height: 18px; }
 .bt-tear::before { content: ''; position: absolute; left: 20px; right: 20px; top: 50%; border-top: 2px dashed var(--line-hi); }

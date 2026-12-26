@@ -79,7 +79,7 @@ The Studio and Fitness pages are **generated**. Never edit `index.html`, `plans/
 | Industries, kinds, plans, care tiers, links (booking URL, lead form) | `docs/nathan-j-song/studio-catalog.source.json` (**private, gitignored, only on Jay's Mac**) | `node tools/build-studio-catalog.mjs` |
 | Haptics, the app manifest and icons | `assets/studio/haptics.js` is the only haptic helper (`haptic(kind)`: tick, tap, select, done, warn; or `data-haptic="tap"` on an element); never call `navigator.vibrate` directly, never promise iPhone haptics in copy. `manifest.webmanifest` and `assets/studio/app/` make the site installable; keep `id`, `start_url` and `scope` at `/` forever; no service worker until a written cache plan exists (`docs/ux/app-shell.md`). Each generated page's `theme-color` comes from `themeColor()` in `tools/build-pages.mjs` | rebuild pages |
 | Phone UX research (read before UI work, alongside Mary's memory) | `docs/ux/*.md`; Goldsmith's research is `docs/goldsmith/*.md` | none |
-| Styles | `assets/studio/studio.css` (tokens on `:root`; fitness colors under `body[data-mode="fitness"]`) | none |
+| Styles | `assets/studio/studio.css` (tokens on `:root`; fitness colors under `body[data-mode="fitness"]`). An `@keyframes` name must be unique across `studio.css`, `fitness.css` and `booker.css`: a second one with the same name replaces the first on every page (a test checks this). Older fitness drawings use `ar-*` names, so the arena's keyframes are `arena-*` | none |
 | Behaviour | `assets/studio/*.js` (ES modules; `main.js` mounts everything) | add new modules to `ORDER` in `tools/build-preview.mjs` |
 
 Placeholders in partials: `<!--@name-->` includes `partials/…/name.html`; `{{var}}` is filled per page.

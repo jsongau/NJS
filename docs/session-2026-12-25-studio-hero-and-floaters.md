@@ -67,3 +67,13 @@
 **Traps**
 - Only three paths through the talks were run in a browser. A choice whose next node is missing would stop the talk silently.
 - The Fitness talk can suggest "a place you choose", which books as in-home: still rejected by `leads_location_check` on the booking page.
+
+## Late: the broken "Why a fixed day" drawing
+
+Jay sent the same section twice and said it was still not fixed. The first time Claude read it as a request about the three source links and built note pages for them (they shipped). The real fault was in the picture above the cards: a coral ring grew past its card.
+
+**Cause:** the arena's CSS (shipped earlier this day) defined `@keyframes ar-ring`, `ar-spin`, `ar-pop` and `ar-rise`. Older fitness drawings already used those names. With two definitions the later one wins everywhere, so the habit ring played the arena's hit burst (scale to 3.4), and the drawings using `ar-pop` and `ar-rise` played the arena's too.
+
+**Fix:** the arena's four are now `arena-ring`, `arena-spin`, `arena-pop`, `arena-rise`. Two older doubles in `studio.css` from November (`draw`, `sweep`, redefined for the icon hovers) became `gi-draw` and `gi-sweep`. `tests/studio/css-keyframes.test.mjs` fails on any repeat.
+
+**Lesson for the next session:** when Jay sends a screenshot with a short complaint, look at the whole screenshot for what is visibly wrong before reading the words narrowly.

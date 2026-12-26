@@ -2383,3 +2383,4 @@ body .subnav.sn-dock a.sn-next.is-book::after { background-color: #121416; rotat
 @media (max-width: 1179px) { .sn-lab { display: none; } }
 @media (max-width: 859px) { .subnav.sn-dock { padding: 8px 0; } .subnav.sn-dock .wrap { max-width: calc(100% - 20px); border-radius: 20px; } body .subnav.sn-dock a.sn-next { display: none; } }
 @media (prefers-reduced-motion: reduce) { body .subnav.sn-dock a.sn-next, body .subnav.sn-dock a.sn-next::after { transition: none; } }
+.subnav.sn-dock.stuck { background: linear-gradient(rgba(250, 247, 243, .96) 0 62%, rgba(250, 247, 243, 0)); }

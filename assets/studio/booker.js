@@ -31,7 +31,7 @@ export function mountBooker() {
   const slotLen = (p) => (p.gym ? 0.5 : 1);
   const isParts = () => avail(st.loc, dates[st.date].getDay()) === 'parts';
   const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
-  let dates = [], span = 14;
+  let dates = [], span = 56;   // eight weeks, so the month calendar has somewhere to go
   function buildDates() {
     const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + 1); dates = [];
     while (dates.length < span) { dates.push(new Date(d)); d.setDate(d.getDate() + 1); }
@@ -140,6 +140,46 @@ export function mountBooker() {
   document.addEventListener('click', (e) => { if (e.target.closest('[data-edit]')) { haptic('tap'); goStep(0); } });
   $('.area svg').addEventListener('click', (e) => { const a = e.target.closest('[data-pin]'); if (!a) return; e.preventDefault(); haptic('tap'); { let i = st.date; while (!avail(a.dataset.pin, dates[i].getDay())) i = (i + 1) % dates.length; if (i !== st.date) { st.date = i; buildDates(); setLocs(); } } st.loc = a.dataset.pin; st.hour = null; setLocs(); $$('.locs button.loc').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.loc === st.loc))); buildDay(); summary(); if (a.dataset.city) setCity(a.dataset.city, a.dataset.city); const land = a.dataset.pin === 'home' ? $('#bk-where') : $('.cal'); land.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
   $('.locs').addEventListener('click', (e) => { const b = e.target.closest('button.loc'); if (!b) return; haptic('tap'); st.loc = b.dataset.loc; st.hour = null; $$('.locs button.loc').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); buildDay(); summary(); });
+  // The month calendar (2026-12-26): the same days as the strip, laid out as a month. Each day carries a dot per place open
+  // that weekday, in that place's map colour; the column on the right counts the pack's weeks from the day picked.
+  (() => {
+    const dlg = $('[data-bkc]'), open = $('[data-bkc-open]'); if (!dlg || !open || !dlg.showModal) { if (open) open.hidden = true; return; }
+    const grid = $('[data-bkc-grid]', dlg), title = $('[data-bkc-m]', dlg), prev = $('[data-bkc-prev]', dlg), next = $('[data-bkc-next]', dlg);
+    const DOT = { brea: '#FF8A6B', rsm: '#2FB3A3', corona: '#8E6FE0', home: '#F2B544', online: '#4F7BF0' }, LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const key = (d) => d.getFullYear() * 10000 + d.getMonth() * 100 + d.getDate();
+    let view = null;
+    const draw = () => {
+      const idx = new Map(dates.map((d, i) => [key(d), i])), sel = dates[st.date], first = dates[0], last = dates[dates.length - 1];
+      const y = view.getFullYear(), m = view.getMonth(); title.textContent = LONG[m] + ' ' + y;
+      prev.disabled = y * 12 + m <= first.getFullYear() * 12 + first.getMonth(); next.disabled = y * 12 + m >= last.getFullYear() * 12 + last.getMonth();
+      const d = new Date(y, m, 1); d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+      const selMon = new Date(sel); selMon.setDate(selMon.getDate() - ((selMon.getDay() + 6) % 7)); selMon.setHours(0, 0, 0, 0);
+      let out = '';
+      for (let r = 0; r < 6; r++) {
+        const rowStart = new Date(d); let cells = '', any = false;
+        for (let c = 0; c < 7; c++) {
+          const i = idx.get(key(d)), inMonth = d.getMonth() === m; if (inMonth) any = true;
+          if (i === undefined) cells += '<span class="bkc-d bkc-off' + (inMonth ? '' : ' bkc-out') + '">' + d.getDate() + '</span>';
+          else { const w = d.getDay(), on = Object.keys(DOT).filter((k) => PLACES[k] && avail(k, w));
+            cells += '<button type="button" class="bkc-d' + (inMonth ? '' : ' bkc-out') + '" data-i="' + i + '" aria-pressed="' + (i === st.date) + '" aria-label="' + DOW[w] + ' ' + MON[d.getMonth()] + ' ' + d.getDate() + ', ' + on.length + ' places"><b>' + d.getDate() + '</b><i>' + on.map((k) => '<u style="background:' + DOT[k] + '"></u>').join('') + '</i></button>'; }
+          d.setDate(d.getDate() + 1);
+        }
+        if (!any && r > 3) break;
+        const wk = Math.round((rowStart - selMon) / 6048e5) + 1;
+        out += '<div class="bkc-row' + (wk === 1 ? ' bkc-now' : '') + '">' + cells + '<span class="bkc-wk">' + (st.one ? (wk === 1 ? '<b>Your session</b><small>one visit</small>' : '') : wk >= 1 && wk <= 12 ? '<b>Week ' + wk + '</b><small>' + (wk === 1 ? 'first session' : 'of twelve') + '</small>' : '') + '</span></div>';
+      }
+      grid.innerHTML = out;
+    };
+    open.addEventListener('click', () => { haptic('tap'); const x = dates[st.date]; view = new Date(x.getFullYear(), x.getMonth(), 1); draw(); dlg.showModal(); });
+    prev.addEventListener('click', () => { view.setMonth(view.getMonth() - 1); draw(); haptic('tick'); });
+    next.addEventListener('click', () => { view.setMonth(view.getMonth() + 1); draw(); haptic('tick'); });
+    dlg.addEventListener('click', (e) => {
+      if (e.target === dlg || e.target.closest('[data-bkc-x]')) { dlg.close(); return; }
+      const b = e.target.closest('button.bkc-d'); if (!b) return;
+      haptic('select'); st.date = +b.dataset.i; st.hour = null; buildDates(); setLocs(); buildDay(); summary(); draw();
+      setTimeout(() => { dlg.close(); const c = $('#dates .date[aria-pressed="true"]'); if (c) c.scrollIntoView({ block: 'nearest', inline: 'center' }); }, 260);
+    });
+  })();
   $('#dates').addEventListener('click', (e) => { const b = e.target.closest('.date'); if (!b) return; haptic('tap'); st.date = +b.dataset.i; st.hour = null; buildDates(); setLocs(); buildDay(); summary(); const c = $('#dates .date[aria-pressed="true"]'); if (c) c.scrollIntoView({ block: 'nearest', inline: 'nearest' }); });
   let opener = null;
   function slotClick(e) {

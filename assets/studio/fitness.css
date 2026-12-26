@@ -3499,3 +3499,25 @@ html:has(.gd-toc) { scroll-padding-top: 150px; }
 /* The fitness footer's last row: the two-side switch, the back-to-top button, then the small print under them. */
 .ft3 .ft-base .ft-sw { grid-column: 1 / 4; } .ft3 .ft-base .ft-up { grid-column: 4; justify-self: end; } .nf-foot.ft3 .ft-base .legal { grid-column: 1 / -1; grid-row: 2; margin-top: 20px; max-width: 110ch; }
 @media (max-width: 1023px) { .ft3 .ft-base .ft-sw { grid-column: 1 / -1; } .ft3 .ft-base .ft-up { grid-column: 1 / -1; grid-row: 3; justify-self: start; margin-top: 16px; } }
+
+/* Footer, fifth pass (Jay, 2026-12-26: not so dragged out; it should still feel luxurious). Quieter and shorter: one fine line on top,
+   a smaller lockup, hairlines instead of coloured bars, small drawings without chips, tighter rows, and the small print on one line with
+   the way back up. */
+.nf-foot.ft3 { background: #F8F4EF; margin-top: 48px; padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+.ft-hair { height: 1px; background: linear-gradient(90deg, transparent, rgba(18, 20, 22, .28) 18%, rgba(18, 20, 22, .28) 82%, transparent); }
+.ft3 .ft-head { padding: 40px 0 30px; align-items: center; }
+.ft3 .ft-logo svg { width: 54px; height: 54px; } .ft3 .ft-logo b { font-size: 26px; letter-spacing: -.03em; } .ft3 .ft-logo small { margin-top: 5px; font-size: 10.500px; letter-spacing: .14em; }
+.ft3 .ft-brand p { margin-top: 14px; max-width: 52ch; font-size: 15px; line-height: 1.5; color: var(--ink-3); }
+.ft3 .ft-act { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px; padding-top: 0; } .nf-foot.ft3 .ft-act .btn { min-height: 46px; padding: 0 22px; font-size: 15px; }
+.ft3 .ft-soc { gap: 6px; } .nf-foot.ft3 .ft-s { min-height: 46px; padding: 5px 12px 5px 6px; border-radius: 999px; box-shadow: 0 0 0 1px rgba(18, 20, 22, .1); background: transparent; } .ft3 .ft-s svg { width: 30px; height: 30px; border-radius: 50%; } .ft3 .ft-s b { font-size: 13px; } .ft3 .ft-s small { font-size: 11px; } .ft3 .ft-s-soon { opacity: .55; }
+.ft3 .ft-cols { border-top: 1px solid rgba(18, 20, 22, .12); row-gap: 0; }
+.ft3 .ft-col, .ft3 .ft-col + .ft-col { padding: 26px 0 22px; border-top: 0; }
+.nf-foot.ft3 h3 { gap: 9px; margin: 0 0 10px; font: 600 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--ink); }
+.nf-foot.ft3 h3 i { width: 26px; height: 26px; border-radius: 0; background: none; } .nf-foot.ft3 h3 i svg { width: 26px; height: 26px; }
+.nf-foot.ft3 .ft-col a, .ft3 .ft-col-w li { min-height: 31px; font-size: 14.500px; font-weight: 450; color: var(--ink-2); }
+.ft3 .ft-col-w li::before { width: 6px; height: 6px; }
+.ft3 .ft-base { display: flex; align-items: center; gap: 24px; margin-top: 0; padding: 18px 0 0; border-top: 1px solid rgba(18, 20, 22, .12); }
+.nf-foot.ft3 .ft-base .legal { flex: 1; margin: 0; max-width: none; font-size: 11.500px; line-height: 1.55; } .nf-foot.ft3 .ft-up { flex: none; width: 44px; height: 44px; border-radius: 50%; }
+@media (max-width: 1023px) { .ft3 .ft-head { align-items: start; } .ft3 .ft-act { justify-content: flex-start; padding-top: 18px; } .ft3 .ft-col:nth-child(n+3) { border-top: 1px solid rgba(18, 20, 22, .1); } .ft3 .ft-base .ft-up { margin-top: 0; } }
+@media (max-width: 719px) { .ft3 .ft-head { padding: 30px 0 22px; } .nf-foot.ft3 .ft-col a, .ft3 .ft-col-w li { min-height: 44px; } .ft3 .ft-col, .ft3 .ft-col + .ft-col { padding: 20px 0 10px; } .nf-foot.ft3 h3 i, .nf-foot.ft3 h3 i svg { width: 24px; height: 24px; } .ft3 .ft-base { align-items: flex-start; } .nf-foot.ft3 { padding-bottom: calc(168px + env(safe-area-inset-bottom)); } }
+@media (max-width: 719px) { .ft3 nav.ft-col:last-of-type { display: flex; flex-direction: column; } .ft3 nav.ft-col:last-of-type h3 { grid-column: auto; } }

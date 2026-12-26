@@ -3,6 +3,8 @@
 One line per working day. Detail lives in `docs/session-YYYY-MM-DD-*.md`.
 
 ## 2026-12-26
+- Booking page: "Open the calendar" opens a month view (eight weeks ahead, a dot per place open each day, the pack's weeks counted on the right).
+- Header: the original Business and Fitness toggle is back and the bar is plain again. Footer made quieter and shorter. The map floater now says "Complement your private sessions".
 - Header back to the logo and wordmark; the switch between Fitness and Studio moved to both footers, Fitness first.
 - Portal preview opens signed in as the made-up client, with the Client and Coach switch, instead of a sign-in box.
 - Fitness footer: the page-wide name removed, every row on one grid, a drawing and colour per column. Ask floater: the NJ mark as its avatar and a "Sign me up" path with one door per place.

@@ -6,6 +6,7 @@ win: no made-up scarcity, stats or testimonials.
 
 ## Rules
 
+- 2026-12-26 · **Other studios complement the private sessions; they never replace them.** (Jay: "it is not gym i recommend, it is complement your private sessions so we still want their business... don't push them away".) Never "other gyms I recommend", "studios I trust" or anything that reads as a referral away. Say "complement your private sessions", "add around your sessions with me", "between our sessions". The visitor is our client first.
 - 2026-12-26 · **In-home means your residence.** (Jay: "i prefer they choose their place rather than a park".) Say "Your residence", "your home or garage gym", "in-home training". Never offer a park or an office.
 - 2026-12-26 · **"Studios near me", never "vouch for".** (Jay: "it should be studio near me or something and not vouch for".) A link to the map says "Studios near me"; in a sentence it is "a studio near you". This replaces "studios he vouches for" in the 2026-12-22 entry below.
 - 2026-12-26 · **The 12-pack card does not mention the single session.** (Jay.) Member pricing may sit beside it; the one session keeps to its own quiet card.

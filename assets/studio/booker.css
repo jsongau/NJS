@@ -722,3 +722,15 @@ button.bkc-d[aria-pressed="true"] { background: #121416; color: #fff; opacity: 1
 .bk .pp-at small { font: 500 11.500px/1.3 var(--sans); color: var(--ink-3); }
 .bk .tiles .pp-m { grid-column: 1 / -1; }
 @media (max-width: 1180px) { .bk .bk-rows .pp { grid-template-columns: 1fr; } }
+
+/* The booking panel, shorter (Jay, 2026-12-26): a slim offer switch, tighter rows, no bonus row. And who closes: [data-pay]. */
+.bk .sum .bk-offer { border-radius: 999px; padding: 4px; gap: 4px; } .bk .sum .bk-offer button { min-height: 44px; padding: 0 12px; border-radius: 999px; text-align: center; align-content: center; } .bk .sum .bk-offer span { display: none; } .bk .sum .bk-offer b { font-size: 14px; }
+.bk .sum { gap: 14px; } .bk .sum dl div { padding: 9px 0; min-height: 44px; align-items: center; } .bk .sum h2 { font-size: 26px; }
+.bk[data-pay="gym"] [data-pay-me], .bk[data-pay="me"] [data-pay-gym], .bk:not([data-pay]) [data-pay-gym] { display: none; }
+.bk[data-px-member="1"] .bk-agree { display: none; }
+.bk .bk-agree { margin: 14px 0 0; font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+.px-est { margin: 0 8px 0 auto; font: 600 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #C9CDD3; align-self: center; } .px-est[hidden] { display: none; }
+.px-mgr[hidden] { display: none; } .px-mgr i { font-style: normal; } .px .px-mgr { margin-bottom: 8px; }
+.px .px-now .px-est { margin-left: auto; margin-right: 10px; } .px .px-now .px-est:not([hidden]) + b { margin-left: 0; }
+.bk .bk-total #s-total small { font: 600 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #C9CDD3; vertical-align: middle; margin-right: 4px; }
+.bk[data-pay="gym"] .sum .pend { display: none; }

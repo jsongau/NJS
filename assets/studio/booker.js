@@ -105,11 +105,10 @@ export function mountBooker() {
     $('#bk-pace-p').textContent = once ? 'One session a week for twelve weeks. A steady pace that fits a full schedule.' : 'Two sessions a week for six weeks. Two set days a week, and going stops being a decision.';
     set('#s-pack', packName, '');
     set('#s-focus', st.focus.join(' + '), 'Pick in step 2');
-    $('#s-total').textContent = (placeBtn && (one ? placeBtn.dataset.oneTotal : placeBtn.dataset.total)) || 'By email';
+    { const tt = (placeBtn && (one ? placeBtn.dataset.oneTotal : placeBtn.dataset.total)) || 'By email'; const est = !!GYMS[st.loc] && !one && /^\$/.test(tt), was = $('#s-total').textContent, now = (est ? 'about ' : '') + tt; if (was !== now) { $('#s-total').textContent = ''; if (est) { const sm = document.createElement('small'); sm.textContent = 'about '; $('#s-total').append(sm); } $('#s-total').append(tt); } }
     $('#bk-price').textContent = (placeBtn && (one ? placeBtn.dataset.onePrice : placeBtn.dataset.price)) || '';
-    set('#s-bonus', 'AI session, 30 min', '');
-    $('#s-bonus').parentElement.hidden = one;
-    $('#bonus-pick').hidden = one;
+    // Who closes (Jay, 2026-12-26): a 12-pack at a gym is set up by the gym's own team; one session, in-home and online are paid to Jay.
+    const gymClose = !!GYMS[st.loc] && !one; root.dataset.pay = gymClose ? 'gym' : 'me';
     $('#s-title').textContent = one ? 'One in-home session' : 'The 12-pack';
     $$('[data-bk-offer]').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.bkOffer === '1') === one)));
     $('#held').textContent = st.hour === null ? '' : typeof st.hour === 'string' ? 'Requested: ' + DOW[x.getDay()] + ' ' + MON[x.getMonth()] + ' ' + x.getDate() + ', ' + st.hour.toLowerCase() + ', ' + p.name + '. I reply with an exact time.' : 'Requested: ' + DOW[x.getDay()] + ' ' + MON[x.getMonth()] + ' ' + x.getDate() + ' at ' + fmt(st.hour) + ' in ' + p.name + '. I confirm by email.';
@@ -123,13 +122,13 @@ export function mountBooker() {
     // The booking panel carries the same button, so the next step is always in reach while it follows the page.
     const sn = $('#sum-next');
     if (sn) { sn.disabled = $('#next').disabled; sn.textContent = $('#next').textContent; }
-    $('#navnote').textContent = st.step === 0 ? (st.hour === null ? 'Pick a day, a place and a time.' : 'Next: your focus.') : st.step === 1 ? 'Next: your details.' : 'I confirm by email. Nothing is charged here.';
+    $('#navnote').textContent = st.step === 0 ? (st.hour === null ? 'Pick a day, a place and a time.' : 'Next: your focus.') : st.step === 1 ? 'Next: your details.' : root.dataset.pay === 'gym' ? 'The gym\'s team contacts you. Nothing is charged here.' : 'I confirm by email. Nothing is charged here.';
     if ($('#sum-note')) $('#sum-note').textContent = $('#navnote').textContent;
     $$('.bk-steps button').forEach((b, i) => { b.toggleAttribute('aria-current', false); if (i === st.step) b.setAttribute('aria-current', 'step'); b.classList.toggle('bk-done', i < st.step); b.disabled = i > 0 && st.hour === null; });
     $$('.pane').forEach((p, i) => p.classList.toggle('bk-on', i === st.step));
     const when = st.hour === null ? '' : DOW[x.getDay()] + ' ' + MON[x.getMonth()] + ' ' + x.getDate() + ' · ' + (typeof st.hour === 'string' ? st.hour : fmt(st.hour));
     $('#barline').innerHTML = st.hour === null ? (st.loc === 'home' && !st.city ? '<b>Add your ZIP</b> or city' : '<b>Pick a time</b> to start') : '<b>' + DOW[x.getDay()] + ' ' + MON[x.getMonth()] + ' ' + x.getDate() + '</b><span>' + (typeof st.hour === 'string' ? st.hour : fmt(st.hour)) + ' · ' + (st.loc === 'home' ? (st.city || 'Add your ZIP') : { brea: 'Brea', rsm: '9Round RSM', corona: 'Corona', online: 'Online' }[st.loc] || p.name) + ' · ' + '12-pack' + (st.step && st.focus.length ? ' · ' + st.focus.join(' + ') : '') + '</span>';
-    $('#review').innerHTML = st.hour === null ? '' : '<dl><div><dt>When</dt><dd>' + when + '</dd></div><div><dt>Where</dt><dd>' + (st.loc === 'home' ? 'Private, in person · ' + (st.city || '') : p.name) + '</dd></div><div><dt>Session</dt><dd>' + 'The 12-pack + AI session' + '</dd></div><div><dt>Focus</dt><dd>' + (st.focus.join(' + ') || 'We pick together') + '</dd></div></dl><button type="button" class="linkish" data-edit>Change</button>';
+    $('#review').innerHTML = st.hour === null ? '' : '<dl><div><dt>When</dt><dd>' + when + '</dd></div><div><dt>Where</dt><dd>' + (st.loc === 'home' ? 'Private, in person · ' + (st.city || '') : p.name) + '</dd></div><div><dt>Session</dt><dd>' + (one ? 'One in-home session' : 'The 12-pack') + '</dd></div><div><dt>Focus</dt><dd>' + (st.focus.join(' + ') || 'We pick together') + '</dd></div></dl><button type="button" class="linkish" data-edit>Change</button>';
     root.dataset.step = st.step;
     $$('[data-pin]').forEach((a) => a.classList.toggle('bk-on', a.dataset.pin === st.loc));
     sideSync(); progSync();
@@ -418,7 +417,8 @@ export function mountBooker() {
     // and it cannot be sent until the contact box is ticked. The consent sentence is saved with the request.
     const member = root.dataset.pxMember === '1', okBox = root.querySelector('[data-px-ok]');
     if (member && !okBox.checked) { haptic('warn'); msg.textContent = 'Tick the box so I can reply with your member pricing.'; okBox.focus(); return; }
-    const note = ((atNow() ? '[Preferred start: ' + atNow() + '] ' : '') + (member ? '[Member pricing inquiry. Agreed: Nathan or the gym\'s fitness manager may contact me about this request.] ' : '') + (st.focus.some((f) => EXTRA.includes(f)) ? '[Focus: ' + st.focus.filter((f) => EXTRA.includes(f)).join(', ') + '] ' : '') + $('#bk-note').value.trim()).trim();
+    const gymClose = root.dataset.pay === 'gym';
+    const note = ((gymClose && !member ? '[Gym follow-up agreed: Nathan may share this request with the gym\'s team; the gym or Nathan may contact me.] ' : '') + (atNow() ? '[Preferred start: ' + atNow() + '] ' : '') + (member ? '[Member pricing inquiry. Agreed: Nathan or the gym\'s fitness manager may contact me about this request.] ' : '') + (st.focus.some((f) => EXTRA.includes(f)) ? '[Focus: ' + st.focus.filter((f) => EXTRA.includes(f)).join(', ') + '] ' : '') + $('#bk-note').value.trim()).trim();
     const x = dates[st.date], day = x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
     const hour = typeof st.hour === 'number' ? day + 'T' + String(Math.floor(st.hour)).padStart(2, '0') + (st.hour % 1 ? ':30' : '') : undefined;
     const part = typeof st.hour === 'string' ? day + ':' + st.hour.toLowerCase() : undefined;
@@ -437,7 +437,7 @@ export function mountBooker() {
     if (r.ok) {
       track('lead_sent', { business_type: 'train', detail: body.meta.pack + ':' + body.location });
       msg.classList.add('bk-ok');
-      msg.textContent = 'Got it, ' + name.split(/\s+/)[0] + '. Your ' + (member ? 'pricing inquiry' : st.pack === '1' ? 'session request' : '12-pack request') + ' is in. Look for an email from me to confirm your time. If it doesn\'t show up, check spam.';
+      msg.textContent = gymClose && !member ? 'Thank you, ' + name.split(/\s+/)[0] + '. Your request is in. A dedicated member of the gym\'s team will contact you shortly and help set up a trial. If you don\'t hear back, check spam.' : 'Got it, ' + name.split(/\s+/)[0] + '. Your ' + (member ? 'pricing inquiry' : st.pack === '1' ? 'session request' : '12-pack request') + ' is in. Look for an email from me to confirm your time. If it doesn\'t show up, check spam.';
       root.dataset.sent = '1'; summary();
       haptic('done');
       msg.setAttribute('tabindex', '-1'); msg.focus({ preventScroll: true });

@@ -2430,3 +2430,11 @@ body .subnav.sn-dock a.sn-next.is-book::after { background-color: #121416; rotat
 .mn-nx svg.nx { display: block; width: 82%; height: 82%; overflow: visible; transition: rotate .35s cubic-bezier(.2, 1.4, .3, 1), scale .35s cubic-bezier(.2, 1.4, .3, 1); }
 @media (hover: hover) { a:hover > .mn-nx svg.nx { rotate: -7deg; scale: 1.08; } body[data-mode="fitness"] .mn-link:hover .mn-ico.mn-nx { background: var(--nx, #FFE9E1); } }
 @media (prefers-reduced-motion: reduce) { .mn-nx svg.nx { transition: none; } }
+
+/* The ask floater's avatar is the NJ mark (coral S on Fitness, pink on Studio). */
+.ask-av.ask-av-m { background: none; padding: 0; overflow: visible; } .ask-av-m svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.ask-av-s { stroke: #FF4F9A; } .ask-av-d { fill: #FF4F9A; transform-box: fill-box; transform-origin: center; animation: ask-av-hop 3.600s ease-in-out infinite; }
+body[data-mode="fitness"] .ask-av-s { stroke: #FF8A6B; } body[data-mode="fitness"] .ask-av-d { fill: #FF8A6B; }
+@keyframes ask-av-hop { 0%, 82%, 100% { transform: translateY(0); } 89% { transform: translateY(-4px); } 95% { transform: translateY(0) scale(1.2, .8); } }
+@media (prefers-reduced-motion: reduce) { .ask-av-d { animation: none; } }
+.ask-av-m svg rect:first-child { stroke: rgba(255, 255, 255, .22); stroke-width: 1.500; }

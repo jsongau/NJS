@@ -3,6 +3,7 @@
 One line per working day. Detail lives in `docs/session-YYYY-MM-DD-*.md`.
 
 ## 2026-12-26
+- Footers: one drawn card to the other side on each (Studio on the fitness footer, Fitness on the Studio footer).
 - Booking page: "Open the calendar" opens a month view (eight weeks ahead, a dot per place open each day, the pack's weeks counted on the right).
 - Header: the original Business and Fitness toggle is back and the bar is plain again. Footer made quieter and shorter. The map floater now says "Complement your private sessions".
 - Header back to the logo and wordmark; the switch between Fitness and Studio moved to both footers, Fitness first.

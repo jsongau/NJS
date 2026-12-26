@@ -3521,3 +3521,4 @@ html:has(.gd-toc) { scroll-padding-top: 150px; }
 @media (max-width: 1023px) { .ft3 .ft-head { align-items: start; } .ft3 .ft-act { justify-content: flex-start; padding-top: 18px; } .ft3 .ft-col:nth-child(n+3) { border-top: 1px solid rgba(18, 20, 22, .1); } .ft3 .ft-base .ft-up { margin-top: 0; } }
 @media (max-width: 719px) { .ft3 .ft-head { padding: 30px 0 22px; } .nf-foot.ft3 .ft-col a, .ft3 .ft-col-w li { min-height: 44px; } .ft3 .ft-col, .ft3 .ft-col + .ft-col { padding: 20px 0 10px; } .nf-foot.ft3 h3 i, .nf-foot.ft3 h3 i svg { width: 24px; height: 24px; } .ft3 .ft-base { align-items: flex-start; } .nf-foot.ft3 { padding-bottom: calc(168px + env(safe-area-inset-bottom)); } }
 @media (max-width: 719px) { .ft3 nav.ft-col:last-of-type { display: flex; flex-direction: column; } .ft3 nav.ft-col:last-of-type h3 { grid-column: auto; } }
+@media (max-width: 719px) { .ft3 .ft-base { flex-wrap: wrap; } .nf-foot.ft3 .ft-base .legal { flex: 1 1 100%; order: 3; } }

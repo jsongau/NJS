@@ -10,6 +10,7 @@ import { agentPicks } from './picks.js';
 import { kindJewel } from './places.js';
 import { RIGS } from './breathrigs.js';
 import { haptic } from './haptics.js';
+import { ATH_FEAT } from './athfeat.js';
 
 const PLAN = {
   launch: { kick: 'A website, hosted', care: 'keep', line: 'Found nearby, takes bookings.' },
@@ -144,11 +145,11 @@ function workPanel(projects) {
 // Jay teaches, and he hands over the map, the guides and the free tools without holding anything back.
 const FIT = {
   'f-pt': [
-    ['Build', [['/fitness/muscle-building', 'fitness', 'Muscle building', 'Get stronger and add size where you want it'], ['/fitness/fat-loss', 'chart', 'Fat loss', 'Lose fat and keep the muscle you have'], ['/fitness/conditioning', 'bolt', 'Conditioning', 'Rounds and intervals that raise your engine'], ['/fitness/shoulder-strength', 'mark', 'Shoulder strength', 'Strong, mobile shoulders']]],
+    ['Build', [['/fitness/muscle-building', 'fitness', 'Muscle building', 'Get stronger and add size where you want it'], ['/fitness/fat-loss', 'chart', 'Fat loss', 'Lose fat and keep the muscle you have'], ['/fitness/conditioning', 'bolt', 'Conditioning', 'Rounds and intervals that raise your engine'], ['/fitness/shoulder-strength', 'mark', 'Shoulder strength', 'Strong, mobile shoulders'], ['/fitness/athletes', 'team', 'Meet the roster', 'The athletes I coach, session by session']]],
     ['Move', [['/fitness/mobility-and-yoga', 'loop', 'Mobility and yoga', 'Hips, back and shoulders that move freely'], ['/fitness/reformer-pilates', 'star', 'Reformer Pilates', "Core strength on the reformer. I'm in certification"], ['/fitness/yoga-and-pilates', 'team', 'Yoga and Pilates', 'Private sessions, on the mat or the reformer'], ['/fitness/personal-training', 'user', 'Personal training', 'One goal at a time, coached rep by rep'], ['/fitness/guides/near-me', 'pin', 'Studios near you', 'Yoga, Pilates and intervals for your own days']]],
   ],
   'f-about': [
-    ['The coach', [['/fitness/coach', 'user', 'About Nathan', 'Functional mobility, dynamic striking, clubs and maces'], ['/fitness/path', 'chart', 'The path', 'Strength, engine, mobility, control and skill'], ['/fitness#faq', 'msg', 'Questions', 'Membership, mixing focuses, how you pay'], ['/fitness/portal', 'user', 'Client portal', 'Homework and feedback between sessions. A preview for now']]],
+    ['The coach', [['/fitness/coach', 'user', 'About Nathan', 'Functional mobility, dynamic striking, clubs and maces'], ['/fitness/path', 'chart', 'The path', 'Strength, engine, mobility, control and skill'], ['/fitness#faq', 'msg', 'Questions', 'Membership, mixing focuses, how you pay'], ['/fitness/athletes', 'team', 'The roster', 'The athletes I coach, session by session'], ['/fitness/portal', 'user', 'Client portal', 'Homework and feedback between sessions. A preview for now']]],
     ['Where I train', [['/fitness/book?loc=brea', 'pin', 'Brea', 'North OC'], ['/fitness/book?loc=rancho-santa-margarita', 'pin', 'Rancho Santa Margarita', 'South OC'], ['/fitness/book?loc=corona', 'pin', 'Corona', 'Inland Empire'], ['/fitness/book?loc=in-home', 'home', 'In-home training', 'At your residence in Southern California']]],
   ],
 };
@@ -234,9 +235,7 @@ const FIT_FILL = {
   'f-teach': teachPanel,
   'f-guide': guidePanel,
   'f-free': freePanel,
-  'f-about': () => '<div class="mn-in mn-in-fit">' + fitCols('f-about') + '<div class="mn-side"><aside class="mn-feat"><p class="mn-kick">Your head coach</p>' +
-    '<p class="mn-p"><b>Nathan J. Song.</b> Functional mobility and dynamic striking, with experience in fat loss and muscle building. 400+ hours of yoga training. Strong mind, strong body.</p>' +
-    '<a class="mn-sub" href="/fitness/coach">Read my story' + arrow + '</a></aside>' +
+  'f-about': () => '<div class="mn-in mn-in-fit">' + fitCols('f-about') + '<div class="mn-side">' + ATH_FEAT +
     mini('/fitness/book', 'cal', 'Start', 'Book your first session', 'No card needed') + '</div></div>',
 };
 const FIT_GROUPS = [['f-pt', 'Personal training', '/fitness/personal-training'], ['f-teach', 'What I teach', '/fitness#focus'], ['f-guide', "Nathan's guide", '/fitness/guides'], ['f-free', 'Practice free', '/fitness/notes'], ['f-about', 'About', '/fitness/coach']];

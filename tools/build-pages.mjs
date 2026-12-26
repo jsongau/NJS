@@ -13,6 +13,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { GYMS as COACH_GYMS, KIND_SYM, kindJewel } from '../assets/studio/places.js';
+import { ANIMALS as ATH_ANIMALS, avatar as athAvatar } from '../assets/studio/portal/avatars.js';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const P = join(ROOT, 'partials/studio');
 export const SITE = 'https://nathanjsong.com';
@@ -421,6 +422,117 @@ for (const key of Object.keys(GUIDE_META)) for (const x of GUIDES.guides[key].gy
     ld('BreadcrumbList', { itemListElement: [['Fitness', '/fitness'], ['Guides', '/fitness/guides'], [plural, PAGES[gid].path], [x.name, PAGES[id].path]].map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + path })) })];
 }
 for (const [k, id] of [['boxing', 'fit-guide-boxing'], ['kickboxing', 'fit-guide-kickboxing'], ['pilates', 'fit-guide-pilates'], ['yoga', 'fit-guide-yoga']]) PAGES[id].art = k;
+// NJS Athletes (wave 1, 2026-12-26): the roster at /fitness/athletes and one page per athlete, from
+// partials/fitness/athletes.json. Only a published athlete gets a page, and the hub exists only once one is
+// published, so an empty or unreleased roster builds nothing. NJS_ATHLETES_PREVIEW=<file> builds every row of
+// that file instead, noindex and under a ribbon: sample content lives outside the repo, never in it.
+const ATH_PREVIEW = process.env.NJS_ATHLETES_PREVIEW || '';
+const ATH = JSON.parse(readFileSync(ATH_PREVIEW || join(ROOT, 'partials/fitness/athletes.json'), 'utf8'));
+const ATH_LIST = ATH.athletes.filter((a) => ATH_PREVIEW || a.published);
+const ATH_TINT = ['pink', 'violet', 'coral', 'gold'];
+// Sponsor buttons show only once payments exist (athletes.json "sponsor": true). A row with role "instructor" is a
+// guest instructor Jay features: they can be booked at their own link and sponsored into a session with him.
+const ATH_SPONSOR = !!ATH.sponsor;
+const athGuest = (a) => a.role === 'instructor';
+{
+  PAGES['fit-athletes'] = { ...fitPage('athletes', 'Athletes', 'NJS Athletes: The Roster of People I Coach · NJS Fitness',
+    'Meet the athletes Nathan J. Song coaches in boxing, kickboxing, strength and mobility. Browse the roster and follow each training journal, session by session.', null),
+    tpl: 'fit-athletes', xcss: 'athletes', roster: true, noindex: !!ATH_PREVIEW };
+  PAGES['fit-athletes'].jsonld = [ld('CollectionPage', { name: 'NJS Athletes: The Roster', url: SITE + '/fitness/athletes', author: COACH }), crumbs('athletes', 'Athletes')];
+  ATH_LIST.forEach((a, i) => {
+    const id = 'fit-athlete-' + a.slug;
+    PAGES[id] = { ...fitPage('athletes/' + a.slug, a.name, a.name + (athGuest(a) ? ' · Guest Instructor' : ' · NJS Athlete ' + a.no) + ' · NJS Fitness',
+      athGuest(a) ? a.name + ', guest instructor in the NJS circle: ' + a.disciplines.join(' and ').toLowerCase() + '. Book a class, or sponsor a session with Nathan J. Song.' : a.name + ', NJS Athlete ' + a.no + ', coached by Nathan J. Song' + (a.disciplines.length ? ' in ' + a.disciplines.join(' and ').toLowerCase() : '') + '. Training journal, video log and milestones.', null),
+      tpl: 'fit-athlete', xcss: 'athletes', athlete: a, tint: ATH_TINT[i % 4], noindex: !!ATH_PREVIEW };
+    PAGES[id].jsonld = [ld('ProfilePage', { name: a.name, url: SITE + PAGES[id].path, author: COACH }),
+      ld('BreadcrumbList', { itemListElement: [['Fitness', '/fitness'], ['Athletes', '/fitness/athletes'], [a.name, PAGES[id].path]].map(([name, path], k) => ({ '@type': 'ListItem', position: k + 1, name, item: SITE + path })) })];
+  });
+}
+const ATH_GLOVE = '<svg viewBox="0 0 96 96" aria-hidden="true"><path d="M30 22c0-8 8-12 18-12h10c12 0 20 8 20 20v16c0 12-8 20-20 20H42c-10 0-16-6-16-14V40c-6 0-10-4-10-10s6-10 14-8z" fill="var(--ath-c)" stroke="#121416" stroke-width="4" stroke-linejoin="round"/><path d="M30 22v24" stroke="#121416" stroke-width="4" stroke-linecap="round"/><rect x="34" y="66" width="36" height="20" rx="6" fill="#fff" stroke="#121416" stroke-width="4"/><path d="M34 76h36" stroke="#121416" stroke-width="3"/></svg>';
+// A face is the athlete's approved photo, else the animal they picked in the portal (the same twelve, drawn by
+// Goldsmith; avatar() stamps fresh ids on every call, so call it once per place), else the glove.
+const athFace = (a) => (a.photo ? '<img src="' + a.photo + '" alt="' + esc(a.name) + '" loading="lazy" decoding="async">' : a.avatar && ATH_ANIMALS[a.avatar] ? '<span class="ath-av" style="--ath-avbg:' + ATH_ANIMALS[a.avatar].bg + '">' + athAvatar(a.avatar, 'go') + '</span>' : ATH_GLOVE);
+const athRibbon = () => (ATH_PREVIEW ? '<p class="ath-rib" role="note"><b>Preview.</b> Sample content stands in for real sessions, photos and videos. Not public, not indexed.</p>' : '');
+const athCover = (no) => '<svg class="ath-cov" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="ath-g" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" fill="none" stroke="#fff" stroke-opacity=".07"/></pattern></defs><rect width="1200" height="260" fill="#121416"/><rect width="1200" height="260" fill="url(#ath-g)"/><g class="ath-cov-ring"><circle cx="980" cy="160" r="170" fill="var(--ath-c)"/><circle cx="980" cy="160" r="118" fill="#121416"/><circle cx="980" cy="160" r="70" fill="var(--ath-c2)"/></g><path d="M0 214h1200" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M0 232h1200" stroke="var(--ath-c)" stroke-width="4"/><g class="ath-cov-bag"><path d="M167 0v60" stroke="#fff" stroke-width="3"/><rect x="140" y="60" width="54" height="150" rx="22" fill="var(--ath-c2)"/><rect x="140" y="98" width="54" height="10" fill="var(--ath-c)"/></g><text x="300" y="170" fill="#fff" fill-opacity=".1" font-family="Geist,system-ui" font-weight="800" font-size="160" letter-spacing="-6">' + no + '</text>' + (no ? '' : '<path d="M380 60l22 48 52 6-39 35 11 52-46-27-46 27 11-52-39-35 52-6z" fill="#fff" fill-opacity=".08"/>') + '</svg>';
+const athChips = (a) => a.disciplines.map((d) => '<span class="ath-chip">' + esc(d) + '</span>').join('');
+// The roster (second pass, 2026-12-26; Jay: "i hate the pills", make browsing fun). Three parts, no pills and no
+// search box: a row of discipline tiles with the site's own focus drawings, a strip of round faces (tap one), and a
+// deck of big cards you swipe, arrow or shuffle through. The deck is a native scroll-snap row, so a phone swipes it
+// with no script; the script only marks the centred card and moves the row.
+const ATH_KIND = { boxing: 'boxing', kickboxing: 'kickboxing', strength: 'muscle', conditioning: 'conditioning', mobility: 'mobility' };
+const ATH_ALL = '<svg class="nf-fi" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="22" r="8"/><circle cx="44" cy="22" r="8"/><circle cx="32" cy="42" r="8"/></svg>';
+function rosterBody() {
+  const none = !ATH_LIST.length;
+  const kinds = [...new Set(ATH_LIST.filter((a) => !athGuest(a)).flatMap((a) => a.disciplines))];
+  const openNo = String(ATH_LIST.filter((a) => !athGuest(a)).length + 1).padStart(3, '0');
+  const tag = (a) => (athGuest(a) ? 'Guest instructor / ' + a.no : 'NJS Athlete / ' + a.no);
+  const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15.2 3.5 9.3A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 8.5 1.9c0 5.900-8.500 11.200-8.500 11.200z" fill="currentColor"/></svg>';
+  const kd = (a) => esc(a.disciplines.concat(athGuest(a) ? 'instructors' : 'athletes').join('|').toLowerCase());
+  const ring = (a, i) => '<button type="button" class="ath-ring ath-' + ATH_TINT[i % 4] + (athGuest(a) ? ' ath-ring-g' : '') + '" data-ath-ring=""' + i + '" data-kinds="' + kd(a) + '"><span class="ath-ring-f">' + athFace(a) + '</span><b>' + esc(a.first) + '</b><small>' + a.no + '</small></button>';
+  const card = (a, i) => '<article class="ath-pane ath-' + ATH_TINT[i % 4] + (athGuest(a) ? ' ath-pane-g' : '') + '" data-ath-card="' + i + '" data-kinds="' + kd(a) + '" aria-label="' + esc(a.name) + '">' + athCover(athGuest(a) ? '' : a.no) + (a.sample ? '<em class="ath-tag">Sample</em>' : '') +
+    '<div class="ath-pane-b"><span class="ath-pane-face">' + athFace(a) + '</span><p class="ath-no">' + tag(a) + '</p><h2>' + esc(a.name) + '</h2><p class="ath-chips">' + athChips(a) + '</p>' +
+    (athGuest(a) ? '<p class="ath-goal">' + esc(a.line || '') + '</p><dl class="ath-stat ath-stat-2"><div><dt>Teaches in</dt><dd>' + esc(a.region || '') + '</dd></div><div><dt>Wants to train</dt><dd>' + esc(a.wants || '') + '</dd></div></dl>' +
+      '<div class="ath-cta">' + (ATH_SPONSOR ? '<a class="btn btn-lime ath-go" href="/fitness/athletes/' + a.slug + '#sponsor">' + HEART + 'Buy ' + esc(a.first) + ' a session</a>' : '') + '<a class="btn ath-go ath-go-2" href="/fitness/athletes/' + a.slug + '">Meet ' + esc(a.first) + '</a></div>'
+      : (a.goal ? '<p class="ath-goal"><b>Working toward:</b> ' + esc(a.goal) + '</p>' : '') +
+      '<dl class="ath-stat">' + [[a.journal.length, 'Sessions logged'], [a.videos.length, 'Videos'], [a.milestones.length, 'Milestones']].map(([n, l]) => '<div><dt>' + l + '</dt><dd>' + n + '</dd></div>').join('') + '</dl>' +
+      '<div class="ath-cta"><a class="btn btn-lime ath-go" href="/fitness/athletes/' + a.slug + '">View ' + esc(a.first) + "'s journey</a>" + (ATH_SPONSOR ? '<a class="btn ath-go ath-heart" href="/fitness/athletes/' + a.slug + '#sponsor" aria-label="Sponsor ' + esc(a.first) + '">' + HEART + '</a>' : '') + '</div>') + '</div></article>';
+  const openCard = '<article class="ath-pane ath-open-pane" data-ath-card="open" data-kinds="" aria-label="An open roster spot"><div class="ath-pane-b"><span class="ath-open-q" aria-hidden="true">' + openNo + '</span><p class="ath-no">Roster spot / ' + openNo + '</p><h2>This spot is yours.</h2><p class="ath-goal">Every athlete here started with one session. I assess how you move, coach you past where you stop, and your page begins the day you do.</p><a class="btn btn-lime ath-go" href="/fitness/book">Book your first session</a></div></article>';
+  const kindTab = (k, on) => '<button type="button" class="ath-k" aria-pressed="' + (on ? 'true' : 'false') + '" data-ath-f="' + esc(k.toLowerCase()) + '"><i>' + (FOCUS_ICONS[ATH_KIND[k.toLowerCase()]] ? FI(FOCUS_ICONS[ATH_KIND[k.toLowerCase()]]) : ATH_ALL) + '</i><span>' + esc(k) + '</span></button>';
+  const arrow = (d) => '<button type="button" class="ath-arr ath-arr-' + (d < 0 ? 'l' : 'r') + '" data-ath-go="' + d + '" aria-label="' + (d < 0 ? 'Previous athlete' : 'Next athlete') + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (d < 0 ? 'M14.5 5 8 12l6.5 7' : 'M9.5 5 16 12l-6.5 7') + '" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+  return ['<section class="ath-hero" aria-labelledby="ath-h">', '  <div class="wrap">', athRibbon(),
+    '    <p class="nf-k">NJS Athletes · The Roster</p>', '    <h1 id="ath-h">' + (none ? 'Want your name on <em>my roster?</em>' : ATH_SPONSOR ? 'Who do you want to <em>back?</em>' : 'Who do you want to <em>follow?</em>') + '</h1>',
+    '    <p class="ath-lede">' + (none ? 'I am building a page for every athlete I coach: their sessions, their video log and their milestones. The first spot is open, and it starts with one session.' : (ATH_LIST.some(athGuest) ? 'The athletes I coach, and the instructors I train beside. ' : 'These are the athletes I coach. ') + (ATH_SPONSOR ? 'Pick one, follow the work, and put your name behind their next session.' : 'Pick one and follow the work, session by session.')) + '</p>',
+    '  </div>', '  <div class="ath-sel" data-ath-sel>',
+    '    <div class="wrap">' + (none ? '' : '<div class="ath-kinds" role="group" aria-label="Browse by what they train"><button type="button" class="ath-k" aria-pressed="true" data-ath-f=""><i>' + ATH_ALL + '</i><span>Everyone</span></button>' + (ATH_LIST.some(athGuest) ? '<button type="button" class="ath-k" aria-pressed="false" data-ath-f="athletes"><i>' + ATH_ALL + '</i><span>Athletes</span></button><button type="button" class="ath-k ath-k-g" aria-pressed="false" data-ath-f="instructors"><i><svg class="nf-fi" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="M32 8l7 15 16 2-12 11 3 17-14-8-14 8 3-17L9 25l16-2z"/></svg></i><span>Instructors</span></button>' : '') + kinds.map((k) => kindTab(k)).join('') + '</div>'),
+    '    <div class="ath-rings" data-ath-rings' + (none ? ' hidden' : '') + '>' + ATH_LIST.map(ring).join('') + '<button type="button" class="ath-ring ath-ring-open" data-ath-ring="open" data-kinds=""><span class="ath-ring-f" aria-hidden="true">+</span><b>You</b><small>' + openNo + '</small></button>' +
+      '<button type="button" class="ath-shuf" data-ath-shuf><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c5 0 6 10 11 10H21M3 17h3.500c1.800 0 3-1.200 4-2.800M21 7h-3.500c-1.800 0-3 1.200-4 2.800M18 4l3 3-3 3M18 14l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Shuffle</span></button></div></div>',
+    '    <div class="ath-deck-w">' + (none ? '' : arrow(-1)) + '<div class="ath-deck" data-ath-deck tabindex="0" aria-label="The roster. Swipe or use the arrow keys.">' + ATH_LIST.map(card).join('') + openCard + '</div>' + (none ? '' : arrow(1)) + '</div>',
+    '    <p class="ath-hint ath-count" data-ath-count aria-live="polite"' + (none ? ' hidden' : '') + '></p>',
+    '  </div>', '</section>'].join('\n');
+}
+// The featured card in the fitness mega nav (About panel). Written to assets/studio/athfeat.js so the menu
+// needs no data fetch and only carries the one face it shows. With nobody published it offers the open spot.
+export function athFeatCard() {
+  const a = ATH_LIST.find((x) => x.featured) || ATH_LIST[0];
+  const go = '<svg class="mn-ath-arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  if (!a) return '<a class="mn-ath mn-ath-open" href="/fitness/athletes"><span class="mn-ath-top"><span class="mn-ath-av mn-ath-q" aria-hidden="true">001</span><span class="mn-ath-id"><em>The Roster</em><strong>Spot 001 is open</strong><small>A page for every athlete I coach</small></span></span><span class="mn-ath-p">Your sessions, your video log and your milestones, on a page of your own.</span><span class="mn-ath-go">See the roster' + go + '</span></a>';
+  return '<a class="mn-ath ath-' + ATH_TINT[ATH_LIST.indexOf(a) % 4] + '" href="/fitness/athletes/' + a.slug + '"><span class="mn-ath-top"><span class="mn-ath-av">' + athFace(a) + '</span><span class="mn-ath-id"><em>' + (athGuest(a) ? 'Guest instructor / ' : 'NJS Athlete / ') + a.no + '</em><strong>' + esc(a.name) + '</strong><small>' + esc(a.disciplines.join(' and ')) + '</small></span></span>' +
+    (a.season ? '<span class="mn-ath-goal"><i></i>' + esc(a.season.name) + ', week ' + a.season.week + ' of ' + a.season.weeks + '</span>' : '') +
+    '<span class="mn-ath-p">' + (athGuest(a) ? 'In my circle. Book a class, or put ' + esc(a.first) + ' in the ring with me.' : 'Coached by Nathan J. Song. Follow the sessions, one by one.') + '</span><span class="mn-ath-go">' + (athGuest(a) ? 'Meet ' + esc(a.first) : 'View ' + esc(a.first) + "'s journey") + go + '</span></a>';
+}
+const athMedia = (v, big) => '<button type="button" class="ath-media" data-ath-yt="' + esc(v.yt || '') + '" aria-label="Play: ' + esc(v.title) + '">' +
+  (v.yt ? '<img src="https://i.ytimg.com/vi/' + esc(v.yt) + '/hqdefault.jpg" alt="" loading="lazy" decoding="async">' : '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="640" height="360" fill="#1B1E22"/><path d="M0 290h640" stroke="var(--ath-c)" stroke-width="4"/><rect x="470" y="40" width="70" height="190" rx="30" fill="var(--ath-c)" stroke="#121416" stroke-width="5"/><path d="M505 0v40" stroke="#fff" stroke-width="4"/><circle cx="200" cy="110" r="30" fill="#F1C9A5" stroke="#121416" stroke-width="5"/><path d="M200 140v90M200 160l90-20M200 165l-50 40M200 230l-40 60M200 230l70 30 90-70" fill="none" stroke="var(--ath-c2)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></svg>') +
+  '<span class="ath-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="#121416"/></svg></span><span class="ath-ytb">YouTube</span>' + (v.len ? '<span class="ath-len">' + esc(v.len) + '</span>' : '') + '</button>';
+const athCombo = (c) => (c && c.length ? '<ol class="ath-combo" aria-label="Combination">' + c.map(([t, k], i) => '<li' + (k === 'kick' ? ' class="k"' : '') + '><i>' + (i + 1) + '</i>' + esc(t) + '</li>').join('') + '</ol>' : '');
+const ATH_BADGE = { round: '<path d="M32 4l8 6 10-1 3 10 9 5-4 9 4 9-9 5-3 10-10-1-8 6-8-6-10 1-3-10-9-5 4-9-4-9 9-5 3-10 10 1z" fill="var(--ath-c)" stroke="#121416" stroke-width="3"/><circle cx="32" cy="32" r="9" fill="#fff" stroke="#121416" stroke-width="3"/>', streak: '<circle cx="32" cy="32" r="26" fill="var(--ath-c2)" stroke="#121416" stroke-width="3"/><circle cx="32" cy="32" r="17" fill="#fff" stroke="#121416" stroke-width="3"/><path d="M24 32l6 6 11-12" fill="none" stroke="#121416" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>', skill: '<rect x="8" y="8" width="48" height="48" rx="14" fill="#6B4FE0" stroke="#121416" stroke-width="3"/><path d="M20 40l8-16 8 10 8-14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' };
+function athleteBody(a, tint) {
+  const guest = athGuest(a);
+  const tabs = [['journal', 'Training Journal', a.journal.length], ['video', 'Video log', a.videos.length], ['photos', 'Photos', a.photos.length], ['miles', 'Milestones', a.milestones.length]].filter((t) => t[2]);
+  const post = (j) => '<article class="ath-post"><header><span class="ath-mini">' + athFace(a) + '</span><div><b>' + esc(a.name) + '</b><small>' + esc(j.discipline) + ' · ' + esc(j.date) + '</small></div><span class="ath-sess">Session ' + String(j.n).padStart(2, '0') + '</span></header>' +
+    (j.yt !== undefined ? athMedia({ yt: j.yt, title: j.title, len: j.len }) : '') + '<div class="ath-post-b"><h3>' + esc(j.title) + '</h3>' + athCombo(j.combo) +
+    (j.note ? '<p class="ath-note"><span>Coach\'s note</span>' + esc(j.note) + '</p>' : '') + (j.milestone ? '<p class="ath-won">Milestone earned: ' + esc(j.milestone) + '</p>' : '') + '</div></article>';
+  const panels = {
+    journal: () => (a.coach_note ? '<div class="ath-coach"><i>N</i><div><span>From your head coach</span><p>' + esc(a.coach_note) + '</p></div></div>' : '') + a.journal.map(post).join(''),
+    video: () => '<div class="ath-vid ath-vid-big">' + athMedia(a.videos[0], true) + '<div><h3>' + esc(a.videos[0].title) + '</h3><small>' + esc(a.videos[0].meta) + '</small></div></div><div class="ath-vg">' + a.videos.slice(1).map((v) => '<div class="ath-vid">' + athMedia(v) + '<div><h3>' + esc(v.title) + '</h3><small>' + esc(v.meta) + '</small></div></div>').join('') + '</div>',
+    photos: () => '<div class="ath-pg">' + a.photos.map((p, i) => '<figure>' + (p.src ? '<img src="' + p.src + '" alt="' + esc(p.cap) + '" loading="lazy" decoding="async">' : '<svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="240" fill="' + ['#FFE9E1', '#DDF3EF', '#ECE7FD', '#121416', '#F4EEE8', '#FFE9E1'][i % 6] + '"/><circle cx="' + (60 + (i * 37) % 80) + '" cy="' + (90 + (i * 23) % 50) + '" r="52" fill="var(--ath-c' + (i % 2 ? '2' : '') + ')"/><rect x="' + (30 + (i * 41) % 110) + '" y="60" width="44" height="130" rx="20" fill="#6B4FE0" stroke="#121416" stroke-width="4"/><path d="M0 206h200" stroke="#121416" stroke-width="4"/></svg>') + '<figcaption>' + esc(p.cap) + '</figcaption></figure>').join('') + '</div>',
+    miles: () => '<div class="ath-ms">' + a.milestones.map((m) => '<div class="ath-m"><svg viewBox="0 0 64 64" aria-hidden="true">' + (ATH_BADGE[m.art] || ATH_BADGE.round) + '</svg><b>' + esc(m.name) + '</b><small>' + esc(m.date) + '</small></div>').join('') + '</div>',
+  };
+  const s = a.season;
+  return ['<section class="ath-pro ath-' + tint + '" aria-labelledby="ath-h">', '  <div class="wrap">', athRibbon(),
+    '    <nav class="ath-crumb" aria-label="Breadcrumb"><a href="/fitness/athletes">The Roster</a> / <span>' + esc(a.name) + '</span></nav>',
+    '    <div class="ath-cover">' + athCover(guest ? '' : a.no) + '<span class="ath-by">' + (guest ? 'In my circle' : 'Coached by Nathan J. Song') + '</span>' + (s ? '<span class="ath-season"><i></i>' + esc(s.name) + ' · week ' + s.week + ' of ' + s.weeks + '</span>' : '') + '</div>',
+    '    <div class="ath-id"><span class="ath-ava">' + athFace(a) + '</span><div class="ath-who"><p class="ath-no">' + (guest ? 'Guest instructor / ' : 'NJS Athlete / ') + a.no + '</p><h1 id="ath-h">' + esc(a.name) + '</h1><p class="ath-chips">' + athChips(a) + '</p>' + (guest ? '<p class="ath-goal">' + esc(a.line || '') + '</p>' : a.goal ? '<p class="ath-goal"><b>Working toward:</b> ' + esc(a.goal) + '</p>' : '') + '</div>',
+    '      <div class="ath-acts"><button type="button" class="btn" data-ath-share>Share</button><a class="btn btn-lime" href="/fitness/book">Train with Nathan</a></div></div>',
+    '    <div class="ath-cols"><div class="ath-main">',
+    tabs.length ? '      <div class="ath-tabs" role="tablist" aria-label="' + esc(a.first) + '\'s page">' + tabs.map(([id, name, n], i) => '<button type="button" role="tab" id="ath-tab-' + id + '" aria-controls="ath-p-' + id + '" aria-selected="' + (i ? 'false' : 'true') + '"' + (i ? ' tabindex="-1"' : '') + ' data-ath-tab="' + id + '">' + name + ' <small>' + n + '</small></button>').join('') + '</div>' +
+      tabs.map(([id], i) => '<div role="tabpanel" id="ath-p-' + id + '" aria-labelledby="ath-tab-' + id + '"' + (i ? ' hidden' : '') + '>' + panels[id]() + '</div>').join('\n') : (a.coach_note ? '<div class="ath-coach"><i>N</i><div><span>From your head coach</span><p>' + esc(a.coach_note) + '</p></div></div>' : '') + '      <p class="ath-hint">' + (guest ? esc(a.first) + "'s first session with me goes up here." : 'The first session is on its way.') + '</p>',
+    '    </div><aside class="ath-rail">',
+    guest ? '      <section class="ath-card ath-card-cta ath-card-g" id="sponsor"><p class="ath-no">From your head coach</p><h2>Put ' + esc(a.first) + ' in the ring.</h2><p>' + esc(a.first) + ' teaches ' + esc(a.disciplines.join(' and ').toLowerCase()) + '. Sponsor a private ' + esc((a.wants || 'striking').toLowerCase()) + ' session with me and I coach it, film it and post it here.</p>' + (ATH_SPONSOR ? '<a class="btn btn-lime" href="#sponsor" data-ath-sponsor>Buy ' + esc(a.first) + ' a session</a>' : '') + (a.book_url ? '<a class="btn ath-go-2" href="' + esc(a.book_url) + '" rel="noopener">Book a class with ' + esc(a.first) + '</a>' : '') + '<a class="ath-back" href="/fitness/athletes">Browse the roster</a></section>' : '',
+    guest ? '' : s ? '      <section class="ath-card"><p class="ath-no">' + esc(s.name) + '</p><h2>' + s.planned + ' coached sessions</h2><div class="ath-bar"><i style="width:' + Math.round(s.done / s.planned * 100) + '%"></i></div><p class="ath-row"><span>Training done</span><b>' + s.done + ' of ' + s.planned + '</b></p><div class="ath-pips" aria-hidden="true">' + Array.from({ length: s.planned }, (_, i) => '<i' + (i < s.done ? ' class="d"' : '') + '></i>').join('') + '</div></section>' : '',
+    guest ? '' : '      <section class="ath-card ath-card-cta"><p class="ath-no">From your head coach</p><h2>Your page starts with one session.</h2><p>I assess how you move, coach you past where you stop, and program the rest of your week. Then we write it down here.</p><a class="btn btn-lime" href="/fitness/book">Book your first session</a><a class="ath-back" href="/fitness/athletes">Browse the roster</a></section>',
+    '    </aside></div>', '  </div>', '</section>'].join('\n');
+}
+
 PAGES['fit-near'].art = 'near'; PAGES['fit-guides'].art = 'hub';
 for (const [id, p] of Object.entries(PAGES)) p.id = id;
 
@@ -1226,8 +1338,8 @@ export function renderPage(id) {
     biz_href: fit ? '/' : page.path, fit_href: '/fitness', home_href: fit ? '/fitness' : '/',
     biz_cur: fit ? '' : ' aria-current="true"', fit_cur: fit ? ' aria-current="true"' : '' };
   const axCss = (page.agent && existsSync(join(ROOT, 'assets/studio/agentx/' + page.agent + '.css')) ? '\n<link rel="stylesheet" href="/assets/studio/agentx/' + page.agent + '.css">' : '') + (page.agent && existsSync(join(ROOT, 'assets/studio/agentx/' + page.agent + '.deep.css')) ? '\n<link rel="stylesheet" href="/assets/studio/agentx/' + page.agent + '.deep.css">' : '');
-  const extra = { extra_css: page.css ? '<link rel="stylesheet" href="/assets/studio/' + page.css + '.css">' + (page.showcase ? page.showcase.filter((n) => existsSync(join(ROOT, 'assets/studio/showcase/' + n + '.css'))).map((n) => '\n<link rel="stylesheet" href="/assets/studio/showcase/' + n + '.css">').join('') : '') + (page.agent ? '\n<link rel="stylesheet" href="/assets/studio/agent-themes.css">' : '') + axCss : fit ? '<link rel="stylesheet" href="/assets/studio/fitness.css">' + (id === 'fit-book' ? '\n<link rel="stylesheet" href="/assets/studio/booker.css">' : '') : '' };
-  const vars = { theme_color: themeColor(page), ...page, ...cur, ...mode, ...extra,...(page.gymref ? { gym_body: gymBody(...page.gymref) } : {}), ...(page.agent ? { agent_body: agentBody(page.agent) } : {}), ...(page.showcase ? { showcase_body: showcaseBody(page.showcase) } : {}), ...(page.art ? { hero_art: page.art === 'near' || page.art === 'hub' ? artNear() : artRank(page.art) } : {}), jsonld: page.jsonld ? '<script type="application/ld+json">' + JSON.stringify(page.jsonld).replace(/</g, '\\u003c') + '</script>' : '' };
+  const extra = { extra_css: page.css ? '<link rel="stylesheet" href="/assets/studio/' + page.css + '.css">' + (page.showcase ? page.showcase.filter((n) => existsSync(join(ROOT, 'assets/studio/showcase/' + n + '.css'))).map((n) => '\n<link rel="stylesheet" href="/assets/studio/showcase/' + n + '.css">').join('') : '') + (page.agent ? '\n<link rel="stylesheet" href="/assets/studio/agent-themes.css">' : '') + axCss : fit ? '<link rel="stylesheet" href="/assets/studio/fitness.css">' + (id === 'fit-book' ? '\n<link rel="stylesheet" href="/assets/studio/booker.css">' : '') + (page.xcss ? '\n<link rel="stylesheet" href="/assets/studio/' + page.xcss + '.css">' : '') : '' };
+  const vars = { theme_color: themeColor(page), ...page, ...cur, ...mode, ...extra,...(page.gymref ? { gym_body: gymBody(...page.gymref) } : {}), ...(page.roster ? { ath_body: rosterBody() } : {}), ...(page.athlete ? { ath_body: athleteBody(page.athlete, page.tint) } : {}), ...(page.agent ? { agent_body: agentBody(page.agent) } : {}), ...(page.showcase ? { showcase_body: showcaseBody(page.showcase) } : {}), ...(page.art ? { hero_art: page.art === 'near' || page.art === 'hub' ? artNear() : artRank(page.art) } : {}), jsonld: page.jsonld ? '<script type="application/ld+json">' + JSON.stringify(page.jsonld).replace(/</g, '\\u003c') + '</script>' : '' };
   let html = expand(read('pages/' + (page.tpl || id)), ['pages/' + id]);
   html = html.replace(/\{\{([a-z_]+)\}\}/g, (_, k) => {
     if (!(k in vars)) throw new Error(id + ': no value for {{' + k + '}}');
@@ -1239,6 +1351,7 @@ export function renderPage(id) {
     if (!re.test(html)) throw new Error(id + ': no h2#' + page.h1 + ' to promote');
     html = html.replace(re, '<h1 id="' + page.h1 + '">$1</h1>');
   }
+  if (page.noindex && !/name="robots"/.test(html)) html = html.replace('<meta name="viewport"', '<meta name="robots" content="noindex">\n<meta name="viewport"');
   html = phraseHeadings(html);
   // An empty {{jsonld}} line leaves no blank line behind.
   return html.replace(/\n\n<\/head>/, '\n</head>').replace(/\n\n<script type="module"/, '\n<script type="module"') + '\n';
@@ -1293,6 +1406,7 @@ export function buildAll() {
   for (const id of Object.keys(PAGES)) out[PAGES[id].out] = renderPage(id);
   out['sitemap.xml'] = sitemap();
   out['supabase/functions/agent-chat/agents.gen.ts'] = agentChatData();
+  out['assets/studio/athfeat.js'] = '// Generated by tools/build-pages.mjs from partials/fitness/athletes.json. Do not edit.\nexport const ATH_FEAT = ' + JSON.stringify(athFeatCard()) + ';\n';
   out['robots.txt'] = 'User-agent: *\nAllow: /\n\nSitemap: ' + SITE + '/sitemap.xml\n';
   return out;
 }

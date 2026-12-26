@@ -1,0 +1,6 @@
+{
+  "_readme": "NJS Athletes. This repo is public and Vercel serves this file, so an athlete goes in here only after their written release. A page is built only when published is true. Shape: no, slug, name, first, published, disciplines[], goal, coach_note, photo, season{name,week,weeks,done,planned}, journal[], videos[], photos[], milestones[]. See docs/njs-athletes.md.",
+  "open_spots": 5,
+  "sponsor": false,
+  "athletes": []
+}

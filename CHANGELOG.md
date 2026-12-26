@@ -4,6 +4,7 @@ One line per working day. Detail lives in `docs/session-YYYY-MM-DD-*.md`.
 
 ## 2026-12-26
 - Booking panel: the Focus row is a menu too, so goals can be picked without going to step 2.
+- NJS Athletes, wave 1: the roster at `/fitness/athletes` (night and rose, swipe deck, face strip, discipline tabs, shuffle) opens with spot 001; athlete and guest-instructor pages are built only for a published row; a featured card and two links in the fitness mega nav. No athlete data in the repo yet, no payments. `docs/njs-athletes.md`.
 - Booking hero third pass: headline is "Where do you want to train?", day suggestions under the places, columns end together. Mojo rule added: no tagline imperatives.
 - Booking page void audit: steps size to their content, wide pack card, fuller hero grid, tighter rail and price card.
 - Week plate second pass (turns to the picked day, three suggestions, no card); booking hero spacing; booking wording pass from research, logged in Mojo memory.

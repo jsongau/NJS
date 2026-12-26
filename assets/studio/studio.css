@@ -2442,3 +2442,21 @@ footer .ft-door .dr-bag, footer .ft-door .dr-glove, footer .ft-door .dr-hit, foo
 footer a.ft-door:focus-visible { outline: 3px solid #121416; outline-offset: 3px; }
 footer:not(.nf-foot) a.ft-door { margin-top: 16px; }
 .ft3 .ft-base a.ft-door { flex: none; }
+
+/* The roster's featured card in the fitness About panel (2026-12-26). Night and rose, like the roster page. The
+   markup comes from athFeatCard in tools/build-pages.mjs through athfeat.js. */
+.mn-ath { --ath-c: #FF4F9A; position: relative; display: flex; flex-direction: column; gap: 12px; padding: 20px; border-radius: 24px; overflow: hidden; color: #D9CBD3; text-decoration: none; background: radial-gradient(320px 200px at 100% 0, rgba(255, 79, 154, .45), transparent 65%), linear-gradient(#1B0E19, #120910); box-shadow: 0 24px 46px -24px rgba(255, 79, 154, .7); transition: transform var(--t-quick) var(--ease-out), box-shadow var(--t-quick) var(--ease-out); }
+.mn-ath:hover { transform: translateY(-2px); box-shadow: 0 30px 54px -22px rgba(255, 79, 154, .9); }
+.mn-ath-top { display: flex; gap: 14px; align-items: center; }
+.mn-ath-av { width: 64px; height: 64px; flex: none; display: grid; place-items: center; border-radius: 50%; overflow: hidden; background: #FFE1EC; border: 2px solid #1B0E19; box-shadow: 0 0 0 2px #FF4F9A, 0 0 22px rgba(255, 79, 154, .7); }
+.mn-ath-av svg, .mn-ath-av img, .mn-ath-av .ath-av { width: 100%; height: 100%; object-fit: cover; }
+.mn-ath-q { background: transparent; color: #fff; font: 700 17px var(--mono); box-shadow: none; border: 1.5px dashed rgba(255, 255, 255, .45); }
+.mn-ath-id { display: flex; flex-direction: column; min-width: 0; }
+.top .mn-ath-id em { font: 500 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #E9C98F; font-style: normal; }
+.top .mn-ath-id strong { font-size: 22px; line-height: 1.15; color: #fff; letter-spacing: -.02em; }
+.top .mn-ath-id small { font-size: 13.5px; color: #D9CBD3; }
+.mn-ath-goal { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; padding: 5px 11px; border-radius: 10px; background: rgba(255, 255, 255, .1); color: #fff; font-weight: 600; font-size: 12.5px; }
+.mn-ath-goal i { width: 8px; height: 8px; border-radius: 50%; background: #FF4F9A; }
+.top .mn-ath .mn-ath-p { font-size: 14px; line-height: 1.45; color: #D9CBD3; opacity: 1; }
+.mn-ath-go { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; border-radius: 999px; background: linear-gradient(100deg, #FF5FA4, #FF9A78); color: #1B0E19; font-weight: 700; }
+.mn-ath-arr { width: 16px; height: 16px; }

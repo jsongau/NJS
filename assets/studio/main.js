@@ -18,6 +18,7 @@ import { $ } from './util.js';
 import { mountTracking, track } from './track.js';
 import { mountFitness } from './fitness.js';
 import { mountQuick } from './quick.js';
+import { mountAsk } from './ask.js';
 import { mountArena } from './arena.js';
 import { mountBooker } from './booker.js';
 import { mountBookFx } from './bookfx.js';
@@ -164,6 +165,7 @@ async function boot() {
   mountBreathLab();
   mountArena();
   mountQuick();
+  mountAsk();
   mountBooker();
   mountBookFx();
   mountPriceFx();

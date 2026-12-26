@@ -632,6 +632,35 @@ function renderFocus() {
     '    <div class="nf-fbar" data-nf-fbar data-n="0"><svg class="nf-mini" viewBox="-40 -40 80 80" aria-hidden="true" data-nf-mini><polygon points="' + PATH.pillars.map((_, k) => wpt(k, 30).map((n, j) => Math.round((n - WC[j]) * 10) / 10).join(',')).join(' ') + '"/>' + PATH.pillars.map(([pid, name], k) => { const [x, y] = wpt(k, 30); return '<circle data-pl="' + pid + '" data-name="' + name + '" cx="' + Math.round((x - WC[0]) * 10) / 10 + '" cy="' + Math.round((y - WC[1]) * 10) / 10 + '" r="7"/>'; }).join('') + '</svg><p data-nf-fsum><b>Pick your two</b>The two goals that matter most to you. Twelve weeks, full focus.</p><a class="nf-btn nf-ink" href="/fitness/book?pack=12" data-nf-fgo>Build my 12-pack</a></div>',
     '  </div>', '</section>'].join('\n');
 }
+// The ask floater (bottom right on both homes): questions with answers Jay wrote, shown as a chat. It is scripted and
+// says so; never call it live until a model is wired in. Studio answers are the FAQ, so they cannot drift from it.
+const ASK = {
+  fit: { name: 'Ask Nathan', hello: 'Ask me about training with me. These are answers I wrote; a live assistant is not switched on yet.',
+    qa: [
+      ['How does training with you work?', 'One on one. Each week I assess how you move, coach you past the point where you stop, then program the rest of your week so you are always training.'],
+      ['What can I work on?', 'Pick two goals for your first twelve weeks: ' + PICKS.map((f) => f[1].toLowerCase()).join(', ').replace(/, ([^,]*)$/, ' or $1') + '. Two goals get results; five do not.'],
+      ['Where do you train?', 'In the gym in North OC, South OC and the Inland Empire, online by live video, or at a place you choose: home, office or a park. Los Angeles is coming soon.'],
+      ['What does it cost?', 'Training comes as a 12-pack of private sessions, once a week. The price shows on the last step of booking, before you send anything.'],
+      ['Do I pay on the site?', 'No. No card needed. You send a request and I confirm by email.'],
+      ['Is there a client portal?', 'It is in preview: homework you check off, your week, and my notes on your form videos. Accounts are by invite from me, and sign-in is not open yet.'],
+    ],
+    foot: '<a class="ask-go" href="/fitness/book?pack=12" data-qk-open data-ask-shut>Book your first session</a><a class="ask-alt" href="/fitness/portal">Try the client portal preview</a>' },
+  biz: { name: 'Ask the studio', hello: 'Ask about cost, timing or who owns what. These are answers I wrote; a live assistant is not switched on yet.',
+    qa: FAQ, foot: '<button type="button" class="ask-go" data-call="ask" data-ask-shut>Book a 20-minute call</button><a class="ask-alt" href="#build" data-ask-shut>Build my plan first</a>' },
+};
+function renderAsk(k) {
+  const a = ASK[k];
+  return ['<div class="ask ask-' + k + '" data-ask="' + k + '">',
+    '  <section class="ask-card" id="ask-card" role="dialog" aria-labelledby="ask-h" hidden>',
+    '    <header class="ask-hd"><span class="ask-av" aria-hidden="true">N</span><p><b id="ask-h">' + esc(a.name) + '</b><small>Answers written by Nathan. Not a live AI yet.</small></p><button type="button" class="ask-x" data-ask-close aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></header>',
+    '    <div class="ask-log" data-ask-log aria-live="polite"><p class="ask-m ask-a">' + esc(a.hello) + '</p></div>',
+    '    <div class="ask-qs" data-ask-qs>' + a.qa.map(([q, an]) => '<button type="button" data-a="' + esc(an).replace(/"/g, '&quot;') + '">' + esc(q) + '</button>').join('') + '</div>',
+    '    <footer class="ask-ft">' + a.foot + '</footer>',
+    '  </section>',
+    '  <button type="button" class="ask-btn" data-ask-btn aria-expanded="false" aria-controls="ask-card"><span class="ask-lbl"><b>' + esc(a.name) + '</b><small>Quick answers</small></span>' +
+      '<svg class="ask-disc" viewBox="0 0 72 72" fill="none" aria-hidden="true"><circle cx="36" cy="36" r="35" fill="#121416"/><path class="ask-bub" d="M20 24a7 7 0 0 1 7-7h18a7 7 0 0 1 7 7v13a7 7 0 0 1-7 7H34l-9 8v-8.300A7 7 0 0 1 20 37z"/><g class="ask-dots" fill="#121416"><circle cx="29" cy="30.500" r="2.600"/><circle cx="36" cy="30.500" r="2.600"/><circle cx="43" cy="30.500" r="2.600"/></g></svg></button>',
+    '</div>'].join('\n');
+}
 function renderFocusForm() {
   return '      <fieldset class="wide"><legend>Your focus <span class="nf-fine" style="font-weight:400">(pick one or two)</span></legend><div class="nf-choice nf-choice-3">' +
     PICKS.map(([id, name]) => '<label><input type="checkbox" name="focus" value="' + id + '"><span>' + esc(name) + '</span></label>').join('') + '</div></fieldset>';
@@ -1015,6 +1044,8 @@ function expand(text, seen = []) {
     if (m[1] === 'fit-goals') return renderGoals();
     if (m[1] === 'nf-focus') return renderFocus();
     if (m[1] === 'nf-focus-form') return renderFocusForm();
+    if (m[1] === 'ask-fit') return renderAsk('fit');
+    if (m[1] === 'ask-biz') return renderAsk('biz');
     if (m[1] === 'nf-quick-goals') return PICKS.map(([id, name]) => '          <button type="button" class="qk-goal" data-v="' + id + '"' + (PICK_P[id] ? ' data-x="1"' : '') + ' data-n="' + esc(name) + '" aria-pressed="false"><i>' + FI(FOCUS_ICONS[id] || PICK_ICON[id]) + '</i><span>' + esc(name) + '</span></button>').join('\n');
     if (m[1].startsWith('nf-tiles-')) return renderTiles(m[1].slice(9));
     if (m[1].startsWith('nf-fart-')) return renderFocusArt(m[1].slice(8));

@@ -1,0 +1,16 @@
+<!-- Demos floater (2026-12-25), bottom left on the Studio home from 860px up: three working demos on /showcase.
+     Styles df-* in studio.css; it opens and closes through ask.js ([data-pop]). -->
+<div class="df" data-pop>
+  <section class="df-card" id="df-card" role="dialog" aria-labelledby="df-h" hidden>
+    <button type="button" class="ask-x df-x" data-pop-close aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <p class="kick">Showcase · Made-up businesses</p>
+    <h2 id="df-h">Three demos you can use right now.</h2>
+    <a class="df-a" href="/showcase#sc-portal"><i class="df-i df-i1"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="4" width="14" height="24" rx="4"/><path d="M13 11h6M13 16h6M14 23h4"/></svg></i><span><b>Client portal builder</b><small>Pick what members see, watch the phone update</small></span></a>
+    <a class="df-a" href="/showcase#sc-crm"><i class="df-i df-i2"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="7" height="20" rx="2"/><rect x="13" y="6" width="7" height="13" rx="2"/><rect x="22" y="6" width="6" height="17" rx="2"/></svg></i><span><b>CRM pipeline</b><small>Drag a lead, see the automations fire</small></span></a>
+    <a class="df-a" href="/showcase#sc-funnel"><i class="df-i df-i3"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 6h24l-9 11v8l-6 3V17z"/></svg></i><span><b>Funnel canvas</b><small>Lay out the pages, edit one live</small></span></a>
+  </section>
+  <button type="button" class="ask-btn df-btn" data-pop-btn aria-expanded="false" aria-controls="df-card">
+    <svg class="ask-disc df-disc" viewBox="0 0 72 72" fill="none" aria-hidden="true"><circle cx="36" cy="36" r="35" fill="#121416"/><g class="df-o"><rect class="df-s1" x="20" y="22" width="20" height="26" rx="5"/><rect class="df-s2" x="27" y="26" width="20" height="26" rx="5"/><rect class="df-s3" x="34" y="20" width="18" height="24" rx="5"/></g></svg>
+    <span class="ask-lbl"><b>Live demos</b><small>3 to try</small></span>
+  </button>
+</div>

@@ -1104,20 +1104,3 @@ export function mountFitness() {
   }
 })();
 
-// Portal floater: the same manners as the map floater (opens a card, closes on Escape or a tap outside, steps aside
-// when it would sit on a link or button). Asking for an invite hands over to the quick request sheet.
-(() => {
-  const box = document.querySelector('[data-cpf]'); if (!box) return;
-  const btn = box.querySelector('[data-cpf-btn]'), card = box.querySelector('.cpf-card');
-  const set = (open) => { card.hidden = !open; box.classList.toggle('cpf-on', open); btn.setAttribute('aria-expanded', String(open)); if (open) box.classList.remove('cpf-shy'); };
-  btn.addEventListener('click', () => { const open = card.hidden; set(open); if (open) { try { haptic('tap'); } catch (e) {} track('fit_tab', { detail: 'portal_open' }); card.querySelector('.cpf-a').focus({ preventScroll: true }); } });
-  box.querySelector('[data-cpf-close]').addEventListener('click', () => { set(false); btn.focus({ preventScroll: true }); });
-  box.querySelector('[data-cpf-ask]').addEventListener('click', () => set(false));
-  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !card.hidden) { set(false); btn.focus({ preventScroll: true }); } });
-  addEventListener('pointerdown', (e) => { if (!card.hidden && !box.contains(e.target)) set(false); });
-  let timer = 0;
-  const shy = () => { if (!card.hidden) return; box.classList.remove('cpf-shy'); const r = btn.querySelector('.cpf-disc').getBoundingClientRect();
-    const under = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2).find((el) => !box.contains(el));
-    if (under && under.closest('a, button, input, select, textarea, summary, label')) box.classList.add('cpf-shy'); };
-  addEventListener('scroll', () => { clearTimeout(timer); timer = setTimeout(shy, 180); }, { passive: true }); addEventListener('resize', shy);
-})();

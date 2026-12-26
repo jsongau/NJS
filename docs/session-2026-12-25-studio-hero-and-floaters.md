@@ -23,3 +23,29 @@
 2. Decide invite-only or open sign-up (recommendation: keep invite-only).
 3. Migration: add `in-home` to `leads_location_check`; add `clubs` and `core` to `FOCUS` in `lead-intake`.
 4. About 150px of empty space remains under the agent tiles on wide screens.
+
+## Evening: ask floaters, doors, plates, sub-menu
+
+**What changed**
+- Jay: the bottom right should be an agent to talk to, the bottom left the gym map, and something else cool on the business side. Built `ask.js` plus `ASK` and `renderAsk` in the builder: a chat of written questions and answers on both homes. Studio's answers are `faq.json`. The portal card floater from the afternoon is gone. Studio got a demos floater on the left.
+- Door cards redrawn with animated emblems. Jay asked whether the header switch can go now: kept, because the doors exist only on the two homes.
+- Hero booking card rewritten ("Book in a minute", Focus, Place, Email). The old card said "Request sent" before anything was sent and covered the Yoga plate.
+- Plate icons drawn three times. Final: 64 grid, always looping. Glove features came from reading about Hayabusa's T3 (two crossing straps, four splint rails, attached thumb, layered knuckle padding); nothing useful was found on Venum.
+- Fitness sub-menu: icons, ink chip, scroll line, 44px links.
+
+**Decided**
+- The chat is scripted and says "Not a live AI yet". A live one is a separate plan: an edge function and Jay's `ANTHROPIC_API_KEY`.
+- The fitness answers were written by Claude from what the site already says. Jay has not read them line by line.
+
+**Asked for, not done**
+- Fitness as the default home. Proposed as a swap (Fitness at `/`, Studio at `/studio`, permanent redirects, every internal link, sitemap, canonicals). Needs a plan and Jay's go. Note `vercel.json` already redirects `/studio` to `/`, and the manifest must keep `start_url` and `scope` at `/`.
+
+**Traps**
+- `track()` silently drops event names not in `EVENTS`; the floaters use `fit_tab` on Fitness and no event on Studio.
+- An element with a `transform` attribute loses it when CSS animates `transform`: the kick icon uses an outer group for the animation and an inner one for placement.
+- One of Jay's messages arrived garbled by voice input with another conversation mixed in; only the sub-menu request was acted on.
+
+**Next steps**
+1. Plan for Fitness as the default home.
+2. Portal go-live, the `in-home` check on `leads`, and `clubs` and `core` in `lead-intake` (all still open).
+3. Jay to read the six fitness answers in `ASK.fit`.

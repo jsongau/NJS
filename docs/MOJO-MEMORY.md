@@ -106,3 +106,5 @@ in `studio_events` (`book_step`, `lead_sent`) before and after, then test one he
 
 ## The coach block on the fitness home (2026-12-26)
 Read before writing an "about the coach" block: trainer bio guides (Trainerize, ISSA, Square, Squarespace) agree on a short who-I-am line, brief credentials, what the first session is like, and one clear next step at the end. So: name, one paragraph, four short facts, one button, one quiet story link. No stat tiles (Jay took "3 disciplines" and "400+ hours of yoga" off). Every fact must already be stated elsewhere on the site.
+
+Second pass the same day (Jay: "those bullets suck, use how luxury trainers write"). Private trainers' sites (appointment-only studios, bespoke coaching pages) write about what the client receives, in calm full sentences: private, one to one, designed around you, begins with an assessment. So each fact is a one-word label plus one sentence about the client's experience. No clipped slogans, no "I" brag lines, no exclamation marks, and never a comparison with other trainers.

@@ -3,6 +3,7 @@
 One line per working day. Detail lives in `docs/session-YYYY-MM-DD-*.md`.
 
 ## 2026-12-26
+- Your coach, second pass: the four facts rewritten as quiet labelled rows; new bag scene for the picture.
 - Nine goal drawings redrawn in full colour; "Your coach" redone as a framed card that opens on scroll, stat tiles removed.
 - Open times: seven day tiles for every gym (closed days greyed); intro and steps rewritten around the action.
 - Online bookable every day; questions section and its FAQ data off the fitness home; closing card slimmed to one band.

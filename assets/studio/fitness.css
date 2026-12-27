@@ -3674,3 +3674,23 @@ html:has(.gd-toc) { scroll-padding-top: 150px; }
 @media (prefers-reduced-motion: reduce) { .nf-fa * { animation: none !important; } }
 .nf-fbtn:has(.nf-fic-a) { grid-template-columns: 76px 1fr; column-gap: 16px; } .nf-fbtn .nf-fic.nf-fic-a { grid-row: 1 / 3; align-self: center; margin: 0; }
 @media (max-width: 560px) { .nf-fbtn:has(.nf-fic-a) { grid-template-columns: 60px 1fr; column-gap: 12px; } .nf-fic.nf-fic-a { width: 60px; height: 60px; border-radius: 18px; } .nf-fa { width: 50px; height: 50px; } }
+
+/* Your coach, second pass (2026-12-26): the facts as four quiet rows (a small label, one sentence), and the bag scene (art-coach-bag.html). */
+.cx-terms { display: grid; margin: 0; border-top: 1px solid #ECE4DB; } .cx-terms > div { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 4px 18px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid #ECE4DB; }
+.cx-terms dt { font: 700 10.500px/1.4 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: #A8431F; } .cx-terms dd { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink); }
+@media (max-width: 560px) { .cx-terms > div { grid-template-columns: 1fr; } }
+.cx-art:has(.cb) { padding: 0; align-items: end; } .cx-art .nf-art-coach.cb { width: 100%; max-width: none; margin: 0; } .nf-art-coach.cb svg { display: block; width: 100%; height: auto; overflow: visible; }
+.cb-bag, .cb-shadow { transform-box: view-box; transform-origin: 478px -70px; } .cb-dent, .cb-jr, .cb-dust { opacity: 0; transform-box: fill-box; transform-origin: center; } .cb-quiet { opacity: .45; }
+@media (prefers-reduced-motion: no-preference) {
+  .nf-art-coach.cb.live .cb-bag { animation: cb-bag 3.600s cubic-bezier(.3, 0, .3, 1) infinite; }
+  .nf-art-coach.cb.live .cb-shadow { transform-origin: center; transform-box: fill-box; animation: cb-shadow 3.600s cubic-bezier(.3, 0, .3, 1) infinite; }
+  .nf-art-coach.cb.live .cb-dent1 { animation: cb-dent1 3.600s linear infinite; } .nf-art-coach.cb.live .cb-dent2 { animation: cb-dent2 3.600s linear infinite; }
+  .nf-art-coach.cb.live .cb-jr { animation: cb-jr 3.600s ease-out infinite; }
+  .nf-art-coach.cb.live .cb-dust { animation: cb-dust 3.600s cubic-bezier(.1, .7, .3, 1) infinite; animation-delay: calc(var(--k) * 30ms); }
+}
+@keyframes cb-bag { 0%, 12.500% { rotate: 0deg; } 15% { rotate: -2.400deg; } 21% { rotate: .900deg; } 27% { rotate: -.400deg; } 32.500% { rotate: 0deg; } 35% { rotate: -8deg; } 43% { rotate: -9.500deg; } 54% { rotate: 3deg; } 64% { rotate: -4.500deg; } 74% { rotate: 2.400deg; } 84% { rotate: -1.200deg; } 93%, 100% { rotate: 0deg; } }
+@keyframes cb-shadow { 0%, 12.500%, 32.500%, 93%, 100% { translate: 0 0; } 15% { translate: 18px 0; } 21% { translate: -6px 0; } 35% { translate: 60px 0; } 43% { translate: 72px 0; } 54% { translate: -22px 0; } 64% { translate: 34px 0; } 74% { translate: -18px 0; } 84% { translate: 9px 0; } }
+@keyframes cb-dent1 { 0%, 12.500%, 22%, 100% { opacity: 0; } 14%, 18% { opacity: 1; } }
+@keyframes cb-dent2 { 0%, 32.500%, 52%, 100% { opacity: 0; } 34%, 44% { opacity: 1; } }
+@keyframes cb-jr { 0%, 12.500% { opacity: 0; scale: .3; } 14% { opacity: .9; } 24%, 100% { opacity: 0; scale: 1.700; } }
+@keyframes cb-dust { 0%, 33% { opacity: 0; translate: 0 0; scale: .5; } 36% { opacity: .8; } 60%, 100% { opacity: 0; translate: var(--dx) var(--dy); scale: 1.600; } }

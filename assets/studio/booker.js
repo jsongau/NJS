@@ -18,9 +18,9 @@ export function mountBooker() {
   const PLACES = { rsm: GYMS.rsm, brea: GYMS.brea, corona: GYMS.corona };
   // A place's schedule for one weekday: its byDay entry, when it has one, over its usual hours.
   const place = (loc, dow) => Object.assign({}, PLACES[loc], (PLACES[loc].byDay || {})[dow]);
-  PLACES.home = { name: 'Private, in person', days: [0, 1, 2, 3, 5, 6], parts: true, note: 'Your home or garage gym. Pick a day and a part of the day; I reply with an exact time. A travel fee may apply.' };
+  PLACES.home = { name: 'Private, in person', days: [0, 1, 2, 3, 5, 6], parts: true, note: 'Your home, your garage gym or a park near you. Pick a day and a part of the day; I reply with an exact time. A travel fee may apply.' };
   PLACES.online = { name: 'Online', days: [0, 1, 2, 3, 4, 5, 6], parts: true, note: 'Pick a day and a part of the day. I reply with an exact time and a video link.' };
-  const FOCUS = ['Muscle building', 'Fat loss', 'Shoulder strength', 'Boxing', 'Kickboxing', 'Conditioning', 'Mobility', 'Clubs and maces', 'Core strength'];
+  const FOCUS = ['Muscle building', 'Fat loss', 'Shoulder strength', 'Boxing', 'Kickboxing', 'Conditioning', 'Mobility', 'Clubs and maces', 'Core strength', 'Other'];
   const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
   const fmt = (h) => (Math.floor(h) % 12 || 12) + ':' + String(Math.round((h % 1) * 60)).padStart(2, '0') + ' ' + (h < 12 ? 'AM' : 'PM');
   const st = { pace: '1', city: null, loc: 'brea', date: 0, hour: null, at: null, pack: '12', one: false, focus: [], step: 0 };
@@ -52,7 +52,7 @@ export function mountBooker() {
     const on = ['brea', 'rsm', 'corona', 'online', 'home'].filter((k) => avail(k, w)).map((k) => NICK[k]);
     $('#day-avail').textContent = on.length === 5 ? 'Every place is open' : DAYS_PL[w] + ': ' + on.slice(0, -1).join(', ') + ' or ' + on[on.length - 1];
   }
-  const PART_H = { Morning: [7, 11], Midday: [11, 15], Evening: [15, 20] };
+  const PART_H = { Morning: [5, 11], Midday: [11, 15], Evening: [15, 21] };
   const fmt15 = (h) => (Math.floor(h) % 12 || 12) + ':' + String(Math.round((h % 1) * 60)).padStart(2, '0') + ' ' + (h < 12 ? 'AM' : 'PM');
   const atNow = () => (typeof st.hour === 'string' && st.at && st.at.part === st.hour ? st.at.t : null);
   function buildDay() {
@@ -104,7 +104,7 @@ export function mountBooker() {
     $('#bk-pace').dataset.pace = st.pace;
     $('#bk-pace-p').textContent = once ? 'One session a week for twelve weeks. A steady pace that fits a full schedule.' : 'Two sessions a week for six weeks. Two set days a week, and going stops being a decision.';
     set('#s-pack', packName, '');
-    set('#s-focus', st.focus.join(' + '), 'Pick up to two');
+    set('#s-focus', st.focus.join(' + '), 'Optional');
     { const tt = (placeBtn && (one ? placeBtn.dataset.oneTotal : placeBtn.dataset.total)) || 'By email'; const est = !!GYMS[st.loc] && !one && /^\$/.test(tt), was = $('#s-total').textContent, now = (est ? 'about ' : '') + tt; if (was !== now) { $('#s-total').textContent = ''; if (est) { const sm = document.createElement('small'); sm.textContent = 'about '; $('#s-total').append(sm); } $('#s-total').append(tt); } }
     $('#bk-price').textContent = (placeBtn && (one ? placeBtn.dataset.onePrice : placeBtn.dataset.price)) || '';
     // Who closes (Jay, 2026-12-26): a 12-pack at a gym is set up by the gym's own team; one session, in-home and online are paid to Jay.
@@ -165,7 +165,7 @@ export function mountBooker() {
     d.innerHTML = dates.map((y, i) => opt(i, DOW[y.getDay()] + ', ' + MON[y.getMonth()] + ' ' + y.getDate() + (avail(st.loc, y.getDay()) ? '' : ' (other places)'), { sel: i === st.date })).join('');
     $('#s-day').textContent = DOW[dow] + ' ' + MON[x.getMonth()] + ' ' + x.getDate();
     // Focus is a menu too: picking a goal ticks the same box step 2 has (two at most; a third replaces the oldest), picking it again unticks it.
-    const fq = $('[data-sq="focus"]'); if (fq) fq.innerHTML = opt('', st.focus.length === 2 ? 'Change your two goals' : st.focus.length ? 'Add a second goal' : 'Pick up to two goals', { sel: true, off: true }) + FOCUS.map((f) => opt(f, (st.focus.includes(f) ? '\u2713 ' : '') + f + (st.focus.includes(f) ? ' (tap to remove)' : ''))).join('');
+    const fq = $('[data-sq="focus"]'); if (fq) fq.innerHTML = opt('', st.focus.length === 2 ? 'Change your two goals' : st.focus.length ? 'Add a second goal' : 'Optional: pick up to two', { sel: true, off: true }) + FOCUS.map((f) => opt(f, (st.focus.includes(f) ? '\u2713 ' : '') + f + (st.focus.includes(f) ? ' (tap to remove)' : ''))).join('');
     const at = atNow(); if (at) { $('#s-when').textContent = DOW[dow] + ' ' + MON[x.getMonth()] + ' ' + x.getDate() + ', about ' + at; $('#held').textContent = 'Requested: ' + DOW[dow] + ' ' + MON[x.getMonth()] + ' ' + x.getDate() + ', about ' + at + ', ' + PLACES[st.loc].name + '. I confirm the exact time by email.'; }
     const src = $$('#rows button[data-h], #rows button[data-part]'), list = src.length ? src : $$('#tiles button[data-h], #tiles button[data-part]');
     t.innerHTML = opt('', list.length ? 'Choose a time' : 'No set times this day', { sel: st.hour === null, off: true }) + list.map((b) => { const v = b.dataset.part ? 'p:' + b.dataset.part : 'h:' + b.dataset.h; return opt(v, b.dataset.part ? b.dataset.part + ' (I reply with a time)' : fmt(+b.dataset.h), { sel: st.hour !== null && (b.dataset.part ? st.hour === b.dataset.part : +b.dataset.h === st.hour) }); }).join('');
@@ -422,7 +422,7 @@ export function mountBooker() {
   if (q.get('pack') === '1') { st.one = true; const k = document.querySelector('.nf-bk-k'); if (k) k.textContent = 'One session · in-home training'; }
   const SLUG = { muscle: 'Muscle building', 'fat-loss': 'Fat loss', shoulders: 'Shoulder strength', boxing: 'Boxing', kickboxing: 'Kickboxing', conditioning: 'Conditioning', mobility: 'Mobility', clubs: 'Clubs and maces', core: 'Core strength' };
   // lead-intake does not list these two yet, so they are also written into the note.
-  const EXTRA = ['Clubs and maces', 'Core strength'];
+  const EXTRA = ['Clubs and maces', 'Core strength', 'Other'];
   (q.get('focus') || '').split(',').slice(0, 2).forEach((id) => { const f = SLUG[id]; const box = f && $$('#chips input').find((i) => i.value === f); if (box) { box.checked = true; st.focus.push(f); } });
   summary();
 
@@ -458,7 +458,7 @@ export function mountBooker() {
       location: { brea: 'brea', rsm: 'rancho-santa-margarita', corona: 'corona', home: 'in-home', online: 'online' }[st.loc],
       city: st.loc === 'home' ? st.city : null, company_website: $('#bk-hp').value,
       meta: { entry: 'booker', pack: st.pack === '1' ? 'one-session' : '12-pack', pace: st.pack === '1' ? undefined : st.pace + 'x', promo: ((v) => /^[A-Z0-9]{3,16}$/.test(v) ? v : undefined)(($$('[data-bk-promo]').map((i) => i.value.trim().toUpperCase()).find(Boolean)) || ''), slot: hour, part,
-        focus: st.focus.map((f) => Object.keys(SLUG).find((k) => SLUG[k] === f)), area: city ? city.area : undefined,
+        focus: st.focus.map((f) => Object.keys(SLUG).find((k) => SLUG[k] === f)).filter(Boolean), area: city ? city.area : undefined,
         first: $('#bk-first').checked || undefined, ai: ai ? ai.value : undefined, member: member || undefined },
     };
     $('#next').disabled = true; $('#next').textContent = 'Sending';

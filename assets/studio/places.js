@@ -25,7 +25,7 @@ export const GYMS = {
 };
 
 // Parts of a day a visitor can request where a place has no set hours that day.
-export const PARTS = [['Morning', '7 to 11 AM'], ['Midday', '11 AM to 3 PM'], ['Evening', '3 to 8 PM']];
+export const PARTS = [['Morning', '5 to 11 AM'], ['Midday', '11 AM to 3 PM'], ['Evening', '3 to 9 PM']];
 // How a gym takes bookings on a weekday: 'sched' (set hours), 'parts' (by request) or null (closed).
 export const gymMode = (loc, dow) => (!GYMS[loc].days.includes(dow) ? null : GYMS[loc].sched.includes(dow) ? 'sched' : 'parts');
 // A gym's schedule for one weekday: its byDay entry, when it has one, over its usual hours.

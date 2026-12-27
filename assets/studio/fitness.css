@@ -3973,3 +3973,92 @@ html:has(.gd-toc) { scroll-padding-top: 150px; }
 .fs-star { transform-origin: 32px 32px; animation: fs-breathe 4s ease-in-out infinite; } .fs-glint { transform-box: fill-box; transform-origin: center; animation: fs-glint 3.4s ease-in-out infinite; }
 @keyframes fs-turn { to { rotate: 360deg; } } @keyframes fs-breathe { 50% { scale: 1.06; } } @keyframes fs-glint { 0%, 100% { opacity: 0; scale: .3; } 50% { opacity: 1; scale: 1; } }
 @media (prefers-reduced-motion: reduce) { .fs-ring, .fs-gui, .fs-star, .fs-glint { animation: none; } }
+
+/* ===== The goal drawings, third set (2026-12-27). An interaction system for the nine picker cards: default, hover, pressed, confirm, selected.
+   Drawings: assets/studio/focusart.js. .fq holds the pose, .fm/.fm2/.fm3 move, .fp is the one coral pulse, .ft a strike's trail.
+   Idle loops run only while the card is on screen (.live) and are staggered by --i. Hover plays one sequence. Selection plays one
+   confirmation (.burst) and then rests in a finishing pose. Nothing bounces, flashes or throws particles. ===== */
+.nf-fa3 { overflow: visible; } .nf-fa3 * { transform-box: view-box; transform-origin: 0 0; } .nf-fa3 :is(.fq, .fm, .fm2, .fm3, .fb, .fl, .fpad) { transform-box: view-box; transform-origin: 32px 32px; } .nf-fa3 .fp, .nf-fa3 .ft { transform-box: fill-box; transform-origin: center; }
+.nf-fic.nf-fic-a { width: 84px; height: 84px; border-radius: 24px; background: radial-gradient(120% 120% at 28% 18%, #fff, var(--tint, #F4EFE6) 62%, color-mix(in srgb, var(--tint, #F4EFE6) 86%, #8C7A5A)); box-shadow: inset 0 0 0 1px rgba(18, 20, 22, .06), inset 0 -10px 16px -12px rgba(18, 20, 22, .18), 0 1px 0 #fff; transition: transform .22s cubic-bezier(.2, .8, .2, 1), box-shadow .3s, background .3s; }
+.nf-fic.nf-fic-a .nf-fa { width: 72px; height: 72px; transition: filter .3s; }
+.nf-fbtn:has(.nf-fic-a) { grid-template-columns: 84px 1fr; column-gap: 18px; border-width: 1px; border-color: rgba(18, 20, 22, .1); transition: transform .22s cubic-bezier(.2, .8, .2, 1), box-shadow .3s, border-color .25s, background .3s; }
+.nf-fbtn:has(.nf-fic-a)::after, .nf-fbtn.burst:has(.nf-fic-a)::after { content: none; animation: none; }
+.nf-fbtn.burst .nf-fic.nf-fic-a { animation: fz-chip .7s cubic-bezier(.2, .8, .2, 1); } @keyframes fz-chip { 0% { box-shadow: inset 0 0 0 1px rgba(18, 20, 22, .06), 0 0 0 0 rgba(255, 138, 107, .55); } 100% { box-shadow: inset 0 0 0 1px rgba(18, 20, 22, .06), 0 0 0 12px rgba(255, 138, 107, 0); } }
+.nf-fbtn:has(.nf-fic-a):active { transform: scale(.985); transition-duration: .12s; }
+.nf-fbtn[aria-pressed="true"]:has(.nf-fic-a) { border-color: #FF8A6B; background: #FFF8F4; box-shadow: 0 0 0 1px #FF8A6B, 0 18px 30px -24px rgba(201, 83, 47, .55); }
+.nf-fbtn[aria-pressed="true"] .nf-fic.nf-fic-a, .nf-fbtn[aria-pressed="true"]:hover .nf-fic.nf-fic-a { background: radial-gradient(120% 120% at 28% 18%, #fff, #FFEDE5 62%, #FFD9CC); box-shadow: inset 0 0 0 1px rgba(255, 138, 107, .5), inset 0 -10px 16px -12px rgba(201, 83, 47, .3); }
+/* The selection mark: a hairline ring that becomes a coral disc with a drawn check. */
+.nf-fbtn:has(.nf-fic-a) .nf-tick { border-width: 1.500px; border-color: #CFC8BC; background: #fff; transition: background .3s, border-color .3s, scale .22s cubic-bezier(.2, .8, .2, 1); }
+.nf-fbtn[aria-pressed="true"]:has(.nf-fic-a) .nf-tick { background: #FF8A6B; border-color: #FF8A6B; }
+.nf-fbtn[aria-pressed="true"]:has(.nf-fic-a) .nf-tick::after { border-color: #fff; animation: fz-check .32s cubic-bezier(.2, .8, .2, 1) .12s both; } @keyframes fz-check { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@media (hover: hover) {
+  .nf-fbtn:has(.nf-fic-a):hover { transform: translateY(-2.500px); border-color: rgba(18, 20, 22, .22); box-shadow: 0 22px 34px -26px rgba(18, 20, 22, .5); }
+  .nf-fbtn[aria-pressed="true"]:has(.nf-fic-a):hover { border-color: #FF8A6B; box-shadow: 0 0 0 1px #FF8A6B, 0 22px 34px -24px rgba(201, 83, 47, .6); }
+  .nf-fbtn:hover .nf-fic.nf-fic-a { transform: scale(1.045); background: radial-gradient(120% 120% at 28% 18%, #fff, var(--tint, #F4EFE6) 62%, color-mix(in srgb, var(--tint, #F4EFE6) 86%, #8C7A5A)); } .nf-fbtn:hover .nf-fa3 { filter: drop-shadow(0 3px 4px rgba(18, 20, 22, .16)); }
+  .nf-fbtn:not([aria-pressed="true"]):hover .nf-tick { border-color: #FF8A6B; scale: 1.12; }
+}
+/* The one coral pulse, shared: it plays once on selection. */
+.nf-fbtn.burst .fp { animation: fz-pulse .8s cubic-bezier(.2, .7, .2, 1) .15s both; } @keyframes fz-pulse { 0% { opacity: .9; scale: .7; } 100% { opacity: 0; scale: 1.5; } }
+.nf-fa3 .fq, .nf-fa3 .fm, .nf-fa3 .fm2, .nf-fa3 .fm3 { transition: transform .35s cubic-bezier(.2, .8, .2, 1), translate .35s cubic-bezier(.2, .8, .2, 1), rotate .35s cubic-bezier(.2, .8, .2, 1), scale .35s cubic-bezier(.2, .8, .2, 1), opacity .3s; }
+/* 01 Muscle building: light crosses the bar; hover is one controlled lift; selected, the plates seat. */
+.nf-fa3 .fsh { transform-box: fill-box; transform-origin: center; } .nf-fc.live [data-fa="muscle"] .fsh { animation: fz-sheen 6s ease-in-out infinite calc(var(--i, 0) * -.83s); } @keyframes fz-sheen { 0%, 100% { opacity: .2; translate: -5px 0; } 50% { opacity: .85; translate: 5px 0; } }
+.nf-fbtn:hover [data-fa="muscle"] .fq { animation: fz-lift .9s cubic-bezier(.3, 0, .2, 1); } @keyframes fz-lift { 40% { translate: 0 -5px; rotate: -5deg; } 62% { translate: 0 -5px; rotate: -5deg; } }
+[data-fa="muscle"] .fm2 { transform-box: fill-box; transform-origin: center; } .nf-fbtn.burst [data-fa="muscle"] .fm2 { animation: fz-seat .55s cubic-bezier(.3, 0, .2, 1); } @keyframes fz-seat { 0% { scale: 1.1 1; } 60% { scale: .97 1; } }
+.nf-fbtn[aria-pressed="true"] [data-fa="muscle"] .fq { rotate: 4deg; }
+/* 02 Fat loss: three contours breathe at their own pace; hover tightens them; selection is one ignition. */
+[data-fa="fat-loss"] .fm, [data-fa="fat-loss"] .fm2, [data-fa="fat-loss"] .fm3, [data-fa="fat-loss"] .fl { transform-origin: 32px 50px; }
+.nf-fc.live [data-fa="fat-loss"] .fm { animation: fz-fl1 7s ease-in-out infinite calc(var(--i, 0) * -.83s); } .nf-fc.live [data-fa="fat-loss"] .fm2 { animation: fz-fl2 5.2s ease-in-out infinite calc(var(--i, 0) * -.83s); } .nf-fc.live [data-fa="fat-loss"] .fm3 { animation: fz-fl3 3.8s ease-in-out infinite calc(var(--i, 0) * -.83s); }
+@keyframes fz-fl1 { 50% { scale: 1.015 1.03; rotate: -1.2deg; } } @keyframes fz-fl2 { 50% { scale: .97 1.06; rotate: 1.6deg; } } @keyframes fz-fl3 { 50% { scale: 1.06 1.12; } }
+.nf-fbtn:hover [data-fa="fat-loss"] .fq { animation: fz-flh .9s cubic-bezier(.3, 0, .2, 1); transform-origin: 32px 50px; } @keyframes fz-flh { 45% { scale: 1.07 1.1; } } .nf-fbtn:hover [data-fa="fat-loss"] .fl { opacity: .9; }
+.nf-fbtn.burst [data-fa="fat-loss"] .fq { animation: fz-ignite .8s cubic-bezier(.2, .8, .2, 1); transform-origin: 32px 50px; } @keyframes fz-ignite { 0% { scale: .55; opacity: .4; } 55% { scale: 1.1; opacity: 1; } }
+.nf-fbtn[aria-pressed="true"] [data-fa="fat-loss"] .fq { transform-origin: 32px 50px; scale: 1.04; } .nf-fbtn[aria-pressed="true"] [data-fa="fat-loss"] .fl { opacity: .9; }
+/* 03 Shoulder strength: the arm and club turn about the shoulder joint; the torso only breathes. */
+[data-fa="shoulders"] .fm { transform-origin: 42.500px 29.500px; } [data-fa="shoulders"] .fb { transform-origin: 30px 56px; } [data-fa="shoulders"] .fa { opacity: .0; transition: opacity .4s; }
+.nf-fc.live [data-fa="shoulders"] .fb { animation: fz-breath 6.5s ease-in-out infinite calc(var(--i, 0) * -.83s); } @keyframes fz-breath { 50% { scale: 1.012 1.018; } }
+.nf-fbtn:hover [data-fa="shoulders"] .fm { animation: fz-club .95s cubic-bezier(.4, 0, .2, 1); } @keyframes fz-club { 0% { rotate: 0deg; } 45% { rotate: 62deg; } 100% { rotate: 0deg; } } .nf-fbtn:hover [data-fa="shoulders"] .fa, .nf-fbtn[aria-pressed="true"] [data-fa="shoulders"] .fa { opacity: 1; }
+.nf-fbtn.burst [data-fa="shoulders"] .fm { animation: fz-club2 .85s cubic-bezier(.4, 0, .2, 1); } @keyframes fz-club2 { 0% { rotate: 0deg; } 50% { rotate: 70deg; } 100% { rotate: -8deg; } }
+.nf-fbtn[aria-pressed="true"] [data-fa="shoulders"] .fm { rotate: -8deg; }
+/* 04 Boxing: a guard that breathes; hover is one jab with a fine trail; selection is a jab and a cross. */
+.nf-fc.live [data-fa="boxing"] .fm { animation: fz-guard 5s ease-in-out infinite calc(var(--i, 0) * -.83s); } @keyframes fz-guard { 50% { translate: 0 -1.200px; rotate: -1.500deg; } }
+.nf-fbtn:hover [data-fa="boxing"] .fm { animation: fz-jab .7s cubic-bezier(.5, 0, .1, 1); } @keyframes fz-jab { 0% { translate: 0 0; } 22% { translate: -3px 0; } 42% { translate: 8px -1px; } 60% { translate: 8px -1px; } 100% { translate: 0 0; } }
+.nf-fbtn:hover [data-fa="boxing"] .ft { animation: fz-trail .7s ease-out; } @keyframes fz-trail { 0%, 25% { opacity: 0; translate: 0 0; } 45% { opacity: .35; translate: 6px 0; } 100% { opacity: 0; translate: 10px 0; } }
+.nf-fbtn.burst [data-fa="boxing"] .fm { animation: fz-onetwo .85s cubic-bezier(.5, 0, .1, 1); } @keyframes fz-onetwo { 0% { translate: 0 0; } 18% { translate: 7px 0; } 36% { translate: 0 0; } 56% { translate: 9px -1px; rotate: -4deg; } 72% { translate: 9px -1px; rotate: -4deg; } 100% { translate: 0 0; } }
+.nf-fbtn[aria-pressed="true"] [data-fa="boxing"] .fq { rotate: -5deg; translate: 1px -1px; }
+/* 05 Kickboxing: the hips turn over the standing foot and the shin lands on the pad. At rest the kick is landed, so the drawing reads without motion. */
+[data-fa="kickboxing"] .fm { transform-origin: 27.500px 34.500px; } [data-fa="kickboxing"] .fb { transform-origin: 25px 56px; } [data-fa="kickboxing"] .fpad { transform-origin: 55px 39px; }
+.nf-fc.live [data-fa="kickboxing"] .fb { animation: fz-stance 6s ease-in-out infinite calc(var(--i, 0) * -.83s); } @keyframes fz-stance { 50% { rotate: -1.200deg; } }
+.nf-fbtn:hover [data-fa="kickboxing"] .fm { animation: fz-kick .95s cubic-bezier(.5, 0, .15, 1); } @keyframes fz-kick { 0% { rotate: 0deg; } 30% { rotate: 62deg; } 44% { rotate: 62deg; } 62% { rotate: -3deg; } 76% { rotate: 0deg; } }
+.nf-fbtn:hover [data-fa="kickboxing"] .fb { animation: fz-hips .95s cubic-bezier(.5, 0, .15, 1); } @keyframes fz-hips { 30%, 44% { rotate: 5deg; } 62% { rotate: -4deg; } }
+.nf-fbtn:hover [data-fa="kickboxing"] .fpad, .nf-fbtn.burst [data-fa="kickboxing"] .fpad { animation: fz-pad .95s cubic-bezier(.3, 0, .2, 1); } @keyframes fz-pad { 0%, 58% { rotate: 0deg; } 68% { rotate: 7deg; } }
+.nf-fbtn:hover [data-fa="kickboxing"] .ft { animation: fz-swish .95s ease-out; } @keyframes fz-swish { 0%, 44% { opacity: 0; } 58% { opacity: .3; } 100% { opacity: 0; } }
+.nf-fbtn.burst [data-fa="kickboxing"] .fm { animation: fz-kick .95s cubic-bezier(.5, 0, .15, 1); } .nf-fbtn.burst [data-fa="kickboxing"] .fp { animation: fz-ripple .6s ease-out .55s both; transform-origin: right center; } @keyframes fz-ripple { 0% { opacity: .9; scale: .8; } 100% { opacity: 0; scale: 1.5; } }
+/* 06 Conditioning: a steady trace; hover raises rate and amplitude; selection sweeps the dial once. */
+[data-fa="conditioning"] .fm { transform-origin: 32px 31px; } [data-fa="conditioning"] .fd { transform-box: fill-box; transform-origin: center; } [data-fa="conditioning"] .fg { transition: stroke-dasharray .7s cubic-bezier(.3, 0, .2, 1); }
+.nf-fc.live [data-fa="conditioning"] .fm { animation: fz-beat 1.6s ease-in-out infinite calc(var(--i, 0) * -.83s); } .nf-fc.live [data-fa="conditioning"] .fd { animation: fz-dot 1.6s ease-in-out infinite calc(var(--i, 0) * -.83s); } @keyframes fz-beat { 0%, 60%, 100% { scale: 1 1; } 12% { scale: 1 1.14; } 24% { scale: 1 .96; } } @keyframes fz-dot { 0%, 60%, 100% { scale: 1; } 12% { scale: 1.5; } }
+.nf-fbtn:hover [data-fa="conditioning"] .fm { animation: fz-beat2 .5s ease-in-out 2; } @keyframes fz-beat2 { 30% { scale: 1 1.4; } 60% { scale: 1 .9; } } .nf-fbtn:hover [data-fa="conditioning"] .fg { stroke-dasharray: 52 100; }
+.nf-fbtn.burst [data-fa="conditioning"] .fg { animation: fz-surge .9s cubic-bezier(.3, 0, .2, 1); } @keyframes fz-surge { 0% { stroke-dasharray: 34 100; } 55% { stroke-dasharray: 72 100; } 100% { stroke-dasharray: 60 100; } } .nf-fbtn[aria-pressed="true"] [data-fa="conditioning"] .fg { stroke-dasharray: 60 100; }
+/* 07 Mobility: the top arm opens through the thoracic spine along its arc. */
+[data-fa="mobility"] .fm { transform-origin: 38.500px 32.500px; } [data-fa="mobility"] .fb { transform-origin: 30px 56px; } [data-fa="mobility"] .fa { opacity: .55; transition: opacity .4s; }
+.nf-fc.live [data-fa="mobility"] .fb { animation: fz-breath 7.5s ease-in-out infinite calc(var(--i, 0) * -.83s); }
+.nf-fbtn:hover [data-fa="mobility"] .fm { animation: fz-open 1s cubic-bezier(.4, 0, .2, 1); } @keyframes fz-open { 0% { rotate: 0deg; } 40% { rotate: -96deg; } 55% { rotate: -96deg; } 100% { rotate: 0deg; } } .nf-fbtn:hover [data-fa="mobility"] .fa, .nf-fbtn[aria-pressed="true"] [data-fa="mobility"] .fa { opacity: 1; }
+.nf-fbtn.burst [data-fa="mobility"] .fm { animation: fz-open2 .85s cubic-bezier(.4, 0, .2, 1); } @keyframes fz-open2 { 0% { rotate: -96deg; } 100% { rotate: 6deg; } } .nf-fbtn[aria-pressed="true"] [data-fa="mobility"] .fm { rotate: 6deg; }
+/* 08 Clubs and maces: each turns about its grip; hover is one coordinated swing; selected, they settle crossed with a highlight. */
+[data-fa="clubs"] .fq { transform-origin: 32px 36px; }
+.nf-fc.live [data-fa="clubs"] .fq { animation: fz-sway 8s ease-in-out infinite calc(var(--i, 0) * -.83s); } @keyframes fz-sway { 50% { rotate: 2.500deg; } }
+.nf-fbtn:hover [data-fa="clubs"] .fm { animation: fz-mace 1s cubic-bezier(.4, 0, .2, 1); } .nf-fbtn:hover [data-fa="clubs"] .fm2 { animation: fz-clubsw 1s cubic-bezier(.4, 0, .2, 1); }
+@keyframes fz-mace { 50% { rotate: 44deg; } } @keyframes fz-clubsw { 50% { rotate: -44deg; } }
+.nf-fa3[data-fa="clubs"] .fm, .nf-fa3[data-fa="clubs"] .fm2 { transform-origin: 32px 36px; }
+.nf-fbtn.burst [data-fa="clubs"] .fq { animation: fz-cross .8s cubic-bezier(.3, 0, .2, 1); } @keyframes fz-cross { 0% { scale: .9; rotate: -14deg; } 60% { scale: 1.04; rotate: 2deg; } } .nf-fbtn[aria-pressed="true"] [data-fa="clubs"] .fq { scale: 1.04; }
+/* 09 Core strength: the plank breathes; hover traces shoulder to hip; selection sends one line through the trunk. */
+[data-fa="core"] .fm { transform-origin: 18px 46px; } [data-fa="core"] .fc { stroke-dashoffset: 0; opacity: .5; transition: opacity .3s; }
+.nf-fc.live [data-fa="core"] .fm { animation: fz-plank 6s ease-in-out infinite calc(var(--i, 0) * -.83s); } @keyframes fz-plank { 50% { rotate: -.8deg; } }
+.nf-fbtn:hover [data-fa="core"] .fc { opacity: 1; animation: fz-trace .9s cubic-bezier(.3, 0, .2, 1); } @keyframes fz-trace { 0% { stroke-dashoffset: 100; } 100% { stroke-dashoffset: 0; } }
+.nf-fbtn.burst [data-fa="core"] .fc { animation: fz-trace .8s cubic-bezier(.3, 0, .2, 1); } .nf-fbtn[aria-pressed="true"] [data-fa="core"] .fc { opacity: 1; stroke-width: 2; }
+/* The plan bar: a count, and one highlight when the second goal completes the pair. */
+.nf-fn { display: inline-grid; place-items: center; min-width: 38px; height: 24px; margin: 0 10px 0 0; padding: 0 8px; border-radius: 99px; background: rgba(255, 255, 255, .12); box-shadow: 0 0 0 1px rgba(255, 255, 255, .22) inset; font: 600 11.500px/1 var(--mono); font-style: normal; letter-spacing: .06em; color: #fff; vertical-align: 2px; transition: background .3s, color .3s, box-shadow .3s; }
+.nf-fbar[data-n="2"] .nf-fn { background: #FF8A6B; color: #121416; box-shadow: none; animation: fz-count .5s cubic-bezier(.2, .8, .2, 1); } @keyframes fz-count { 0% { scale: .8; } 60% { scale: 1.12; } }
+.nf-fbar.fz-ready { animation: fz-ready .9s cubic-bezier(.2, .8, .2, 1); } @keyframes fz-ready { 0% { box-shadow: 0 0 0 0 rgba(255, 138, 107, .6); } 100% { box-shadow: 0 0 0 14px rgba(255, 138, 107, 0); } }
+.nf-fbtn.fz-swap { animation: fz-swap .5s ease-out; } @keyframes fz-swap { 0% { background: #F3EDE4; } }
+@media (max-width: 560px) { .nf-fbtn:has(.nf-fic-a) { grid-template-columns: 64px 1fr; column-gap: 12px; } .nf-fic.nf-fic-a { width: 64px; height: 64px; border-radius: 19px; } .nf-fic.nf-fic-a .nf-fa { width: 56px; height: 56px; } }
+.qk-goal .nf-fa3 *, .st-chip .nf-fa3 *, .ch-i .nf-fa3 * { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .nf-fa3 *, .nf-fbtn.burst .nf-fic.nf-fic-a, .nf-fbar.fz-ready, .nf-fbar .nf-fn, .nf-fbtn.fz-swap, .nf-fbtn[aria-pressed="true"]:has(.nf-fic-a) .nf-tick::after { animation: none !important; } .nf-fbtn:has(.nf-fic-a), .nf-fic.nf-fic-a { transition: none; } .nf-fbtn:has(.nf-fic-a):hover { transform: none; } .nf-fbtn:hover .nf-fic.nf-fic-a { transform: none; } }

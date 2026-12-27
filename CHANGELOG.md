@@ -3,6 +3,7 @@
 One line per working day. Detail lives in `docs/session-YYYY-MM-DD-*.md`.
 
 ## 2026-12-27
+- The nine goal drawings redrawn (graphite, steel, ivory, coral) with a five-state interaction system; friends special star medal.
 - Member door rebuilt on the 12-pack stage layout so both answers look and size the same.
 - Watch page: platform and topic filters, YouTube support, breadcrumb, footer link.
 - Member door wording (inquire, exclusive member pricing, friend and returning client ticks); "I confirm by email" notes removed.

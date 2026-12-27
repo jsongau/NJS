@@ -243,9 +243,9 @@ function mountFocus() {
     const href = '/fitness/book?pack=12' + (picked.length ? '&focus=' + picked.join(',') : '');
     go.setAttribute('href', href);
     if (fbar) fbar.dataset.n = picked.length;
-    if (!picked.length) { wheel(picked); sum.innerHTML = '<b>Pick your two</b>The two goals that matter most to you. Twelve weeks, full focus.'; return; }
+    if (!picked.length) { wheel(picked); sum.innerHTML = '<b><em class="nf-fn">0/2</em>Pick your two</b>The two goals that matter most to you. Twelve weeks, full focus.'; return; }
     const text = picked.map(name).join(' + ');
-    sum.innerHTML = '<b>' + text + '</b>' + (wheel(picked) || 'Your 12-pack is built around ' + (picked.length === 1 ? 'this' : 'these') + '.');
+    sum.innerHTML = '<b><em class="nf-fn">' + picked.length + '/2</em>' + text + '</b>' + (wheel(picked) || 'Your 12-pack is built around ' + (picked.length === 1 ? 'this' : 'these') + '.');
     if (bar) { bar.innerHTML = '<b>' + text + '</b>Your 12-pack focus'; barGo.setAttribute('href', href); }
   };
   list.addEventListener('click', (e) => {
@@ -253,8 +253,10 @@ function mountFocus() {
     if (!b) return;
     const id = b.dataset.focus, i = picked.indexOf(id);
     if (i >= 0) picked.splice(i, 1);
-    else { picked.push(id); if (picked.length > FOCUS_MAX) picked.shift(); replay(b, 'burst'); track('goal_picked', { detail: id }); }
+    else { picked.push(id); if (picked.length > FOCUS_MAX) { const out = picked.shift(), ob = $('.nf-fbtn[data-focus="' + out + '"]', list); if (ob) replay(ob, 'fz-swap'); } replay(b, 'burst'); track('goal_picked', { detail: id }); }
     render();
+    // Two goals complete the pair: one highlight runs across the plan bar. A third pick replaces the oldest, and that card shows it.
+    if (fbar && i < 0 && picked.length === FOCUS_MAX) replay(fbar, 'fz-ready');
   });
   // A soft light follows the pointer across each card.
   list.addEventListener('pointermove', (e) => {

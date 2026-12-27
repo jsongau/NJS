@@ -103,3 +103,6 @@ other audiences; they justify a choice, they are not proof of a result here.
 
 None of this has been measured on nathanjsong.com. The next step is to count booking-step starts and sends
 in `studio_events` (`book_step`, `lead_sent`) before and after, then test one headline against another.
+
+## The coach block on the fitness home (2026-12-26)
+Read before writing an "about the coach" block: trainer bio guides (Trainerize, ISSA, Square, Squarespace) agree on a short who-I-am line, brief credentials, what the first session is like, and one clear next step at the end. So: name, one paragraph, four short facts, one button, one quiet story link. No stat tiles (Jay took "3 disciplines" and "400+ hours of yoga" off). Every fact must already be stated elsewhere on the site.

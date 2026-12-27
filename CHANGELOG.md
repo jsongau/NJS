@@ -3,6 +3,7 @@
 One line per working day. Detail lives in `docs/session-YYYY-MM-DD-*.md`.
 
 ## 2026-12-26
+- Nine goal drawings redrawn in full colour; "Your coach" redone as a framed card that opens on scroll, stat tiles removed.
 - Open times: seven day tiles for every gym (closed days greyed); intro and steps rewritten around the action.
 - Online bookable every day; questions section and its FAQ data off the fitness home; closing card slimmed to one band.
 - NJS Athletes: sponsoring is live as a request (sheet on the roster, a "Who belongs on my roster?" card, a link in the About menu). It writes a `sponsor` lead; Jay replies with a payment link.

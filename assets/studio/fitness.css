@@ -3629,3 +3629,48 @@ html:has(.gd-toc) { scroll-padding-top: 150px; }
 /* Open times: a day the picked gym does not take stays in its tile, greyed (so the row of seven never reflows when the gym changes). */
 .nf-day.nf-day-off, .nf-day.nf-day-off:hover { background: repeating-linear-gradient(135deg, #F3EDE7 0 6px, #EDE6DE 6px 12px); opacity: .5; cursor: default; } .nf-day.nf-day-off b { color: var(--ink-3); } .nf-day.nf-day-off .nf-day-n { background: none; color: var(--ink-3); }
 @media (min-width: 900px) { .nf-final.fin.fin2 { grid-template-columns: minmax(0, 1.150fr) minmax(0, 1fr); } } .nf-final.fin2 h2 { font-size: clamp(24px, 2.700vw, 40px); }
+
+/* Your coach, redone (.cx-*): a thick coral frame, a picture panel and a white panel. The frame opens up as it scrolls into view
+   (.cx-wait is set by script and removed when a quarter of it is on screen; without script, or with reduced motion, it is simply open). */
+.cx { display: grid; grid-template-columns: minmax(0, 1.050fr) minmax(0, 1fr); gap: 12px; padding: 12px; border-radius: 44px; background: linear-gradient(135deg, #FF8A6B, #F2B544); box-shadow: 0 40px 60px -44px rgba(168, 67, 31, .6); transition: clip-path 1s cubic-bezier(.2, .9, .2, 1), scale 1s cubic-bezier(.2, .9, .2, 1); clip-path: inset(0 round 44px); }
+.cx-art { display: grid; place-items: center; min-height: 420px; padding: 24px; border-radius: 32px; background: radial-gradient(120% 90% at 70% 20%, #2A2F36, #121416 70%); overflow: hidden; transition: translate .9s cubic-bezier(.2, .9, .2, 1) .1s, opacity .7s .1s; }
+.cx-art .nf-art-coach { max-width: 520px; }
+.cx-t { display: grid; align-content: center; gap: 16px; padding: clamp(24px, 3.400vw, 52px); border-radius: 32px; background: #fff; transition: translate .9s cubic-bezier(.2, .9, .2, 1) .18s, opacity .7s .18s; }
+.cx-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; } .cx-tags span { padding: 8px 12px; border-radius: 10px; background: #FFF1EA; font: 700 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #A8431F; }
+.cx-t h2 { margin: 0; font-size: clamp(30px, 3.600vw, 50px); letter-spacing: -.045em; line-height: 1.02; }
+.cx-l { margin: 0; font-size: 16.500px; line-height: 1.55; color: var(--ink-2); max-width: 52ch; }
+.cx-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; } .cx-list li { position: relative; padding-left: 20px; font: 650 15.500px/1.35 var(--sans); color: var(--ink); } .cx-list li::before { content: ""; position: absolute; left: 0; top: .500em; width: 8px; height: 8px; border-radius: 50%; background: #FF8A6B; }
+.cx-go { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 4px; } .cx-btn { gap: 10px; min-height: 54px; } .cx-btn svg { width: 20px; height: 20px; transition: translate .25s; }
+@media (hover: hover) { .cx-btn:hover svg { translate: 4px 0; } }
+.cx-more { display: inline-flex; align-items: center; min-height: 44px; font: 700 16px/1 var(--sans); color: var(--ink); text-decoration: underline; text-decoration-color: #FF8A6B; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.cx-aka { margin: 0; font-size: 12.500px; color: var(--ink-3); }
+.cx.cx-wait { clip-path: inset(7% 6% round 60px); scale: .97; } .cx.cx-wait .cx-art { translate: -28px 0; opacity: .5; } .cx.cx-wait .cx-t { translate: 28px 0; opacity: 0; }
+@media (max-width: 899px) { .cx { grid-template-columns: 1fr; padding: 9px; gap: 9px; border-radius: 34px; clip-path: inset(0 round 34px); } .cx-art { min-height: 0; padding: 14px; border-radius: 26px; } .cx-art .nf-art-coach { max-width: 360px; } .cx-t { border-radius: 26px; } .cx.cx-wait .cx-art, .cx.cx-wait .cx-t { translate: 0 22px; } }
+@media (prefers-reduced-motion: reduce) { .cx, .cx-art, .cx-t { transition: none; } }
+
+/* The goal drawings (assets/studio/focusart.js): full colour on a tinted chip. A picked goal keeps its colours: white chip, coral ring. */
+.nf-fic.nf-fic-a { width: 76px; height: 76px; border-radius: 22px; background: var(--tint, var(--surface-2)); } .nf-fa { display: block; width: 62px; height: 62px; overflow: visible; }
+.nf-fbtn[aria-pressed="true"] .nf-fic.nf-fic-a, .nf-fbtn[aria-pressed="true"]:hover .nf-fic.nf-fic-a { background: #fff; box-shadow: 0 0 0 3px #FF8A6B, 0 12px 18px -12px rgba(168, 67, 31, .6); }
+@media (hover: hover) { .nf-fbtn:hover .nf-fic.nf-fic-a { background: var(--tint); transform: translateY(-3px) scale(1.050); } }
+.nf-fa * { transform-box: fill-box; transform-origin: center; }
+.fa-spark { animation: fa-twinkle 2.600s ease-in-out infinite; } .fa-spark + .fa-spark { animation-delay: -1.200s; }
+@keyframes fa-twinkle { 0%, 100% { scale: 1; opacity: 1; } 50% { scale: .55; opacity: .5; } }
+.nf-fbtn:hover .fa-lift, .nf-fbtn[aria-pressed="true"] .fa-lift { animation: fa-lift 1.200s cubic-bezier(.3, 0, .3, 1) infinite; } @keyframes fa-lift { 50% { translate: 0 -3px; rotate: 6deg; } }
+.fa-flame { transform-origin: 50% 100%; animation: fa-flame 1.800s ease-in-out infinite; } .fa-flame2 { transform-origin: 50% 100%; animation: fa-flame 1.300s ease-in-out infinite reverse; } @keyframes fa-flame { 50% { scale: 1.040 .960; rotate: -2deg; } }
+.fa-ember { animation: fa-ember 2.200s ease-out infinite; } .fa-ember + .fa-ember { animation-delay: -1.100s; } @keyframes fa-ember { from { translate: 0 6px; opacity: 0; } 40% { opacity: 1; } to { translate: 0 -8px; opacity: 0; } }
+.nf-fbtn:hover .fa-arm, .nf-fbtn[aria-pressed="true"] .fa-arm { transform-origin: 0% 100%; animation: fa-arm 1.600s ease-in-out infinite; } @keyframes fa-arm { 50% { rotate: -16deg; } }
+.fa-orbit { animation: fa-dash 1.600s linear infinite; } @keyframes fa-dash { to { stroke-dashoffset: -13; } }
+.nf-fbtn:hover .fa-jab, .nf-fbtn[aria-pressed="true"] .fa-jab { animation: fa-jab .900s cubic-bezier(.3, 0, .2, 1) infinite; } @keyframes fa-jab { 30% { translate: 4px -2px; } 55% { translate: -1px 0; } }
+.fa-hit { opacity: 0; } .nf-fbtn:hover .fa-hit, .nf-fbtn[aria-pressed="true"] .fa-hit { animation: fa-hit .900s ease-out infinite; } @keyframes fa-hit { 0%, 20% { opacity: 0; scale: .6; } 35% { opacity: 1; scale: 1; } 70%, 100% { opacity: 0; scale: 1.200; } }
+.nf-fbtn:hover .fa-kick, .nf-fbtn[aria-pressed="true"] .fa-kick { transform-origin: 12% 85%; animation: fa-kick .900s cubic-bezier(.3, 0, .2, 1) infinite; } @keyframes fa-kick { 0%, 100% { rotate: 7deg; } 32% { rotate: -3deg; } }
+.nf-fbtn:hover .fa-pad, .nf-fbtn[aria-pressed="true"] .fa-pad { animation: fa-pad .900s ease-out infinite; } @keyframes fa-pad { 34% { translate: 2.500px 0; } 60% { translate: 0 0; } }
+.fa-beat { animation: fa-beat 1.200s ease-in-out infinite; } @keyframes fa-beat { 12% { scale: 1.060; } 24% { scale: 1; } 36% { scale: 1.040; } 48% { scale: 1; } }
+.fa-pulse { stroke-dasharray: 22 90; animation: fa-pulse 1.800s linear infinite; } @keyframes fa-pulse { from { stroke-dashoffset: 112; } to { stroke-dashoffset: 0; } }
+.nf-fbtn:hover .fa-bend, .nf-fbtn[aria-pressed="true"] .fa-bend { transform-origin: 50% 100%; animation: fa-bend 2.400s ease-in-out infinite; } @keyframes fa-bend { 50% { rotate: -6deg; } }
+.nf-fbtn:hover .fa-club, .nf-fbtn[aria-pressed="true"] .fa-club { transform-origin: 0% 100%; animation: fa-club 1.800s ease-in-out infinite; } @keyframes fa-club { 50% { rotate: -12deg; } }
+.nf-fbtn:hover .fa-mace, .nf-fbtn[aria-pressed="true"] .fa-mace { transform-origin: 100% 100%; animation: fa-mace 1.800s ease-in-out infinite; } @keyframes fa-mace { 50% { rotate: 9deg; } }
+.fa-glow { animation: fa-glow 2.400s ease-in-out infinite; } .fa-glow2 { animation: fa-glow 2.400s ease-in-out infinite -.600s; } @keyframes fa-glow { 50% { scale: 1.250; opacity: .15; } }
+.qk-goal .qk-art { width: 34px; height: 34px; border-radius: 11px; background: var(--tint, #F3EDE7); } .qk-goal .qk-art .nf-fa { width: 28px; height: 28px; } .qk-goal .nf-fa * { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .nf-fa * { animation: none !important; } }
+.nf-fbtn:has(.nf-fic-a) { grid-template-columns: 76px 1fr; column-gap: 16px; } .nf-fbtn .nf-fic.nf-fic-a { grid-row: 1 / 3; align-self: center; margin: 0; }
+@media (max-width: 560px) { .nf-fbtn:has(.nf-fic-a) { grid-template-columns: 60px 1fr; column-gap: 12px; } .nf-fic.nf-fic-a { width: 60px; height: 60px; border-radius: 18px; } .nf-fa { width: 50px; height: 50px; } }

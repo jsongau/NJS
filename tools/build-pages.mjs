@@ -13,6 +13,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { GYMS as COACH_GYMS, KIND_SYM, kindJewel } from '../assets/studio/places.js';
+import { FOCUS_ART, focusArt, focusTint } from '../assets/studio/focusart.js';
 import { ANIMALS as ATH_ANIMALS, avatar as athAvatar } from '../assets/studio/portal/avatars.js';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const P = join(ROOT, 'partials/studio');
@@ -816,9 +817,10 @@ const PICK_ICON = {
   clubs: '<path d="M8 58h48" opacity=".35"/><g class="nf-a-swing"><path d="M22 50L40 16" stroke-width="3"/><path class="a" d="M36 20l8-12 6 4-8 12z" stroke="none"/><path d="M36 20l8-12 6 4-8 12z"/></g><path d="M44 50L28 22" stroke-width="3" opacity=".55"/><circle cx="26" cy="18" r="6" opacity=".55"/>',
   core: '<circle class="nf-a-breathe a" cx="32" cy="34" r="9" stroke="none" opacity=".85"/><path d="M22 10c-3 10-3 16 0 24s3 14 0 22M42 10c3 10 3 16 0 24s-3 14 0 22"/><path d="M26 26h12M25 34h14M26 42h12"/>',
 };
+for (const [pid] of FOCUS.filter(([id]) => id !== 'muay-thai' && id !== 'pilates').concat(PICK_MORE)) if (!FOCUS_ART[pid]) throw new Error('no goal drawing for ' + pid + ' in assets/studio/focusart.js');
 const PICKS = FOCUS.filter(([id]) => id !== 'muay-thai' && id !== 'pilates').map((f) => f[0] === 'mobility' ? [f[0], 'Mobility', f[2], f[3]] : f).concat(PICK_MORE);
 function renderFocus() {
-  const card = ([id, name, line, href], i) => '      <li class="nf-fc" style="--i:' + i + '"><button type="button" class="nf-fbtn" data-focus="' + id + '" data-p="' + [(PATH.focus[id] || PICK_P[id]).main].concat((PATH.focus[id] || PICK_P[id]).also).join(' ') + '" aria-pressed="false"><span class="nf-fic">' + FI(FOCUS_ICONS[id] || PICK_ICON[id]) + '</span><b>' + esc(name) + '</b><span>' + esc(line) + '</span><i class="nf-tick" aria-hidden="true"></i></button><a class="nf-flink" href="' + href + '" aria-label="Learn more about ' + esc(name) + '">See the plan</a></li>';
+  const card = ([id, name, line, href], i) => '      <li class="nf-fc" style="--i:' + i + '"><button type="button" class="nf-fbtn" data-focus="' + id + '" data-p="' + [(PATH.focus[id] || PICK_P[id]).main].concat((PATH.focus[id] || PICK_P[id]).also).join(' ') + '" aria-pressed="false"><span class="nf-fic nf-fic-a" style="--tint:' + focusTint(id) + '">' + focusArt(id) + '</span><b>' + esc(name) + '</b><span>' + esc(line) + '</span><i class="nf-tick" aria-hidden="true"></i></button><a class="nf-flink" href="' + href + '" aria-label="Learn more about ' + esc(name) + '">See the plan</a></li>';
   return ['<section class="nf-sec" id="focus" aria-labelledby="focus-h">', '  <div class="wrap">',
     '    <div class="nf-h"><div><p class="nf-k">Your focus</p><h2 id="focus-h"><span>Two goals.</span><span>Twelve weeks.</span></h2></div><p>Pick the two goals that matter most to you. Twelve weeks on two goals gets results; spreading across five does not. I build every session around them, and you add more in your next pack.</p></div>',
     '    <ul class="nf-focus" data-nf-focus>', ...PICKS.map(card), '    </ul>',
@@ -1288,7 +1290,7 @@ function expand(text, seen = []) {
     if (m[1] === 'nf-social') return renderSocial();
     if (m[1] === 'ask-fit') return renderAsk('fit');
     if (m[1] === 'ask-biz') return renderAsk('biz');
-    if (m[1] === 'nf-quick-goals') return PICKS.map(([id, name]) => '          <button type="button" class="qk-goal" data-v="' + id + '"' + (PICK_P[id] ? ' data-x="1"' : '') + ' data-n="' + esc(name) + '" aria-pressed="false"><i>' + FI(FOCUS_ICONS[id] || PICK_ICON[id]) + '</i><span>' + esc(name) + '</span></button>').join('\n');
+    if (m[1] === 'nf-quick-goals') return PICKS.map(([id, name]) => '          <button type="button" class="qk-goal" data-v="' + id + '"' + (PICK_P[id] ? ' data-x="1"' : '') + ' data-n="' + esc(name) + '" aria-pressed="false"><i class="qk-art" style="--tint:' + focusTint(id) + '">' + focusArt(id) + '</i><span>' + esc(name) + '</span></button>').join('\n');
     if (m[1].startsWith('nf-tiles-')) return renderTiles(m[1].slice(9));
     if (m[1].startsWith('nf-fart-')) return renderFocusArt(m[1].slice(8));
     if (m[1].startsWith('nf-wheel-')) return renderWheel(m[1].slice(9));

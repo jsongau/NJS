@@ -1163,3 +1163,14 @@ export function mountFitness() {
     root.classList.add('is-auto'); let i = 0; const step = () => { if (mine) return; i++; if (i > 2) { timer = setTimeout(() => { if (!mine) { show(0); root.classList.remove('is-auto'); } }, 3200); return; } show(i); timer = setTimeout(step, 3200); }; timer = setTimeout(step, 3400);
   }, { threshold: .6 }).observe(root);
 })();
+
+// Your coach: the frame opens up when a quarter of it has scrolled into view (once). Without IntersectionObserver, or with reduced
+// motion, it is left open.
+(() => {
+  const cx = document.querySelector('[data-cx]');
+  if (!cx || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (cx.getBoundingClientRect().top < innerHeight * .75) return;
+  cx.classList.add('cx-wait');
+  const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { cx.classList.remove('cx-wait'); io.disconnect(); } }, { threshold: .25 });
+  io.observe(cx);
+})();

@@ -54,8 +54,8 @@ export function mountBookFx() {
     }
     if (step === 1) return [next, 'Pick a focus if you like, then continue'];
     const nm = bk.querySelector('#bk-name'), em = bk.querySelector('#bk-email');
-    if (nm && !nm.value.trim()) return [nm, 'Your name'];
-    if (em && !em.value.trim()) return [em, 'Your email'];
+    if (nm && !nm.value.trim()) return [nm.closest('label') || nm, 'Your name'];
+    if (em && !em.value.trim()) return [em.closest('label') || em, 'Your email'];
     return [next, 'Send it to me'];
   };
   const fly = (scroll) => {
@@ -82,19 +82,18 @@ export function mountBookFx() {
   const src = bk.querySelector('[data-bkp]');
   if (src) {
     const dock = document.createElement('nav'); dock.className = 'bkd'; dock.setAttribute('aria-label', 'Your booking progress'); dock.hidden = true;
-    document.body.appendChild(dock);
+    const hero = document.querySelector('.nf-hero.bh'); if (hero) hero.before(dock); else document.body.appendChild(dock);
     const TICK = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.500 6.300l2.300 2.300 4.700-5.200"/></svg>';
-    const place = () => { const on = matchMedia('(min-width: 961px)').matches && bk.getBoundingClientRect().top < innerHeight * .72 && bk.getBoundingClientRect().bottom > 220 && bk.dataset.sent !== '1';
-      dock.hidden = !on; if (!on) return; const col = (rooms.day && rooms.day.getClientRects().length ? rooms.day : bk.querySelector('.nav') || bk).getBoundingClientRect();
-      dock.style.left = Math.round(col.left + col.width / 2) + 'px'; dock.style.maxWidth = Math.round(col.width) + 'px'; };
+    // It is a strip of its own under the header (sticky, in the page's flow), so at rest it covers nothing.
+    const place = () => { dock.hidden = !matchMedia('(min-width: 961px)').matches || bk.dataset.sent === '1'; };
     const sync = () => { const btns = [...src.querySelectorAll('[data-bkp-go]')]; if (!btns.length) return;
       const n = src.querySelector('[data-bkp-n]'), nx = src.querySelector('[data-bkp-next]');
       const html = btns.map((b, i) => '<button type="button" data-bkd="' + i + '" class="' + (b.classList.contains('is-done') ? 'is-done' : '') + (b.classList.contains('is-next') ? ' is-next' : '') + '"' + (b.disabled ? ' disabled' : '') + '><i>' + TICK + '</i><span>' + b.textContent.trim() + '</span></button>').join('') +
         '<p><b>' + (n ? n.textContent : '') + '</b><span>' + (nx ? nx.textContent : '') + '</span></p>';
-      if (dock.dataset.h !== html) { dock.dataset.h = html; dock.innerHTML = html; } place(); };
+      if (dock.dataset.h !== html) { dock.dataset.h = html; dock.innerHTML = '<div class="bkd-in">' + html + '</div>'; } place(); };
     dock.addEventListener('click', (e) => { const b = e.target.closest('[data-bkd]'); if (!b) return; const t = src.querySelectorAll('[data-bkp-go]')[+b.dataset.bkd]; if (t) t.click(); });
     new MutationObserver(sync).observe(src, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['class', 'disabled'] });
-    addEventListener('scroll', place, { passive: true }); addEventListener('resize', place); sync();
+    addEventListener('resize', place); sync();
   }
   paint();
 }

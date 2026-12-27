@@ -1222,6 +1222,7 @@ export function mountFitness() {
   gos.forEach((b, k) => b.addEventListener('click', () => show(k)));
   prev.addEventListener('click', () => show(at - 1)); next.addEventListener('click', () => show(at === panes.length - 1 ? 0 : at + 1));
   st.querySelector('.st-rail').addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); show(at + 1, true); } else if (e.key === 'ArrowLeft') { e.preventDefault(); show(at - 1, true); } });
+  document.querySelectorAll('[data-st-jump]').forEach((l) => l.addEventListener('click', () => show(+l.dataset.stJump)));
   show(0);
 })();
 // My week: mark today's column.

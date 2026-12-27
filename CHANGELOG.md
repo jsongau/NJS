@@ -3,6 +3,7 @@
 One line per working day. Detail lives in `docs/session-YYYY-MM-DD-*.md`.
 
 ## 2026-12-27
+- Coach page rebuilt as a whole: new hero with the bag scene, jump row, How I coach steps, proof tied to the story chapters; bio updated in Quick answers and llms.txt.
 - Coach page schedule: "My class schedule", morning and evening bands, one card per class, open slots before, between and after classes.
 - Coach page: My story rebuilt as seven chapters on an interactive stage with socials; My week is a seven-column calendar from Sunday in the gyms' colours.
 - One-session card rebuilt: "Change your habits. Change your life.", three pillars (mindset, nutrition, habit change), platinum booking card with no price on it, a ticket-style code slot that carries the code to the booking page. Online wording carries the same three pillars.

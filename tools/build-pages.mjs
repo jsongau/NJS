@@ -296,7 +296,7 @@ const coachWeek = () => [1, 2, 3, 4, 5, 6, 0].map((d) => ({ d, items: Object.key
   const all = set.concat((g.also || {})[d] || []);
   return all.length ? { id, g, all, priv: g.sched.includes(d) } : null; }).filter(Boolean) }));
 const COACH_QA = [
-  ['Who is Nathan J. Song?', 'Nathan J. Song is a kickboxing and boxing coach and personal trainer in Orange County, the Inland Empire and Los Angeles, California. He trains functional mobility and dynamic striking, with experience in fat loss and muscle building, and teaches steel clubs and maces.'],
+  ['Who is Nathan J. Song?', 'Nathan J. Song is a kickboxing and boxing coach and personal trainer in Orange County, the Inland Empire and Los Angeles, California. He trains functional mobility and dynamic striking, with experience in fat loss and muscle building, and teaches steel clubs and maces. He wrestled in high school, coached clients in Sydney, Australia, and came back to training and his first fight after a concussion in 2018.'],
   ['Are Nathan Song and Jiaming Song the same coach?', 'Yes. Nathan J. Song is also known as Nathan Song and Jiaming Song. All three names are the same coach.'],
   ['Does Nathan J. Song train people in Los Angeles?', 'Yes. Today that is in-home training at the client\'s residence across East Los Angeles, or online by live video. A Los Angeles gym is coming soon; until then the closest gym is in North Orange County.'],
   ['Where does Nathan J. Song coach?', 'He coaches at ' + Object.values(COACH_GYMS).map((g) => g.name === '9Round RSM' ? '9Round in Rancho Santa Margarita' : g.name).join(', ').replace(/, ([^,]*)$/, ' and $1') + ', and offers in-home sessions across Southern California and live sessions online.'],
@@ -351,6 +351,27 @@ const STORY = [
   ['After Covid', 'boxing', 'I made up for lost time.', 'I hired great coaches who pushed me, and I trained very hard to make up for the years I lost. I had my first fight, with reformer Pilates as my edge against younger competition and my way of staying injury free.', '<a class="st-link" href="/fitness/striking">See striking</a>'],
   ['Now', 'mobility', 'Today my focus is yoga.', 'Yoga is what I am deep in right now. I train it first. Then I teach it.', '<a class="st-link" href="/fitness/mobility-and-yoga">See mobility and yoga</a>'],
 ];
+// How I coach: four steps, each a line the site already says. Proof: nine cards; the ones with a chapter number open that chapter of the story.
+const COACH_HOW = [
+  ['shoulders', 'First session', 'I check how you move.', 'Your first session starts with an assessment. Then we train.'],
+  ['core', 'Your plan', 'I build it on your two goals.', 'Your twelve weeks are planned around the two goals you choose.'],
+  ['boxing', 'Every session', 'I coach it myself.', 'One on one, and I push as hard as your form allows.'],
+  ['conditioning', 'Every week', 'You check in with me.', 'I send you out to explore, and you bring it back to me.'],
+];
+const renderCoachHow = () => '<ol class="ch">' + COACH_HOW.map(([art, k, h, p], i) => '<li class="ch-i"><span class="ch-n">' + (i + 1) + '</span><span class="st-chip" style="--tint:' + focusTint(art) + '">' + focusArt(art) + '</span><p class="st-k">' + esc(k) + '</p><h3>' + esc(h) + '</h3><p>' + esc(p) + '</p></li>').join('') + '</ol>';
+const COACH_PROOF = [
+  [1, 'High school', 'Wrestling', 'The mat was the start of my athletic journey.'],
+  [2, 'Sydney, Australia', 'Coached clients abroad', 'Bodybuilding, lifting, HIIT and plyometrics.'],
+  [4, 'Signature specialty', 'Steel clubs and maces', 'Built during Covid, for shoulder mobility. Shield casts, mills and 360s.'],
+  [5, 'The comeback', 'My first fight', 'I came back from years away, trained very hard and fought.'],
+  [5, 'In certification', 'Reformer Pilates', 'My edge in the ring. Bookable now while I complete my certification.'],
+  [6, 'Now', 'Yoga', 'More than 400 hours of yoga training, and it is my focus today.'],
+  [null, 'Striking', 'Kickboxing and boxing', 'Pads, mitts and Thai pads, coached from the first stance to full rounds.', '/fitness/striking', 'See striking'],
+  [null, 'Three in a row', 'SHRED wins', 'A body transformation challenge I won three times back to back.'],
+  [null, 'Every week', 'Seven days on the floor', 'Classes at three gyms, private sessions around them.', '#schedule', 'See my class schedule'],
+];
+const renderCoachProof = () => '<ul class="cp">' + COACH_PROOF.map(([ch, k, h, p, href, label]) => '<li class="cp-i"><p class="st-k">' + esc(k) + '</p><h3>' + esc(h) + '</h3><p>' + esc(p) + '</p>' +
+  (ch !== null ? '<a href="#story" data-st-jump="' + ch + '">Read chapter ' + (ch + 1) + '<span class="sr">: ' + esc(STORY[ch][0]) + '</span></a>' : href ? '<a href="' + href + '">' + esc(label) + '</a>' : '') + '</li>').join('') + '</ul>';
 const renderStory = () => '<div class="st" data-st><ol class="st-rail" aria-label="Chapters">' + STORY.map(([k], i) => '<li><button type="button" data-st-go="' + i + '"' + (i ? '' : ' aria-current="step"') + '><i>' + (i + 1) + '</i><span>' + esc(k) + '</span></button></li>').join('') + '</ol>' +
   '<div class="st-stage">' + STORY.map(([k, art, h, p, more], i) => '<article class="st-pane' + (i ? '' : ' st-on') + '" data-st-pane="' + i + '"><div class="st-art">' + stArt(art) + '</div><div class="st-txt"><p class="st-k"><b>' + (i + 1) + ' of ' + STORY.length + '</b>' + esc(k) + '</p><h3>' + esc(h) + '</h3><p>' + esc(p) + '</p>' + more + '</div></article>').join('') + '</div>' +
   '<div class="st-nav"><button type="button" data-st-prev aria-label="Previous chapter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" class="st-next" data-st-next><span data-st-nx>Next: ' + esc(STORY[1][0]) + '</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>';
@@ -1383,6 +1404,8 @@ function expand(text, seen = []) {
     if (m[1] === 'nf-near') return renderNear();
     if (m[1] === 'nf-coach-week') return renderCoachWeek();
     if (m[1] === 'nf-coach-story') return renderStory();
+    if (m[1] === 'nf-coach-how') return renderCoachHow();
+    if (m[1] === 'nf-coach-proof') return renderCoachProof();
     if (m[1] === 'nf-pack-stage') return renderPackStage();
     if (m[1] === 'nf-near-art') return artNear();
     if (m[1].startsWith('nf-gx-')) return packGx(m[1].slice(6), 'bk');

@@ -1023,7 +1023,7 @@ function mountOnce() {
     const ok = /^[A-Z0-9]{3,16}$/.test(v);
     go.setAttribute('href', ok ? base + '&promo=' + v : base);
     code.parentElement.classList.toggle('ok', ok);
-    goT.textContent = ok ? 'See my price with code' : 'See my price';
+    goT.textContent = ok ? 'Book with my code' : 'Book a session';
     codeT.textContent = ok ? 'Code ' + v + ' travels with your request. I apply it when I confirm.' : 'It travels with your request. I apply it when I confirm.';
   });
 }

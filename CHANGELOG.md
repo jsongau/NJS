@@ -3,6 +3,7 @@
 One line per working day. Detail lives in `docs/session-YYYY-MM-DD-*.md`.
 
 ## 2026-12-27
+- Private-session card: $250 back, "private session" wording, credit and confirm lines removed, "I get you to your goals".
 - Booking: bird guide, progress dock under the header, ZIP optional for the 12-pack, no Total row in the rail.
 - Booking: guide light that flies to the next step, day strip no longer clips, calendar colours back.
 - Fitness: "No card needed" removed everywhere; rail black for the 12-pack and silver for one session; new medallion seal; month calendar fixed height and one tone; plate legend off.

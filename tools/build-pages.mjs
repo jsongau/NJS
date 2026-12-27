@@ -304,9 +304,39 @@ const COACH_QA = [
   ['What does Nathan J. Song teach?', 'Private one-on-one training in boxing, kickboxing and Muay Thai, steel clubs and maces, muscle building, fat loss, conditioning, mobility and yoga, and reformer Pilates while he completes his certification.'],
   ['How do I book a session?', 'Send a request at nathanjsong.com/fitness/book, and he confirms by email. Training comes as a 12-pack of private sessions.'],
 ];
-const renderCoachWeek = () => '<ol class="cv-week">' + coachWeek().map((r) => '<li class="cv-day"><h3>' + WEEKDAYS[r.d] + '</h3>' + r.items.map((x) =>
-  '<div class="cv-slot cv-' + x.id + '"><p class="cv-gym"><b>' + esc(x.g.name) + '</b><span>' + esc(x.g.region.split(' · ')[1] || x.g.region) + '</span></p><ul>' + x.all.map((a) => '<li><b>' + esc(a[0]) + '</b><span>' + esc(a[1]) + '</span></li>').join('') + '</ul>' +
-  '<a href="/fitness/book?pack=12&amp;loc=' + x.g.slug + '&amp;dow=' + r.d + '">' + (x.priv ? 'Book a private session' : 'Request a private session') + '<span class="sr"> on ' + WEEKDAYS[r.d] + ' at ' + esc(x.g.name) + '</span></a></div>').join('') + '</li>').join('') + '</ol>';
+// My week as a real week (2026-12-27): seven columns from Sunday, one colour per gym (orange UFC Gym, green 9Round, purple Club Studio).
+const CW_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const renderCoachWeek = () => { const wk = coachWeek(); const by = (d) => wk.find((r) => r.d === d);
+  return '<div class="cw" data-cw><ul class="cw-key" aria-label="Gyms">' + ['brea', 'rsm', 'corona'].filter((id) => COACH_GYMS[id]).map((id) => '<li class="cw-' + id + '"><i aria-hidden="true">' + packGx(id, 'cw') + '</i><span><b>' + esc(COACH_GYMS[id].name) + '</b><small>' + esc(COACH_GYMS[id].region.split(' · ')[1] || COACH_GYMS[id].region) + '</small></span></li>').join('') + '</ul>' +
+  '<ol class="cw-grid">' + [0, 1, 2, 3, 4, 5, 6].map((d) => { const r = by(d); return '<li class="cw-day" data-cw-d="' + d + '"><h3><abbr title="' + WEEKDAYS[d] + '">' + CW_SHORT[d] + '</abbr><span class="cw-now" hidden>Today</span></h3><div class="cw-col">' + r.items.map((x) =>
+    '<div class="cw-b cw-' + x.id + '"><p class="cw-g">' + esc(x.g.name) + '</p><ul>' + x.all.map((a) => '<li><b>' + esc(a[0]) + '</b><span>' + esc(a[1]) + '</span></li>').join('') + '</ul>' +
+    '<a href="/fitness/book?pack=12&amp;loc=' + x.g.slug + '&amp;dow=' + d + '">' + (x.priv ? 'Book private' : 'Request private') + '<span class="sr"> session on ' + WEEKDAYS[d] + ' at ' + esc(x.g.name) + '</span></a></div>').join('') + '</div></li>'; }).join('') + '</ol></div>'; };
+// My story (2026-12-27): seven chapters in Jay's own words, one drawing each. Four drawings are the goal drawings; three are drawn here in the same style.
+const ST_K = '#121416', ST_S = 'stroke="' + ST_K + '" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"';
+const stSvg = (inner) => '<svg class="nf-fa" viewBox="0 0 64 64" fill="none" aria-hidden="true">' + inner + '</svg>';
+const ST_ART = {
+  breath: ['#FFE9E1', stSvg('<circle class="st-ring" cx="32" cy="36" r="27" stroke="#FF8A6B" stroke-width="1.600" stroke-dasharray="2 5"/><circle class="st-ring st-ring2" cx="32" cy="36" r="21" stroke="#F2B544" stroke-width="1.600" stroke-dasharray="2 5"/>' +
+    '<path d="M32 7v15M32 22c-2 3-4 4-6 5M32 22c2 3 4 4 6 5" ' + ST_S + '/><g class="st-lungs"><path d="M28 24c-8-3-17 6-17 20 0 8 6 11 12 8 4-2 5-7 5-13z" fill="#FF8A6B" ' + ST_S + '/><path d="M36 24c8-3 17 6 17 20 0 8-6 11-12 8-4-2-5-7-5-13z" fill="#FF8A6B" ' + ST_S + '/>' +
+    '<path d="M16 40c.5-5 3-9 7-11M48 40c-.5-5-3-9-7-11" stroke="#fff" stroke-width="2.200" stroke-linecap="round" opacity=".8"/></g>')],
+  mat: ['#DDF3EF', stSvg('<rect x="6" y="8" width="52" height="50" rx="9" fill="#2FB3A3" ' + ST_S + '/><circle cx="32" cy="33" r="19" stroke="#fff" stroke-width="2.400"/><circle cx="32" cy="33" r="6" stroke="#fff" stroke-width="2" stroke-dasharray="2 4"/>' +
+    '<g class="st-orbit"><circle cx="21" cy="33" r="6.500" fill="#FF8A6B" ' + ST_S + '/><circle cx="43" cy="33" r="6.500" fill="#F2B544" ' + ST_S + '/><path d="M27.500 33h9" ' + ST_S + '/></g><path d="M11 14h8" stroke="#fff" stroke-width="2.200" stroke-linecap="round" opacity=".7"/>')],
+  rest: ['#ECEAE6', stSvg('<ellipse cx="32" cy="57" rx="20" ry="2.600" fill="' + ST_K + '" opacity=".1"/><rect x="8" y="20" width="44" height="26" rx="6" fill="#fff" ' + ST_S + '/><rect x="52" y="28" width="5" height="10" rx="2" fill="#C9CDD3" ' + ST_S + '/>' +
+    '<rect x="13" y="25" width="9" height="16" rx="2.500" fill="#E5683F"/><rect class="st-cell st-cell2" x="25" y="25" width="9" height="16" rx="2.500" fill="#F2B544"/><rect class="st-cell st-cell3" x="37" y="25" width="9" height="16" rx="2.500" fill="#2FB3A3"/>' +
+    '<path d="M14 12h4M22 9v6M46 52h6" stroke="' + ST_K + '" stroke-width="2" stroke-linecap="round" opacity=".3"/>')],
+};
+const stArt = (k) => (ST_ART[k] ? '<span class="st-chip" style="--tint:' + ST_ART[k][0] + '">' + ST_ART[k][1] + '</span>' : '<span class="st-chip" style="--tint:' + focusTint(k) + '">' + focusArt(k) + '</span>');
+const STORY = [
+  ['As a kid', 'breath', 'It started with asthma.', 'I had asthma as a kid. Breath was the first thing I had to work for, and I still pay attention to it in every session I coach.', ''],
+  ['High school', 'mat', 'Wrestling got me moving.', 'I wrestled in high school. That mat was the start of my athletic journey.', ''],
+  ['Sydney, Australia', 'muscle', 'I coached lifters in Sydney.', 'I trained clients in Sydney, Australia. The work was bodybuilding, lifting, HIIT and athletic movement like plyometrics.', '<ul class="st-tags"><li>Bodybuilding</li><li>Lifting</li><li>HIIT</li><li>Plyometrics</li></ul>'],
+  ['2018', 'rest', 'A concussion stopped everything.', 'In 2018 I suffered a concussion. Constant migraines kept me out of training for years, and getting back was a struggle.', ''],
+  ['During Covid', 'clubs', 'I picked up the clubs.', 'During Covid I got deep into club swings and built real mastery there, for shoulder mobility. They became my signature.', '<a class="st-link" href="/fitness/clubs-and-maces">See clubs and maces</a>'],
+  ['After Covid', 'boxing', 'I made up for lost time.', 'I hired great coaches who pushed me, and I trained very hard to make up for the years I lost. I had my first fight, with reformer Pilates as my edge against younger competition and my way of staying injury free.', '<a class="st-link" href="/fitness/striking">See striking</a>'],
+  ['Now', 'mobility', 'Today my focus is yoga.', 'Yoga is what I am deep in right now. I train it first. Then I teach it.', '<a class="st-link" href="/fitness/mobility-and-yoga">See mobility and yoga</a>'],
+];
+const renderStory = () => '<div class="st" data-st><ol class="st-rail" aria-label="Chapters">' + STORY.map(([k], i) => '<li><button type="button" data-st-go="' + i + '"' + (i ? '' : ' aria-current="step"') + '><i>' + (i + 1) + '</i><span>' + esc(k) + '</span></button></li>').join('') + '</ol>' +
+  '<div class="st-stage">' + STORY.map(([k, art, h, p, more], i) => '<article class="st-pane' + (i ? '' : ' st-on') + '" data-st-pane="' + i + '"><div class="st-art">' + stArt(art) + '</div><div class="st-txt"><p class="st-k"><b>' + (i + 1) + ' of ' + STORY.length + '</b>' + esc(k) + '</p><h3>' + esc(h) + '</h3><p>' + esc(p) + '</p>' + more + '</div></article>').join('') + '</div>' +
+  '<div class="st-nav"><button type="button" data-st-prev aria-label="Previous chapter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" class="st-next" data-st-next><span data-st-nx>Next: ' + esc(STORY[1][0]) + '</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>';
 // The 12-pack stage (2026-11-27): one table feeds the dark panel and the four place cards beside it.
 // A card that is hovered, focused or tapped swaps the panel to its place, in that gym's map colour.
 // [id, colour, dark colour for text on cream, kicker, [line one, the perk], sentence, price note, button, book link, about link, [badge number, badge unit], sessions, card title, card link words]
@@ -1335,6 +1365,7 @@ function expand(text, seen = []) {
     if (m[1].startsWith('nf-gear-')) return renderGear(m[1].slice(8));
     if (m[1] === 'nf-near') return renderNear();
     if (m[1] === 'nf-coach-week') return renderCoachWeek();
+    if (m[1] === 'nf-coach-story') return renderStory();
     if (m[1] === 'nf-pack-stage') return renderPackStage();
     if (m[1] === 'nf-near-art') return artNear();
     if (m[1].startsWith('nf-gx-')) return packGx(m[1].slice(6), 'bk');

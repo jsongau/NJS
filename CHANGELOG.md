@@ -3,6 +3,7 @@
 One line per working day. Detail lives in `docs/session-YYYY-MM-DD-*.md`.
 
 ## 2026-12-27
+- Coach page: My story rebuilt as seven chapters on an interactive stage with socials; My week is a seven-column calendar from Sunday in the gyms' colours.
 - Fitness mega nav reordered and relabelled: Meet Nathan, Train with me, What I teach, Athletes, Studio guide, Practice free. New page `/fitness/watch` embeds Jay's Instagram.
 - Athlete pages: locked reward tiles ("Want more of <name>?") that open the sponsor sheet on their tier, and a coming-to-this-page list while nothing is logged.
 - NJS Athletes: the first athlete is published (shown by initials), featured in the Athletes tab with sponsoring on.

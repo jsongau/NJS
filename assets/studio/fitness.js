@@ -1182,3 +1182,22 @@ export function mountFitness() {
   const io = new IntersectionObserver((es) => { const r = es[es.length - 1].intersectionRatio; if (r >= .3) set(true); else if (r < .08) set(false); }, { threshold: [0, .08, .3, .6] });
   io.observe(cx);
 })();
+
+// The coach page (2026-12-27). My story: seven chapters on one stage; the rail, the arrows and the arrow keys all set the same index.
+(() => {
+  const st = document.querySelector('.st[data-st]'); if (!st) return;
+  const panes = [...st.querySelectorAll('[data-st-pane]')], gos = [...st.querySelectorAll('[data-st-go]')];
+  const prev = st.querySelector('[data-st-prev]'), next = st.querySelector('[data-st-next]'), nx = st.querySelector('[data-st-nx]');
+  let at = 0; st.classList.add('st-js');
+  const show = (i, focus) => { at = Math.max(0, Math.min(panes.length - 1, i));
+    panes.forEach((p, k) => { p.classList.toggle('st-on', k === at); p.toggleAttribute('inert', k !== at); });
+    gos.forEach((b, k) => { if (k === at) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); b.parentElement.classList.toggle('st-done', k < at); });
+    prev.disabled = at === 0; const last = at === panes.length - 1; nx.textContent = last ? 'Back to the start' : 'Next: ' + gos[at + 1].querySelector('span').textContent;
+    if (focus) gos[at].focus(); };
+  gos.forEach((b, k) => b.addEventListener('click', () => show(k)));
+  prev.addEventListener('click', () => show(at - 1)); next.addEventListener('click', () => show(at === panes.length - 1 ? 0 : at + 1));
+  st.querySelector('.st-rail').addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); show(at + 1, true); } else if (e.key === 'ArrowLeft') { e.preventDefault(); show(at - 1, true); } });
+  show(0);
+})();
+// My week: mark today's column.
+(() => { const cw = document.querySelector('[data-cw]'); if (!cw) return; const d = cw.querySelector('[data-cw-d="' + new Date().getDay() + '"]'); if (!d) return; d.classList.add('cw-today'); const n = d.querySelector('.cw-now'); if (n) n.hidden = false; })();

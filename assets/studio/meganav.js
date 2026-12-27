@@ -148,8 +148,12 @@ const FIT = {
     ['Build', [['/fitness/muscle-building', 'fitness', 'Muscle building', 'Get stronger and add size where you want it'], ['/fitness/fat-loss', 'chart', 'Fat loss', 'Lose fat and keep the muscle you have'], ['/fitness/conditioning', 'bolt', 'Conditioning', 'Rounds and intervals that raise your engine'], ['/fitness/shoulder-strength', 'mark', 'Shoulder strength', 'Strong, mobile shoulders'], ['/fitness/athletes', 'team', 'Meet the roster', 'The athletes I coach, session by session']]],
     ['Move', [['/fitness/mobility-and-yoga', 'loop', 'Mobility and yoga', 'Hips, back and shoulders that move freely'], ['/fitness/reformer-pilates', 'star', 'Reformer Pilates', "Core strength on the reformer. I'm in certification"], ['/fitness/yoga-and-pilates', 'team', 'Yoga and Pilates', 'Private sessions, on the mat or the reformer'], ['/fitness/personal-training', 'user', 'Personal training', 'One goal at a time, coached rep by rep'], ['/fitness/guides/near-me', 'pin', 'Studios near you', 'Yoga, Pilates and intervals for your own days']]],
   ],
+  'f-ath': [
+    ['The roster', [['/fitness/athletes', 'team', 'Browse the roster', 'Swipe through the athletes I coach'], ['/fitness/athletes#how', 'chart', 'How the roster works', 'Train, get your page, earn your milestones'], ['/fitness/book', 'cal', 'Join the roster', 'Your page starts with one session']]],
+    ['Sponsor', [['/fitness/athletes#sponsor', 'star', 'Sponsor a first session', 'Put someone you believe in on my roster'], ['/fitness/athletes#rewards', 'msg', 'What a sponsor gets', 'A photo, a video, or you call the session']]],
+  ],
   'f-about': [
-    ['The coach', [['/fitness/coach', 'user', 'About Nathan', 'Functional mobility, dynamic striking, clubs and maces'], ['/fitness/path', 'chart', 'The path', 'Strength, engine, mobility, control and skill'], ['/fitness/coach#about-faq', 'msg', 'Quick answers', 'Who I am, where I train, how I work'], ['/fitness/athletes', 'team', 'The roster', 'The athletes I coach, session by session'], ['/fitness/athletes#sponsor', 'star', 'Sponsor a session', 'Put someone you believe in on my roster'], ['/fitness/portal', 'user', 'Client portal', 'Homework and feedback between sessions. A preview for now']]],
+    ['The coach', [['/fitness/coach', 'user', 'About Nathan', 'Functional mobility, dynamic striking, clubs and maces'], ['/fitness/path', 'chart', 'The path', 'Strength, engine, mobility, control and skill'], ['/fitness/coach#about-faq', 'msg', 'Quick answers', 'Who I am, where I train, how I work'], ['/fitness/portal', 'user', 'Client portal', 'Homework and feedback between sessions. A preview for now']]],
     ['Where I train', [['/fitness/book?loc=brea', 'pin', 'Brea', 'North OC'], ['/fitness/book?loc=rancho-santa-margarita', 'pin', 'Rancho Santa Margarita', 'South OC'], ['/fitness/book?loc=corona', 'pin', 'Corona', 'Inland Empire'], ['/fitness/book?loc=in-home', 'home', 'In-home training', 'At your residence in Southern California']]],
   ],
 };
@@ -235,10 +239,14 @@ const FIT_FILL = {
   'f-teach': teachPanel,
   'f-guide': guidePanel,
   'f-free': freePanel,
-  'f-about': () => '<div class="mn-in mn-in-fit">' + fitCols('f-about') + '<div class="mn-side">' + ATH_FEAT +
+  'f-ath': () => '<div class="mn-in mn-in-fit">' + fitCols('f-ath') + '<div class="mn-side">' + ATH_FEAT +
+    mini('/fitness/athletes#sponsor', 'star', 'Sponsor', 'Sponsor a first session', 'A request. No card needed') + '</div></div>',
+  'f-about': () => '<div class="mn-in mn-in-fit">' + fitCols('f-about') + '<div class="mn-side"><aside class="mn-feat"><p class="mn-kick">Your head coach</p>' +
+    '<p class="mn-p"><b>Nathan J. Song.</b> Functional mobility and dynamic striking, with experience in fat loss and muscle building. 400+ hours of yoga training. Strong mind, strong body.</p>' +
+    '<a class="mn-sub" href="/fitness/coach">Read my story' + arrow + '</a></aside>' +
     mini('/fitness/book', 'cal', 'Start', 'Book your first session', 'No card needed') + '</div></div>',
 };
-const FIT_GROUPS = [['f-pt', 'Personal training', '/fitness/personal-training'], ['f-teach', 'What I teach', '/fitness#focus'], ['f-guide', "Nathan's guide", '/fitness/guides'], ['f-free', 'Practice free', '/fitness/notes'], ['f-about', 'About', '/fitness/coach']];
+const FIT_GROUPS = [['f-pt', 'Personal training', '/fitness/personal-training'], ['f-teach', 'What I teach', '/fitness#focus'], ['f-ath', 'Athletes', '/fitness/athletes'], ['f-guide', "Nathan's guide", '/fitness/guides'], ['f-free', 'Practice free', '/fitness/notes'], ['f-about', 'About', '/fitness/coach']];
 
 // The interactive panels. A pick swaps its pane and its scene; a lab card plays while it is hovered or focused.
 // Scenes move only while their panel is open, and not at all for visitors who ask for reduced motion.

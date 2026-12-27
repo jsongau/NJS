@@ -527,7 +527,12 @@ function rosterBody() {
       '<button type="button" class="ath-shuf" data-ath-shuf><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c5 0 6 10 11 10H21M3 17h3.500c1.800 0 3-1.200 4-2.800M21 7h-3.500c-1.800 0-3 1.200-4 2.800M18 4l3 3-3 3M18 14l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Shuffle</span></button></div></div>',
     '    <div class="ath-deck-w">' + (none && !giftCard ? '' : arrow(-1)) + '<div class="ath-deck" data-ath-deck tabindex="0" aria-label="The roster. Swipe or use the arrow keys.">' + ATH_LIST.map(card).join('') + openCard + giftCard + '</div>' + (none && !giftCard ? '' : arrow(1)) + '</div>',
     '    <p class="ath-hint ath-count" data-ath-count aria-live="polite"' + (none && !giftCard ? ' hidden' : '') + '></p>',
-    '  </div>', '</section>', athSponsorSheet()].join('\n');
+    '  </div>',
+    '  <div class="wrap ath-how" id="how">', '    <p class="nf-k">How the roster works</p>', '    <h2>What happens when you join?</h2>',
+    '    <ol class="ath-steps">' + [['You train with me', 'One private session a week. I assess how you move, coach you past where you stop, and program the rest of your week.'], ['Your page begins', 'Every session goes on it: the combination we built, my notes, the video, and each milestone the day you earn it.'], ['People back you', 'Friends, family and sponsors follow your page and put their name behind your next session.']].map(([h, p], i) => '<li><i>' + (i + 1) + '</i><h3>' + h + '</h3><p>' + p + '</p></li>').join('') + '</ol>',
+    '    <a class="btn btn-lime" href="/fitness/book">Join the roster</a>', '  </div>',
+    ATH_SPONSOR ? '  <div class="wrap ath-how ath-rewards" id="rewards"><p class="nf-k">Sponsoring</p><h2>What does a sponsor get?</h2><ul class="ath-rw">' + (ATH.tiers || []).map(([amt, name, line]) => '<li><b>' + (typeof amt === 'number' ? '$' + amt : 'A session') + '</b><h3>' + esc(name) + '</h3><p>' + esc(line) + '</p></li>').join('') + '<li><b>Always</b><h3>Your name on their page</h3><p>Shown as their sponsor, or kept private if you prefer.</p></li></ul><button type="button" class="btn btn-lime" data-ath-sponsor data-mode="gift">' + HEART + 'Sponsor a first session</button><p class="ath-hint">You send a request and I reply with a payment link. Nothing is charged on this page.</p></div>' : '',
+    '</section>', athSponsorSheet()].join('\n');
 }
 // The sponsor sheet (2026-12-26). It sends a request through lead-intake (door "sponsor", everything in the message,
 // no meta), and Jay replies with a payment link: nothing is charged on the site. Tiers come from athletes.json

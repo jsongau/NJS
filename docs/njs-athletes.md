@@ -44,5 +44,5 @@ share image. 3. Database: tiers, backings, reward access, wishlist, video links 
 ## Decided with Jay on 2026-12-26
 - Backing rewards: a shout-out, a post-workout photo, a post-workout video, and "call the session" from a menu Jay sets.
 - A wishlist per athlete; a gifted item shows who gifted it, if they want that.
-- Mega nav: no sixth tab yet. A featured-athlete card in About and a tile in Personal training; a tab at three athletes.
+- Mega nav (2026-12-27): Jay asked for a whole tab. Athletes is the third of six tabs: the roster, how it works, join, sponsor a first session, what a sponsor gets, with the featured card on the right. The hub gained `#how` and `#rewards` so every link lands on real content.
 - Open before any money moves: the no-refund wording needs a lawyer; sessions on a gym floor need that gym's OK.

@@ -3,6 +3,7 @@
 One line per working day. Detail lives in `docs/session-YYYY-MM-DD-*.md`.
 
 ## 2026-12-27
+- Fitness mega nav reordered and relabelled: Meet Nathan, Train with me, What I teach, Athletes, Studio guide, Practice free. New page `/fitness/watch` embeds Jay's Instagram.
 - Athlete pages: locked reward tiles ("Want more of <name>?") that open the sponsor sheet on their tier, and a coming-to-this-page list while nothing is logged.
 - NJS Athletes: the first athlete is published (shown by initials), featured in the Athletes tab with sponsoring on.
 - NJS Athletes turned sponsor first: "Sponsor <name>" is the main button, the nav tab lists who is on the roster, joining is one quiet line.

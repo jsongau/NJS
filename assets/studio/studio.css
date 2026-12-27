@@ -1917,7 +1917,7 @@ h1, h2, h3 { text-wrap: balance; }
 .mm-body .mn-in-fit .mn-side { display: flex; }
 /* Fitness nav: the longer "Train on your own" tab still fits between 1024 and 1240 wide */
 @media (max-width: 1240px) { .mn-list[data-mn-set="fit"] .mn-top { font-size: 14px; padding-left: 6px; padding-right: 2px; } .mn-list[data-mn-set="fit"] { gap: 0; } }
-@media (min-width: 1180px) and (max-width: 1319px) { .top .mn-list[data-mn-set="fit"] .mn-top { font-size: 13.5px; padding: 0 0 0 4px; gap: 3px; } .top .mn-list[data-mn-set="fit"] .mn-caret { width: 22px; } }
+@media (min-width: 1180px) and (max-width: 1359px) { .top .mn-list[data-mn-set="fit"] .mn-top { font-size: 13.5px; padding: 0 0 0 4px; gap: 3px; } .top .mn-list[data-mn-set="fit"] .mn-caret { width: 22px; } }
 @media (min-width: 860px) and (max-width: 1179px) { .top .mn-list[data-mn-set="fit"] .mn-top { font-size: 13px; padding: 0 0 0 3px; gap: 2px; } .top .mn-list[data-mn-set="fit"] .mn-caret { width: 18px; } .top .mn-list[data-mn-set="fit"] { gap: 0; } body[data-mode="fitness"] .top .wrap { gap: 8px; } body[data-mode="fitness"] .top nav .btn { padding: 10px 12px; font-size: 14px; } }
 /* The Business and Fitness switch stays in the header on phones and small tablets: it takes the place of the wordmark,
    so crossing between the two sides never needs the menu. */
@@ -2466,3 +2466,4 @@ footer:not(.nf-foot) a.ft-door { margin-top: 16px; }
 .mn-ath > span { position: relative; }
 /* Six fitness tabs since 2026-12-27 (Athletes): the compact bar now runs to 1179px and the mid bar to 1319px. */
 @media (max-width: 1779px) { body[data-mode="fitness"] .top .clock { display: none; } }
+@media (min-width: 860px) and (max-width: 899px) { .top .mn-list[data-mn-set="fit"] .mn-caret { width: 16px; } .top .mn-list[data-mn-set="fit"] .mn-top { font-size: 12.5px; padding-left: 2px; } body[data-mode="fitness"] .top nav .btn { padding: 10px 9px; font-size: 13.5px; } body[data-mode="fitness"] .top .wrap { gap: 6px; } }

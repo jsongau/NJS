@@ -448,6 +448,27 @@ const athGuest = (a) => a.role === 'instructor';
       ld('BreadcrumbList', { itemListElement: [['Fitness', '/fitness'], ['Athletes', '/fitness/athletes'], [a.name, PAGES[id].path]].map(([name, path], k) => ({ '@type': 'ListItem', position: k + 1, name, item: SITE + path })) })];
   });
 }
+// Watch (2026-12-27): Jay's Instagram on the site. Instagram's own profile embed shows the latest posts and keeps
+// itself current; posts listed in partials/fitness/instagram.json are pinned below as single embeds. Every frame is
+// lazy, so nothing from Instagram loads until it scrolls into view.
+const IG = JSON.parse(readFileSync(join(ROOT, 'partials/fitness/instagram.json'), 'utf8'));
+PAGES['fit-watch'] = { ...fitPage('watch', 'Watch', 'Watch Nathan J. Song Coach: Boxing, Kickboxing and Mobility on Film · NJS Fitness',
+  'Watch Nathan J. Song coach: combinations, pad rounds and drills from his sessions, embedded from Instagram (@' + IG.handle + ').', null), tpl: 'fit-watch', xcss: 'watch', watch: true };
+PAGES['fit-watch'].jsonld = [ld('CollectionPage', { name: 'Watch Nathan J. Song coach', url: SITE + '/fitness/watch', author: COACH }), crumbs('watch', 'Watch')];
+function watchBody() {
+  const prof = 'https://www.instagram.com/' + IG.handle + '/';
+  const frame = (src, title, cls) => '<div class="wt-frame ' + cls + '"><iframe src="' + esc(src) + '" title="' + esc(title) + '" loading="lazy" allowtransparency="true" scrolling="no" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
+  return ['<section class="wt-hero" aria-labelledby="wt-h">', '  <div class="wrap">',
+    '    <p class="nf-k">On film</p>', '    <h1 id="wt-h">Watch me coach.</h1>',
+    '    <p class="wt-lede">Combinations, pad rounds and drills from my sessions, straight from my Instagram. Watch how I coach, then come and feel it in person.</p>',
+    '    <p class="wt-ctas"><a class="btn btn-lime" href="/fitness/book">Book your first session</a><a class="btn" href="' + prof + '" target="_blank" rel="noopener">Follow @' + esc(IG.handle) + '<span class="sr"> on Instagram (opens in a new tab)</span></a></p>',
+    '  </div>', '</section>',
+    '<section class="wt-sec" aria-labelledby="wt-latest">', '  <div class="wrap">', '    <h2 id="wt-latest">What did I post last?</h2>',
+    frame(prof + 'embed/', 'The latest posts from @' + IG.handle + ' on Instagram', 'wt-prof'),
+    '    <p class="wt-note">If the posts do not load here, <a href="' + prof + '" target="_blank" rel="noopener">open my Instagram</a>.</p>', '  </div>', '</section>',
+    IG.posts.length ? ['<section class="wt-sec" aria-labelledby="wt-picks">', '  <div class="wrap">', '    <h2 id="wt-picks">Which sessions should you watch first?</h2>',
+      '    <div class="wt-grid">' + IG.posts.map((x) => '<figure>' + frame(x.url.replace(/\/?$/, '/') + 'embed/', x.title || 'A post from @' + IG.handle, 'wt-post') + (x.title ? '<figcaption>' + esc(x.title) + '</figcaption>' : '') + '</figure>').join('') + '</div>', '  </div>', '</section>'].join('\n') : ''].join('\n');
+}
 const ATH_GLOVE = '<svg viewBox="0 0 96 96" aria-hidden="true"><path d="M30 22c0-8 8-12 18-12h10c12 0 20 8 20 20v16c0 12-8 20-20 20H42c-10 0-16-6-16-14V40c-6 0-10-4-10-10s6-10 14-8z" fill="var(--ath-c)" stroke="#121416" stroke-width="4" stroke-linejoin="round"/><path d="M30 22v24" stroke="#121416" stroke-width="4" stroke-linecap="round"/><rect x="34" y="66" width="36" height="20" rx="6" fill="#fff" stroke="#121416" stroke-width="4"/><path d="M34 76h36" stroke="#121416" stroke-width="3"/></svg>';
 // A face is the athlete's approved photo, else the animal they picked in the portal (the same twelve, drawn by
 // Goldsmith; avatar() stamps fresh ids on every call, so call it once per place), else the glove.
@@ -1418,7 +1439,7 @@ export function renderPage(id) {
     biz_cur: fit ? '' : ' aria-current="true"', fit_cur: fit ? ' aria-current="true"' : '' };
   const axCss = (page.agent && existsSync(join(ROOT, 'assets/studio/agentx/' + page.agent + '.css')) ? '\n<link rel="stylesheet" href="/assets/studio/agentx/' + page.agent + '.css">' : '') + (page.agent && existsSync(join(ROOT, 'assets/studio/agentx/' + page.agent + '.deep.css')) ? '\n<link rel="stylesheet" href="/assets/studio/agentx/' + page.agent + '.deep.css">' : '');
   const extra = { extra_css: page.css ? '<link rel="stylesheet" href="/assets/studio/' + page.css + '.css">' + (page.showcase ? page.showcase.filter((n) => existsSync(join(ROOT, 'assets/studio/showcase/' + n + '.css'))).map((n) => '\n<link rel="stylesheet" href="/assets/studio/showcase/' + n + '.css">').join('') : '') + (page.agent ? '\n<link rel="stylesheet" href="/assets/studio/agent-themes.css">' : '') + axCss : fit ? '<link rel="stylesheet" href="/assets/studio/fitness.css">' + (id === 'fit-book' ? '\n<link rel="stylesheet" href="/assets/studio/booker.css">' : '') + (page.xcss ? '\n<link rel="stylesheet" href="/assets/studio/' + page.xcss + '.css">' : '') : '' };
-  const vars = { theme_color: themeColor(page), ...page, ...cur, ...mode, ...extra,...(page.gymref ? { gym_body: gymBody(...page.gymref) } : {}), ...(page.roster ? { ath_body: rosterBody() } : {}), ...(page.athlete ? { ath_body: athleteBody(page.athlete, page.tint) } : {}), ...(page.agent ? { agent_body: agentBody(page.agent) } : {}), ...(page.showcase ? { showcase_body: showcaseBody(page.showcase) } : {}), ...(page.art ? { hero_art: page.art === 'near' || page.art === 'hub' ? artNear() : artRank(page.art) } : {}), jsonld: page.jsonld ? '<script type="application/ld+json">' + JSON.stringify(page.jsonld).replace(/</g, '\\u003c') + '</script>' : '' };
+  const vars = { theme_color: themeColor(page), ...page, ...cur, ...mode, ...extra,...(page.gymref ? { gym_body: gymBody(...page.gymref) } : {}), ...(page.watch ? { watch_body: watchBody() } : {}), ...(page.roster ? { ath_body: rosterBody() } : {}), ...(page.athlete ? { ath_body: athleteBody(page.athlete, page.tint) } : {}), ...(page.agent ? { agent_body: agentBody(page.agent) } : {}), ...(page.showcase ? { showcase_body: showcaseBody(page.showcase) } : {}), ...(page.art ? { hero_art: page.art === 'near' || page.art === 'hub' ? artNear() : artRank(page.art) } : {}), jsonld: page.jsonld ? '<script type="application/ld+json">' + JSON.stringify(page.jsonld).replace(/</g, '\\u003c') + '</script>' : '' };
   let html = expand(read('pages/' + (page.tpl || id)), ['pages/' + id]);
   html = html.replace(/\{\{([a-z_]+)\}\}/g, (_, k) => {
     if (!(k in vars)) throw new Error(id + ': no value for {{' + k + '}}');

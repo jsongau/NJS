@@ -306,11 +306,28 @@ const COACH_QA = [
 ];
 // My week as a real week (2026-12-27): seven columns from Sunday, one colour per gym (orange UFC Gym, green 9Round, purple Club Studio).
 const CW_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-const renderCoachWeek = () => { const wk = coachWeek(); const by = (d) => wk.find((r) => r.d === d);
-  return '<div class="cw" data-cw><ul class="cw-key" aria-label="Gyms">' + ['brea', 'rsm', 'corona'].filter((id) => COACH_GYMS[id]).map((id) => '<li class="cw-' + id + '"><i aria-hidden="true">' + packGx(id, 'cw') + '</i><span><b>' + esc(COACH_GYMS[id].name) + '</b><small>' + esc(COACH_GYMS[id].region.split(' · ')[1] || COACH_GYMS[id].region) + '</small></span></li>').join('') + '</ul>' +
-  '<ol class="cw-grid">' + [0, 1, 2, 3, 4, 5, 6].map((d) => { const r = by(d); return '<li class="cw-day" data-cw-d="' + d + '"><h3><abbr title="' + WEEKDAYS[d] + '">' + CW_SHORT[d] + '</abbr><span class="cw-now" hidden>Today</span></h3><div class="cw-col">' + r.items.map((x) =>
-    '<div class="cw-b cw-' + x.id + '"><p class="cw-g">' + esc(x.g.name) + '</p><ul>' + x.all.map((a) => '<li><b>' + esc(a[0]) + '</b><span>' + esc(a[1]) + '</span></li>').join('') + '</ul>' +
-    '<p class="cw-open">Openings before and after</p><a href="/fitness/book?pack=12&amp;loc=' + x.g.slug + '&amp;dow=' + d + '">' + (x.priv ? 'Book a slot' : 'Request a slot') + '<span class="sr"> before or after class on ' + WEEKDAYS[d] + ' at ' + esc(x.g.name) + '</span></a></div>').join('') + '</div></li>'; }).join('') + '</ol></div>'; };
+// Second pass the same day: a morning band and an evening band, one card per class, and the openings around each class drawn as
+// slots to request: before the first class, any break between two classes (with its length), and after the last one.
+const cwParse = (str) => { const m = /^(\d+):(\d+)(?: (AM|PM))?(?: to (\d+):(\d+) (AM|PM))?$/.exec(str); if (!m) return null;
+  const mins = (h, mm, mer) => ((+h % 12) + (mer === 'PM' ? 12 : 0)) * 60 + +mm;
+  if (!m[4]) return { s: mins(m[1], m[2], m[3]), e: null };
+  const e = mins(m[4], m[5], m[6]); let st = mins(m[1], m[2], m[3] || m[6]); if (!m[3] && st > e) st -= 720; return { s: st, e }; };
+const cwFmt = (t, mer = true) => { const h = Math.floor(t / 60), mm = t % 60; return ((h + 11) % 12 + 1) + ':' + String(mm).padStart(2, '0') + (mer ? (h < 12 ? ' AM' : ' PM') : ''); };
+const cwLen = (n) => (n % 60 ? n + ' minutes' : n === 60 ? '1 hour' : n / 60 + ' hours');
+const cwCell = (d, part) => coachWeek().find((r) => r.d === d).items.map((x) => { const href = '/fitness/book?pack=12&amp;loc=' + x.g.slug + '&amp;dow=' + d;
+  const cls = x.all.map((a) => ({ a, t: cwParse(a[0]) })).filter((c) => c.t).sort((p, q) => p.t.s - q.t.s); const out = [];
+  const slot = (at, b, small) => out.push([at, '<a class="cw-s" href="' + href + '"><span><small>' + small + '</small><b>' + b + '</b></span><i>Request<span class="sr"> a private session on ' + WEEKDAYS[d] + ' at ' + esc(x.g.name) + '</span></i></a>']);
+  cls.forEach((c, i) => { const prev = cls[i - 1];
+    if (!i) slot(c.t.s, cwFmt(c.t.s), 'Open before');
+    else if (prev.t.e !== null && c.t.s - prev.t.e >= 30) slot(prev.t.e, cwFmt(prev.t.e, false).replace(':00', '') + ' to ' + cwFmt(c.t.s).replace(':00', ''), cwLen(c.t.s - prev.t.e) + ' open');
+    out.push([c.t.s, '<div class="cw-c"><p class="cw-g">' + esc(x.g.name) + '</p><b>' + esc(c.a[0]) + '</b><span>' + esc(c.a[1].replace(/^My classes$/, 'My classes')) + '</span></div>']);
+    if (i === cls.length - 1) slot(c.t.s, c.t.e !== null ? cwFmt(c.t.e) : 'This class', 'Open after'); });
+  const mine = out.filter(([at]) => (at < 720) === (part === 'am')).map((o) => o[1]).join('');
+  return mine ? '<div class="cw-b cw-' + x.id + '">' + mine + '</div>' : ''; }).join('');
+const renderCoachWeek = () => '<div class="cw" data-cw><ul class="cw-key" aria-label="Gyms">' + ['brea', 'rsm', 'corona'].filter((id) => COACH_GYMS[id]).map((id) => '<li class="cw-' + id + '"><i aria-hidden="true">' + packGx(id, 'cw') + '</i><span><b>' + esc(COACH_GYMS[id].name) + '</b><small>' + esc(COACH_GYMS[id].region.split(' · ')[1] || COACH_GYMS[id].region) + '</small></span></li>').join('') + '<li class="cw-kslot"><i aria-hidden="true"></i><span><b>Open slot</b><small>Request it</small></span></li></ul>' +
+  '<ol class="cw-grid"><li class="cw-side" aria-hidden="true"><span></span><span><i>Morning</i></span><span><i>Evening</i></span></li>' + [0, 1, 2, 3, 4, 5, 6].map((d) => { const am = cwCell(d, 'am'), pm = cwCell(d, 'pm');
+    return '<li class="cw-day" data-cw-d="' + d + '"><h3><abbr title="' + WEEKDAYS[d] + '">' + CW_SHORT[d] + '</abbr><span class="cw-now" hidden>Today</span></h3>' +
+    '<div class="cw-part' + (am ? '' : ' cw-none') + '"><p class="cw-pl">Morning</p>' + am + '</div><div class="cw-part' + (pm ? '' : ' cw-none') + '"><p class="cw-pl">Evening</p>' + pm + '</div></li>'; }).join('') + '</ol></div>';
 // My story (2026-12-27): seven chapters in Jay's own words, one drawing each. Four drawings are the goal drawings; three are drawn here in the same style.
 const ST_K = '#121416', ST_S = 'stroke="' + ST_K + '" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"';
 const stSvg = (inner) => '<svg class="nf-fa" viewBox="0 0 64 64" fill="none" aria-hidden="true">' + inner + '</svg>';

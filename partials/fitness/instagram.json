@@ -1,5 +1,5 @@
 {
-  "_readme": "The Watch page (/fitness/watch). The profile block shows the latest posts from the handle by itself. Add a post or reel address to \"posts\" (newest first) to pin it below: {\"url\": \"https://www.instagram.com/reel/<code>/\", \"title\": \"what it shows\"}.",
+  "_readme": "The Watch page (/fitness/watch). The profile block shows the latest Instagram posts by itself. Pin videos in \"posts\" (newest first): {\"url\": \"https://www.instagram.com/reel/<code>/\" or a YouTube address, \"title\": \"what it shows\", \"topic\": \"Boxing\"}. The page filters by platform (read from the address) and by topic (chips appear once two or more topics are used).",
   "handle": "natejsong",
   "posts": []
 }

@@ -281,7 +281,7 @@ export const PAGES = {
   },
   'fit-book': {
     ...fitPage('book', 'Book a time', 'Book a Personal Training Session · NJS Fitness',
-      'Start the 12-pack: pick a time in Brea, Rancho Santa Margarita or Corona, or request in-home or online training. Nathan confirms every booking by email.', null),
+      'Start the 12-pack: pick a time in Brea, Rancho Santa Margarita or Corona, or request in-home or online training. Nathan confirms every booking personally.', null),
   },
 };
 const FOCUS_PAGE = { 'fit-muscle': 'muscle', 'fit-fatloss': 'fat-loss', 'fit-conditioning': 'conditioning', 'fit-shoulders': 'shoulders', 'fit-boxing': 'boxing', 'fit-kickboxing': 'kickboxing', 'fit-muaythai': 'muay-thai', 'fit-mobility': 'mobility', 'fit-pilates': 'pilates' };
@@ -302,7 +302,7 @@ const COACH_QA = [
   ['Where does Nathan J. Song coach?', 'He coaches at ' + Object.values(COACH_GYMS).map((g) => g.name === '9Round RSM' ? '9Round in Rancho Santa Margarita' : g.name).join(', ').replace(/, ([^,]*)$/, ' and $1') + ', and offers in-home sessions across Southern California and live sessions online.'],
   ['When are his classes?', coachWeek().map((r) => WEEKDAYS[r.d] + ': ' + r.items.map((x) => x.g.name + ', ' + x.all.map((a) => a[0]).join(' and ')).join('; ') + '.').join(' ') + ' Times are Pacific. Private sessions run around the classes and on other days by request.'],
   ['What does Nathan J. Song teach?', 'Private one-on-one training in boxing, kickboxing and Muay Thai, steel clubs and maces, muscle building, fat loss, conditioning, mobility and yoga, and reformer Pilates while he completes his certification.'],
-  ['How do I book a session?', 'Send a request at nathanjsong.com/fitness/book, and he confirms by email. Training comes as a 12-pack of private sessions.'],
+  ['How do I book a session?', 'Send a request at nathanjsong.com/fitness/book, and he reaches out to confirm. Training comes as a 12-pack of private sessions.'],
 ];
 // My week as a real week (2026-12-27): seven columns from Sunday, one colour per gym (orange UFC Gym, green 9Round, purple Club Studio).
 const CW_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -395,12 +395,15 @@ const PACK_MEM = [
   ['corona', 'Club Studio Corona', 'Inland Empire', 'loc=corona', ''],
 ];
 const renderPackMember = () => '<article class="pkm-mem" data-pkm-pane="yes" aria-labelledby="pkm-h">' +
-  '<div class="pkm-top"><p class="pk-k">Members · Premier pricing</p><h3 id="pkm-h"><span class="ph">You already have the membership.</span> <span class="ph pkm-b">Add the private training.</span></h3>' +
-  '<p class="pkm-p">Your membership is already paid for, so I price the sessions on their own. Ask here, and a dedicated member of your gym\'s team reaches out with your member pricing and sets up your first session.</p></div>' +
+  '<div class="pkm-top"><p class="pk-k">For members · Private training</p><h3 id="pkm-h"><span class="ph">You already have the membership.</span> <span class="ph pkm-b">Now train privately with me.</span></h3>' +
+  '<p class="pkm-p">Private training is the next step for a member. Inquire here, and a dedicated member of your gym\'s team reaches out with exclusive member pricing and sets up your first session with me.</p></div>' +
   '<ul class="pkm-gyms">' + PACK_MEM.map(([id, name, region, q, extra]) => { const pl = PACK_PLACES.find((x) => x[0] === id);
     return '<li style="--hg:' + pl[1] + ';--hgd:' + pl[2] + '"><i class="pkm-gx" aria-hidden="true">' + packGx(id, 'm') + '</i><div class="pkm-t"><b>' + name + '</b><small>' + region + '</small>' + (extra ? '<em>' + extra + '</em>' : '') + '</div>' +
-      '<a class="pkm-go" href="/fitness/book?pack=12&amp;' + q + '&amp;member=1">Ask for member pricing<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>'; }).join('') + '</ul>' +
-  '<p class="pkm-fine">It is an inquiry, not a purchase. I train members at all three gyms.</p></article>';
+      '<a class="pkm-go" href="/fitness/book?pack=12&amp;' + q + '&amp;member=1">Inquire as a member<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>'; }).join('') + '</ul>' +
+  '<fieldset class="pkm-who"><legend>Do we already know each other? Tell me, and I look after your inquiry personally.</legend>' +
+  '<label><input type="checkbox" data-pkm-flag="friend"><span>I am a friend of Nathan\'s</span></label><label><input type="checkbox" data-pkm-flag="back"><span>I have trained with Nathan before</span></label>' +
+  '<p>Friends and returning clients are eligible for my friends special. I confirm it personally.</p></fieldset>' +
+  '<p class="pkm-fine">An inquiry, not a purchase. I train members at all three gyms.</p></article>';
 const renderPackStage = () => '<div class="pkm" data-pkm><div class="pkm-q" role="group" aria-label="Do you already have a membership at one of my gyms?"><p>Already a member at one of my gyms?</p>' +
   '<div class="pkm-sw"><button type="button" data-pkm-set="no" aria-pressed="true">Not yet</button><button type="button" data-pkm-set="yes" aria-pressed="false">Yes, I am a member</button></div></div>' +
   '<div class="pkm-cell"><div class="pkm-pane" data-pkm-pane="no">' + renderPackStageInner() + '</div>' + renderPackMember() + '</div></div>';
@@ -411,7 +414,7 @@ const renderPackStageInner = () => '<div class="pk" data-pk>' +
     '<div class="pk-txt"><p class="pk-k">' + k + '</p><p class="pk-h"><span>' + h[0] + '</span><b>' + h[1] + '</b></p><p class="pk-p">' + p + '</p>' +
     '<ul class="pk-ul"><li>A plan built around your two goals</li><li>We re-test what we tested in week one</li></ul></div>' +
     '<div class="pk-side"><div class="pk-art">' + packRing(n) + packGx(id, 's') + '<span class="pk-badge"><b>' + badge[0] + '</b><small>' + badge[1] + '</small></span></div><a class="pk-about" href="/fitness#' + about + '">How it works here</a></div>' +
-    '<div class="pk-buy"><p class="pk-price pk-lock"><b>Your price</b><span>' + note + ' · shown at checkout</span></p><div class="pk-go"><a class="nf-btn pk-btn" href="/fitness/book?pack=12&amp;' + q + '">' + btn + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><small>I confirm by email.</small></div></div>' +
+    '<div class="pk-buy"><p class="pk-price pk-lock"><b>Your price</b><span>' + note + ' · shown at checkout</span></p><div class="pk-go"><a class="nf-btn pk-btn" href="/fitness/book?pack=12&amp;' + q + '">' + btn + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>' +
     '</div>').join('') + '</div>' +
   '<div class="pk-push"><p><b>Ready for more?</b> Same pack, twice a week, six weeks.</p><a href="/fitness/book?pack=12&amp;pace=2">Train twice a week</a></div>' +
   '</article>' +
@@ -541,18 +544,31 @@ PAGES['fit-watch'] = { ...fitPage('watch', 'Watch', 'Watch Nathan J. Song Coach:
   'Watch Nathan J. Song coach: combinations, pad rounds and drills from his sessions, embedded from Instagram (@' + IG.handle + ').', null), tpl: 'fit-watch', xcss: 'watch', watch: true };
 PAGES['fit-watch'].jsonld = [ld('CollectionPage', { name: 'Watch Nathan J. Song coach', url: SITE + '/fitness/watch', author: COACH }), crumbs('watch', 'Watch')];
 function watchBody() {
+  // Watch: every video in one place, filtered by where it lives (Instagram, YouTube) and by what it shows. A platform with
+  // no address in social.json shows as "Soon" and cannot be picked; topic chips appear only when pinned videos carry one.
   const prof = 'https://www.instagram.com/' + IG.handle + '/';
-  const frame = (src, title, cls) => '<div class="wt-frame ' + cls + '"><iframe src="' + esc(src) + '" title="' + esc(title) + '" loading="lazy" allowtransparency="true" scrolling="no" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
+  const frame = (src, title, cls) => '<div class="wt-frame ' + cls + '"><iframe src="' + esc(src) + '" title="' + esc(title) + '" loading="lazy" allowtransparency="true" allowfullscreen scrolling="no" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
+  const yt = (u) => { const m = /(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{6,})/.exec(u); return m ? m[1] : null; };
+  const vids = IG.posts.map((x) => { const id = yt(x.url); return { plat: id ? 'youtube' : 'instagram', src: id ? 'https://www.youtube-nocookie.com/embed/' + id : x.url.replace(/\/?$/, '/') + 'embed/', title: x.title || '', topic: x.topic || '' }; });
+  const SOC = JSON.parse(readFileSync(join(ROOT, 'partials/fitness/social.json'), 'utf8'));
+  const live = (id) => id === 'instagram' || vids.some((v) => v.plat === id) || !!(SOC.find((r) => r[0] === id) || [])[3];
+  const PL = [['all', 'All'], ['instagram', 'Instagram'], ['youtube', 'YouTube'], ['facebook', 'Facebook']];
+  const PIC = { all: '<path d="M4 6h7v7H4zM13 6h7v7h-7zM4 15h7v3H4zM13 15h7v3h-7z"/>', instagram: '<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.600"/><circle cx="16.700" cy="7.300" r=".8"/>', youtube: '<rect x="3" y="6" width="18" height="12" rx="4"/><path d="M10.500 9.500v5l4.500-2.500z"/>', facebook: '<circle cx="12" cy="12" r="9"/><path d="M13 20v-7h2.500l.5-3H13V8.500c0-1 .5-1.500 1.500-1.500H16"/>' };
+  const topics = [...new Set(vids.map((v) => v.topic).filter(Boolean))];
+  const chips = '<div class="wt-bar" data-wt><div class="wt-chips" role="group" aria-label="Where the video lives">' + PL.map(([id, name], i) => { const on = id === 'all' || live(id);
+      return '<button type="button" data-wt-plat="' + id + '" aria-pressed="' + (i ? 'false' : 'true') + '"' + (on ? '' : ' disabled') + '><svg viewBox="0 0 24 24" aria-hidden="true">' + PIC[id] + '</svg>' + name + (on ? '' : '<small>Soon</small>') + '</button>'; }).join('') + '</div>' +
+    (topics.length > 1 ? '<div class="wt-chips wt-topics" role="group" aria-label="What the video shows"><button type="button" data-wt-topic="" aria-pressed="true">Everything</button>' + topics.map((t) => '<button type="button" data-wt-topic="' + esc(t) + '" aria-pressed="false">' + esc(t) + '</button>').join('') + '</div>' : '') + '</div>';
   return ['<section class="wt-hero" aria-labelledby="wt-h">', '  <div class="wrap">',
-    '    <p class="nf-k">On film</p>', '    <h1 id="wt-h">Watch me coach.</h1>',
-    '    <p class="wt-lede">Combinations, pad rounds and drills from my sessions, straight from my Instagram. Watch how I coach, then come and feel it in person.</p>',
+    '    <p class="nf-crumb"><a href="/fitness">Fitness</a> / Watch</p>', '    <p class="nf-k">On film</p>', '    <h1 id="wt-h">Watch me coach.</h1>',
+    '    <p class="wt-lede">Combinations, pad rounds and drills from my sessions. Watch how I coach, then come and feel it in person.</p>',
     '    <p class="wt-ctas"><a class="btn btn-lime" href="/fitness/book">Book your first session</a><a class="btn" href="' + prof + '" target="_blank" rel="noopener">Follow @' + esc(IG.handle) + '<span class="sr"> on Instagram (opens in a new tab)</span></a></p>',
-    '  </div>', '</section>',
-    '<section class="wt-sec" aria-labelledby="wt-latest">', '  <div class="wrap">', '    <h2 id="wt-latest">What did I post last?</h2>',
+    chips, '  </div>', '</section>',
+    '<section class="wt-sec" aria-labelledby="wt-latest" data-wt-item data-plat="instagram">', '  <div class="wrap">', '    <h2 id="wt-latest">Latest from my Instagram</h2>',
     frame(prof + 'embed/', 'The latest posts from @' + IG.handle + ' on Instagram', 'wt-prof'),
     '    <p class="wt-note">If the posts do not load here, <a href="' + prof + '" target="_blank" rel="noopener">open my Instagram</a>.</p>', '  </div>', '</section>',
-    IG.posts.length ? ['<section class="wt-sec" aria-labelledby="wt-picks">', '  <div class="wrap">', '    <h2 id="wt-picks">Which sessions should you watch first?</h2>',
-      '    <div class="wt-grid">' + IG.posts.map((x) => '<figure>' + frame(x.url.replace(/\/?$/, '/') + 'embed/', x.title || 'A post from @' + IG.handle, 'wt-post') + (x.title ? '<figcaption>' + esc(x.title) + '</figcaption>' : '') + '</figure>').join('') + '</div>', '  </div>', '</section>'].join('\n') : ''].join('\n');
+    vids.length ? ['<section class="wt-sec" aria-labelledby="wt-picks">', '  <div class="wrap">', '    <h2 id="wt-picks">Start with these</h2>',
+      '    <div class="wt-grid">' + vids.map((v) => '<figure data-wt-item data-plat="' + v.plat + '" data-topic="' + esc(v.topic) + '">' + frame(v.src, v.title || 'A video from Nathan J. Song', v.plat === 'youtube' ? 'wt-yt' : 'wt-post') + '<figcaption>' + (v.topic ? '<small>' + esc(v.topic) + '</small>' : '') + esc(v.title) + '</figcaption></figure>').join('') + '</div>',
+      '    <p class="wt-none" data-wt-none hidden>Nothing under that filter yet.</p>', '  </div>', '</section>'].join('\n') : ''].join('\n');
 }
 const ATH_GLOVE = '<svg viewBox="0 0 96 96" aria-hidden="true"><path d="M30 22c0-8 8-12 18-12h10c12 0 20 8 20 20v16c0 12-8 20-20 20H42c-10 0-16-6-16-14V40c-6 0-10-4-10-10s6-10 14-8z" fill="var(--ath-c)" stroke="#121416" stroke-width="4" stroke-linejoin="round"/><path d="M30 22v24" stroke="#121416" stroke-width="4" stroke-linecap="round"/><rect x="34" y="66" width="36" height="20" rx="6" fill="#fff" stroke="#121416" stroke-width="4"/><path d="M34 76h36" stroke="#121416" stroke-width="3"/></svg>';
 // A face is the athlete's approved photo, else the animal they picked in the portal (the same twelve, drawn by
@@ -964,7 +980,7 @@ const ASK_FLOW_FIT = {
   move: { say: ['Where do you want it most?'], opts: [['Hips and back', 'exp', { f: 'mobility,core', a: 'mobility', b: 'core strength' }], ['Shoulders', 'exp', { f: 'shoulders,clubs', a: 'shoulder strength', b: 'clubs and maces' }], ['All over', 'exp', { f: 'mobility,conditioning', a: 'mobility', b: 'conditioning' }]] },
   exp: { say: ['Have you worked with a coach before?'], opts: [['Never', 'where', { x: 'Good. We start with how you move and build from there.' }], ['A while ago', 'where', { x: 'Then week one is finding where you are now.' }], ['I train now', 'where', { x: 'Then I look for the point where you stop, and we work past it.' }]] },
   where: { say: ['{x}', 'Where would you want to train?'], opts: [['North OC', 'plan', { l: 'brea', place: 'in North OC' }], ['South OC', 'plan', { l: 'rancho-santa-margarita', place: 'in South OC' }], ['Inland Empire', 'plan', { l: 'corona', place: 'in the Inland Empire' }], ['Online', 'plan', { l: 'online', place: 'online by live video' }], ['My residence', 'plan', { l: 'in-home', place: 'at your residence' }]] },
-  plan: { say: ['Here is where I would start you: {a} and {b}, once a week for twelve weeks, {place}.', 'You can change either goal. I confirm by email.'],
+  plan: { say: ['Here is where I would start you: {a} and {b}, once a week for twelve weeks, {place}.', 'You can change either goal.'],
     acts: [['Send this as my request', 'quick', '/fitness/book?pack=12&loc={l}&focus={f}'], ['Pick a day and time now', 'link', '/fitness/book?pack=12&loc={l}&focus={f}'], ['Start over', 'go', 'start']] },
   look: { say: ['No problem. Here is what people open first.'], acts: [['See the 12-pack', 'link', '#packs'], ['Studios near me', 'link', '/fitness/guides/near-me'], ['Sign me up', 'go', 'join'], ['Help me pick a start', 'go', 'start2']] },
   start2: { say: ['What are you here for?'], opts: [['Get stronger or leaner', 'body'], ['Learn to box or kick', 'strike'], ['Move better', 'move']] },
@@ -986,7 +1002,7 @@ const ASK = {
       ['What can I work on?', 'Pick two goals for your first twelve weeks: ' + PICKS.map((f) => f[1].toLowerCase()).join(', ').replace(/, ([^,]*)$/, ' or $1') + '. Two goals get results; five do not.'],
       ['Where do you train?', 'In the gym in North OC, South OC and the Inland Empire, online by live video, or in-home at your residence. Los Angeles is coming soon.'],
       ['What does it cost?', 'Training comes as a 12-pack of private sessions, once a week. The price shows on the last step of booking, before you send anything.'],
-      ['Do I pay on the site?', 'Not on this page. You send a request and I confirm by email. Payment is set up after that: with me directly, or with the gym\'s team for a pack at a gym.'],
+      ['Do I pay on the site?', 'Not on this page. You send a request and I reach out to confirm. Payment is set up after that: with me directly, or with the gym\'s team for a pack at a gym.'],
       ['Is there a client portal?', 'It is in preview: homework you check off, your week, and my notes on your form videos. Accounts are by invite from me, and sign-in is not open yet.'],
     ],
     flow: ASK_FLOW_FIT,

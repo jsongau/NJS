@@ -104,7 +104,7 @@ function mountCalendar(form) {
   const render = () => {
     const base = '/fitness/book?loc=' + G(loc).slug;
     if (hour === null) {
-      pick.innerHTML = '<b>' + (mode() === 'parts' ? 'Pick a part of the day' : 'Pick an open time') + '</b>Times are Pacific. I confirm every booking by email.';
+      pick.innerHTML = '<b>' + (mode() === 'parts' ? 'Pick a part of the day' : 'Pick an open time') + '</b>Times are Pacific.';
       go.setAttribute('href', form ? '#book' : base);
       return;
     }
@@ -1229,4 +1229,13 @@ export function mountFitness() {
 (() => { const cw = document.querySelector('[data-cw]'); if (!cw) return; const d = cw.querySelector('[data-cw-d="' + new Date().getDay() + '"]'); if (!d) return; d.classList.add('cw-today'); const n = d.querySelector('.cw-now'); if (n) n.hidden = false; })();
 // The member question above the 12-pack: two panes in one grid cell, so the answer never moves the page.
 (() => { const box = document.querySelector('[data-pkm]'); if (!box) return; box.classList.add('pkm-js'); const set = (v) => { box.dataset.pkmOn = v; box.querySelectorAll('[data-pkm-set]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pkmSet === v))); box.querySelectorAll('[data-pkm-pane]').forEach((p) => { const on = p.dataset.pkmPane === v; p.classList.toggle('pkm-off', !on); p.inert = !on; }); };
-  box.addEventListener('click', (e) => { const b = e.target.closest('[data-pkm-set]'); if (b) set(b.dataset.pkmSet); }); set('no'); })();
+  box.addEventListener('click', (e) => { const b = e.target.closest('[data-pkm-set]'); if (b) set(b.dataset.pkmSet); }); set('no');
+  // Friend and returning client ticks travel as flags on the link (never a name), and booker.js writes them into the request.
+  const links = [...box.querySelectorAll('.pkm-go')]; links.forEach((a) => { a.dataset.base = a.getAttribute('href'); });
+  box.addEventListener('change', (e) => { if (!e.target.matches('[data-pkm-flag]')) return; const on = [...box.querySelectorAll('[data-pkm-flag]:checked')].map((i) => '&' + i.dataset.pkmFlag + '=1').join(''); links.forEach((a) => a.setAttribute('href', a.dataset.base + on)); }); })();
+// Watch: platform and topic filters. A section or video carries data-plat and data-topic; the chips only hide and show.
+(() => { const bar = document.querySelector('[data-wt]'); if (!bar) return; const st = { plat: 'all', topic: '' }; const items = [...document.querySelectorAll('[data-wt-item]')], none = document.querySelector('[data-wt-none]');
+  const paint = () => { let shown = 0; items.forEach((el) => { const ok = (st.plat === 'all' || el.dataset.plat === st.plat) && (!st.topic || !('topic' in el.dataset) || el.dataset.topic === st.topic); el.hidden = !ok; if (ok && el.tagName === 'FIGURE') shown++; }); if (none) none.hidden = shown > 0;
+    bar.querySelectorAll('[data-wt-plat]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.wtPlat === st.plat))); bar.querySelectorAll('[data-wt-topic]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.wtTopic === st.topic))); };
+  bar.addEventListener('click', (e) => { const p = e.target.closest('[data-wt-plat]'), t = e.target.closest('[data-wt-topic]'); if (p && !p.disabled) st.plat = p.dataset.wtPlat; else if (t) st.topic = t.dataset.wtTopic; else return; paint(); }); })();
+

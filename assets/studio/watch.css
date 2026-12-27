@@ -12,3 +12,16 @@
 .wt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
 .wt-grid figure { margin: 0; } .wt-post iframe { height: 620px; } .wt-grid figcaption { margin-top: 8px; font-weight: 600; color: var(--ink); }
 @media (max-width: 640px) { .wt-prof iframe { height: 520px; } .wt-frame { box-shadow: 4px 4px 0 var(--signal); } }
+
+/* Filters (2026-12-27): platform and topic chips. Soft, not boxy. */
+.wt-hero .nf-crumb { margin: 0 0 14px; }
+.wt-bar { display: grid; gap: 10px; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); }
+.wt-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.wt-chips button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px 0 14px; border: 0; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px rgba(18, 20, 22, .1); font: 650 14.500px/1 var(--sans); color: var(--ink-2); cursor: pointer; transition: background .2s, color .2s, box-shadow .2s, translate .2s; -webkit-tap-highlight-color: transparent; }
+.wt-chips svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.800; stroke-linecap: round; stroke-linejoin: round; }
+.wt-chips button[aria-pressed="true"] { background: #121416; color: #fff; box-shadow: 0 10px 18px -12px rgba(18, 20, 22, .7); }
+.wt-chips button:disabled { opacity: .55; cursor: default; } .wt-chips small { margin-left: 2px; padding: 3px 7px; border-radius: 99px; background: #F3EDE4; font: 600 10px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.wt-topics button { padding: 0 16px; font-weight: 600; } @media (hover: hover) { .wt-chips button:not(:disabled):not([aria-pressed="true"]):hover { translate: 0 -2px; box-shadow: 0 0 0 1.500px #121416; } }
+.wt-chips button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+[data-wt-item][hidden] { display: none; } .wt-yt iframe { aspect-ratio: 16 / 9; height: auto; } .wt-grid figcaption small { display: block; margin-bottom: 3px; font: 600 10.500px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.wt-none { margin: 18px 0 0; color: var(--ink-3); }

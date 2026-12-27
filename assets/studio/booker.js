@@ -111,7 +111,7 @@ export function mountBooker() {
     const gymClose = !!GYMS[st.loc] && !one; root.dataset.pay = gymClose ? 'gym' : 'me';
     $('#s-title').textContent = one ? 'One in-home session' : 'The 12-pack';
     $$('[data-bk-offer]').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.bkOffer === '1') === one)));
-    $('#held').textContent = st.hour === null ? '' : typeof st.hour === 'string' ? 'Requested: ' + DOW[x.getDay()] + ' ' + MON[x.getMonth()] + ' ' + x.getDate() + ', ' + st.hour.toLowerCase() + ', ' + p.name + '. I reply with an exact time.' : 'Requested: ' + DOW[x.getDay()] + ' ' + MON[x.getMonth()] + ' ' + x.getDate() + ' at ' + fmt(st.hour) + ' in ' + p.name + '. I confirm by email.';
+    $('#held').textContent = st.hour === null ? '' : typeof st.hour === 'string' ? 'Requested: ' + DOW[x.getDay()] + ' ' + MON[x.getMonth()] + ' ' + x.getDate() + ', ' + st.hour.toLowerCase() + ', ' + p.name + '. I reply with an exact time.' : 'Requested: ' + DOW[x.getDay()] + ' ' + MON[x.getMonth()] + ' ' + x.getDate() + ' at ' + fmt(st.hour) + ' in ' + p.name + '. I promptly reach out to confirm.';
     $('#bk-where').hidden = st.loc !== 'home';
     const need = st.step !== 0 ? '' : st.loc === 'home' && !st.city && st.pack === '1' ? 'zip' : st.hour === null ? 'time' : ''; root.dataset.need = need;
     $('#next').disabled = st.step === 2 && root.dataset.sent === '1'; $('#next').classList.toggle('is-wait', !!need);
@@ -123,7 +123,7 @@ export function mountBooker() {
     // The booking panel carries the same button, so the next step is always in reach while it follows the page.
     const sn = $('#sum-next');
     if (sn) { sn.disabled = $('#next').disabled; sn.textContent = need || st.step === 2 ? $('#next').textContent : 'Continue'; sn.classList.toggle('is-wait', !!need); }
-    $('#navnote').textContent = st.step === 0 ? (need === 'zip' ? 'I need your ZIP or city to come to you.' : need === 'time' ? 'Pick a day, a place and a time.' : 'Next: your focus.') : st.step === 1 ? 'Next: your details.' : root.dataset.pay === 'gym' ? 'The gym\'s team contacts you.' : 'I confirm by email.';
+    $('#navnote').textContent = st.step === 0 ? (need === 'zip' ? 'I need your ZIP or city to come to you.' : need === 'time' ? 'Pick a day, a place and a time.' : 'Next: your focus.') : st.step === 1 ? 'Next: your details.' : root.dataset.pay === 'gym' ? 'The gym\'s team contacts you.' : 'I reach out promptly.';
     if ($('#sum-note')) $('#sum-note').textContent = $('#navnote').textContent;
     $$('.bk-steps button').forEach((b, i) => { b.toggleAttribute('aria-current', false); if (i === st.step) b.setAttribute('aria-current', 'step'); b.classList.toggle('bk-done', i < st.step); b.disabled = i > 0 && st.hour === null; });
     $$('.pane').forEach((p, i) => p.classList.toggle('bk-on', i === st.step));
@@ -167,7 +167,7 @@ export function mountBooker() {
     $('#s-day').textContent = DOW[dow] + ' ' + MON[x.getMonth()] + ' ' + x.getDate();
     // Focus is a menu too: picking a goal ticks the same box step 2 has (two at most; a third replaces the oldest), picking it again unticks it.
     const fq = $('[data-sq="focus"]'); if (fq) fq.innerHTML = opt('', st.focus.length === 2 ? 'Change your two goals' : st.focus.length ? 'Add a second goal' : 'Optional: pick up to two', { sel: true, off: true }) + FOCUS.map((f) => opt(f, (st.focus.includes(f) ? '\u2713 ' : '') + f + (st.focus.includes(f) ? ' (tap to remove)' : ''))).join('');
-    const at = atNow(); if (at) { $('#s-when').textContent = DOW[dow] + ' ' + MON[x.getMonth()] + ' ' + x.getDate() + ', about ' + at; $('#held').textContent = 'Requested: ' + DOW[dow] + ' ' + MON[x.getMonth()] + ' ' + x.getDate() + ', about ' + at + ', ' + PLACES[st.loc].name + '. I confirm the exact time by email.'; }
+    const at = atNow(); if (at) { $('#s-when').textContent = DOW[dow] + ' ' + MON[x.getMonth()] + ' ' + x.getDate() + ', about ' + at; $('#held').textContent = 'Requested: ' + DOW[dow] + ' ' + MON[x.getMonth()] + ' ' + x.getDate() + ', about ' + at + ', ' + PLACES[st.loc].name + '. I promptly reach out with my availability.'; }
     const src = $$('#rows button[data-h], #rows button[data-part]'), list = src.length ? src : $$('#tiles button[data-h], #tiles button[data-part]');
     t.innerHTML = opt('', list.length ? 'Choose a time' : 'No set times this day', { sel: st.hour === null, off: true }) + list.map((b) => { const v = b.dataset.part ? 'p:' + b.dataset.part : 'h:' + b.dataset.h; return opt(v, b.dataset.part ? b.dataset.part + ' (by request)' : fmt(+b.dataset.h), { sel: st.hour !== null && (b.dataset.part ? st.hour === b.dataset.part : +b.dataset.h === st.hour) }); }).join('');
   }
@@ -186,7 +186,7 @@ export function mountBooker() {
     const n = PROG.filter((x) => done[x[0]]).length, next = PROG.find((x) => !done[x[0]]);
     if (!bar.firstChild) bar.innerHTML = '<div class="bkp-top"><b data-bkp-n></b><span data-bkp-next></span></div><div class="bkp-rail" role="group" aria-label="Your progress">' + PROG.map((x, i) => '<button type="button" data-bkp-go="' + i + '"><i></i><span>' + x[1] + '</span></button>').join('') + '</div>';
     $('[data-bkp-n]').textContent = sent ? 'Request sent' : n + ' of 5 done';
-    $('[data-bkp-next]').textContent = sent ? 'I confirm by email.' : next ? 'Next: ' + (next[0] === 'place' && st.loc === 'home' ? 'Add your ZIP or city' : next[3]).toLowerCase() : 'Ready: send your request';
+    $('[data-bkp-next]').textContent = sent ? 'I reach out promptly.' : next ? 'Next: ' + (next[0] === 'place' && st.loc === 'home' ? 'Add your ZIP or city' : next[3]).toLowerCase() : 'Ready: send your request';
     $$('[data-bkp-go]').forEach((b, i) => { const k = PROG[i][0]; b.classList.toggle('is-done', !!done[k]); b.classList.toggle('is-next', !sent && !!next && next[0] === k); b.disabled = PROG[i][2] > 0 && st.hour === null; });
     if (progWas > -1 && n > progWas) { bar.classList.remove('bkp-tick'); void bar.offsetWidth; bar.classList.add('bkp-tick'); }
     if (progWas > -1 && done.time && !bar.dataset.t) { ['#next', '#sum-next'].forEach((q) => { const b = $(q); if (b) { b.classList.remove('bk-ready'); void b.offsetWidth; b.classList.add('bk-ready'); } }); }
@@ -452,7 +452,7 @@ export function mountBooker() {
     const member = root.dataset.pxMember === '1', okBox = root.querySelector('[data-px-ok]');
     if (member && !okBox.checked) { haptic('warn'); msg.textContent = 'Tick the box so I can reply with your member pricing.'; okBox.focus(); return; }
     const gymClose = root.dataset.pay === 'gym';
-    const note = ((gymClose && !member ? '[Gym follow-up agreed: Nathan may share this request with the gym\'s team; the gym or Nathan may contact me.] ' : '') + (atNow() ? '[Preferred start: ' + atNow() + '] ' : '') + (member ? '[Member pricing inquiry. Agreed: Nathan or the gym\'s fitness manager may contact me about this request.] ' : '') + (st.focus.some((f) => EXTRA.includes(f)) ? '[Focus: ' + st.focus.filter((f) => EXTRA.includes(f)).join(', ') + '] ' : '') + $('#bk-note').value.trim()).trim();
+    const note = ((q.get('friend') === '1' ? '[Friend of Nathan] ' : '') + (q.get('back') === '1' ? '[Trained with Nathan before] ' : '') + (gymClose && !member ? '[Gym follow-up agreed: Nathan may share this request with the gym\'s team; the gym or Nathan may contact me.] ' : '') + (atNow() ? '[Preferred start: ' + atNow() + '] ' : '') + (member ? '[Member pricing inquiry. Agreed: Nathan or the gym\'s fitness manager may contact me about this request.] ' : '') + (st.focus.some((f) => EXTRA.includes(f)) ? '[Focus: ' + st.focus.filter((f) => EXTRA.includes(f)).join(', ') + '] ' : '') + $('#bk-note').value.trim()).trim();
     const x = dates[st.date], day = x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
     const hour = typeof st.hour === 'number' ? day + 'T' + String(Math.floor(st.hour)).padStart(2, '0') + (st.hour % 1 ? ':30' : '') : undefined;
     const part = typeof st.hour === 'string' ? day + ':' + st.hour.toLowerCase() : undefined;

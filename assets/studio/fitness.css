@@ -3964,3 +3964,11 @@ html:has(.gd-toc) { scroll-padding-top: 150px; }
 .pkm-fine { margin: 0; font-size: 13px; color: #8E938A; }
 @media (max-width: 720px) { .pkm-q { border-radius: 24px; padding: 14px; } .pkm-sw { width: 100%; } .pkm-sw button { padding: 0 10px; } .pkm-gyms li { grid-template-columns: 48px minmax(0, 1fr); } .pkm-gx { width: 48px; height: 48px; } .pkm-go { grid-column: 1 / -1; justify-content: center; } }
 @media (prefers-reduced-motion: reduce) { .pkm-js .pkm-cell > *, .pkm-sw button, .pkm-go { transition: none; } }
+
+.pkm-who { margin: 0; padding: 16px 18px; border: 0; border-radius: 20px; background: rgba(226, 232, 240, .07); box-shadow: 0 0 0 1px rgba(226, 232, 240, .2) inset; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+.pkm-who legend { float: left; width: 100%; padding: 0; margin: 0 0 4px; font: 650 15px/1.3 var(--sans); color: #fff; }
+.pkm-who label { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px 0 12px; border-radius: 999px; background: rgba(255, 255, 255, .07); box-shadow: 0 0 0 1px rgba(255, 255, 255, .16) inset; font: 600 14px/1 var(--sans); color: #E9ECF0; cursor: pointer; transition: background .2s, box-shadow .2s, color .2s; }
+.pkm-who input { appearance: none; -webkit-appearance: none; width: 20px; height: 20px; margin: 0; border-radius: 50%; box-shadow: 0 0 0 1.500px #C9D2DC inset; background: none center / 12px no-repeat; cursor: pointer; }
+.pkm-who input:checked { box-shadow: none; background-color: #F4E7C8; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23121416' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.500 6.300l2.300 2.300 4.700-5.200'/%3E%3C/svg%3E"); }
+.pkm-who label:has(input:checked) { background: rgba(244, 231, 200, .14); box-shadow: 0 0 0 1px #F4E7C8 inset; color: #fff; } .pkm-who label:has(input:focus-visible) { outline: 3px solid #FF8A6B; outline-offset: 2px; }
+.pkm-who p { flex-basis: 100%; margin: 2px 0 0; font-size: 13.500px; line-height: 1.4; color: #C9CCC4; }

@@ -3743,3 +3743,16 @@ html:has(.gd-toc) { scroll-padding-top: 150px; }
 @media (min-width: 1280px) { .bh-locs.bh-rail { display: flex; } .bh-rail button, .bh-rail button:hover { flex: 1 1 auto; grid-template-columns: 30px auto; justify-content: center; gap: 9px; padding: 8px 10px; } .bh-rail i, .bh-rail i svg { width: 30px; height: 30px; } }
 @media (min-width: 1024px) { .bh .bh-copy { align-self: center; } .bh .nf-bk-art .bkw-plate, .bh .nf-bk-art .bkw-key, .bh .nf-bk-art .bkw { max-width: 300px; } }
 @media (max-width: 1023px) { .nf-hero.sub.bh h1.nf-bk-h1.bh-q1 { font-size: clamp(22px, 6.300vw, 44px); } }
+/* The booking hero on phones (Mary, 2026-12-27): one 8px rhythm, everything on the same two edges, and the five places in two short rows
+   (the three gyms, then your residence and online) so the form starts inside the first screen. */
+@media (max-width: 699px) {
+  .nf-hero.sub.bh { padding-top: 16px; padding-bottom: 8px; } .bh .nf-crumb { margin: 0; } .bh .nf-bk-k { margin-top: 16px; }
+  .nf-hero.sub.bh h1.nf-bk-h1.bh-q1 { margin-top: 8px; font-size: clamp(22px, 6.900vw, 30px); letter-spacing: -.04em; }
+  .bh-locs.bh-rail { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; margin-top: 16px; padding: 4px; border-radius: 20px; }
+  .bh-rail button, .bh-rail button:hover { grid-column: span 2; grid-template-columns: 1fr; justify-items: center; gap: 5px; min-height: 84px; padding: 10px 4px 9px; border-radius: 16px; background: #F7F2EC; text-align: center; }
+  .bh-rail button:nth-child(n + 4), .bh-rail button:nth-child(n + 4):hover { grid-column: span 3; grid-template-columns: 30px auto; justify-content: center; justify-items: start; gap: 9px; min-height: 56px; padding: 8px 10px; text-align: left; }
+  .bh-rail button + button::before { display: none; } .bh-rail i, .bh-rail i svg { width: 30px; height: 30px; } .bh-rail span { gap: 2px; } .bh-rail b { font-size: 13.500px; } .bh-rail small { font-size: 11px; }
+  .bh-rail button[aria-pressed="true"], .bh-rail button[aria-pressed="true"]:hover { background: #121416; }
+  .bh-next { display: grid; gap: 10px; margin-top: 12px; text-align: center; font-size: 12.500px; } .bh-cta { justify-content: space-between; min-height: 52px; padding: 0 10px 0 22px; font-size: 15.500px; }
+}
+@media (max-width: 359px) { .bh-rail button:nth-child(n + 4), .bh-rail button:nth-child(n + 4):hover { grid-template-columns: 26px auto; gap: 7px; padding: 8px 4px; } .bh-rail button:nth-child(n + 4) i, .bh-rail button:nth-child(n + 4) i svg { width: 26px; height: 26px; } .bh-rail b { font-size: 12.500px; } .bh-rail small { font-size: 10.500px; } }

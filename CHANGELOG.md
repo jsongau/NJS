@@ -3,7 +3,7 @@
 One line per working day. Detail lives in `docs/session-YYYY-MM-DD-*.md`.
 
 ## 2026-12-27
-- Booking hero: one-line headline, places as one rail, "And when?" removed, one button down to the days.
+- Booking hero: one-line headline, places as one rail, "And when?" removed, one button down to the days; phone layout tightened (two-row place rail, full-width button, one-line step tab).
 
 ## 2026-12-26
 - Coach card shorter and it reopens on every return; Open times: four aligned place tabs with Your residence, greyed days read "Not here".

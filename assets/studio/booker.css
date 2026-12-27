@@ -745,3 +745,5 @@ button.bkc-d[aria-pressed="true"] { background: #121416; color: #fff; opacity: 1
 .bk .bkp { padding: 14px 22px 4px; min-height: 0; } .bkp-top { margin-bottom: 8px; }
 .px .px-price .px-mgr { margin: 6px 0 0; } .px .px-mem { margin-top: 10px; }
 @media (max-width: 560px) { .bk .bkp { padding: 12px 12px 4px; } .bkp-rail { gap: 4px; } }
+/* Step tabs on phones (Mary, 2026-12-27): the current step takes the room and stays on one line; the other two are their numbers. */
+@media (max-width: 560px) { .bk .bk-steps { display: flex; } .bk .bk-steps button { flex: 0 0 56px; white-space: nowrap; } .bk .bk-steps button[aria-current="step"] { flex: 1 1 auto; justify-content: flex-start; padding-left: 16px; gap: 8px; font-size: 14px; } }

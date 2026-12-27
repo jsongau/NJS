@@ -385,6 +385,7 @@ export function mountBooker() {
 
   // URL entry: ?focus=muscle,boxing (and ?slot= from the home calendar) from the CTAs on every fitness page.
   const q = new URLSearchParams(location.search);
+  { const pc = (q.get('promo') || '').toUpperCase(); if (/^[A-Z0-9]{3,16}$/.test(pc)) $$('[data-bk-promo]').forEach((i) => { i.value = pc; }); }
   if (q.get('pace') === '2') { st.pace = '2'; $('#bk-pace input[value="2"]').checked = true; }
   $('#bk-pace').addEventListener('change', (e) => { haptic('tap'); st.pace = e.target.value; track('fit_tab', { detail: 'pace_' + st.pace + 'x' }); summary(); });
   // A time picked in the calendar on the Fitness home (?loc=corona&slot=2026-11-24T16, half hours as

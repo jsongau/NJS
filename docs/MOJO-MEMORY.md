@@ -109,3 +109,14 @@ in `studio_events` (`book_step`, `lead_sent`) before and after, then test one he
 Read before writing an "about the coach" block: trainer bio guides (Trainerize, ISSA, Square, Squarespace) agree on a short who-I-am line, brief credentials, what the first session is like, and one clear next step at the end. So: name, one paragraph, four short facts, one button, one quiet story link. No stat tiles (Jay took "3 disciplines" and "400+ hours of yoga" off). Every fact must already be stated elsewhere on the site.
 
 Second pass the same day (Jay: "those bullets suck, use how luxury trainers write"). Private trainers' sites (appointment-only studios, bespoke coaching pages) write about what the client receives, in calm full sentences: private, one to one, designed around you, begins with an assessment. So each fact is a one-word label plus one sentence about the client's experience. No clipped slogans, no "I" brag lines, no exclamation marks, and never a comparison with other trainers.
+
+## The one-session card (2026-12-27, from Jay)
+
+- **Its colour is platinum.** Not coral, not gold (gold is the residence 12-pack). Waves and a focus ring are its artwork.
+- **No price on the card.** It says "Your price, shown at checkout", like the 12-pack card. The button is "See my price".
+- **No chores before the button.** Jay rejected a press-and-hold "commit" ring. Nothing interactive stands between the visitor and the booking button.
+- **No gambled discounts.** No wheel, roll or random saving: it reads as a negotiable price and research shows it can backfire on the brand. Appreciation for committed members is the real 12-pack saving, shown as earned.
+- **The code sits behind "I have a code"** and must not look like the booking button: a dashed ticket stub that opens into a slot. The site does not check codes; the code travels to the booking page in `?promo=` and Jay applies it when he confirms.
+- **Say "habit change" and "nutrition guidance".** Never "behavioral intervention" (clinical) or individual meal plans.
+- The headline is one line on desktop: "Change your habits. Change your life."
+

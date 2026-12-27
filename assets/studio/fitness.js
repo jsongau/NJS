@@ -1004,7 +1004,32 @@ function mountNear() {
   }
 }
 
+// The one-session card: a code typed here travels to the booking page, where the price is shown.
+function mountOnce() {
+  const box = $('[data-once]');
+  if (!box) return;
+  const go = $('[data-once-go]', box), goT = $('[data-once-go-t]', box);
+  const codeB = $('[data-once-codeb]', box), codeBox = $('#once-code', box), code = $('[data-once-code]', box), codeT = $('[data-once-code-t]', box);
+  const base = go.getAttribute('href');
+  codeB.addEventListener('click', () => {
+    codeBox.hidden = false;
+    codeB.setAttribute('aria-expanded', 'true');
+    code.focus();
+    track('fit_tab', { detail: 'once_code_open' });
+  });
+  code.addEventListener('input', () => {
+    const v = code.value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+    code.value = v;
+    const ok = /^[A-Z0-9]{3,16}$/.test(v);
+    go.setAttribute('href', ok ? base + '&promo=' + v : base);
+    code.parentElement.classList.toggle('ok', ok);
+    goT.textContent = ok ? 'See my price with code' : 'See my price';
+    codeT.textContent = ok ? 'Code ' + v + ' travels with your request. I apply it when I confirm.' : 'It travels with your request. I apply it when I confirm.';
+  });
+}
+
 export function mountFitness() {
+  mountOnce();
   mountPace();
   mountPackStage();
   if (document.body.dataset.mode !== 'fitness') return;

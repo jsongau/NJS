@@ -78,17 +78,18 @@ if (sheet) {
   const their = $('[data-ath-sp-their]', sheet); const tiers = $('[data-ath-sp-tiers]', sheet); const focus = $('[data-ath-sp-focus]', sheet);
   let ctx = { mode: 'gift', who: '' };
   const sync = () => { const t = form.elements.tier && [...form.querySelectorAll('[name=tier]')].find((r) => r.checked); focus.hidden = !(ctx.mode !== 'athlete' || (t && t.value === 'session')); };
-  const open = (mode, who, wants) => {
+  const open = (mode, who, wants, tier) => {
     ctx = { mode, who: who || '' }; form.hidden = false; done.hidden = true; err.textContent = '';
     their.hidden = mode !== 'gift'; tiers.hidden = mode !== 'athlete';
     $('[data-ath-sp-h]', sheet).textContent = mode === 'gift' ? 'Who are you putting on my roster?' : mode === 'instructor' ? 'Buy ' + who + ' a session' : 'Sponsor ' + who;
     $('[data-ath-sp-lede]', sheet).textContent = mode === 'gift' ? 'You sponsor their first private session with me. I reach out to them, we train, and their page begins.' : mode === 'instructor' ? 'You sponsor a private session with me for ' + who + '. I coach it, film it and post it on their page.' : 'Pick what you want to back. ' + who.split(' ')[0] + ' sends your reward after the session.';
     if (wants) { const o = [...form.elements.focus.options].find((x) => x.text.toLowerCase() === wants.toLowerCase()); if (o) form.elements.focus.value = o.text; }
+    if (tier) { const r = [...form.querySelectorAll('[name=tier]')].find((x) => x.value === tier); if (r) r.checked = true; }
     sync(); if (!sheet.open) sheet.showModal(); track('sponsor_click', { detail: mode });
   };
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-ath-sponsor]'); if (!b) return;
-    e.preventDefault(); open(b.dataset.mode || 'gift', b.dataset.who, b.dataset.wants);
+    e.preventDefault(); open(b.dataset.mode || 'gift', b.dataset.who, b.dataset.wants, b.dataset.tier);
   });
   form.addEventListener('change', sync);
   form.addEventListener('input', () => { err.textContent = ''; });

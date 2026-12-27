@@ -259,3 +259,22 @@ body .ath-sp .btn-lime { width: 100%; justify-content: center; min-height: 54px;
 .ath-join { margin: 18px 0 0; font-size: 14px; color: rgba(255, 255, 255, .6); } .ath-join a { color: #fff; font-weight: 600; }
 .ath-join-l { color: var(--ink-3); text-align: center; } .ath-join-l a { color: var(--ink); }
 .ath-stat { margin: 14px 0; }
+
+/* An athlete's page: what a sponsor gets, as locked tiles, and what is coming (2026-12-27). */
+.ath-offer { margin-bottom: 26px; }
+.ath-offer h2 { margin: 2px 0 14px; font-size: clamp(26px, 3vw, 36px); line-height: 1.08; letter-spacing: -.025em; color: var(--ink); }
+.ath-lks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.ath-lk { display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; background: #1B0E19; color: #D9CBD3; text-decoration: none; box-shadow: 0 26px 50px -28px rgba(255, 79, 154, .8); transition: transform var(--t-quick) var(--ease-out), box-shadow var(--t-quick) var(--ease-out); }
+.ath-lk:hover { transform: translateY(-4px); box-shadow: 0 34px 60px -26px rgba(255, 79, 154, 1); }
+.ath-lk-art { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; }
+.ath-lk-art > svg { position: absolute; inset: -12%; width: 124%; height: 124%; filter: blur(16px) saturate(1.1); }
+.ath-lk-art i { position: absolute; inset: 0; margin: auto; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: rgba(27, 14, 25, .55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: transform var(--t-quick) var(--ease-snap); }
+.ath-lk-art i svg { width: 28px; height: 28px; } .ath-lk:hover .ath-lk-art i { transform: scale(1.12) rotate(-6deg); }
+.ath-lk-b { display: flex; flex-direction: column; gap: 3px; padding: 16px; flex: 1; }
+.ath-lk-b em { font: 500 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #E9C98F; font-style: normal; }
+.ath-lk-b strong { font-size: 19px; line-height: 1.2; color: #fff; } .ath-lk-b small { font-size: 13.5px; line-height: 1.4; margin-bottom: 12px; }
+.ath-lk-b b { margin-top: auto; display: grid; place-items: center; min-height: 44px; border-radius: 999px; background: linear-gradient(100deg, #FF5FA4, #FF9A78); color: #1B0E19; font-weight: 700; }
+.ath-soon { padding: 20px; border: 1px dashed var(--line-hi); border-radius: 22px; }
+.ath-soon ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; }
+.ath-soon li { display: flex; flex-direction: column; } .ath-soon b { color: var(--ink); } .ath-soon span { font-size: 14px; color: var(--ink-3); }
+@media (max-width: 760px) { .ath-lks { grid-template-columns: 1fr; } .ath-lk { flex-direction: row; } .ath-lk-art { width: 38%; aspect-ratio: auto; flex: none; } .ath-soon ul { grid-template-columns: 1fr; } }

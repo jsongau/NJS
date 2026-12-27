@@ -31,6 +31,8 @@ Video log (YouTube, loaded only when played), Photos, Milestones, and the season
 
 13. The first athlete went up on 2026-12-27, shown by initials at Jay's instruction after the athlete said yes to the page and the paid rewards. A display name can be initials; the slug follows it. Counts of zero are not shown: a card with no sessions yet says the first one goes up soon.
 
+14. An athlete's page opens with the sponsor offer as locked tiles (one per tier, `data-tier` preselects it in the sheet). While nothing is logged, a dashed "Coming to this page" card lists the sections instead of empty tabs. Not built yet from the first standalone preview: the wishlist with "Gifted by", a public backers tab, and rewards that unlock for a paid sponsor (all need the database).
+
 ## Files
 | What | Where |
 |---|---|

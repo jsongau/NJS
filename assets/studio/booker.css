@@ -804,3 +804,31 @@ button.bkc-d[aria-pressed="true"], .bkc-now button.bkc-d[aria-pressed="true"] { 
 .bkc-now .bkc-wk b { color: #121416; } .bkc-wk b { font-weight: 650; } .bkc-key { margin-top: 20px; gap: 6px 18px; font-size: 12.500px; letter-spacing: .01em; } .bkc-key u { width: 7px; height: 7px; } .bkc-fine { margin-top: 8px; }
 @media (max-width: 560px) { .bkc-in { padding: 20px 14px 18px; } .bkc-row.bkc-pad .bkc-d { min-height: 54px; } }
 .bk .sum[data-lux="silver"] { --sl-a: #7C8594; --sl-b: #121416; --sl-c: #3A4049; } .bx-seal .bx-a-spin-r { stroke-width: .7; }
+
+/* The guide light (.gd, built in bookfx.js): an ember with a comet tail that flies to the next thing to do. Ours, generic: a point of light, no character. */
+.gd { position: absolute; left: 0; top: 0; z-index: 30; pointer-events: none; display: flex; align-items: center; gap: 8px; transition: translate 1s cubic-bezier(.5, -.2, .2, 1.25); will-change: translate; }
+.gd[hidden] { display: none; }
+.gd-orb { position: relative; flex: none; width: 22px; height: 22px; animation: gd-bob 2.4s ease-in-out infinite; }
+.gd-orb b { position: absolute; inset: 5px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fff 0 30%, #FFD9A0 55%, #FF8A6B 100%); box-shadow: 0 0 10px 3px rgba(255, 190, 120, .9), 0 0 26px 10px rgba(255, 138, 107, .45); animation: gd-pulse 1.6s ease-in-out infinite; }
+.gd-orb u { position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; margin: -2.500px; border-radius: 50%; background: #FFD9A0; opacity: 0; animation: gd-mote 1.8s ease-out infinite; }
+.gd-orb u:nth-child(2) { animation-delay: .6s; --mx: -16px; --my: 10px; } .gd-orb u:nth-child(3) { animation-delay: 1.2s; --mx: -6px; --my: 18px; } .gd-orb u:nth-child(1) { --mx: -18px; --my: -6px; }
+.gd-say { padding: 6px 11px 6px 10px; border-radius: 999px; background: #121416; color: #fff; font: 650 12.500px/1 var(--sans); letter-spacing: -.005em; white-space: nowrap; box-shadow: 0 0 0 1px rgba(255, 217, 160, .55), 0 10px 22px -12px rgba(18, 20, 22, .7); translate: 0 -22px; }
+.gd.gd-land .gd-say { animation: gd-say .7s cubic-bezier(.2, 1.4, .3, 1) .55s both; } .gd.gd-land .gd-orb b { animation: gd-flash .9s ease-out .7s, gd-pulse 1.6s ease-in-out 1.6s infinite; }
+@keyframes gd-bob { 50% { translate: 0 -5px; } } @keyframes gd-pulse { 50% { scale: 1.18; } } @keyframes gd-flash { 0% { scale: 2.4; filter: brightness(1.6); } 100% { scale: 1; } }
+@keyframes gd-mote { 0% { opacity: .9; translate: 0 0; scale: 1; } 100% { opacity: 0; translate: var(--mx, -14px) var(--my, 8px); scale: .2; } } @keyframes gd-say { from { opacity: 0; scale: .7; } to { opacity: 1; scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .gd { transition: none; } .gd-orb, .gd-orb b, .gd-orb u, .gd.gd-land .gd-say, .gd.gd-land .gd-orb b { animation: none !important; } }
+@media (max-width: 760px) { .gd-say { font-size: 11.500px; padding: 5px 9px; } }
+/* The day strip: room for the picked day's lift and shadow, soft edges where it scrolls, and labels that fit. */
+@media (min-width: 761px) {
+  .bk .bx-day #dates { grid-auto-columns: 108px; gap: 10px; padding: 8px 18px 20px; margin: -4px -6px -8px; scroll-padding-inline: 18px; scrollbar-width: none; -webkit-mask: linear-gradient(90deg, transparent, #000 18px, #000 calc(100% - 18px), transparent); mask: linear-gradient(90deg, transparent, #000 18px, #000 calc(100% - 18px), transparent); }
+  .bk .bx-day #dates::-webkit-scrollbar { display: none; }
+  .bk .bx-day #dates .date { border-radius: 16px; padding: 12px 14px; min-height: 84px; justify-content: center; }
+  .bk .bx-day #dates .date small { font-size: 10px; letter-spacing: .05em; }
+}
+
+/* The progress rail takes each part's own colour while it waits, not coral for all (Jay: time is purple, so its bar is purple). */
+.bkp-rail button:nth-child(1) { --pc: #F2B544; --pi: #8A5A00; } .bkp-rail button:nth-child(2) { --pc: #2FB3A3; --pi: #0F6B60; } .bkp-rail button:nth-child(3) { --pc: #8E6FE0; --pi: #4B35A8; } .bkp-rail button:nth-child(4) { --pc: #FF8A6B; --pi: #A8431F; } .bkp-rail button:nth-child(5) { --pc: #4F7BF0; --pi: #2647B0; }
+.bkp-rail .is-next { color: var(--pi); } .bkp-rail .is-next i { background: color-mix(in srgb, var(--pc) 30%, #fff); animation: bkp-wait2 1.6s ease-in-out infinite; }
+@keyframes bkp-wait2 { 50% { background: color-mix(in srgb, var(--pc) 62%, #fff); } }
+@media (prefers-reduced-motion: reduce) { .bkp-rail .is-next i { animation: none; } }
+.gd-orb { width: 30px; height: 30px; } .gd-orb b { inset: 6px; box-shadow: 0 0 0 2px rgba(255, 255, 255, .9), 0 0 12px 4px rgba(255, 170, 90, .95), 0 0 30px 12px rgba(255, 138, 107, .5); } .gd-say { font-size: 13px; padding: 7px 12px; }

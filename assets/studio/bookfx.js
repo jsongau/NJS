@@ -33,5 +33,47 @@ export function mountBookFx() {
   new MutationObserver(() => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; paint();
     dds.forEach((d) => { if (text.get(d) !== d.textContent) { text.set(d, d.textContent); d.classList.remove('bx-new'); void d.offsetWidth; d.classList.add('bx-new'); } }); }); })
     .observe(bk, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['aria-pressed', 'aria-current'] });
+  // The guide light (2026-12-27): a small ember that flies to whatever comes next, the way a game points at the next door.
+  // It reads the page and never changes the booking. Decorative, so it is hidden from assistive tech: the progress rail
+  // already says what is next in words.
+  const g = document.createElement('div'); g.className = 'gd'; g.setAttribute('aria-hidden', 'true'); g.hidden = true;
+  g.innerHTML = '<i class="gd-orb"><u></u><u></u><u></u><b></b></i><span class="gd-say"></span>';
+  document.body.appendChild(g);
+  const say = g.querySelector('.gd-say'), q0 = new URLSearchParams(location.search);
+  const touched = { day: false, place: !!q0.get('loc') }; let last = null, moved = false;
+  const stepNow = () => [...bk.querySelectorAll('.bk-steps button')].findIndex((b) => b.hasAttribute('aria-current'));
+  const goal = () => {
+    if (bk.dataset.sent === '1') return null;
+    const step = stepNow(), nd = bk.dataset.need || '', next = bk.querySelector('#next');
+    if (step === 0) {
+      if (!nd) return [next, 'You are set. Continue'];
+      if (!touched.day && !touched.place) return [rooms.day && rooms.day.querySelector('.sub-h'), 'Start here: pick your day'];
+      if (!touched.place) return [rooms.place && rooms.place.querySelector('.sub-h'), 'Now pick your place'];
+      if (nd === 'zip') return [bk.querySelector('#bk-where .where-h'), 'Tell me where to meet you'];
+      return [rooms.time && rooms.time.querySelector('.sub-h'), 'Now pick your time'];
+    }
+    if (step === 1) return [next, 'Pick a focus if you like, then continue'];
+    const nm = bk.querySelector('#bk-name'), em = bk.querySelector('#bk-email');
+    if (nm && !nm.value.trim()) return [nm, 'Your name'];
+    if (em && !em.value.trim()) return [em, 'Your email'];
+    return [next, 'Send it to me'];
+  };
+  const fly = (scroll) => {
+    const t = goal(); const el = t && t[0];
+    if (!el || !el.getClientRects().length || ['fixed', 'sticky'].includes(getComputedStyle(el.closest('.nav') || el).position)) { g.hidden = true; last = null; return; }
+    const r = el.getBoundingClientRect(); g.hidden = false; say.textContent = t[1];
+    g.style.translate = Math.round(r.left + scrollX - 10) + 'px ' + Math.round(r.top + scrollY - 12) + 'px';
+    if (el !== last) { last = el; g.classList.remove('gd-land'); void g.offsetWidth; g.classList.add('gd-land');
+      if (scroll && moved && (r.top > innerHeight - 140 || r.top < 90)) el.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' }); }
+  };
+  let gq = 0; const later = (scroll) => { clearTimeout(gq); gq = setTimeout(() => fly(scroll), 80); };
+  document.addEventListener('click', (e) => { const t = e.target; if (!t.closest) return;
+    if (t.closest('#dates .date, button.bkc-d, .bkw-plate, [data-bkw-sug] button')) { touched.day = true; moved = true; }
+    if (t.closest('.locs .loc, [data-bh-loc], [data-pin], [data-sq="where"]')) { touched.place = true; moved = true; }
+    later(true); }, true);
+  bk.addEventListener('change', (e) => { if (e.target.matches('[data-sq="where"]')) touched.place = true; if (e.target.matches('[data-sq="day"]')) touched.day = true; later(true); });
+  bk.addEventListener('input', () => later(false)); addEventListener('resize', () => later(false));
+  if (window.ResizeObserver) new ResizeObserver(() => later(false)).observe(bk);
+  setTimeout(() => fly(false), 700);
   paint();
 }

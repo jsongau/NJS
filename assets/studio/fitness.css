@@ -3932,3 +3932,14 @@ html:has(.gd-toc) { scroll-padding-top: 150px; }
 @media (min-width: 1024px) { .nf-hero.sub.bh { padding-top: 18px; } .bh .bh-copy { align-self: start; } .bh .nf-crumb { margin-top: 0; } .nf-hero.sub.bh > .wrap { align-items: start; } .nf-bk-art .bkw { align-content: start; height: auto; } }
 
 .bh .bkw-key { display: none; }
+
+/* The booking hero's button, remade (2026-12-27): an ink bar with a fine inner frame, a slow sheen, and an arrow that keeps falling. Coral stays as the accent only. */
+.bh-cta { position: relative; overflow: hidden; isolation: isolate; gap: 16px; min-height: 58px; padding: 0 9px 0 28px; border-radius: 999px; background: linear-gradient(180deg, #24272C, #121416); color: #fff; font: 650 16px/1 var(--sans); letter-spacing: -.01em; box-shadow: 0 0 0 1px #121416, 0 18px 30px -18px rgba(18, 20, 22, .75), 0 2px 0 rgba(255, 255, 255, .12) inset; transition: translate .3s cubic-bezier(.2, .9, .25, 1), box-shadow .3s; }
+.bh-cta::before { content: ""; position: absolute; inset: 4px; border-radius: inherit; border: 1px solid rgba(255, 217, 190, .38); pointer-events: none; }
+.bh-cta::after { content: ""; position: absolute; z-index: -1; inset: 0 -60%; background: linear-gradient(105deg, transparent 44%, rgba(255, 255, 255, .16) 50%, transparent 56%); translate: -60% 0; animation: bh-sheen 5s cubic-bezier(.4, 0, .2, 1) infinite; }
+.bh-cta svg { width: 40px; height: 40px; padding: 10px; background: #FF8A6B; stroke: #121416; stroke-width: 2.600; overflow: visible; box-shadow: 0 0 0 4px rgba(255, 138, 107, .22); animation: bh-ring 2.4s ease-out infinite; }
+.bh-cta svg path { animation: bh-fall 1.6s cubic-bezier(.5, 0, .3, 1) infinite; }
+@keyframes bh-sheen { 0%, 55% { translate: -60% 0; } 100% { translate: 60% 0; } } @keyframes bh-fall { 0% { translate: 0 -5px; opacity: 0; } 30%, 70% { translate: 0 0; opacity: 1; } 100% { translate: 0 6px; opacity: 0; } } @keyframes bh-ring { 0% { box-shadow: 0 0 0 0 rgba(255, 138, 107, .5); } 100% { box-shadow: 0 0 0 12px rgba(255, 138, 107, 0); } }
+@media (hover: hover) { .bh-cta:hover { translate: 0 -2px; box-shadow: 0 0 0 1px #121416, 0 24px 34px -18px rgba(18, 20, 22, .85), 0 2px 0 rgba(255, 255, 255, .12) inset; } } .bh-cta:focus-visible { outline: 3px solid #FF8A6B; outline-offset: 3px; }
+@media (max-width: 1023px) { .bh-cta { min-height: 56px; padding: 0 8px 0 24px; } }
+@media (prefers-reduced-motion: reduce) { .bh-cta::after, .bh-cta svg, .bh-cta svg path { animation: none; } }

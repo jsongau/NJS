@@ -3,6 +3,7 @@
 One line per working day. Detail lives in `docs/session-YYYY-MM-DD-*.md`.
 
 ## 2026-12-27
+- Booking: guide light that flies to the next step, day strip no longer clips, calendar colours back.
 - Fitness: "No card needed" removed everywhere; rail black for the 12-pack and silver for one session; new medallion seal; month calendar fixed height and one tone; plate legend off.
 - Booking: Continue names what is missing, a code autofills and turns the residence rail platinum, availability wording, hero plate level with the breadcrumb.
 - Booking: by-request times from 5 AM to 9 PM, focus optional with an Other choice, in-home can be a nearby park.

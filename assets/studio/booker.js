@@ -210,7 +210,7 @@ export function mountBooker() {
     if (!bkw) return; const i = dates.findIndex((x) => x.getDay() === w), x = dates[i], on = WK.filter((k) => avail(k, w));
     bkw.querySelector('[data-bkw-k]').textContent = label || (live ? 'First session' : 'Next ' + LONGD[w]);
     bkw.querySelector('[data-bkw-day]').textContent = DOW[w]; bkw.querySelector('[data-bkw-date]').textContent = x ? MON[x.getMonth()] + ' ' + x.getDate() : '';
-    bkw.querySelector('[data-bkw-n]').textContent = on.length === WK.length ? 'Every place' : on.length + ' places';
+    bkw.querySelector('[data-bkw-n]').textContent = on.length === WK.length ? 'Open at all ' + WK.length : 'Open at ' + on.length + ' of ' + WK.length;
     [...bkw.querySelectorAll('[data-bkw-key] li')].forEach((li) => li.classList.toggle('is-off', !on.includes(li.dataset.k)));
   }
   // Three suggestions, worked out from the schedule: the soonest day, the first day every place takes bookings, the first Saturday.

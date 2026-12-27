@@ -3,6 +3,7 @@
 One line per working day. Detail lives in `docs/session-YYYY-MM-DD-*.md`.
 
 ## 2026-12-27
+- Booking: bird guide, progress dock under the header, ZIP optional for the 12-pack, no Total row in the rail.
 - Booking: guide light that flies to the next step, day strip no longer clips, calendar colours back.
 - Fitness: "No card needed" removed everywhere; rail black for the 12-pack and silver for one session; new medallion seal; month calendar fixed height and one tone; plate legend off.
 - Booking: Continue names what is missing, a code autofills and turns the residence rail platinum, availability wording, hero plate level with the breadcrumb.

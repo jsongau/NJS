@@ -843,3 +843,20 @@ button.bkc-d[aria-pressed="true"], .bkc-now button.bkc-d[aria-pressed="true"] { 
 @media (prefers-reduced-motion: reduce) { .gd-w1, .gd-w2, .gd.gd-land .gd-orb svg { animation: none !important; } }
 .gd { height: 52px; gap: 6px; } .gd-orb { flex: 0 0 62px; width: 62px; height: 52px; } .gd-say { translate: 0 -12px; }
 .gd-orb svg path[fill="#121416"] { stroke: #FFF6EA; stroke-width: 1.800; paint-order: stroke; stroke-linejoin: round; }
+
+/* The progress dock (.bkd, built in bookfx.js): one small bar under the header in place of the step tabs and the five part bar, from 961px up. The originals stay in the page at zero height so step changes can still scroll to them. */
+@media (min-width: 961px) { .bk .bk-steps, .bk .bkp { height: 0; min-height: 0; padding: 0; margin: 0; border: 0; overflow: hidden; visibility: hidden; } }
+.bkd { position: fixed; top: 82px; z-index: 35; translate: -50% 0; display: flex; align-items: center; gap: 2px; width: max-content; padding: 4px 6px; border-radius: 999px; background: rgba(255, 255, 255, .92); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 0 0 1px rgba(18, 20, 22, .08), 0 18px 34px -20px rgba(18, 20, 22, .45); animation: bkd-in .45s cubic-bezier(.2, .9, .25, 1) both; }
+.bkd[hidden] { display: none; } @keyframes bkd-in { from { opacity: 0; translate: -50% -14px; } to { opacity: 1; translate: -50% 0; } }
+.bkd button { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 12px 0 8px; border: 0; border-radius: 999px; background: none; font: 600 13px/1 var(--sans); color: var(--ink-3); cursor: pointer; transition: background .2s, color .2s; -webkit-tap-highlight-color: transparent; }
+.bkd button:nth-child(1) { --pc: #F2B544; --pi: #8A5A00; } .bkd button:nth-child(2) { --pc: #2FB3A3; --pi: #0F6B60; } .bkd button:nth-child(3) { --pc: #8E6FE0; --pi: #4B35A8; } .bkd button:nth-child(4) { --pc: #FF8A6B; --pi: #A8431F; } .bkd button:nth-child(5) { --pc: #4F7BF0; --pi: #2647B0; }
+.bkd button i { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; box-shadow: 0 0 0 1.500px #D9D2C5 inset; transition: background .3s, box-shadow .3s; } .bkd button svg { width: 12px; height: 12px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+.bkd button.is-done { color: var(--ink); } .bkd button.is-done i { background: var(--pc); box-shadow: none; } .bkd button.is-done svg { opacity: 1; }
+.bkd button.is-next { color: var(--pi); background: color-mix(in srgb, var(--pc) 14%, #fff); } .bkd button.is-next i { box-shadow: 0 0 0 2px var(--pc) inset; animation: bkd-next 1.6s ease-out infinite; }
+@keyframes bkd-next { 0% { outline: 0 solid color-mix(in srgb, var(--pc) 60%, transparent); } 100% { outline: 7px solid transparent; } }
+.bkd button:disabled { opacity: .55; cursor: default; } .bkd button:focus-visible { outline: 3px solid #121416; outline-offset: 2px; } @media (hover: hover) { .bkd button:not(:disabled):hover { background: #F3EDE4; } }
+.bkd p { display: grid; gap: 3px; margin: 0 6px 0 8px; padding-left: 14px; border-left: 1px solid rgba(18, 20, 22, .12); white-space: nowrap; } .bkd p b { font: 700 12.500px/1 var(--sans); color: var(--ink); } .bkd p span { font: 600 11.500px/1 var(--sans); color: #A8431F; }
+@media (max-width: 1180px) { .bkd button span { display: none; } .bkd button { padding: 0 8px; } }
+@media (prefers-reduced-motion: reduce) { .bkd, .bkd button.is-next i { animation: none; } }
+/* The rail no longer shows a Total row: the price lives on the last step. */
+.bk .sum .bk-total { display: none; }

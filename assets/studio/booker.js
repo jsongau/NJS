@@ -113,7 +113,7 @@ export function mountBooker() {
     $$('[data-bk-offer]').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.bkOffer === '1') === one)));
     $('#held').textContent = st.hour === null ? '' : typeof st.hour === 'string' ? 'Requested: ' + DOW[x.getDay()] + ' ' + MON[x.getMonth()] + ' ' + x.getDate() + ', ' + st.hour.toLowerCase() + ', ' + p.name + '. I reply with an exact time.' : 'Requested: ' + DOW[x.getDay()] + ' ' + MON[x.getMonth()] + ' ' + x.getDate() + ' at ' + fmt(st.hour) + ' in ' + p.name + '. I confirm by email.';
     $('#bk-where').hidden = st.loc !== 'home';
-    const need = st.step !== 0 ? '' : st.loc === 'home' && !st.city ? 'zip' : st.hour === null ? 'time' : ''; root.dataset.need = need;
+    const need = st.step !== 0 ? '' : st.loc === 'home' && !st.city && st.pack === '1' ? 'zip' : st.hour === null ? 'time' : ''; root.dataset.need = need;
     $('#next').disabled = st.step === 2 && root.dataset.sent === '1'; $('#next').classList.toggle('is-wait', !!need);
     const phone = matchMedia('(max-width:760px)').matches;
     $('#next').textContent = st.step === 2 ? (root.dataset.sent === '1' ? 'Sent' : root.dataset.pxMember === '1' ? 'Ask for member pricing' : phone ? 'Send request' : 'Send my request') : st.step === 0 ? (need === 'zip' ? 'Add your ZIP or city' : need === 'time' ? 'Pick a time' : phone ? 'Next: your focus' : 'Continue to your focus') : (phone ? 'Next: your details' : 'Continue to your details');
@@ -122,7 +122,7 @@ export function mountBooker() {
     $('#back').hidden = st.step === 0;
     // The booking panel carries the same button, so the next step is always in reach while it follows the page.
     const sn = $('#sum-next');
-    if (sn) { sn.disabled = $('#next').disabled; sn.textContent = $('#next').textContent; sn.classList.toggle('is-wait', !!need); }
+    if (sn) { sn.disabled = $('#next').disabled; sn.textContent = need || st.step === 2 ? $('#next').textContent : 'Continue'; sn.classList.toggle('is-wait', !!need); }
     $('#navnote').textContent = st.step === 0 ? (need === 'zip' ? 'I need your ZIP or city to come to you.' : need === 'time' ? 'Pick a day, a place and a time.' : 'Next: your focus.') : st.step === 1 ? 'Next: your details.' : root.dataset.pay === 'gym' ? 'The gym\'s team contacts you.' : 'I confirm by email.';
     if ($('#sum-note')) $('#sum-note').textContent = $('#navnote').textContent;
     $$('.bk-steps button').forEach((b, i) => { b.toggleAttribute('aria-current', false); if (i === st.step) b.setAttribute('aria-current', 'step'); b.classList.toggle('bk-done', i < st.step); b.disabled = i > 0 && st.hour === null; });
@@ -182,7 +182,7 @@ export function mountBooker() {
   function progSync() {
     const bar = $('[data-bkp]'); if (!bar || !dates.length) return;
     const sent = root.dataset.sent === '1', nm = $('#bk-name'), em = $('#bk-email');
-    const done = { day: true, place: !!st.loc && !(st.loc === 'home' && !st.city), time: st.hour !== null, focus: st.focus.length > 0 || (st.hour !== null && st.step > 1), you: sent || (st.hour !== null && !!(nm && nm.value.trim()) && !!(em && EMAIL.test(em.value.trim()))) };
+    const done = { day: true, place: !!st.loc && !(st.loc === 'home' && !st.city && st.pack === '1'), time: st.hour !== null, focus: st.focus.length > 0 || (st.hour !== null && st.step > 1), you: sent || (st.hour !== null && !!(nm && nm.value.trim()) && !!(em && EMAIL.test(em.value.trim()))) };
     const n = PROG.filter((x) => done[x[0]]).length, next = PROG.find((x) => !done[x[0]]);
     if (!bar.firstChild) bar.innerHTML = '<div class="bkp-top"><b data-bkp-n></b><span data-bkp-next></span></div><div class="bkp-rail" role="group" aria-label="Your progress">' + PROG.map((x, i) => '<button type="button" data-bkp-go="' + i + '"><i></i><span>' + x[1] + '</span></button>').join('') + '</div>';
     $('[data-bkp-n]').textContent = sent ? 'Request sent' : n + ' of 5 done';
@@ -201,7 +201,7 @@ export function mountBooker() {
   if (bh) bh.addEventListener('click', (e) => { const b = e.target.closest('[data-bh-loc]'); if (!b || !PLACES[b.dataset.bhLoc]) return; haptic('select');
     const loc = b.dataset.bhLoc; let i = st.date, n = 0; while (!avail(loc, dates[i].getDay()) && n++ < dates.length) i = (i + 1) % dates.length;
     st.date = i; st.loc = loc; st.hour = null; goStep(0); buildDates(); setLocs(); $$('.locs button.loc').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.loc === loc))); buildDay(); summary();
-    lead(loc === 'home' && !st.city ? 'place' : 'time'); });
+    lead(loc === 'home' && !st.city && st.pack === '1' ? 'place' : 'time'); });
   // The week plate in the page header (2026-12-26): seven segments, one per weekday. A tap picks the next such day; hover or focus
   // previews it in the hub. The dots and the lit place names come from the same avail() the strip uses.
   const bkw = document.querySelector('[data-bkw]'), WK = ['brea', 'rsm', 'corona', 'home', 'online'], LONGD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];

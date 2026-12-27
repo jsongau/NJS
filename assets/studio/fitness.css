@@ -3943,3 +3943,5 @@ html:has(.gd-toc) { scroll-padding-top: 150px; }
 @media (hover: hover) { .bh-cta:hover { translate: 0 -2px; box-shadow: 0 0 0 1px #121416, 0 24px 34px -18px rgba(18, 20, 22, .85), 0 2px 0 rgba(255, 255, 255, .12) inset; } } .bh-cta:focus-visible { outline: 3px solid #FF8A6B; outline-offset: 3px; }
 @media (max-width: 1023px) { .bh-cta { min-height: 56px; padding: 0 8px 0 24px; } }
 @media (prefers-reduced-motion: reduce) { .bh-cta::after, .bh-cta svg, .bh-cta svg path { animation: none; } }
+
+.bh-cta svg path { animation: bh-drop 1.4s ease-in-out infinite; } @keyframes bh-drop { 50% { translate: 0 3px; } }

@@ -11,6 +11,8 @@ export function mountPriceFx() {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s) => px.querySelector(s);
   const mem = $('[data-px-mem]'), ok = $('[data-px-ok]');
+  // A link from the member door on the fitness home arrives with ?member=1: the box starts ticked (paint() unticks it away from a gym).
+  if (new URLSearchParams(location.search).get('member') === '1' && mem) mem.checked = true;
   let shown = '', counted = '';
   // The manager special is a request, never a discount shown here: it only writes the code MANAGER into the promo fields, and the
   // gym's fitness manager decides what applies. A code the visitor typed themselves is left alone.

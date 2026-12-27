@@ -1227,3 +1227,6 @@ export function mountFitness() {
 })();
 // My week: mark today's column.
 (() => { const cw = document.querySelector('[data-cw]'); if (!cw) return; const d = cw.querySelector('[data-cw-d="' + new Date().getDay() + '"]'); if (!d) return; d.classList.add('cw-today'); const n = d.querySelector('.cw-now'); if (n) n.hidden = false; })();
+// The member question above the 12-pack: two panes in one grid cell, so the answer never moves the page.
+(() => { const box = document.querySelector('[data-pkm]'); if (!box) return; box.classList.add('pkm-js'); const set = (v) => { box.dataset.pkmOn = v; box.querySelectorAll('[data-pkm-set]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pkmSet === v))); box.querySelectorAll('[data-pkm-pane]').forEach((p) => { const on = p.dataset.pkmPane === v; p.classList.toggle('pkm-off', !on); p.inert = !on; }); };
+  box.addEventListener('click', (e) => { const b = e.target.closest('[data-pkm-set]'); if (b) set(b.dataset.pkmSet); }); set('no'); })();

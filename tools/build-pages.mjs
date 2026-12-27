@@ -387,7 +387,24 @@ const PACK_PLACES = [
 ];
 const packGx = (id, n) => (id === 'home' ? HOME_GX : HOME_ART[id][1]).replace('id="gx-' + id + '"', 'id="gx-' + id + '-pk' + n + '"').replace('url(#gx-' + id + ')', 'url(#gx-' + id + '-pk' + n + ')').replace(' data-gx="gx-' + id + '"', '');
 const packRing = (n) => { const f = (v) => v.toFixed(2); let t = ''; for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2 - Math.PI / 2, c = Math.cos(a), sn = Math.sin(a); t += '<path style="--i:' + i + '" d="M' + f(100 + 82 * c) + ' ' + f(100 + 82 * sn) + 'L' + f(100 + 94 * c) + ' ' + f(100 + 94 * sn) + '"/>'; } return '<svg class="pk-ring" viewBox="0 0 200 200" fill="none" stroke-linecap="round" stroke-width="' + (n > 12 ? 7 : 11) + '" aria-hidden="true">' + t + '</svg>'; };
-const renderPackStage = () => '<div class="pk" data-pk>' +
+// The member question above the 12-pack stage (2026-12-27): "not yet" shows the packs, "I am a member" shows the member
+// door: one card per gym, each opening the booking page as a member pricing inquiry (?member=1, read by pricefx.js).
+const PACK_MEM = [
+  ['brea', 'UFC Gym Brea', 'North OC', 'loc=brea', 'A complimentary first session with me at UFC Gym Brea.'],
+  ['rsm', '9Round Rancho Santa Margarita', 'South OC', 'loc=rancho-santa-margarita', ''],
+  ['corona', 'Club Studio Corona', 'Inland Empire', 'loc=corona', ''],
+];
+const renderPackMember = () => '<article class="pkm-mem" data-pkm-pane="yes" aria-labelledby="pkm-h">' +
+  '<div class="pkm-top"><p class="pk-k">Members · Premier pricing</p><h3 id="pkm-h"><span class="ph">You already have the membership.</span> <span class="ph pkm-b">Add the private training.</span></h3>' +
+  '<p class="pkm-p">Your membership is already paid for, so I price the sessions on their own. Ask here, and a dedicated member of your gym\'s team reaches out with your member pricing and sets up your first session.</p></div>' +
+  '<ul class="pkm-gyms">' + PACK_MEM.map(([id, name, region, q, extra]) => { const pl = PACK_PLACES.find((x) => x[0] === id);
+    return '<li style="--hg:' + pl[1] + ';--hgd:' + pl[2] + '"><i class="pkm-gx" aria-hidden="true">' + packGx(id, 'm') + '</i><div class="pkm-t"><b>' + name + '</b><small>' + region + '</small>' + (extra ? '<em>' + extra + '</em>' : '') + '</div>' +
+      '<a class="pkm-go" href="/fitness/book?pack=12&amp;' + q + '&amp;member=1">Ask for member pricing<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>'; }).join('') + '</ul>' +
+  '<p class="pkm-fine">It is an inquiry, not a purchase. I train members at all three gyms.</p></article>';
+const renderPackStage = () => '<div class="pkm" data-pkm><div class="pkm-q" role="group" aria-label="Do you already have a membership at one of my gyms?"><p>Already a member at one of my gyms?</p>' +
+  '<div class="pkm-sw"><button type="button" data-pkm-set="no" aria-pressed="true">Not yet</button><button type="button" data-pkm-set="yes" aria-pressed="false">Yes, I am a member</button></div></div>' +
+  '<div class="pkm-cell"><div class="pkm-pane" data-pkm-pane="no">' + renderPackStageInner() + '</div>' + renderPackMember() + '</div></div>';
+const renderPackStageInner = () => '<div class="pk" data-pk>' +
   '<article class="pk-stage" aria-labelledby="p12" style="--pk-c:' + PACK_PLACES[0][1] + '">' +
   '<div class="pk-top"><h3 id="p12">The 12-pack</h3><span class="nf-tag">Once a week · one price at every place</span></div>' +
   '<div class="pk-panes">' + PACK_PLACES.map(([id, hg, , k, h, p, note, btn, q, about, badge, n], i) => '<div class="pk-pane' + (i ? '' : ' pk-on') + '" data-pk-pane="' + id + '" style="--hg:' + hg + '">' +

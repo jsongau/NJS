@@ -3,6 +3,7 @@
 One line per working day. Detail lives in `docs/session-YYYY-MM-DD-*.md`.
 
 ## 2026-12-27
+- NJS Athletes: the first athlete is published (shown by initials), featured in the Athletes tab with sponsoring on.
 - NJS Athletes turned sponsor first: "Sponsor <name>" is the main button, the nav tab lists who is on the roster, joining is one quiet line.
 - Booking hero: one-line headline, places as one rail, "And when?" removed, one button down to the days; phone layout tightened (two-row place rail, full-width button, one-line step tab).
 - Fitness mega nav: a sixth tab, Athletes (roster, how it works, join, sponsor). The roster page explains how it works and what a sponsor gets. About is back to the head coach card.

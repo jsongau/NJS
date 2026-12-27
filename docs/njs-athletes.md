@@ -29,6 +29,8 @@ Video log (YouTube, loaded only when played), Photos, Milestones, and the season
 
 12. **Sponsor first (2026-12-27).** This section exists to feature the athletes and win them sponsors who want more of their work. Joining is never the focus: one quiet line at the foot of the page and the last link in the nav tab. On a card and on an athlete's page the main button is "Sponsor <name>"; the page link is second. The deck order is athletes, then the sponsor-a-spot card, then the open spot. The Athletes nav tab lists who is on the roster first (`ATH_NAV` in `athfeat.js`), then sponsoring.
 
+13. The first athlete went up on 2026-12-27, shown by initials at Jay's instruction after the athlete said yes to the page and the paid rewards. A display name can be initials; the slug follows it. Counts of zero are not shown: a card with no sessions yet says the first one goes up soon.
+
 ## Files
 | What | Where |
 |---|---|

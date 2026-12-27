@@ -38,7 +38,7 @@ if (sel) {
   }));
   // Shuffle: the faces flash in turn, then the deck lands on someone new.
   const shuf = $('[data-ath-shuf]', sel);
-  shuf.addEventListener('click', () => {
+  if (shuf) shuf.addEventListener('click', () => {
     const pool = live().filter((c) => c !== on && /^\d+$/.test(c.dataset.athCard)); if (!pool.length) return;
     const win = pool[Math.floor(Math.random() * pool.length)];
     shuf.classList.remove('ath-spin'); void shuf.offsetWidth; shuf.classList.add('ath-spin');

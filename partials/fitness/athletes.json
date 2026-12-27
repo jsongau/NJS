@@ -2,7 +2,26 @@
   "_readme": "NJS Athletes. This repo is public and Vercel serves this file, so an athlete goes in here only after their written release. A page is built only when published is true. Shape: no, slug, name, first, published, disciplines[], goal, coach_note, photo, season{name,week,weeks,done,planned}, journal[], videos[], photos[], milestones[]. See docs/njs-athletes.md. \"sponsor\": true shows the sponsor buttons and sheet (a request through lead-intake, never a charge). \"tiers\" are [amount or \"session\", name, line].",
   "open_spots": 5,
   "sponsor": true,
-  "athletes": [],
+  "athletes": [
+    {
+      "no": "001",
+      "slug": "ac",
+      "name": "AC",
+      "first": "AC",
+      "published": true,
+      "featured": true,
+      "avatar": "fox",
+      "photo": null,
+      "disciplines": [],
+      "goal": "",
+      "coach_note": "",
+      "season": null,
+      "journal": [],
+      "videos": [],
+      "photos": [],
+      "milestones": []
+    }
+  ],
   "tiers": [
     [
       15,

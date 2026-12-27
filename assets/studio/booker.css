@@ -749,3 +749,35 @@ button.bkc-d[aria-pressed="true"] { background: #121416; color: #fff; opacity: 1
 @media (max-width: 560px) { .bk .bk-steps { display: flex; } .bk .bk-steps button { flex: 0 0 56px; white-space: nowrap; } .bk .bk-steps button[aria-current="step"] { flex: 1 1 auto; justify-content: flex-start; padding-left: 16px; gap: 8px; font-size: 14px; } }
 
 .bk .focus legend small { display: block; margin-top: 4px; font: 500 13.500px/1.4 var(--sans); color: var(--ink-3); letter-spacing: 0; text-transform: none; } .bk .where-p { margin: -2px 0 10px; font-size: 14px; color: var(--ink-2); }
+
+/* 2026-12-27: Continue is never a dead button on step 1; it names what is missing and goes there. */
+.bk .bk-btn.is-wait { opacity: .78; } .bk .sum-go .bk-btn.is-wait { background: transparent; border-color: rgba(255, 255, 255, .45); color: #fff; }
+.bk .bk-need { animation: bk-need 1.1s ease-out; } @keyframes bk-need { 0%, 40% { box-shadow: 0 0 0 4px rgba(255, 138, 107, .55); } 100% { box-shadow: 0 0 0 4px rgba(255, 138, 107, 0); } }
+/* The platinum rail. At your residence the black rail takes platinum ridges and sparkles (data-lux="trim"); with a code added it fades to brushed silver (data-lux="silver"). The look says nothing about price: the line under the code still says I apply it when I confirm. */
+.bk .sum > .sum-fx { position: absolute; inset: 0; z-index: 0; border-radius: inherit; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity .9s ease; }
+.bk .sum[data-lux="trim"] > .sum-fx, .bk .sum[data-lux="silver"] > .sum-fx { opacity: 1; }
+.sum-fx::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0) 0 9px, rgba(226, 232, 240, .1) 9px 10px, rgba(255, 255, 255, 0) 10px 19px), linear-gradient(90deg, rgba(214, 221, 230, .2), transparent 16%, transparent 84%, rgba(214, 221, 230, .2)); -webkit-mask: linear-gradient(180deg, #000, rgba(0, 0, 0, .25) 45%, #000); mask: linear-gradient(180deg, #000, rgba(0, 0, 0, .25) 45%, #000); animation: lux-ridge 6s ease-in-out infinite; }
+.sum-fx b { position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s cubic-bezier(.4, 0, .2, 1); background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .0) 0 9px, rgba(255, 255, 255, .5) 9px 10px, rgba(120, 130, 145, .16) 10px 11px, rgba(255, 255, 255, 0) 11px 20px), linear-gradient(160deg, #F7F8FA 0%, #D9DDE4 28%, #F1F3F6 46%, #C4CAD3 68%, #E9ECF0 100%); }
+.sum-fx b::after { content: ""; position: absolute; inset: -20% -60%; background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, .85) 50%, transparent 58%); translate: -70% 0; }
+.bk .sum[data-lux="silver"] .sum-fx b { opacity: 1; } .bk .sum[data-lux="silver"] .sum-fx b::after { animation: lux-sweep 5.5s cubic-bezier(.4, 0, .2, 1) .3s infinite; }
+.sum-fx svg { position: absolute; inset: 0; width: 100%; height: 100%; } .sum-fx svg path { transform-box: fill-box; transform-origin: center; animation: lux-spark 3.2s ease-in-out infinite; filter: drop-shadow(0 0 4px rgba(255, 255, 255, .9)); }
+.sum-fx svg path:nth-child(2) { animation-delay: .5s; } .sum-fx svg path:nth-child(3) { animation-delay: 1.1s; } .sum-fx svg path:nth-child(4) { animation-delay: 1.6s; } .sum-fx svg path:nth-child(5) { animation-delay: 2.1s; } .sum-fx svg path:nth-child(6) { animation-delay: 2.6s; } .sum-fx svg path:nth-child(7) { animation-delay: .9s; }
+@keyframes lux-ridge { 50% { opacity: .55; } } @keyframes lux-sweep { 0% { translate: -70% 0; } 45%, 100% { translate: 70% 0; } } @keyframes lux-spark { 0%, 100% { opacity: 0; scale: .3; rotate: 0deg; } 50% { opacity: 1; scale: 1; rotate: 45deg; } }
+.bk .sum[data-lux] { --fl: #E3E8EE; --fl-ink: #E3E8EE; transition: box-shadow 1.2s, color .9s; } .bk .sum[data-lux="trim"], .bk .sum[data-lux="silver"] { box-shadow: 0 0 0 1px rgba(226, 232, 240, .45), 0 0 34px -6px rgba(214, 224, 236, .55), 0 40px 70px -44px rgba(60, 70, 85, .8); }
+.bk .sum[data-lux="trim"] .bk-k { color: #DDE3EA; }
+.bk .sum h2, .bk .sum dt, .bk .sum dd, .bk .sum .bk-k, .bk .sum .pend, .bk .sum .bk-promo summary, .bk .sum-go p, .bk .sum .bk-offer button { transition: color .9s, background-color .9s; }
+.bk .sum[data-lux="silver"] { color: #3A4049; --fl: #6B7480; --fl-ink: #6B7480; box-shadow: 0 0 0 1px #fff, 0 0 0 2px rgba(120, 130, 145, .5), 0 0 44px -4px rgba(226, 234, 244, .95), 0 40px 70px -44px rgba(60, 70, 85, .8); }
+.bk .sum[data-lux="silver"] .sum-fx svg { fill: #fff; } .bk .sum[data-lux="silver"] .sum-fx svg path { filter: drop-shadow(0 0 3px rgba(90, 100, 115, .7)); }
+.bk .sum[data-lux="silver"] .bk-k { color: #4A5160; } .bk .sum[data-lux="silver"] h2, .bk .sum[data-lux="silver"] dd, .bk .sum[data-lux="silver"] .pend b, .bk .sum[data-lux="silver"] .bk-promo summary { color: #121416; }
+.bk .sum[data-lux="silver"] dt, .bk .sum[data-lux="silver"] .sum-go p, .bk .sum[data-lux="silver"] .bk-promo p, .bk .sum[data-lux="silver"] .bk-sec, .bk .sum[data-lux="silver"] .bk-promo summary::after { color: #4A5160; }
+.bk .sum[data-lux="silver"] dl div, .bk .sum[data-lux="silver"] .bk-promo { border-top-color: rgba(18, 20, 22, .16); } .bk .sum[data-lux="silver"] .bk-total { border-top-color: rgba(18, 20, 22, .3); }
+.bk .sum[data-lux="silver"] dd.bk-empty, .bk .sum[data-lux="silver"] dl div.sq dd.bk-empty { color: #4A5160; } .bk .sum[data-lux="silver"] dl div.sq dd::after { background-color: rgba(18, 20, 22, .82); }
+.bk .sum[data-lux="silver"] .pend { background: rgba(255, 255, 255, .55); color: #3A4049; }
+.bk .sum[data-lux="silver"] .bk-total > span { color: #121416; } .bk .sum[data-lux="silver"] .bk-total b { background-image: linear-gradient(100deg, #121416 30%, #8A93A0 50%, #121416 70%); }
+.bk .sum[data-lux="silver"] .bk-total b.px-lock { background: none; color: #121416; -webkit-text-fill-color: #121416; }
+.bk .sum[data-lux="silver"] .bk-offer { background: rgba(18, 20, 22, .1); } .bk .sum[data-lux="silver"] .bk-offer button { color: #3A4049; } .bk .sum[data-lux="silver"] .bk-offer button[aria-pressed="true"] { background: #121416; color: #fff; }
+.bk .sum[data-lux="silver"] .bk-promo input { border-color: rgba(18, 20, 22, .35); background: rgba(255, 255, 255, .7); color: #121416; }
+.bk .sum[data-lux="silver"] .sum-go .bk-btn.is-wait, .bk .sum[data-lux="silver"] .sum-go .bk-btn:disabled { border-color: rgba(18, 20, 22, .5); color: #121416; }
+.bk .sum .bk-promo.has-code summary::after { content: "\2713"; color: #7FD1A8; } .bk .sum[data-lux="silver"] .bk-promo.has-code summary::after { color: #1F7A4D; }
+@media (prefers-reduced-motion: reduce) { .sum-fx::before, .sum-fx svg path, .sum-fx b::after { animation: none !important; } .sum-fx svg path { opacity: .8; } .sum-fx, .sum-fx b { transition: none; } }
+.bk .sum[data-lux="silver"] .sum-go .bk-btn.is-wait { opacity: 1; border-color: #121416; }

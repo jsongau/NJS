@@ -3927,3 +3927,6 @@ html:has(.gd-toc) { scroll-padding-top: 150px; }
 @media (prefers-reduced-motion: reduce) { .ch .nf-fa * { animation: none !important; } }
 @media (min-width: 1024px) { .nf-hero.sub.cv2 h1.cv-h1 { font-size: min(52px, 3.700vw); } .nf-hero.sub.cv2 h1.cv-h1 span { white-space: nowrap; } } .cv-toc + .nf-sec.tight { padding-top: clamp(36px, 5vw, 64px); }
 @media (min-width: 1024px) { .nf-hero.sub.cv2 h1.cv-h1 .ph { display: inline; } }
+
+/* Booking hero, fifth pass (2026-12-27): the plate has no heading and sits level with the breadcrumb; less air under the menu. */
+@media (min-width: 1024px) { .nf-hero.sub.bh { padding-top: 18px; } .bh .bh-copy { align-self: start; } .bh .nf-crumb { margin-top: 0; } .nf-hero.sub.bh > .wrap { align-items: start; } .nf-bk-art .bkw { align-content: start; height: auto; } }

@@ -85,7 +85,7 @@ function mountCalendar(form) {
 
   const drawSlots = () => {
     const d = list[day];
-    if (!d) { slots.innerHTML = '<li class="nf-fine" style="grid-column:1/-1">No set hours in the next weeks. <a href="/fitness/book?loc=' + G(loc).slug + '">Send a request</a> and I reply with a time.</li>'; return; }
+    if (!d) { slots.innerHTML = '<li class="nf-fine" style="grid-column:1/-1">No set hours in the next weeks. <a href="/fitness/book?loc=' + G(loc).slug + '">Send a request</a> and I promptly reach out with my availability.</li>'; return; }
     if (mode() === 'parts') {
       // No set hours this day: the visitor asks for a part of the day and Jay replies with a time.
       slots.innerHTML = PARTS.map(([k, t]) => '<li class="nf-slot-p"><button type="button" class="nf-slot" data-part="' + k + '" aria-pressed="' + (k === hour) + '"><span><b>' + k + '</b>' + t + '</span><em>Request</em></button></li>').join('');
@@ -111,7 +111,7 @@ function mountCalendar(form) {
     const d = list[day], part = typeof hour === 'string';
     const when = DOW[d.getDay()] + ' ' + MON[d.getMonth()] + ' ' + d.getDate() + ' · ' + (part ? hour.toLowerCase() : fmtHour(hour));
     const href = form ? '#book' : base + (part ? '&day=' + iso(d) + '&part=' + hour.toLowerCase() : '&slot=' + slotValue(iso(d), hour)) + '#book';
-    pick.innerHTML = '<b>' + when + '</b>' + G(loc).region.split(' · ')[0] + ' · ' + (part ? 'I reply with an exact time' : slotMinutes(loc) + ' minutes');
+    pick.innerHTML = '<b>' + when + '</b>' + G(loc).region.split(' · ')[0] + ' · ' + (part ? 'I reach out with my availability' : slotMinutes(loc) + ' minutes');
     go.setAttribute('href', href);
     if (bar) { bar.innerHTML = '<b>' + when + '</b>' + (form ? 'Finish your request below' : 'Tap Start to book it'); barGo.setAttribute('href', href); }
     if (form && loc === 'brea' && !part) setSlot(form, slotValue(iso(d), hour), when);

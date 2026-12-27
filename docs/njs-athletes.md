@@ -27,6 +27,8 @@ Video log (YouTube, loaded only when played), Photos, Milestones, and the season
 10. Guest instructors: a row with `role: "instructor"` is an instructor Jay features (number `G01`...). Their card offers their own booking link (`book_url`) and "Buy <name> a session" with Jay. Needs their written OK like any athlete, and their studio's name follows the gym-name rule.
 11. Sponsoring is on (`"sponsor": true`, 2026-12-26) as a **request, never a charge**: the sheet (`athSponsorSheet`, `[data-ath-sp]`) posts to `lead-intake` with door `sponsor`, everything in `message`, empty `meta`, and Jay replies with a payment link. Three modes: an athlete (tiers from `"tiers"`), a guest instructor (a private session), and `gift` (someone the sponsor names: the "Who belongs on my roster?" card, `#sponsor`). Never say a payment was taken. The line "final once paid" is Jay's policy and still needs a lawyer's read. Events: `sponsor_click` and `lead_sent` with the mode only, never a name.
 
+12. **Sponsor first (2026-12-27).** This section exists to feature the athletes and win them sponsors who want more of their work. Joining is never the focus: one quiet line at the foot of the page and the last link in the nav tab. On a card and on an athlete's page the main button is "Sponsor <name>"; the page link is second. The deck order is athletes, then the sponsor-a-spot card, then the open spot. The Athletes nav tab lists who is on the roster first (`ATH_NAV` in `athfeat.js`), then sponsoring.
+
 ## Files
 | What | Where |
 |---|---|

@@ -10,7 +10,7 @@ import { agentPicks } from './picks.js';
 import { kindJewel } from './places.js';
 import { RIGS } from './breathrigs.js';
 import { haptic } from './haptics.js';
-import { ATH_FEAT } from './athfeat.js';
+import { ATH_FEAT, ATH_NAV } from './athfeat.js';
 
 const PLAN = {
   launch: { kick: 'A website, hosted', care: 'keep', line: 'Found nearby, takes bookings.' },
@@ -148,9 +148,11 @@ const FIT = {
     ['Build', [['/fitness/muscle-building', 'fitness', 'Muscle building', 'Get stronger and add size where you want it'], ['/fitness/fat-loss', 'chart', 'Fat loss', 'Lose fat and keep the muscle you have'], ['/fitness/conditioning', 'bolt', 'Conditioning', 'Rounds and intervals that raise your engine'], ['/fitness/shoulder-strength', 'mark', 'Shoulder strength', 'Strong, mobile shoulders'], ['/fitness/athletes', 'team', 'Meet the roster', 'The athletes I coach, session by session']]],
     ['Move', [['/fitness/mobility-and-yoga', 'loop', 'Mobility and yoga', 'Hips, back and shoulders that move freely'], ['/fitness/reformer-pilates', 'star', 'Reformer Pilates', "Core strength on the reformer. I'm in certification"], ['/fitness/yoga-and-pilates', 'team', 'Yoga and Pilates', 'Private sessions, on the mat or the reformer'], ['/fitness/personal-training', 'user', 'Personal training', 'One goal at a time, coached rep by rep'], ['/fitness/guides/near-me', 'pin', 'Studios near you', 'Yoga, Pilates and intervals for your own days']]],
   ],
+  // Athletes: who is on the roster first (from athletes.json, through athfeat.js), then sponsoring. Joining is the
+  // last, quiet link: this tab is for people who want to back an athlete, not a sign-up form.
   'f-ath': [
-    ['The roster', [['/fitness/athletes', 'team', 'Browse the roster', 'Swipe through the athletes I coach'], ['/fitness/athletes#how', 'chart', 'How the roster works', 'Train, get your page, earn your milestones'], ['/fitness/book', 'cal', 'Join the roster', 'Your page starts with one session']]],
-    ['Sponsor', [['/fitness/athletes#sponsor', 'star', 'Sponsor a first session', 'Put someone you believe in on my roster'], ['/fitness/athletes#rewards', 'msg', 'What a sponsor gets', 'A photo, a video, or you call the session']]],
+    [ATH_NAV.length ? 'On the roster' : 'The roster', ATH_NAV.map(([h, n, t]) => [h, 'user', n, t]).concat([['/fitness/athletes', 'team', ATH_NAV.length ? 'See everyone' : 'Browse the roster', 'Swipe through the athletes I coach']])],
+    ['Sponsor', [['/fitness/athletes#sponsor', 'star', 'Sponsor a first session', 'Put someone you believe in on my roster'], ['/fitness/athletes#rewards', 'msg', 'What a sponsor gets', 'A photo, a video, or you call the session'], ['/fitness/athletes#how', 'chart', 'How sponsoring works', 'Pick, send a request, get the reward'], ['/fitness/book', 'cal', 'Join the roster', 'Training with me? Your page starts here']]],
   ],
   'f-about': [
     ['The coach', [['/fitness/coach', 'user', 'About Nathan', 'Functional mobility, dynamic striking, clubs and maces'], ['/fitness/path', 'chart', 'The path', 'Strength, engine, mobility, control and skill'], ['/fitness/coach#about-faq', 'msg', 'Quick answers', 'Who I am, where I train, how I work'], ['/fitness/portal', 'user', 'Client portal', 'Homework and feedback between sessions. A preview for now']]],

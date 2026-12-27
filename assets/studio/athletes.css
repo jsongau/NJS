@@ -253,3 +253,9 @@ body .ath-sp .btn-lime { width: 100%; justify-content: center; min-height: 54px;
 .ath-how > .btn svg { width: 18px; height: 18px; margin-right: 8px; }
 .ath-how .ath-hint { color: rgba(255, 255, 255, .55); }
 @media (max-width: 860px) { .ath-steps, .ath-rw { grid-template-columns: 1fr; } .ath-how { margin-top: 44px; } }
+
+/* Sponsor first (2026-12-27): what sponsors get on each card, and joining as one quiet line. */
+.ath-gets { width: 100%; margin: 0 0 14px; padding: 10px 12px; border-radius: 12px; background: #FFF0F6; color: #6B1A40; font-size: 13.5px; } .ath-gets b { color: #C2286B; }
+.ath-join { margin: 18px 0 0; font-size: 14px; color: rgba(255, 255, 255, .6); } .ath-join a { color: #fff; font-weight: 600; }
+.ath-join-l { color: var(--ink-3); text-align: center; } .ath-join-l a { color: var(--ink); }
+.ath-stat { margin: 14px 0; }

@@ -962,13 +962,16 @@ const PICK_MORE = [
   ['clubs', 'Clubs and maces', 'Steel clubs and maces for grip, rotation and strong shoulders.', '/fitness/clubs-and-maces'],
   ['core', 'Core strength', 'A steady middle that carries into every lift, strike and stretch.', '/fitness/path'],
 ];
-const PICK_P = { clubs: { main: 'strength', also: ['mobility', 'control'] }, core: { main: 'control', also: ['strength'] } };
+// Yoga took Shoulder strength's place in the picker (Jay, 2026-12-27: clubs and maces already build the shoulders). The shoulder page stays,
+// and an old ?focus=shoulders link now picks clubs and maces. lead-intake does not list `yoga` yet, so the forms also write it into the message.
+const PICK_YOGA = ['yoga', 'Yoga', 'Strength, balance and deeper ranges, with steady breath.', '/fitness/yoga-and-pilates'];
+const PICK_P = { clubs: { main: 'strength', also: ['mobility', 'control'] }, core: { main: 'control', also: ['strength'] }, yoga: { main: 'mobility', also: ['control'] } };
 const PICK_ICON = {
   clubs: '<path d="M8 58h48" opacity=".35"/><g class="nf-a-swing"><path d="M22 50L40 16" stroke-width="3"/><path class="a" d="M36 20l8-12 6 4-8 12z" stroke="none"/><path d="M36 20l8-12 6 4-8 12z"/></g><path d="M44 50L28 22" stroke-width="3" opacity=".55"/><circle cx="26" cy="18" r="6" opacity=".55"/>',
   core: '<circle class="nf-a-breathe a" cx="32" cy="34" r="9" stroke="none" opacity=".85"/><path d="M22 10c-3 10-3 16 0 24s3 14 0 22M42 10c3 10 3 16 0 24s-3 14 0 22"/><path d="M26 26h12M25 34h14M26 42h12"/>',
 };
-for (const [pid] of FOCUS.filter(([id]) => id !== 'muay-thai' && id !== 'pilates').concat(PICK_MORE)) if (!FOCUS_ART[pid]) throw new Error('no goal drawing for ' + pid + ' in assets/studio/focusart.js');
-const PICKS = FOCUS.filter(([id]) => id !== 'muay-thai' && id !== 'pilates').map((f) => f[0] === 'mobility' ? [f[0], 'Mobility', f[2], f[3]] : f).concat(PICK_MORE);
+const PICKS = FOCUS.filter(([id]) => id !== 'muay-thai' && id !== 'pilates').map((f) => f[0] === 'mobility' ? [f[0], 'Mobility', f[2], f[3]] : f[0] === 'shoulders' ? PICK_YOGA : f).concat(PICK_MORE);
+for (const [pid] of PICKS) if (!FOCUS_ART[pid]) throw new Error('no goal drawing for ' + pid + ' in assets/studio/focusart.js');
 function renderFocus() {
   const card = ([id, name, line, href], i) => '      <li class="nf-fc" style="--i:' + i + '"><button type="button" class="nf-fbtn" data-focus="' + id + '" data-p="' + [(PATH.focus[id] || PICK_P[id]).main].concat((PATH.focus[id] || PICK_P[id]).also).join(' ') + '" aria-pressed="false"><span class="nf-fic nf-fic-a" style="--tint:' + focusTint(id) + '">' + focusArt(id) + '</span><b>' + esc(name) + '</b><span>' + esc(line) + '</span><i class="nf-tick" aria-hidden="true"></i></button><a class="nf-flink" href="' + href + '" aria-label="Learn more about ' + esc(name) + '">See the plan</a></li>';
   return ['<section class="nf-sec" id="focus" aria-labelledby="focus-h">', '  <div class="wrap">',
@@ -991,7 +994,7 @@ const ASK_FLOW_FIT = {
     acts: [['North OC gym', 'link', '/fitness/book?pack=12&loc=brea'], ['South OC gym', 'link', '/fitness/book?pack=12&loc=rancho-santa-margarita'], ['Inland Empire gym', 'link', '/fitness/book?pack=12&loc=corona'], ['At my residence', 'link', '/fitness/book?pack=12&loc=in-home'], ['One session first', 'link', '/fitness/book?pack=1&loc=in-home'], ['Help me pick a start', 'go', 'start2']] },
   body: { say: ['Which sounds more like you?'], opts: [['Build muscle', 'exp', { f: 'muscle,core', a: 'muscle building', b: 'core strength' }], ['Lose fat', 'exp', { f: 'fat-loss,conditioning', a: 'fat loss', b: 'conditioning' }], ['Both', 'exp', { f: 'muscle,fat-loss', a: 'muscle building', b: 'fat loss' }]] },
   strike: { say: ['Hands only, or hands and legs?'], opts: [['Boxing', 'exp', { f: 'boxing,conditioning', a: 'boxing', b: 'conditioning' }], ['Kickboxing', 'exp', { f: 'kickboxing,mobility', a: 'kickboxing', b: 'mobility' }], ['Not sure yet', 'exp', { f: 'boxing,kickboxing', a: 'boxing', b: 'kickboxing' }]] },
-  move: { say: ['Where do you want it most?'], opts: [['Hips and back', 'exp', { f: 'mobility,core', a: 'mobility', b: 'core strength' }], ['Shoulders', 'exp', { f: 'shoulders,clubs', a: 'shoulder strength', b: 'clubs and maces' }], ['All over', 'exp', { f: 'mobility,conditioning', a: 'mobility', b: 'conditioning' }]] },
+  move: { say: ['Where do you want it most?'], opts: [['Hips and back', 'exp', { f: 'mobility,core', a: 'mobility', b: 'core strength' }], ['Shoulders', 'exp', { f: 'clubs,mobility', a: 'clubs and maces', b: 'mobility' }], ['All over', 'exp', { f: 'mobility,conditioning', a: 'mobility', b: 'conditioning' }]] },
   exp: { say: ['Have you worked with a coach before?'], opts: [['Never', 'where', { x: 'Good. We start with how you move and build from there.' }], ['A while ago', 'where', { x: 'Then week one is finding where you are now.' }], ['I train now', 'where', { x: 'Then I look for the point where you stop, and we work past it.' }]] },
   where: { say: ['{x}', 'Where would you want to train?'], opts: [['North OC', 'plan', { l: 'brea', place: 'in North OC' }], ['South OC', 'plan', { l: 'rancho-santa-margarita', place: 'in South OC' }], ['Inland Empire', 'plan', { l: 'corona', place: 'in the Inland Empire' }], ['Online', 'plan', { l: 'online', place: 'online by live video' }], ['My residence', 'plan', { l: 'in-home', place: 'at your residence' }]] },
   plan: { say: ['Here is where I would start you: {a} and {b}, once a week for twelve weeks, {place}.', 'You can change either goal.'],

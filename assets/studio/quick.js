@@ -7,7 +7,7 @@ import { haptic } from './haptics.js';
 const ENDPOINT = 'https://cedunmyttprzgslthuyk.supabase.co/functions/v1/lead-intake';
 // What the arena and the labs call a focus, mapped to the names lead-intake accepts.
 // The goals are the same seven, with the same names, as the focus picker on the page (PICKS in build-pages.mjs).
-const FOCUS = { muscle: 'muscle', 'muscle-building': 'muscle', 'fat-loss': 'fat-loss', shoulders: 'shoulders', 'shoulder-strength': 'shoulders', boxing: 'boxing', kickboxing: 'kickboxing', 'muay-thai': 'muay-thai', conditioning: 'conditioning', mobility: 'mobility', clubs: 'clubs', 'clubs-and-maces': 'clubs', core: 'core', 'mobility-and-yoga': 'mobility', yoga: 'mobility', pilates: 'pilates', 'reformer-pilates': 'pilates' };
+const FOCUS = { muscle: 'muscle', 'muscle-building': 'muscle', 'fat-loss': 'fat-loss', shoulders: 'clubs', 'shoulder-strength': 'clubs', boxing: 'boxing', kickboxing: 'kickboxing', 'muay-thai': 'muay-thai', conditioning: 'conditioning', mobility: 'mobility', clubs: 'clubs', 'clubs-and-maces': 'clubs', core: 'core', 'mobility-and-yoga': 'mobility', yoga: 'yoga', 'yoga-and-pilates': 'yoga', pilates: 'pilates', 'reformer-pilates': 'pilates' };
 
 export function mountQuick() {
   const dlg = document.querySelector('[data-qk]'); if (!dlg || typeof dlg.showModal !== 'function') return;

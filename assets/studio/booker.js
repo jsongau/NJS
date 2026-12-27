@@ -20,7 +20,7 @@ export function mountBooker() {
   const place = (loc, dow) => Object.assign({}, PLACES[loc], (PLACES[loc].byDay || {})[dow]);
   PLACES.home = { name: 'Private, in person', days: [0, 1, 2, 3, 5, 6], parts: true, note: 'Your home, your garage gym or a park near you. Pick a day and a part of the day, and I promptly reach out with my availability. A travel fee may apply.' };
   PLACES.online = { name: 'Online', days: [0, 1, 2, 3, 4, 5, 6], parts: true, note: 'Pick a day and a part of the day. I promptly reach out with my availability and a video link.' };
-  const FOCUS = ['Muscle building', 'Fat loss', 'Shoulder strength', 'Boxing', 'Kickboxing', 'Conditioning', 'Mobility', 'Clubs and maces', 'Core strength', 'Other'];
+  const FOCUS = ['Muscle building', 'Fat loss', 'Yoga', 'Boxing', 'Kickboxing', 'Conditioning', 'Mobility', 'Clubs and maces', 'Core strength', 'Other'];
   const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
   const fmt = (h) => (Math.floor(h) % 12 || 12) + ':' + String(Math.round((h % 1) * 60)).padStart(2, '0') + ' ' + (h < 12 ? 'AM' : 'PM');
   const st = { pace: '1', city: null, loc: 'brea', date: 0, hour: null, at: null, pack: '12', one: false, focus: [], step: 0 };
@@ -425,9 +425,9 @@ export function mountBooker() {
   // A weekday with no place (the if-then plan on the fitness home): open on the next such day and leave the place to pick.
   if (!want && !slot && !partSet && /^[0-6]$/.test(q.get('dow') || '')) { const i = dates.findIndex((x) => x.getDay() === +q.get('dow')); if (i > -1) { st.date = i; st.hour = null; buildDates(); buildDay(); } }
   if (q.get('pack') === '1') { st.one = true; const k = document.querySelector('.nf-bk-k'); if (k) k.textContent = 'One session · in-home training'; }
-  const SLUG = { muscle: 'Muscle building', 'fat-loss': 'Fat loss', shoulders: 'Shoulder strength', boxing: 'Boxing', kickboxing: 'Kickboxing', conditioning: 'Conditioning', mobility: 'Mobility', clubs: 'Clubs and maces', core: 'Core strength' };
+  const SLUG = { muscle: 'Muscle building', 'fat-loss': 'Fat loss', yoga: 'Yoga', boxing: 'Boxing', kickboxing: 'Kickboxing', conditioning: 'Conditioning', mobility: 'Mobility', clubs: 'Clubs and maces', core: 'Core strength', shoulders: 'Clubs and maces' };
   // lead-intake does not list these two yet, so they are also written into the note.
-  const EXTRA = ['Clubs and maces', 'Core strength', 'Other'];
+  const EXTRA = ['Clubs and maces', 'Core strength', 'Yoga', 'Other'];
   (q.get('focus') || '').split(',').slice(0, 2).forEach((id) => { const f = SLUG[id]; const box = f && $$('#chips input').find((i) => i.value === f); if (box) { box.checked = true; st.focus.push(f); } });
   summary();
 

@@ -1,5 +1,5 @@
 // NJS Fitness booking: pick a day, the day opens the places, pick a time, then the 12-pack focus and
-// details. One pack only. Sends a request to lead-intake; nothing is charged on the site. Place prices
+// details. One pack only. Sends a request to lead-intake; Jay or the gym's team confirms and takes payment. Place prices
 // live on the place buttons in nf-booker.html (data-price, data-total), never in this script.
 // Day rules (places.js): Brea and Club Studio Corona take bookings every day, with set hours on Thursday
 // (Brea) and Tuesday and Saturday (Corona) and a part of the day by request otherwise. 9Round is Mon, Tue,
@@ -122,7 +122,7 @@ export function mountBooker() {
     // The booking panel carries the same button, so the next step is always in reach while it follows the page.
     const sn = $('#sum-next');
     if (sn) { sn.disabled = $('#next').disabled; sn.textContent = $('#next').textContent; }
-    $('#navnote').textContent = st.step === 0 ? (st.hour === null ? 'Pick a day, a place and a time.' : 'Next: your focus.') : st.step === 1 ? 'Next: your details.' : root.dataset.pay === 'gym' ? 'The gym\'s team contacts you. Nothing is charged here.' : 'I confirm by email. Nothing is charged here.';
+    $('#navnote').textContent = st.step === 0 ? (st.hour === null ? 'Pick a day, a place and a time.' : 'Next: your focus.') : st.step === 1 ? 'Next: your details.' : root.dataset.pay === 'gym' ? 'The gym\'s team contacts you.' : 'I confirm by email.';
     if ($('#sum-note')) $('#sum-note').textContent = $('#navnote').textContent;
     $$('.bk-steps button').forEach((b, i) => { b.toggleAttribute('aria-current', false); if (i === st.step) b.setAttribute('aria-current', 'step'); b.classList.toggle('bk-done', i < st.step); b.disabled = i > 0 && st.hour === null; });
     $$('.pane').forEach((p, i) => p.classList.toggle('bk-on', i === st.step));

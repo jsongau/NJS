@@ -70,7 +70,7 @@ if (share) share.addEventListener('click', async () => {
 });
 
 // The sponsor sheet. A button with data-ath-sponsor opens it for an athlete, a guest instructor, or (mode "gift")
-// someone the sponsor names. It sends a request; Jay replies with a payment link. Nothing is charged here.
+// someone the sponsor names. It sends a request; Jay replies with a payment link.
 const sheet = $('[data-ath-sp]');
 if (sheet) {
   const ENDPOINT = 'https://cedunmyttprzgslthuyk.supabase.co/functions/v1/lead-intake';

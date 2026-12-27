@@ -302,7 +302,7 @@ const COACH_QA = [
   ['Where does Nathan J. Song coach?', 'He coaches at ' + Object.values(COACH_GYMS).map((g) => g.name === '9Round RSM' ? '9Round in Rancho Santa Margarita' : g.name).join(', ').replace(/, ([^,]*)$/, ' and $1') + ', and offers in-home sessions across Southern California and live sessions online.'],
   ['When are his classes?', coachWeek().map((r) => WEEKDAYS[r.d] + ': ' + r.items.map((x) => x.g.name + ', ' + x.all.map((a) => a[0]).join(' and ')).join('; ') + '.').join(' ') + ' Times are Pacific. Private sessions run around the classes and on other days by request.'],
   ['What does Nathan J. Song teach?', 'Private one-on-one training in boxing, kickboxing and Muay Thai, steel clubs and maces, muscle building, fat loss, conditioning, mobility and yoga, and reformer Pilates while he completes his certification.'],
-  ['How do I book a session?', 'Send a request at nathanjsong.com/fitness/book. Nothing is charged on the site, and he confirms by email. Training comes as a 12-pack of private sessions.'],
+  ['How do I book a session?', 'Send a request at nathanjsong.com/fitness/book, and he confirms by email. Training comes as a 12-pack of private sessions.'],
 ];
 const renderCoachWeek = () => '<ol class="cv-week">' + coachWeek().map((r) => '<li class="cv-day"><h3>' + WEEKDAYS[r.d] + '</h3>' + r.items.map((x) =>
   '<div class="cv-slot cv-' + x.id + '"><p class="cv-gym"><b>' + esc(x.g.name) + '</b><span>' + esc(x.g.region.split(' · ')[1] || x.g.region) + '</span></p><ul>' + x.all.map((a) => '<li><b>' + esc(a[0]) + '</b><span>' + esc(a[1]) + '</span></li>').join('') + '</ul>' +
@@ -559,7 +559,7 @@ function rosterBody() {
     '</section>', athSponsorSheet()].join('\n');
 }
 // The sponsor sheet (2026-12-26). It sends a request through lead-intake (door "sponsor", everything in the message,
-// no meta), and Jay replies with a payment link: nothing is charged on the site. Tiers come from athletes.json
+// no meta), and Jay replies with a payment link. Tiers come from athletes.json
 // ("tiers": [[amount or "session", name, line]]). It renders only when "sponsor" is true.
 const ATH_FOCUS = ['Boxing', 'Kickboxing', 'Strength', 'Conditioning', 'Mobility'];
 function athSponsorSheet() {
@@ -576,7 +576,7 @@ function athSponsorSheet() {
     '    <input class="hp" type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true">',
     '    <p class="ath-sp-err" data-ath-sp-err role="alert"></p>',
     '    <button type="submit" class="btn btn-lime" data-ath-sp-send><span>Send my sponsorship request</span></button>',
-    '    <p class="ath-sp-fine">This sends me a request. I reply by email with a secure payment link, and nothing is charged on this page. A sponsorship pays for training and is final once paid. It is not a charitable gift.</p>',
+    '    <p class="ath-sp-fine">This sends me a request. I reply by email with a secure payment link. A sponsorship pays for training and is final once paid. It is not a charitable gift.</p>',
     '  </form>',
     '  <div class="ath-sp-done" data-ath-sp-done hidden><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="42" fill="#FF4F9A"/><path d="M48 70S24 55 24 38.500A12.500 12.500 0 0 1 48 33a12.500 12.500 0 0 1 24 5.500C72 55 48 70 48 70z" fill="#fff"/></svg><h2 tabindex="-1" data-ath-sp-thanks>You are in their corner.</h2><p>Your request is with me. I will email you a payment link and confirm the details.</p><button type="button" class="btn" data-ath-sp-close>Close</button></div>',
     '</dialog>'].join('\n');

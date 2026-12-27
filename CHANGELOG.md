@@ -3,6 +3,7 @@
 One line per working day. Detail lives in `docs/session-YYYY-MM-DD-*.md`.
 
 ## 2026-12-26
+- Coach card shorter and it reopens on every return; Open times: four aligned place tabs with Your residence, greyed days read "Not here".
 - Coach bag scene: a ten second loop of three combinations with a simulated bag swing, in place of one repeated one-two.
 - Your coach, second pass: the four facts rewritten as quiet labelled rows; new bag scene for the picture.
 - Nine goal drawings redrawn in full colour; "Your coach" redone as a framed card that opens on scroll, stat tiles removed.

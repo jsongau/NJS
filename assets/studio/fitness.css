@@ -3703,3 +3703,22 @@ html:has(.gd-toc) { scroll-padding-top: 150px; }
 @keyframes cb-fly { 0% { opacity: 0; translate: 0 0; scale: .5; } .5% { opacity: .9; } 7%, 100% { opacity: 0; translate: var(--dx) var(--dy); scale: 1.500; } }
 @keyframes cb-dent { 0%, 2.500% { opacity: 1; } 5%, 100% { opacity: 0; } }
 /* cb-motion:end */
+
+/* Your coach, fourth pass (2026-12-26): shorter (the facts sit two by two, the picture fills whatever height the words need), and it
+   closes when it leaves the screen and opens again every time it returns, the rows rising one after another. */
+@media (min-width: 900px) {
+  .cx-art:has(.cb) { position: relative; min-height: 0; } .cx-art .nf-art-coach.cb { position: absolute; left: 0; right: 0; bottom: 0; }
+  .cx-t { gap: 14px; padding: clamp(22px, 2.800vw, 40px); }
+  .cx-terms { grid-template-columns: 1fr 1fr; column-gap: 28px; border-top: 0; } .cx-terms > div { grid-template-columns: 1fr; gap: 5px; padding: 12px 0; border-bottom: 0; border-top: 1px solid #ECE4DB; }
+}
+.cx-tags, .cx-t h2, .cx-l, .cx-terms > div, .cx-go, .cx-aka { transition: translate .7s cubic-bezier(.2, .9, .2, 1) calc(.22s + var(--i, 0) * 70ms), opacity .6s calc(.22s + var(--i, 0) * 70ms); }
+.cx-t h2 { --i: 1; } .cx-l { --i: 2; } .cx-terms > div:nth-child(1) { --i: 3; } .cx-terms > div:nth-child(2) { --i: 4; } .cx-terms > div:nth-child(3) { --i: 5; } .cx-terms > div:nth-child(4) { --i: 6; } .cx-go { --i: 7; } .cx-aka { --i: 8; }
+.cx.cx-wait .cx-tags, .cx.cx-wait .cx-t h2, .cx.cx-wait .cx-l, .cx.cx-wait .cx-terms > div, .cx.cx-wait .cx-go, .cx.cx-wait .cx-aka { translate: 0 16px; opacity: 0; transition-delay: 0s; transition-duration: .25s; }
+.cx.cx-wait .cx-t { opacity: 1; translate: 18px 0; } .cx.cx-wait .cx-art { opacity: .35; }
+@media (prefers-reduced-motion: reduce) { .cx-tags, .cx-t h2, .cx-l, .cx-terms > div, .cx-go, .cx-aka { transition: none; } }
+
+/* Open times: four places on one line (three gyms and your residence), each the same two lines: name, then region. */
+.nf-locs.nf-locs-g { grid-template-columns: repeat(4, minmax(0, 1fr)); } .nf-locs-g button { grid-template-columns: 38px minmax(0, 1fr); column-gap: 9px; padding: 8px 10px 8px 8px; } .nf-locs-g button i, .nf-locs-g button i svg { width: 38px; height: 38px; }
+.nf-locs-g button b { font-size: 14.500px; white-space: nowrap; } .nf-locs-g button small { white-space: nowrap; } .nf-locs button[data-loc="home"] { --gc: #D9A441; --gw: #FBF0D6; }
+@media (max-width: 1180px) and (min-width: 481px) { .nf-locs.nf-locs-g { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .nf-locs.nf-locs-g { grid-template-columns: repeat(4, minmax(0, 1fr)); } .nf-locs-g button { grid-template-columns: 1fr; } .nf-locs-g button b { font-size: 12px; white-space: normal; } .nf-locs-g button small { font-size: 10px; white-space: normal; } }

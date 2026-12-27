@@ -39,7 +39,9 @@ function thursdays(now = new Date()) {
 }
 
 // The gyms with a set schedule, in the order the calendar shows them.
-const CAL_LOCS = ['brea', 'rsm', 'corona'];
+const CAL_LOCS = ['brea', 'rsm', 'corona', 'home'];
+// Your residence in the home calendar (Jay, 2026-12-26): every day, always by request. It is not a gym, so it stays out of GYMS (and off the map).
+const CAL_HOME = { region: 'Your residence', slug: 'in-home', short: 'Every day' };
 // The days the calendar offers for a gym, from tomorrow: the booking step takes no same-day requests, so a
 // time picked here always exists there. A gym open every day has seven open days; 9Round has four (the tiles
 // still show all seven, with the others greyed).
@@ -65,22 +67,25 @@ function mountCalendar(form) {
   const locs = $('[data-nf-locs]', cal), days = $('[data-nf-days]', cal), slots = $('[data-nf-slots]', cal), pick = $('[data-nf-pick]', cal), go = $('[data-nf-go]', cal);
   const bar = $('[data-nf-bar]'), barGo = $('[data-nf-bar-go]'), badge = $('[data-nf-when]', cal);
   const now = new Date();
-  let loc = 'brea', list = gymDays(loc, now), day = 0, hour = null;
-  const mode = () => (list[day] ? gymMode(loc, list[day].getDay()) : null);
+  const G = (k) => (k === 'home' ? CAL_HOME : GYMS[k]);
+  const daysOf = (k) => (k === 'home' ? Array.from({ length: 7 }, (_, i) => new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1 + i)) : gymDays(k, now));
+  const modeOf = (k, dow) => (k === 'home' ? 'parts' : gymMode(k, dow));
+  let loc = 'brea', list = daysOf(loc), day = 0, hour = null;
+  const mode = () => (list[day] ? modeOf(loc, list[day].getDay()) : null);
 
   // Always the next seven days, in the same seven tiles (Jay, 2026-12-26): a day this gym does not take is greyed, not dropped, so the
   // row keeps its shape when the gym changes. data-i is still the index into the gym's own list of open days.
   const drawDays = () => {
     const week = Array.from({ length: 7 }, (_, k) => new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1 + k));
     days.innerHTML = week.map((x) => { const i = list.findIndex((y) => iso(y) === iso(x)), top = '<small>' + DOW[x.getDay()] + '</small><b>' + x.getDate() + '</b><small>' + MON[x.getMonth()] + '</small>';
-      return i < 0 ? '<button type="button" class="nf-day nf-day-off" disabled aria-label="' + DOW[x.getDay()] + ' ' + MON[x.getMonth()] + ' ' + x.getDate() + ', not at this gym">' + top + '<small class="nf-day-n">Closed</small></button>'
-        : '<button type="button" class="nf-day" aria-pressed="' + (i === day) + '" data-i="' + i + '">' + top + '<small class="nf-day-n">' + (gymMode(loc, x.getDay()) === 'sched' ? gymOpen(loc, x, now) + ' open' : 'Request') + '</small></button>'; }).join('');
+      return i < 0 ? '<button type="button" class="nf-day nf-day-off" disabled aria-label="' + DOW[x.getDay()] + ' ' + MON[x.getMonth()] + ' ' + x.getDate() + ', I am not at this gym that day">' + top + '<small class="nf-day-n">Not here</small></button>'
+        : '<button type="button" class="nf-day" aria-pressed="' + (i === day) + '" data-i="' + i + '">' + top + '<small class="nf-day-n">' + (modeOf(loc, x.getDay()) === 'sched' ? gymOpen(loc, x, now) + ' open' : 'Request') + '</small></button>'; }).join('');
     days.dataset.n = 7;
   };
 
   const drawSlots = () => {
     const d = list[day];
-    if (!d) { slots.innerHTML = '<li class="nf-fine" style="grid-column:1/-1">No set hours in the next weeks. <a href="/fitness/book?loc=' + GYMS[loc].slug + '">Send a request</a> and I reply with a time.</li>'; return; }
+    if (!d) { slots.innerHTML = '<li class="nf-fine" style="grid-column:1/-1">No set hours in the next weeks. <a href="/fitness/book?loc=' + G(loc).slug + '">Send a request</a> and I reply with a time.</li>'; return; }
     if (mode() === 'parts') {
       // No set hours this day: the visitor asks for a part of the day and Jay replies with a time.
       slots.innerHTML = PARTS.map(([k, t]) => '<li class="nf-slot-p"><button type="button" class="nf-slot" data-part="' + k + '" aria-pressed="' + (k === hour) + '"><span><b>' + k + '</b>' + t + '</span><em>Request</em></button></li>').join('');
@@ -93,11 +98,11 @@ function mountCalendar(form) {
       const blk = p.blocks[h];
       if (blk) return '<li' + (blk[2] > 1 ? ' class="nf-slot-w"' : '') + '><button type="button" class="nf-slot is-class" disabled>' + (blk[2] > 1 ? fmtHour(h).replace(':00', '') + ' to ' + fmtHour(h + blk[2]).replace(':00', '') : fmtHour(h)) + '<em>Class</em></button></li>';
       const booked = p.booked.has(h), past = isPast(d, h, now), off = booked || past || !p.open.has(h);
-      return '<li><button type="button" class="nf-slot" data-h="' + h + '" aria-pressed="' + (h === hour) + '"' + (off ? ' disabled' : '') + '>' + fmtHour(h) + '<em>' + (booked ? 'Booked' : past ? 'Past' : off ? 'Closed' : 'Open') + '</em></button></li>';
+      return '<li><button type="button" class="nf-slot" data-h="' + h + '" aria-pressed="' + (h === hour) + '"' + (off ? ' disabled' : '') + '>' + fmtHour(h) + '<em>' + (booked ? 'Booked' : past ? 'Past' : off ? 'Held' : 'Open') + '</em></button></li>';
     }).join('');
   };
   const render = () => {
-    const base = '/fitness/book?loc=' + GYMS[loc].slug;
+    const base = '/fitness/book?loc=' + G(loc).slug;
     if (hour === null) {
       pick.innerHTML = '<b>' + (mode() === 'parts' ? 'Pick a part of the day' : 'Pick an open time') + '</b>Times are Pacific. I confirm every booking by email.';
       go.setAttribute('href', form ? '#book' : base);
@@ -106,16 +111,16 @@ function mountCalendar(form) {
     const d = list[day], part = typeof hour === 'string';
     const when = DOW[d.getDay()] + ' ' + MON[d.getMonth()] + ' ' + d.getDate() + ' · ' + (part ? hour.toLowerCase() : fmtHour(hour));
     const href = form ? '#book' : base + (part ? '&day=' + iso(d) + '&part=' + hour.toLowerCase() : '&slot=' + slotValue(iso(d), hour)) + '#book';
-    pick.innerHTML = '<b>' + when + '</b>' + GYMS[loc].region.split(' · ')[0] + ' · ' + (part ? 'I reply with an exact time' : slotMinutes(loc) + ' minutes');
+    pick.innerHTML = '<b>' + when + '</b>' + G(loc).region.split(' · ')[0] + ' · ' + (part ? 'I reply with an exact time' : slotMinutes(loc) + ' minutes');
     go.setAttribute('href', href);
     if (bar) { bar.innerHTML = '<b>' + when + '</b>' + (form ? 'Finish your request below' : 'Tap Start to book it'); barGo.setAttribute('href', href); }
     if (form && loc === 'brea' && !part) setSlot(form, slotValue(iso(d), hour), when);
   };
   const setLoc = (next) => {
-    loc = next; list = gymDays(loc, now); day = 0; hour = null;
+    loc = next; list = daysOf(loc); day = 0; hour = null;
     if (locs) $$('button', locs).forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.loc === loc)));
-    if (badge) badge.textContent = GYMS[loc].short;
-    days.setAttribute('aria-label', 'Choose a day in ' + GYMS[loc].region.split(' · ')[0]);
+    if (badge) badge.textContent = G(loc).short;
+    days.setAttribute('aria-label', loc === 'home' ? 'Choose a day at your residence' : 'Choose a day in ' + G(loc).region.split(' · ')[0]);
     drawDays(); drawSlots(); render();
   };
   if (locs) locs.addEventListener('click', (e) => {
@@ -1169,8 +1174,11 @@ export function mountFitness() {
 (() => {
   const cx = document.querySelector('[data-cx]');
   if (!cx || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if (cx.getBoundingClientRect().top < innerHeight * .75) return;
-  cx.classList.add('cx-wait');
-  const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { cx.classList.remove('cx-wait'); io.disconnect(); } }, { threshold: .25 });
+  // It closes again when it leaves the screen and opens every time it comes back (Jay, 2026-12-26). Two thresholds, so it cannot flicker
+  // at the edge: open past 30% in view, closed under 8%. The bag loop restarts from its first combination with each opening.
+  const art = cx.querySelector('.nf-art-coach');
+  const set = (open) => { if (open === !cx.classList.contains('cx-wait')) return; cx.classList.toggle('cx-wait', !open); if (art) art.classList.toggle('live', open); };
+  if (cx.getBoundingClientRect().top >= innerHeight * .75) cx.classList.add('cx-wait');
+  const io = new IntersectionObserver((es) => { const r = es[es.length - 1].intersectionRatio; if (r >= .3) set(true); else if (r < .08) set(false); }, { threshold: [0, .08, .3, .6] });
   io.observe(cx);
 })();

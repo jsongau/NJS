@@ -3966,3 +3966,4 @@ html:has(.gd-toc) { scroll-padding-top: 150px; }
 .pkm-ticks label:has(input:checked) { box-shadow: 0 0 0 1.500px #121416; } .pkm-ticks label:has(input:focus-visible) { outline: 3px solid #FF8A6B; outline-offset: 2px; }
 .pkm-mem .pk-push { justify-content: flex-start; } .pkm-mem .pk-push[hidden] { display: flex; visibility: hidden; }
 .pkm-ticks { margin: 4px 0 0; flex-wrap: nowrap; } .pkm-ticks label { white-space: nowrap; padding: 0 12px 0 8px; font-size: 13px; } .pkm-who .pk-ck { color: #4A5160; } @media (max-width: 1180px) { .pkm-ticks { flex-wrap: wrap; } }
+@media (max-width: 1023px) { .pkm-who.pk-card { grid-column: 1 / -1; } .pkm-ticks label { white-space: normal; line-height: 1.2; } .pkm-mem .pk-c { min-width: 0; } }

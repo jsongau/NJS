@@ -832,3 +832,14 @@ button.bkc-d[aria-pressed="true"], .bkc-now button.bkc-d[aria-pressed="true"] { 
 @keyframes bkp-wait2 { 50% { background: color-mix(in srgb, var(--pc) 62%, #fff); } }
 @media (prefers-reduced-motion: reduce) { .bkp-rail .is-next i { animation: none; } }
 .gd-orb { width: 30px; height: 30px; } .gd-orb b { inset: 6px; box-shadow: 0 0 0 2px rgba(255, 255, 255, .9), 0 0 12px 4px rgba(255, 170, 90, .95), 0 0 30px 12px rgba(255, 138, 107, .5); } .gd-say { font-size: 13px; padding: 7px 12px; }
+
+/* The guide, redrawn (2026-12-27): an abstract stencil of a hovering bird (blade wings, a needle, a split tail) in place of the plain ember. It perches above its target and never covers the words. */
+.gd { align-items: flex-end; gap: 4px; height: 40px; }
+.gd-orb { width: 46px; height: 40px; animation: gd-bob 2.4s ease-in-out infinite; } .gd-orb svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 6px rgba(255, 190, 120, .95)) drop-shadow(0 4px 6px rgba(18, 20, 22, .25)); }
+.gd-w1, .gd-w2 { transform-box: fill-box; transform-origin: 80% 100%; animation: gd-flap .16s ease-in-out infinite alternate; } .gd-w2 { animation-delay: -.08s; }
+@keyframes gd-flap { from { transform: rotate(-16deg) scaleY(1); } to { transform: rotate(14deg) scaleY(.55); } }
+.gd-orb u { left: 20%; top: 70%; } .gd-say { translate: 0 -8px; }
+.gd.gd-land .gd-orb svg { animation: gd-dart .8s cubic-bezier(.2, 1.4, .3, 1) .5s both; } @keyframes gd-dart { from { translate: -18px -10px; rotate: -12deg; } to { translate: 0 0; rotate: 0deg; } }
+@media (prefers-reduced-motion: reduce) { .gd-w1, .gd-w2, .gd.gd-land .gd-orb svg { animation: none !important; } }
+.gd { height: 52px; gap: 6px; } .gd-orb { flex: 0 0 62px; width: 62px; height: 52px; } .gd-say { translate: 0 -12px; }
+.gd-orb svg path[fill="#121416"] { stroke: #FFF6EA; stroke-width: 1.800; paint-order: stroke; stroke-linejoin: round; }

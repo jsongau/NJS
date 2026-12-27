@@ -37,7 +37,7 @@ export function mountBookFx() {
   // It reads the page and never changes the booking. Decorative, so it is hidden from assistive tech: the progress rail
   // already says what is next in words.
   const g = document.createElement('div'); g.className = 'gd'; g.setAttribute('aria-hidden', 'true'); g.hidden = true;
-  g.innerHTML = '<i class="gd-orb"><u></u><u></u><u></u><b></b></i><span class="gd-say"></span>';
+  g.innerHTML = '<i class="gd-orb"><u></u><u></u><u></u><svg viewBox="0 0 56 48" fill="none"><defs><linearGradient id="gd-w" x1="6" y1="4" x2="30" y2="26" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFE3B0"/><stop offset=".55" stop-color="#FF8A6B"/><stop offset="1" stop-color="#B4472A"/></linearGradient></defs><path class="gd-w2" d="M27 23C25 12 19 5 9 2c5 5 8 11 9 18z" fill="url(#gd-w)" opacity=".55"/><path class="gd-w1" d="M29 23C30 12 26 5 18 1c3 6 4 12 3 20z" fill="url(#gd-w)"/><path d="M14 30l-11 2 9 2-7 6 12-5z" fill="#121416"/><path d="M15 31c2-7 10-11 18-9 5 1 7 5 6 8-6 5-16 6-24 1z" fill="#121416"/><path d="M38 26l15 9-14-4z" fill="#121416"/><path d="M21 30c3-3 8-4 12-3" stroke="#FFD9A0" stroke-width="1.400" stroke-linecap="round"/></svg></i><span class="gd-say"></span>';
   document.body.appendChild(g);
   const say = g.querySelector('.gd-say'), q0 = new URLSearchParams(location.search);
   const touched = { day: false, place: !!q0.get('loc') }; let last = null, moved = false;
@@ -62,7 +62,8 @@ export function mountBookFx() {
     const t = goal(); const el = t && t[0];
     if (!el || !el.getClientRects().length || ['fixed', 'sticky'].includes(getComputedStyle(el.closest('.nav') || el).position)) { g.hidden = true; last = null; return; }
     const r = el.getBoundingClientRect(); g.hidden = false; say.textContent = t[1];
-    g.style.translate = Math.round(r.left + scrollX - 10) + 'px ' + Math.round(r.top + scrollY - 12) + 'px';
+    // It perches above its target's top left corner and never sits on the words.
+    g.style.translate = Math.round(r.left + scrollX - 6) + 'px ' + Math.round(r.top + scrollY - 56) + 'px';
     if (el !== last) { last = el; g.classList.remove('gd-land'); void g.offsetWidth; g.classList.add('gd-land');
       if (scroll && moved && (r.top > innerHeight - 140 || r.top < 90)) el.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' }); }
   };

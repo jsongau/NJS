@@ -269,7 +269,7 @@ export function mountBooker() {
           const i = idx.get(key(d)), inMonth = d.getMonth() === m; if (inMonth) any = true;
           if (i === undefined) cells += '<span class="bkc-d bkc-off' + (inMonth ? '' : ' bkc-out') + '">' + d.getDate() + '</span>';
           else { const w = d.getDay(), on = Object.keys(DOT).filter((k) => PLACES[k] && avail(k, w));
-            cells += '<button type="button" class="bkc-d' + (inMonth ? '' : ' bkc-out') + '" data-i="' + i + '" aria-pressed="' + (i === st.date) + '" aria-label="' + DOW[w] + ' ' + MON[d.getMonth()] + ' ' + d.getDate() + ', ' + on.length + ' places"><b>' + d.getDate() + '</b><i>' + on.map((k) => '<u></u>').join('') + '</i></button>'; }
+            cells += '<button type="button" class="bkc-d' + (inMonth ? '' : ' bkc-out') + '" data-i="' + i + '" aria-pressed="' + (i === st.date) + '" aria-label="' + DOW[w] + ' ' + MON[d.getMonth()] + ' ' + d.getDate() + ', ' + on.length + ' places"><b>' + d.getDate() + '</b><i>' + on.map((k) => '<u style="background:' + DOT[k] + '"></u>').join('') + '</i></button>'; }
           d.setDate(d.getDate() + 1);
         }
         if (!any && r > 3) { out += '<div class="bkc-row bkc-pad" aria-hidden="true"><span class="bkc-d">&nbsp;</span></div>'; continue; }

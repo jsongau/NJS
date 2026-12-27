@@ -207,7 +207,7 @@ const fitCols = (id) => FIT[id].map(([h, items]) => '<div class="mn-col"><p clas
 // The 12-pack card that closes the training panel: once a week is the pack, twice a week is the push.
 const packCard = '<aside class="mn-feat mn-pack"><p class="mn-kick">The 12-pack</p><p class="mn-pack-n">12<small>private sessions</small></p>' +
   '<p class="mn-p">Private sessions, one a week, built around the focus you pick. <b>Train with me at a gym</b> and your membership comes with the pack.</p>' +
-  '<a class="btn btn-lime mn-go" href="/fitness/book?pack=12">Book your first session</a><p class="mn-fine">No card needed. I confirm by email.</p></aside>';
+  '<a class="btn btn-lime mn-go" href="/fitness/book?pack=12">Book your first session</a><p class="mn-fine">I confirm by email.</p></aside>';
 
 function teachPanel() {
   return '<div class="mn-in fx fx-teach" data-fx>' +
@@ -215,7 +215,7 @@ function teachPanel() {
     '<div class="fx-panes">' + HUBS.map(([id, href, name, , , pages], i) => '<div class="fx-pane' + (i === 0 ? ' on' : '') + '" data-fx-pane="' + id + '"><p class="mn-hd">' + esc(name) + '</p><ul>' + pages.map((x) => link(...x)).join('') + '</ul><a class="mn-sub fx-open" href="' + href + '">Open the ' + esc(name[0].toLowerCase() + name.slice(1)) + ' hub' + arrow + '</a></div>').join('') + '</div>' +
     '<aside class="fx-stage">' + [['strike', 'box'], ['clubs', 'clubs'], ['flow', 'yoga']].map(([id, sc], i) => '<div class="fx-view' + (i === 0 ? ' on' : '') + '" data-fx-view="' + id + '">' + SCENE[sc] + '</div>').join('') +
     '<p class="mn-kick">From your head coach</p><p class="mn-p"><b>I coach what I practice.</b> Striking, clubs and maces, yoga and Pilates. I train all three, and I build your week from the mix.</p>' +
-    '<a class="btn btn-lime mn-go" href="/fitness/book?pack=12">Book your first session</a><p class="mn-fine">No card needed. I confirm by email.</p></aside></div>';
+    '<a class="btn btn-lime mn-go" href="/fitness/book?pack=12">Book your first session</a><p class="mn-fine">I confirm by email.</p></aside></div>';
 }
 function guidePanel() {
   const near = (kind) => HOMES.map(([area, city, region]) => '<li><a class="mn-link" href="/fitness/guides/near-me?show=' + kind + '&area=' + area + '">' + jewel('kx-' + kind) + '<span class="mn-txt"><strong>Near ' + esc(city) + '</strong><small>' + esc(region) + ', by distance</small></span></a></li>').join('');
@@ -234,7 +234,7 @@ function freePanel() {
     '<div class="fx-labs-w"><p class="mn-hd">Six labs: tap, swing, breathe</p><div class="fx-labs">' + LABS.map(([href, sc, name, line]) => '<a class="fx-lab" href="' + href + '" data-fx-lab>' + '<span class="fx-thumb">' + SCENE[sc] + '</span><strong>' + esc(name) + '</strong><small>' + esc(line) + '</small></a>').join('') + '</div></div>' +
     '<div class="mn-col"><p class="mn-hd">Coach\'s notes</p><ul>' + NOTES.map((x) => link(...x)).join('') + '</ul></div>' +
     '<div class="mn-side"><aside class="mn-feat"><p class="mn-kick">From your head coach</p><p class="mn-p"><b>Everything here is free. I don\'t gatekeep.</b> Practice between our sessions, then show me on the floor. I fix what a screen can\'t see.</p>' +
-    '<a class="mn-sub" href="/fitness/path">See the whole path' + arrow + '</a></aside>' + mini('/fitness/book', 'cal', 'One on one', 'Book your first session', 'No card needed') + '</div></div>';
+    '<a class="mn-sub" href="/fitness/path">See the whole path' + arrow + '</a></aside>' + mini('/fitness/book', 'cal', 'One on one', 'Book your first session', 'I confirm by email') + '</div></div>';
 }
 const FIT_FILL = {
   'f-pt': () => '<div class="mn-in mn-in-fit">' + fitCols('f-pt') + '<div class="mn-side">' + packCard + mini('/fitness#focus', 'search', 'Not sure?', 'Pick your focus', 'The two goals that matter most') + '</div></div>',
@@ -242,11 +242,11 @@ const FIT_FILL = {
   'f-guide': guidePanel,
   'f-free': freePanel,
   'f-ath': () => '<div class="mn-in mn-in-fit">' + fitCols('f-ath') + '<div class="mn-side">' + ATH_FEAT +
-    mini('/fitness/athletes#sponsor', 'star', 'Sponsor', 'Sponsor a first session', 'A request. No card needed') + '</div></div>',
+    mini('/fitness/athletes#sponsor', 'star', 'Sponsor', 'Sponsor a first session', 'A request, never a charge here') + '</div></div>',
   'f-about': () => '<div class="mn-in mn-in-fit">' + fitCols('f-about') + '<div class="mn-side"><aside class="mn-feat"><p class="mn-kick">Your head coach</p>' +
     '<p class="mn-p"><b>Nathan J. Song.</b> Functional mobility and dynamic striking, with experience in fat loss and muscle building. 400+ hours of yoga training. Strong mind, strong body.</p>' +
     '<a class="mn-sub" href="/fitness/coach">Read my story' + arrow + '</a></aside>' +
-    mini('/fitness/book', 'cal', 'Start', 'Book your first session', 'No card needed') + '</div></div>',
+    mini('/fitness/book', 'cal', 'Start', 'Book your first session', 'I confirm by email') + '</div></div>',
 };
 const FIT_GROUPS = [['f-about', 'Meet Nathan', '/fitness/coach'], ['f-pt', 'Train with me', '/fitness/personal-training'], ['f-teach', 'What I teach', '/fitness#focus'], ['f-ath', 'Athletes', '/fitness/athletes'], ['f-guide', 'Studio guide', '/fitness/guides'], ['f-free', 'Practice free', '/fitness/notes']];
 

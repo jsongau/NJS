@@ -269,10 +269,10 @@ export function mountBooker() {
           const i = idx.get(key(d)), inMonth = d.getMonth() === m; if (inMonth) any = true;
           if (i === undefined) cells += '<span class="bkc-d bkc-off' + (inMonth ? '' : ' bkc-out') + '">' + d.getDate() + '</span>';
           else { const w = d.getDay(), on = Object.keys(DOT).filter((k) => PLACES[k] && avail(k, w));
-            cells += '<button type="button" class="bkc-d' + (inMonth ? '' : ' bkc-out') + '" data-i="' + i + '" aria-pressed="' + (i === st.date) + '" aria-label="' + DOW[w] + ' ' + MON[d.getMonth()] + ' ' + d.getDate() + ', ' + on.length + ' places"><b>' + d.getDate() + '</b><i>' + on.map((k) => '<u style="background:' + DOT[k] + '"></u>').join('') + '</i></button>'; }
+            cells += '<button type="button" class="bkc-d' + (inMonth ? '' : ' bkc-out') + '" data-i="' + i + '" aria-pressed="' + (i === st.date) + '" aria-label="' + DOW[w] + ' ' + MON[d.getMonth()] + ' ' + d.getDate() + ', ' + on.length + ' places"><b>' + d.getDate() + '</b><i>' + on.map((k) => '<u></u>').join('') + '</i></button>'; }
           d.setDate(d.getDate() + 1);
         }
-        if (!any && r > 3) break;
+        if (!any && r > 3) { out += '<div class="bkc-row bkc-pad" aria-hidden="true"><span class="bkc-d">&nbsp;</span></div>'; continue; }
         const wk = Math.round((rowStart - selMon) / 6048e5) + 1;
         out += '<div class="bkc-row' + (wk === 1 ? ' bkc-now' : '') + '">' + cells + '<span class="bkc-wk">' + (st.one ? (wk === 1 ? '<b>Your session</b><small>one visit</small>' : '') : wk >= 1 && wk <= 12 ? '<b>Week ' + wk + '</b><small>' + (wk === 1 ? 'first session' : 'of twelve') + '</small>' : '') + '</span></div>';
       }
@@ -388,7 +388,7 @@ export function mountBooker() {
   const q = new URLSearchParams(location.search);
   { const pc = (q.get('promo') || '').toUpperCase(); if (/^[A-Z0-9]{3,16}$/.test(pc)) $$('[data-bk-promo]').forEach((i) => { i.value = pc; }); }
   const codeNow = () => { const v = ($$('[data-bk-promo]').map((i) => i.value.trim().toUpperCase()).find(Boolean)) || ''; return /^[A-Z0-9]{3,16}$/.test(v) ? v : ''; };
-  const luxSync = () => { const sum = $('.sum'); if (!sum) return; const c = codeNow(), home = st.loc === 'home'; sum.dataset.lux = home ? (c ? 'silver' : 'trim') : ''; const d = $('.bk-promo'), t = $('[data-promo-t]'); if (d && c) d.open = true; if (d) d.classList.toggle('has-code', !!c); if (t) t.textContent = c ? 'Code ' + c + ' added. I apply it when I confirm your time.' : 'I apply it when I confirm your time.'; };
+  const luxSync = () => { const sum = $('.sum'); if (!sum) return; const c = codeNow(); sum.dataset.lux = st.pack === '1' ? 'silver' : ''; const d = $('.bk-promo'), t = $('[data-promo-t]'); if (d && c) d.open = true; if (d) d.classList.toggle('has-code', !!c); if (t) t.textContent = c ? 'Code ' + c + ' added. I apply it when I confirm your time.' : 'I apply it when I confirm your time.'; };
   $$('[data-bk-promo]').forEach((i) => { i.addEventListener('change', () => { const v = i.value.trim().toUpperCase(); $$('[data-bk-promo]').forEach((o) => { if (o !== i) o.value = v; }); luxSync(); }); i.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); i.blur(); } }); });
   root.addEventListener('change', () => setTimeout(luxSync, 0)); root.addEventListener('click', () => setTimeout(luxSync, 0)); setTimeout(luxSync, 900);
   if (q.get('pace') === '2') { st.pace = '2'; $('#bk-pace input[value="2"]').checked = true; }

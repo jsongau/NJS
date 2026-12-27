@@ -394,7 +394,7 @@ const renderPackStage = () => '<div class="pk" data-pk>' +
     '<div class="pk-txt"><p class="pk-k">' + k + '</p><p class="pk-h"><span>' + h[0] + '</span><b>' + h[1] + '</b></p><p class="pk-p">' + p + '</p>' +
     '<ul class="pk-ul"><li>A plan built around your two goals</li><li>We re-test what we tested in week one</li></ul></div>' +
     '<div class="pk-side"><div class="pk-art">' + packRing(n) + packGx(id, 's') + '<span class="pk-badge"><b>' + badge[0] + '</b><small>' + badge[1] + '</small></span></div><a class="pk-about" href="/fitness#' + about + '">How it works here</a></div>' +
-    '<div class="pk-buy"><p class="pk-price pk-lock"><b>Your price</b><span>' + note + ' · shown at checkout</span></p><div class="pk-go"><a class="nf-btn pk-btn" href="/fitness/book?pack=12&amp;' + q + '">' + btn + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><small><b>No card needed.</b> I confirm by email.</small></div></div>' +
+    '<div class="pk-buy"><p class="pk-price pk-lock"><b>Your price</b><span>' + note + ' · shown at checkout</span></p><div class="pk-go"><a class="nf-btn pk-btn" href="/fitness/book?pack=12&amp;' + q + '">' + btn + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><small>I confirm by email.</small></div></div>' +
     '</div>').join('') + '</div>' +
   '<div class="pk-push"><p><b>Ready for more?</b> Same pack, twice a week, six weeks.</p><a href="/fitness/book?pack=12&amp;pace=2">Train twice a week</a></div>' +
   '</article>' +
@@ -469,7 +469,7 @@ function gymBody(key, x) {
     '      <h2 id="gp-me">Learn the basics one on one first.</h2>',
     '      <p>' + GUIDE_CTA[key][1] + '</p>',
     '      <a class="nf-btn nf-coral" href="/fitness/book?pack=12&focus=' + (key === 'boxing' ? 'boxing' : 'kickboxing') + '">Book your first session</a>',
-    '      <p class="nf-gp-me-n">No card needed. I confirm by email.</p>',
+    '      <p class="nf-gp-me-n">I confirm by email.</p>',
     '    </aside>',
     '  </div>', '</section>', '',
     '<section class="nf-sec tight" aria-labelledby="gp-more">', '  <div class="wrap">',
@@ -947,7 +947,7 @@ const ASK_FLOW_FIT = {
   move: { say: ['Where do you want it most?'], opts: [['Hips and back', 'exp', { f: 'mobility,core', a: 'mobility', b: 'core strength' }], ['Shoulders', 'exp', { f: 'shoulders,clubs', a: 'shoulder strength', b: 'clubs and maces' }], ['All over', 'exp', { f: 'mobility,conditioning', a: 'mobility', b: 'conditioning' }]] },
   exp: { say: ['Have you worked with a coach before?'], opts: [['Never', 'where', { x: 'Good. We start with how you move and build from there.' }], ['A while ago', 'where', { x: 'Then week one is finding where you are now.' }], ['I train now', 'where', { x: 'Then I look for the point where you stop, and we work past it.' }]] },
   where: { say: ['{x}', 'Where would you want to train?'], opts: [['North OC', 'plan', { l: 'brea', place: 'in North OC' }], ['South OC', 'plan', { l: 'rancho-santa-margarita', place: 'in South OC' }], ['Inland Empire', 'plan', { l: 'corona', place: 'in the Inland Empire' }], ['Online', 'plan', { l: 'online', place: 'online by live video' }], ['My residence', 'plan', { l: 'in-home', place: 'at your residence' }]] },
-  plan: { say: ['Here is where I would start you: {a} and {b}, once a week for twelve weeks, {place}.', 'You can change either goal. No card needed; I confirm by email.'],
+  plan: { say: ['Here is where I would start you: {a} and {b}, once a week for twelve weeks, {place}.', 'You can change either goal. I confirm by email.'],
     acts: [['Send this as my request', 'quick', '/fitness/book?pack=12&loc={l}&focus={f}'], ['Pick a day and time now', 'link', '/fitness/book?pack=12&loc={l}&focus={f}'], ['Start over', 'go', 'start']] },
   look: { say: ['No problem. Here is what people open first.'], acts: [['See the 12-pack', 'link', '#packs'], ['Studios near me', 'link', '/fitness/guides/near-me'], ['Sign me up', 'go', 'join'], ['Help me pick a start', 'go', 'start2']] },
   start2: { say: ['What are you here for?'], opts: [['Get stronger or leaner', 'body'], ['Learn to box or kick', 'strike'], ['Move better', 'move']] },
@@ -969,7 +969,7 @@ const ASK = {
       ['What can I work on?', 'Pick two goals for your first twelve weeks: ' + PICKS.map((f) => f[1].toLowerCase()).join(', ').replace(/, ([^,]*)$/, ' or $1') + '. Two goals get results; five do not.'],
       ['Where do you train?', 'In the gym in North OC, South OC and the Inland Empire, online by live video, or in-home at your residence. Los Angeles is coming soon.'],
       ['What does it cost?', 'Training comes as a 12-pack of private sessions, once a week. The price shows on the last step of booking, before you send anything.'],
-      ['Do I pay on the site?', 'No. No card needed. You send a request and I confirm by email.'],
+      ['Do I pay on the site?', 'Not on this page. You send a request and I confirm by email. Payment is set up after that: with me directly, or with the gym\'s team for a pack at a gym.'],
       ['Is there a client portal?', 'It is in preview: homework you check off, your week, and my notes on your form videos. Accounts are by invite from me, and sign-in is not open yet.'],
     ],
     flow: ASK_FLOW_FIT,

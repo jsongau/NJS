@@ -45,7 +45,7 @@ export function mountPriceFx() {
     $('[data-px-label]').textContent = one ? 'One session' : 'The 12-pack';
     // A gym pack is set up by the gym's own team, so the figure is an estimate they confirm; everything else is paid to Jay.
     $('[data-px-est]').hidden = !gym;
-    $('[data-px-fine]').innerHTML = gym ? '<b>No card needed.</b> This is an estimate. The gym\'s team confirms your price with you and helps set up a trial.' : '<b>No card needed.</b> You pay me directly once your time is set.';
+    $('[data-px-fine]').innerHTML = gym ? 'This is an estimate. The gym\'s team confirms your price with you and helps set up a trial.' : 'You pay me directly once your time is set.';
     px.classList.remove('px-go'); void px.offsetWidth; px.classList.add('px-go');
     if (!member) { counted = ''; count($('[data-px-now]'), total); track('book_step', { detail: 'price_reveal' }); }
   };

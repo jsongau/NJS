@@ -4049,11 +4049,21 @@ html:has(.gd-toc) { scroll-padding-top: 150px; }
 @keyframes fz-mace { 50% { rotate: 44deg; } } @keyframes fz-clubsw { 50% { rotate: -44deg; } }
 .nf-fa3[data-fa="clubs"] .fm, .nf-fa3[data-fa="clubs"] .fm2 { transform-origin: 32px 36px; }
 .nf-fbtn.burst [data-fa="clubs"] .fq { animation: fz-cross .8s cubic-bezier(.3, 0, .2, 1); } @keyframes fz-cross { 0% { scale: .9; rotate: -14deg; } 60% { scale: 1.04; rotate: 2deg; } } .nf-fbtn[aria-pressed="true"] [data-fa="clubs"] .fq { scale: 1.04; }
-/* 09 Core strength: the plank breathes; hover traces shoulder to hip; selection sends one line through the trunk. */
-[data-fa="core"] .fm { transform-origin: 18px 46px; } [data-fa="core"] .fc { stroke-dashoffset: 0; opacity: .5; transition: opacity .3s; }
-.nf-fc.live [data-fa="core"] .fm { animation: fz-plank 6s ease-in-out infinite calc(var(--i, 0) * -.83s); } @keyframes fz-plank { 50% { rotate: -.8deg; } }
-.nf-fbtn:hover [data-fa="core"] .fc { opacity: 1; animation: fz-trace .9s cubic-bezier(.3, 0, .2, 1); } @keyframes fz-trace { 0% { stroke-dashoffset: 100; } 100% { stroke-dashoffset: 0; } }
-.nf-fbtn.burst [data-fa="core"] .fc { animation: fz-trace .8s cubic-bezier(.3, 0, .2, 1); } .nf-fbtn[aria-pressed="true"] [data-fa="core"] .fc { opacity: 1; stroke-width: 2; }
+/* 09 Core strength: the plank breathes; hover braces (a small dip, then the line traces shoulder, hip, ankle); selection lets the hips sag and lock back into one line. */
+.nf-fa3[data-fa="core"] .fm { transform-origin: 19px 31px; } .nf-fa3[data-fa="core"] .fm2 { transform-origin: 57.500px 47px; }
+[data-fa="core"] .fc { stroke-dashoffset: 0; opacity: .62; transition: opacity .3s, stroke-width .3s; } [data-fa="core"] .fn { transition: fill .3s; } [data-fa="core"] .fgl { opacity: .2; transition: opacity .35s; }
+.nf-fc.live [data-fa="core"] .fgl { animation: fz-brace 6s ease-in-out infinite calc(var(--i, 0) * -.83s); } @keyframes fz-brace { 50% { opacity: .42; } }
+.nf-fc.live [data-fa="core"] .fm { animation: fz-plank 6s ease-in-out infinite calc(var(--i, 0) * -.83s); } @keyframes fz-plank { 50% { rotate: .5deg; } }
+.nf-fc.live [data-fa="core"] .fm2 { animation: fz-plank2 6s ease-in-out infinite calc(var(--i, 0) * -.83s); } @keyframes fz-plank2 { 50% { rotate: -.55deg; } }
+.nf-fbtn:hover [data-fa="core"] .fm { animation: fz-sag .9s cubic-bezier(.3, 0, .2, 1); } .nf-fbtn:hover [data-fa="core"] .fm2 { animation: fz-sag2 .9s cubic-bezier(.3, 0, .2, 1); }
+@keyframes fz-sag { 35% { rotate: 1.800deg; } 70%, 100% { rotate: 0deg; } } @keyframes fz-sag2 { 35% { rotate: -1.950deg; } 70%, 100% { rotate: 0deg; } }
+.nf-fbtn:hover [data-fa="core"] .fc { opacity: 1; animation: fz-trace .5s cubic-bezier(.3, 0, .2, 1) .3s backwards; } .nf-fbtn:hover [data-fa="core"] .fc2 { animation-delay: .62s; } @keyframes fz-trace { 0% { stroke-dashoffset: 100; } 100% { stroke-dashoffset: 0; } }
+.nf-fbtn:hover [data-fa="core"] .fgl { opacity: .6; animation: none; }
+.nf-fbtn.burst [data-fa="core"] .fm { animation: fz-lock .85s cubic-bezier(.3, 0, .2, 1); } .nf-fbtn.burst [data-fa="core"] .fm2 { animation: fz-lock2 .85s cubic-bezier(.3, 0, .2, 1); }
+@keyframes fz-lock { 30% { rotate: 3.400deg; } 62% { rotate: -.5deg; } 100% { rotate: 0deg; } } @keyframes fz-lock2 { 30% { rotate: -3.700deg; } 62% { rotate: .55deg; } 100% { rotate: 0deg; } }
+.nf-fbtn.burst [data-fa="core"] .fgl { animation: fz-fire .85s ease-out; } @keyframes fz-fire { 0% { opacity: .1; } 62% { opacity: 1; } }
+.nf-fbtn[aria-pressed="true"] [data-fa="core"] .fc { opacity: 1; stroke-width: 1.900; } .nf-fbtn[aria-pressed="true"] [data-fa="core"] .fn { fill: #FF8A6B; } .nf-fbtn[aria-pressed="true"] [data-fa="core"] .fgl { opacity: .72; animation: none; }
+.nf-fbtn[aria-pressed="true"] [data-fa="core"] :is(.fm, .fm2) { animation: none; }
 /* The plan bar: a count, and one highlight when the second goal completes the pair. */
 .nf-fn { display: inline-grid; place-items: center; min-width: 38px; height: 24px; margin: 0 10px 0 0; padding: 0 8px; border-radius: 99px; background: rgba(255, 255, 255, .12); box-shadow: 0 0 0 1px rgba(255, 255, 255, .22) inset; font: 600 11.500px/1 var(--mono); font-style: normal; letter-spacing: .06em; color: #fff; vertical-align: 2px; transition: background .3s, color .3s, box-shadow .3s; }
 .nf-fbar[data-n="2"] .nf-fn { background: #FF8A6B; color: #121416; box-shadow: none; animation: fz-count .5s cubic-bezier(.2, .8, .2, 1); } @keyframes fz-count { 0% { scale: .8; } 60% { scale: 1.12; } }

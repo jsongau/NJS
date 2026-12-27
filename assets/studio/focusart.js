@@ -72,10 +72,30 @@ export const FOCUS_ART = {
     '<g class="fq"><g transform="rotate(-30 32 36)"><g class="fm"><rect x="31" y="17" width="2" height="38" rx="1" fill="url(#s@)"/><path d="M31.500 21v32" stroke="#fff" stroke-width=".45" opacity=".7"/><path d="M31 40h2M31 43h2M31 46h2M31 49h2" stroke="' + G + '" stroke-width=".5" opacity=".4"/><circle cx="32" cy="56" r="1.900" fill="url(#s@)"/><rect x="29.900" y="17.200" width="4.200" height="2.400" rx=".8" fill="url(#b@)"/><circle cx="32" cy="10.500" r="7.300" fill="url(#r@)"/><path d="M27.400 8a5.300 5.300 0 0 1 4-3" stroke="#fff" stroke-width=".9" stroke-linecap="round" opacity=".8"/></g></g>' +
     '<g transform="rotate(30 32 36)"><g class="fm2"><circle cx="32" cy="56.300" r="2.300" fill="url(#s@)"/><rect x="30.700" y="39" width="2.600" height="16" rx="1.200" fill="url(#g@)"/><path d="M30.700 42h2.600M30.700 45h2.600M30.700 48h2.600M30.700 51h2.600" stroke="' + IV + '" stroke-width=".5" opacity=".35"/><rect x="29.800" y="37.200" width="4.400" height="2.200" rx=".8" fill="url(#b@)"/>' +
     '<path d="M30.300 37.500C28 30 26.300 22 26.700 14.500a5.300 5.300 0 0 1 10.600 0c.4 7.500-1.300 15.500-3.600 23z" fill="url(#s@)"/><path d="M29.600 15.500c-.2 6 .8 12.500 2.200 18.500" stroke="#fff" stroke-width=".9" stroke-linecap="round" opacity=".75"/><path d="M27.400 20.500h9.200" stroke="' + G + '" stroke-width=".5" opacity=".3"/></g></g></g>'],
-  core: ['#ECEFF2', defs() + '<path d="M5 47.800h54" stroke="' + G + '" stroke-width=".9" stroke-linecap="round" opacity=".28"/>' + pulse(31, 36, 8) +
-    '<g class="fq"><g class="fm">' + limb('M39 36.500l17 5 1 5.500', 4.600) + limb('M19 33l20 3.500', 7.400) + limb('M18.500 33.500l-.5 11.500h10', 3.800) + head(12.500, 28.500, 4.600) +
-    '<path d="M22 31.500l15 2.700M22.500 36.800l14 2.400" stroke="' + IV + '" stroke-width=".7" stroke-linecap="round" opacity=".32"/>' +
-    '<path class="fc" d="M22 34.200l17 3" stroke="' + CO + '" stroke-width="1.600" stroke-linecap="round" pathLength="100" stroke-dasharray="100" opacity=".95"/></g></g>'],
+  // 09 Core strength: a forearm plank, side on. The trunk (.fm, hinged at the shoulder) and the legs (.fm2, hinged at the toes) are two
+  // pieces that meet under the shorts, so the hips can sag and lock back into line. The coral line runs shoulder, hip, ankle.
+  core: ['#ECEFF2', defs('<radialGradient id="r@" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="' + CO + '" stop-opacity=".95"/><stop offset="1" stop-color="' + CO + '" stop-opacity="0"/></radialGradient><clipPath id="k@"><path d="M15.500 28.600C16.600 27 18.400 26.300 20.400 26.600L33 29.900c2.200.5 4 .5 5.600.9 2.800.7 4.600 2.600 4.600 5.200 0 2.700-1.600 4.600-4 4.800-2 .2-4.400-.5-6.600-.9L22 37.600c-3.200-.5-5.600-2-6.500-4.600-.5-1.500-.6-3 0-4.400z"/></clipPath>') +
+    '<g transform="translate(0 -3.500)"><ellipse cx="33" cy="51.300" rx="27" ry="1.700" fill="' + G + '" opacity=".1"/><rect x="4" y="47.500" width="56" height="2.700" rx="1.350" fill="url(#b@)"/><path d="M6 48.300h52" stroke="#fff" stroke-width=".6" stroke-linecap="round" opacity=".6"/>' + pulse(33, 35.500, 9) +
+    '<g class="fq">' +
+    // far arm, behind the trunk
+    '<path d="M22 33.500l.4 11.700h-8.600" stroke="#4A4F58" stroke-width="2.900" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>' +
+    // legs: thigh, knee, calf, and a foot on its toes
+    '<g class="fm2"><path d="M38.500 31.400L48.600 34.800c2.700.9 4.700 2.200 6.600 3.700 1.200-.3 2.600-.2 3.600.5 1.100.8 1.500 2 1.200 3.300l-1 3.700c-.3 1.100-1 1.800-2.100 1.900l-2.400.1c-.9 0-1.400-.5-1.400-1.200 0-.7.5-1.100 1.200-1.300l.7-.2.4-1.900c-2.500 0-4.600-.9-7-1.500L40.500 40.300z" fill="url(#g@)"/>' +
+    '<path d="M41 32.800l7.600 2.600c2.500.9 4.300 2 6 3.300" stroke="' + IV + '" stroke-width=".7" stroke-linecap="round" opacity=".34"/><path d="M47.500 40.300c.9-1.300 1-2.800.4-4.300" stroke="' + IV + '" stroke-width=".6" stroke-linecap="round" opacity=".2"/>' +
+    '<path class="fc fc2" d="M39 36.200L56 40.600" stroke="' + CO + '" stroke-width="1.400" stroke-linecap="round" pathLength="100" stroke-dasharray="100"/><circle class="fn fn3" cx="56" cy="40.600" r="1.250" fill="' + IV + '" stroke="' + CO + '" stroke-width=".7"/></g>' +
+    // trunk and head, hinged at the shoulder
+    '<g class="fm"><path d="M14.200 24.600l4.800 1.600v5.400l-5.600-2.200z" fill="url(#g@)"/><ellipse cx="11.300" cy="26.300" rx="4.300" ry="4.500" fill="url(#g@)" transform="rotate(-14 11.300 26.300)"/>' +
+    '<path d="M7.300 24.700c.8-2.400 3.200-3.700 5.600-3.100 1.800.4 3 1.700 3.300 3.400-1.300-1-2.800-1.300-4.400-1.200-1.700.1-3.200.5-4.500.9z" fill="#0E0F11"/><path d="M9 23a3.600 3.600 0 0 1 4.300-.8" stroke="' + IV + '" stroke-width=".6" stroke-linecap="round" opacity=".34"/>' +
+    '<path d="M15.500 28.600C16.600 27 18.400 26.300 20.400 26.600L33 29.900c2.200.5 4 .5 5.600.9 2.800.7 4.600 2.600 4.600 5.200 0 2.700-1.600 4.600-4 4.800-2 .2-4.400-.5-6.600-.9L22 37.600c-3.200-.5-5.600-2-6.500-4.600-.5-1.500-.6-3 0-4.400z" fill="url(#g@)"/>' +
+    '<g clip-path="url(#k@)"><ellipse class="fgl" cx="30.500" cy="35.200" rx="9.500" ry="5" fill="url(#r@)" transform="rotate(12 30.500 35.200)"/>' +
+    '<path d="M34.400 28.500c1.800 3.600 1.600 8-.3 12.500h11V28.500z" fill="#0E0F11"/><path d="M34.500 29.200c1.600 3.400 1.400 7.400-.3 11.400" stroke="' + IV + '" stroke-width=".7" opacity=".4"/></g>' +
+    '<path d="M20.600 27.300L33 30.500c1.900.4 3.600.5 5.200.8" stroke="' + IV + '" stroke-width=".7" stroke-linecap="round" opacity=".38"/>' +
+    '<path class="fl" d="M24.500 37.400c.6-1.300.7-2.500.3-3.700M28.500 38.100c.6-1.300.7-2.500.3-3.700M32.300 38.800c.5-1.200.6-2.300.3-3.400" stroke="' + IV + '" stroke-width=".6" stroke-linecap="round" opacity=".26"/>' +
+    '<path class="fc" d="M19 31L39 36.200" stroke="' + CO + '" stroke-width="1.400" stroke-linecap="round" pathLength="100" stroke-dasharray="100"/><circle class="fn fn2" cx="39" cy="36.200" r="1.400" fill="' + IV + '" stroke="' + CO + '" stroke-width=".7"/></g>' +
+    // near arm, planted: it does not move with the trunk
+    '<path d="M16.300 31.500c0-1.800 1.300-3 2.900-3s2.800 1.300 2.700 3l-.9 12.300c-.1 1-.4 1.900-.9 2.600-.6.8-1.400 1.100-2.500 1.100H8.400c-1.500 0-2.600-1-2.600-2.400 0-1.400 1-2.500 2.500-2.600l7.300-.2z" fill="url(#g@)"/>' +
+    '<path d="M17 30.500a2.600 2.600 0 0 1 3.400-1.200M16.900 34l.2 6.400M9 43.700l6-.2M8.300 43.600v2.600" stroke="' + IV + '" stroke-width=".7" stroke-linecap="round" opacity=".32"/>' +
+    '<circle class="fn fn1" cx="19" cy="31" r="1.250" fill="' + IV + '" stroke="' + CO + '" stroke-width=".7"/></g></g>'],
 };
 
 let uid = 0;

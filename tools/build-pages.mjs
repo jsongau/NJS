@@ -584,6 +584,27 @@ function watchBody() {
       '    <div class="wt-grid">' + vids.map((v) => '<figure data-wt-item data-plat="' + v.plat + '" data-topic="' + esc(v.topic) + '">' + frame(v.src, v.title || 'A video from Nathan J. Song', v.plat === 'youtube' ? 'wt-yt' : 'wt-post') + '<figcaption>' + (v.topic ? '<small>' + esc(v.topic) + '</small>' : '') + esc(v.title) + '</figcaption></figure>').join('') + '</div>',
       '    <p class="wt-none" data-wt-none hidden>Nothing under that filter yet.</p>', '  </div>', '</section>'].join('\n') : ''].join('\n');
 }
+// The fitness home's film strip: one poster that plays a video in a dialog (nothing from Instagram or YouTube loads until
+// it is pressed), then the way to the Watch page. It plays the first pinned video in instagram.json, or the one marked
+// "home": true; with none pinned it shows the latest posts from the profile. Without script the poster is a link to Watch.
+function renderHomeWatch() {
+  const prof = 'https://www.instagram.com/' + IG.handle + '/';
+  const pick = IG.posts.find((x) => x.home) || IG.posts[0];
+  const ytid = pick && (/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{6,})/.exec(pick.url) || [])[1];
+  const src = !pick ? prof + 'embed/' : ytid ? 'https://www.youtube-nocookie.com/embed/' + ytid : pick.url.replace(/\/?$/, '/') + 'embed/';
+  const title = pick && pick.title ? pick.title : 'The latest from my Instagram';
+  const kind = ytid ? 'yt' : pick ? 'post' : 'prof';
+  const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  return ['<section class="nf-sec tight hw-sec" id="watch" aria-labelledby="hw-h">', '  <div class="wrap">', '    <div class="hw">',
+    '      <a class="hw-play" href="/fitness/watch" data-hw-open data-hw-src="' + esc(src) + '" data-hw-kind="' + kind + '" data-hw-title="' + esc(title) + '">' +
+      '<svg class="hw-art" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="hw-g" x2="1" y2="1"><stop stop-color="#FF8A6B"/><stop offset="1" stop-color="#F0553A"/></linearGradient></defs><rect width="320" height="200" fill="url(#hw-g)"/><g fill="#fff" fill-opacity=".13"><circle cx="262" cy="34" r="74"/><circle cx="40" cy="186" r="58"/></g><g fill="#121416" fill-opacity=".16"><rect x="0" y="0" width="320" height="16"/><rect x="0" y="184" width="320" height="16"/></g><g fill="#fff" fill-opacity=".8">' + Array.from({ length: 11 }, (_, k) => '<rect x="' + (10 + k * 29) + '" y="4" width="14" height="8" rx="2"/><rect x="' + (10 + k * 29) + '" y="188" width="14" height="8" rx="2"/>').join('') + '</g></svg>' +
+      '<span class="hw-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 5.500v13l11-6.500z" fill="currentColor"/></svg></span><span class="hw-cap"><b>Play</b>' + esc(title) + '</span></a>',
+    '      <div class="hw-t"><p class="nf-k">On film</p><h2 id="hw-h">Watch Me Coach</h2><p>Combinations, pad rounds and drills from my sessions. Watch how I coach, then come and feel it in person.</p>',
+    '        <p class="hw-go"><a class="hw-more" href="/fitness/watch">See All Videos' + arrow + '</a><a class="hw-ig" href="' + prof + '" target="_blank" rel="noopener">Follow @' + esc(IG.handle) + '<span class="sr"> on Instagram (opens in a new tab)</span></a></p></div>',
+    '    </div>', '  </div>',
+    '  <dialog class="hw-dlg" data-hw-dlg aria-labelledby="hw-dh"><div class="hw-dbar"><b id="hw-dh">' + esc(title) + '</b><button type="button" class="hw-x" data-hw-x aria-label="Close the video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="hw-frame hw-' + kind + '" data-hw-frame></div><p class="hw-dft"><a href="/fitness/watch">See All Videos' + arrow + '</a><a href="/fitness/book">Book a Session</a></p></dialog>',
+    '</section>'].join('\n');
+}
 const ATH_GLOVE = '<svg viewBox="0 0 96 96" aria-hidden="true"><path d="M30 22c0-8 8-12 18-12h10c12 0 20 8 20 20v16c0 12-8 20-20 20H42c-10 0-16-6-16-14V40c-6 0-10-4-10-10s6-10 14-8z" fill="var(--ath-c)" stroke="#121416" stroke-width="4" stroke-linejoin="round"/><path d="M30 22v24" stroke="#121416" stroke-width="4" stroke-linecap="round"/><rect x="34" y="66" width="36" height="20" rx="6" fill="#fff" stroke="#121416" stroke-width="4"/><path d="M34 76h36" stroke="#121416" stroke-width="3"/></svg>';
 // A face is the athlete's approved photo, else the animal they picked in the portal (the same twelve, drawn by
 // Goldsmith; avatar() stamps fresh ids on every call, so call it once per place), else the glove.
@@ -1472,6 +1493,7 @@ function expand(text, seen = []) {
     if (m[1] === 'nf-coach-proof') return renderCoachProof();
     if (m[1] === 'nf-pack-stage') return renderPackStage();
     if (m[1] === 'nf-home-roster') return renderHomeRoster();
+    if (m[1] === 'nf-home-watch') return renderHomeWatch();
     if (m[1] === 'nf-near-art') return artNear();
     if (m[1].startsWith('nf-gx-')) return packGx(m[1].slice(6), 'bk');
     if (m[1].startsWith('nf-gw-')) return packGx(m[1].slice(6), 'wh');

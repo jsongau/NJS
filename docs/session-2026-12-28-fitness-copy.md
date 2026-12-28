@@ -40,3 +40,13 @@ Source: the owner's written brief (23 parts), applied word for word. Routes, boo
 6. UFC Gym Brea: complimentary first session for members, and the three-year membership, confirmed by the gym.
 7. Roster: one published profile with no training notes, photo or milestone yet.
 8. No photos or video files of coaching are in the repo.
+
+## Later the same day: the film strip
+
+Jay asked for links to the page with the embedded videos, or one video embedded on the home page that leads there.
+
+- Built both in one strip (`renderHomeWatch`): a poster that plays one video in a dialog, "See All Videos" to `/fitness/watch`, and a follow link.
+- Rejected: an embed sitting in the page. Instagram's frame is about 620px tall and loads its scripts for every visitor; the dialog keeps the page short and loads nothing until asked.
+- With no pinned video it plays the latest posts from the profile. To feature one reel, add it to `posts` in `partials/fitness/instagram.json`.
+- Wording is Claude's, reused from the Watch page ("Watch Me Coach", the Watch page's lede). Waiting on Jay.
+- Not checked: the real Instagram frame (the host is blocked in the workspace; the preview used a stand-in).

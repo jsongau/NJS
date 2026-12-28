@@ -124,4 +124,4 @@ Second pass the same day (Jay: "those bullets suck, use how luxury trainers writ
 - **The code sits behind "I have a code"** and must not look like the booking button: a dashed ticket stub that opens into a slot. The site does not check codes; the code travels to the booking page in `?promo=` and Jay applies it when he confirms.
 - **Say "habit change" and "nutrition guidance".** Never "behavioral intervention" (clinical) or individual meal plans.
 - The headline is one line on desktop: "Change your habits. Change your life."
-
+- 2026-12-28 · **"My inner circle" and "my coach's special".** (Jay.) Not "friends special": an existing client is not always a friend. The card is "My inner circle", the ticks "I know Nathan" and "I have trained with Nathan". The member ask is "Get my coach's special" / "Request my coach's special", by inquiry, for people who know him: it should feel like something you get for knowing him, through this site. Never priced, never a percentage. The weekly widget leads with everyday goals in the client's own words ("The weight came back", "Belly fat will not budge") and never opens on the same one every time.

@@ -1097,18 +1097,25 @@ export function mountFitness() {
   };
   const BOOK2 = ['/fitness/book?pack=12&pace=2', 'Add this session'];
   const MAP = (k) => ['/fitness/guides/near-me?show=' + k, 'Studios near me'];
+  // Everyday goals lead (Jay, 2026-12-28), then the training ones. Each statement stays under about 28 characters so the heading keeps one line
+  // and the card never changes height when it rolls. The plans are an example week: no health claims in them.
   const SEE = [
-    ['You fade late in the round', 'interval', [['#FFC857', 'interval', 'Interval class', 'Threshold work to raise your work capacity.', MAP('run')], ['#FF8A6B', 'strike', 'My conditioning class', 'Rounds at fight pace, coached by me.', ['/fitness#packs', 'Where I teach']]]],
+    ['The weight came back', 'lift', [['#D9B99B', 'lift', 'A lift I write for you', 'Strength work you can keep doing for years.', null], ['#FFC857', 'interval', 'Interval class', 'A second hard day, so the week adds up.', MAP('run')]]],
+    ['Belly fat will not budge', 'me', [['#FF8A6B', 'me', 'A full body circuit with me', 'Big lifts, back to back.', BOOK2], ['#FFC857', 'interval', 'Interval class', 'Hard efforts with short rests.', MAP('run')]]],
+    ['Stiff from sitting all day', 'yoga', [['#B9A7F5', 'yoga', 'Yoga class', 'Hips and upper back opened up.', MAP('yoga')], ['#7FD3C8', 'pilates', 'Reformer Pilates', 'Core control for the hours you sit.', MAP('pilates')]]],
+    ['Not sure where to start', 'me', [['#FF8A6B', 'me', 'A second session with me', 'We repeat the basics until they are yours.', BOOK2], ['#D9B99B', 'lift', 'A simple lift I write for you', 'Three moves, on the membership in your pack.', null]]],
+    ['Your strength has stalled', 'lift', [['#D9B99B', 'lift', 'A lift I write for you', 'Progressive overload, on the membership in your pack.', null], ['#FF8A6B', 'me', 'A heavy day with me', 'Top sets spotted, form held to standard.', BOOK2]]],
     ['Hips and shoulders are tight', 'yoga', [['#B9A7F5', 'yoga', 'Yoga class', 'End range for the hips and shoulders I flagged.', MAP('yoga')], ['#D9B99B', 'club', 'Steel clubs with me', 'Loaded rotation so the new range holds.', BOOK2]]],
     ['Your core gives out first', 'pilates', [['#7FD3C8', 'pilates', 'Reformer Pilates', 'Core control under spring load.', MAP('pilates')], ['#FF8A6B', 'me', 'Carries and anti-rotation with me', 'Bracing under load, cued rep by rep.', BOOK2]]],
+    ['You fade late in the round', 'interval', [['#FFC857', 'interval', 'Interval class', 'Threshold work to raise your work capacity.', MAP('run')], ['#FF8A6B', 'strike', 'My conditioning class', 'Rounds at fight pace, coached by me.', ['/fitness#packs', 'Where I teach']]]],
     ['Your footwork breaks down', 'strike', [['#FF8A6B', 'strike', 'My striking class', 'More rounds on the footwork we drilled.', ['/fitness#packs', 'Where I teach']], ['#FFC857', 'me', 'Pad rounds with me', 'Angles and exits at speed, one on one.', BOOK2]]],
-    ['Your strength has stalled', 'lift', [['#D9B99B', 'lift', 'A lift I write for you', 'Progressive overload, on the membership in your pack.', null], ['#FF8A6B', 'me', 'A heavy day with me', 'Top sets spotted, form held to standard.', BOOK2]]],
   ];
   const DAYS = ['Thursday', 'Saturday'];
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('[data-rx]').forEach((root) => {
     const pick = root.querySelector('[data-rx-pick]'), now = root.querySelector('[data-rx-now]'), menu = root.querySelector('[data-rx-menu]'), list = root.querySelector('[data-rx-list]'), timer = root.querySelector('[data-rx-timer]'), slots = [...root.querySelectorAll('[data-rx-d]')];
-    let cur = 0, auto = !calm, seen = false, held = false, clock = 0;
+    // It opens on a different statement each visit, so no single one reads as the default.
+    let cur = Math.floor(Math.random() * SEE.length), auto = !calm, seen = false, held = false, clock = 0;
     const ic = (k, c) => '<span class="rx-ic" style="--rx-c:' + c + '">' + IC[k] + '</span>';
     menu.innerHTML = SEE.map(([t, k, rows], i) => '<li role="presentation"><button type="button" role="option" data-rx-i="' + i + '" aria-selected="false">' + ic(k, rows[0][0]) + '<span>' + t + '</span></button></li>').join('');
     const draw = (roll) => {
@@ -1244,7 +1251,7 @@ export function mountFitness() {
   const paint = () => { const on = m.querySelector('[data-pkm-card].pk-on'); btn.setAttribute('href', href(on.dataset.q)); m.querySelectorAll('[data-pkm-card]').forEach((c) => c.querySelector('.pkm-go').setAttribute('href', href(c.dataset.q))); };
   // Picking a gym card works the way the 12-pack's place cards do: the panel takes that gym's colour, name and emblem.
   m.addEventListener('click', (e) => { const c = e.target.closest('[data-pkm-card]'); if (!c || e.target.closest('a')) return; m.querySelectorAll('[data-pkm-card]').forEach((x) => { const on = x === c; x.classList.toggle('pk-on', on); x.querySelector('.pk-pick').setAttribute('aria-pressed', String(on)); });
-    stage.style.setProperty('--pk-c', c.dataset.hg); stage.querySelector('.pk-pane').style.setProperty('--hg', c.dataset.hg); m.querySelector('[data-pkm-k]').textContent = c.dataset.k; m.querySelector('[data-pkm-bt]').textContent = 'Inquire ' + (c.dataset.short === '9Round' ? 'at ' : 'in ') + c.dataset.short;
+    stage.style.setProperty('--pk-c', c.dataset.hg); stage.querySelector('.pk-pane').style.setProperty('--hg', c.dataset.hg); m.querySelector('[data-pkm-k]').textContent = c.dataset.k;
     const gx = m.querySelector('[data-pkm-gx]'), src = c.querySelector('.pk-pick svg'); if (gx && src) gx.innerHTML = src.outerHTML; m.querySelector('[data-pkm-perk]').hidden = c.dataset.pkmCard !== 'brea'; paint(); });
   m.addEventListener('change', (e) => { if (e.target.matches('[data-pkm-flag]')) paint(); }); })();
 // Watch: platform and topic filters. A section or video carries data-plat and data-topic; the chips only hide and show.

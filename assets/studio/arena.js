@@ -51,14 +51,30 @@ const MOVES = {
   hook: { name: 'Hook', with: 'lw', power: 7, steps: [['hook0', 130], ['hook', 80, 'hit'], ['hook', 70], ['box', 240]] },
   upper: { name: 'Uppercut', with: 'rw', power: 9, steps: [['upper0', 170], ['upper', 90, 'hit'], ['upper', 90], ['box', 280]] },
   teep: { name: 'Teep', with: 'la', power: 8, steps: [['teep0', 170], ['teep', 85, 'hit'], ['teep2', 90], ['teep0', 130], ['kick', 220]] },
-  round: { name: 'Round kick', with: 'ra', shin: 1, power: 11, steps: [['round0', 120], ['round1', 120], ['round', 80, 'hit'], ['round2', 110], ['round1', 150], ['kick', 240]] },
+  round: { name: 'Roundhouse kick', with: 'ra', shin: 1, power: 11, steps: [['round0', 120], ['round1', 120], ['round', 80, 'hit'], ['round2', 110], ['round1', 150], ['kick', 240]] },
   knee: { name: 'Knee', with: 'rk', power: 10, steps: [['knee0', 170], ['knee', 95, 'hit'], ['knee', 110], ['kick', 280]] },
   switch: { name: 'Switch kick', with: 'la', shin: 1, power: 10, steps: [['sw0', 110], ['sw1', 110], ['sw2', 110], ['sw', 80, 'hit'], ['sw3', 110], ['sw2', 140], ['sw0', 120], ['kick', 170]] },
   sit: { name: 'Meditate', hold: 'sit', steps: [['sit', 900]] },
-  warrior3: { name: 'Warrior 3', hold: 'warrior3', steps: [['stand', 520], ['warrior3', 1100]] },
-  warrior2: { name: 'Warrior 2', hold: 'warrior2', steps: [['stand', 520], ['warrior2', 1000]] },
+  warrior3: { name: 'Warrior III', hold: 'warrior3', steps: [['stand', 520], ['warrior3', 1100]] },
+  warrior2: { name: 'Warrior II', hold: 'warrior2', steps: [['stand', 520], ['warrior2', 1000]] },
   tree: { name: 'Tree', hold: 'tree', steps: [['stand', 520], ['tree', 1100]] },
   sugar: { name: 'Sugar cane', hold: 'sugar', steps: [['stand', 520], ['sugar', 1200]] },
+};
+// One coaching cue per move, shown under the stage while that move plays (jab, cross, hook, roundhouse and warrior II are the owner's words).
+const CUE = {
+  jab: 'Extend directly from your guard and return to your stance.',
+  cross: 'Rotate through your rear hip while maintaining your balance.',
+  hook: 'Generate rotation through your body rather than swinging your arm.',
+  upper: 'Bend your knees and drive up through your legs and hips.',
+  teep: 'Lift your knee first, then push through your hip.',
+  round: 'Pivot through your supporting foot and return to your stance.',
+  knee: 'Drive your hip forward and stay tall on your supporting leg.',
+  switch: 'Switch your stance quickly, then turn your hip into the kick.',
+  sit: 'Sit tall and let each breath slow down.',
+  warrior2: 'Maintain an upright torso and controlled breathing.',
+  warrior3: 'Keep your hips level and reach long through your back heel.',
+  tree: 'Place your foot above the knee, never on it, and stand tall.',
+  sugar: 'Stack your hips and press your lifted foot into your hand.',
 };
 const MODES = {
   boxing: { rest: 'box', order: ['jab', 'cross', 'hook', 'cross', 'jab', 'jab', 'cross', 'upper'], tip: 'Pick a punch, or tap the bag', focus: 'boxing' },
@@ -158,11 +174,13 @@ export function mountArena() {
   const land = (m, J) => { const now = performance.now(); st.chain = now - st.last < 1500 ? st.chain + 1 : 1; st.last = now;
     const e = J[m.with] || J.lw, kn = J[m.with[0] + 'k'], c = m.shin ? [(kn[0] + 3 * e[0]) / 4, (kn[1] + 3 * e[1]) / 4] : e, x = Math.min(c[0] + 12, BAG.face + 6), y = c[1];
     if (!calm) { spark(x, y, m); st.bagV -= m.power * .5; st.freeze = 40 + m.power * 3; stage.classList.remove('ar-shake'); void stage.offsetWidth; stage.classList.add('ar-shake'); }
-    hap(m.power > 8 ? 'done' : 'tap'); sfx(SOUND[m.id] || 'jab', { intensity: .45 + m.power * .05 }); say(m.name + '!'); combo.querySelector('b').textContent = st.chain; combo.classList.toggle('on', st.chain > 1); combo.classList.remove('pop'); void combo.offsetWidth; combo.classList.add('pop'); count(); };
+    hap(m.power > 8 ? 'done' : 'tap'); sfx(SOUND[m.id] || 'jab', { intensity: .45 + m.power * .05 }); say(m.name); combo.querySelector('b').textContent = st.chain; combo.classList.toggle('on', st.chain > 1); combo.classList.remove('pop'); void combo.offsetWidth; combo.classList.add('pop'); count(); };
+  const cue = $('[data-ar-cue]'), cueT = (h, t) => { if (!cue || !t) return; cue.firstElementChild.textContent = h; cue.lastElementChild.textContent = t; };
   const go = (id, lead) => { const m = MOVES[id]; if (!m) return; if (st.move && !m.hold && st.queue.length > 1) return;
     root.querySelectorAll('[data-ar-move]').forEach((b) => b.classList.toggle('is-on', b.dataset.arMove === id));
+    cueT(m.name, CUE[id]);
     root.dataset.pose = ''; if (id === 'switch') { hopDust(); sfx('tick', { intensity: .6 }); } st.move = m; if (m.hold) { fx.querySelectorAll('.ar-aura').forEach((n) => n.remove()); const v = via(st.at || 'sit', m.hold); st.queue = v.map((n) => [n, 560, 'in']).concat([[m.hold, v.length ? 900 : 1300, v.length ? 'out' : '']]); } else { st.at = null; st.queue = (lead ? [[lead, 460, 'lead']] : []).concat(m.steps.map((s) => s.slice())); } tip.hidden = true; stepOn();
-    if (m.hold) { count(); say(m.name, 'ar-soft'); hap('select'); sfx('inhale', { intensity: .5, dur: 1.1 }); live.textContent = m.name + '. Hold and breathe.'; }
+    if (m.hold) { count(); say(m.name, 'ar-soft'); hap('select'); sfx('inhale', { intensity: .5, dur: 1.1 }); live.textContent = m.name + '. ' + CUE[id]; }
     if (!st.demo && !st.seen[st.mode]) { st.seen[st.mode] = 1; track('fit_tab', { detail: 'arena_' + st.mode }); } };
   const stepOn = () => { const s = st.queue.shift(); if (!s) { st.move = null; st.idleAt = performance.now(); return; } if (st.norm) { st.pose = P[st.norm].slice(); st.norm = null; } st.from = st.pose.slice(); st.to = P[s[0]].slice(); st.dur = calm ? 1 : s[1]; st.t0 = performance.now(); st.hit = s[2] === 'hit'; st.ek = s[2];
     // In yoga the arms take the short way round between shapes.
@@ -183,7 +201,7 @@ export function mountArena() {
     if (st.on) requestAnimationFrame(frame); };
   const setMode = (mode) => { if (!MODES[mode] || mode === st.mode) return; sfx(mode === 'yoga' ? 'next' : 'bell', { intensity: mode === 'yoga' ? .5 : .35 }); root.dataset.pose = ''; st.mode = mode; st.next = 0; st.chain = 0; st.held = null; st.at = mode === 'yoga' ? 'sit' : null; root.dataset.mode = mode; hap('select');
     $$('[data-ar-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.arMode === mode))); $$('[data-ar-set]').forEach((s) => { s.hidden = s.dataset.arSet !== mode; });
-    st.move = { name: '' }; st.queue = [[MODES[mode].rest, calm ? 1 : 520]]; stepOn(); st.move = null; combo.classList.remove('on'); tip.textContent = MODES[mode].tip; tip.hidden = false;
+    st.move = { name: '' }; st.queue = [[MODES[mode].rest, calm ? 1 : 520]]; stepOn(); st.move = null; combo.classList.remove('on'); cueT('The Movement Lab', 'Explore the techniques we practice on the training floor.'); tip.textContent = MODES[mode].tip; tip.hidden = false;
     book.href = '/fitness/book?pack=12&focus=' + MODES[mode].focus; call.className = 'ar-call'; };
   // Auto play: he works through the mode's combination until the visitor takes over or presses pause.
   const hopDust = () => { if (calm) return; const J = solve(st.pose), g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'ar-hit'); g.setAttribute('transform', 'translate(' + J.hip[0].toFixed(0) + ' ' + FLOOR + ')'); g.innerHTML = '<circle class="ar-dust" style="--x:-30px;--d:0s" r="6"/><circle class="ar-dust" style="--x:26px;--d:.04s" r="7"/><circle class="ar-dust" style="--x:-6px;--d:.08s" r="5"/>'; fx.appendChild(g); setTimeout(() => g.remove(), 700); };
@@ -202,7 +220,7 @@ export function mountArena() {
   const dlg = document.querySelector('[data-arx]'), slot = document.querySelector('[data-arx-slot]');
   const mini = () => root.classList.contains('ar-mini');
   // After a few moves in the panel, one prompt to book. It never counts taps against sessions, and shows once per opening.
-  const ask = document.createElement('div'); ask.className = 'ar-ask'; ask.hidden = true; ask.innerHTML = '<p>Feels good on a screen.<small>It is better on a real bag, with me holding it.</small></p><a href="/fitness/book?pack=12" data-qk-open data-ar-ask-go>Book now</a><button type="button" data-ar-ask-x>Keep playing</button>'; stage.appendChild(ask);
+  const ask = document.createElement('div'); ask.className = 'ar-ask'; ask.hidden = true; ask.innerHTML = '<p>Want to practice this in person?<small>Book a private session and we will work on it together.</small></p><a href="/fitness/book?pack=12" data-qk-open data-ar-ask-go>Book a Session</a><button type="button" data-ar-ask-x>Keep exploring</button>'; stage.appendChild(ask);
   const openUp = (mode) => { if (!dlg || !dlg.showModal || dlg.open) return; slot.style.minHeight = slot.offsetHeight + 'px'; st.demo = false; root.classList.remove('ar-mini'); dlg.querySelector('[data-arx-in]').appendChild(root); dlg.showModal();
     st.next = 0; st.open = 0; st.asked = false; ask.hidden = true; if (mode && mode !== st.mode) setMode(mode); tip.textContent = MODES[st.mode].tip; tip.hidden = false; track('fit_tab', { detail: 'arena_open' }); haptic('select');
     // It plays by itself as soon as it opens, and stops the moment the visitor picks a move.

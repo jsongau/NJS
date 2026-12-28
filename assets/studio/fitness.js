@@ -79,7 +79,7 @@ function mountCalendar(form) {
     const week = Array.from({ length: 7 }, (_, k) => new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1 + k));
     days.innerHTML = week.map((x) => { const i = list.findIndex((y) => iso(y) === iso(x)), top = '<small>' + DOW[x.getDay()] + '</small><b>' + x.getDate() + '</b><small>' + MON[x.getMonth()] + '</small>';
       return i < 0 ? '<button type="button" class="nf-day nf-day-off" disabled aria-label="' + DOW[x.getDay()] + ' ' + MON[x.getMonth()] + ' ' + x.getDate() + ', I am not at this gym that day">' + top + '<small class="nf-day-n">Not here</small></button>'
-        : '<button type="button" class="nf-day" aria-pressed="' + (i === day) + '" data-i="' + i + '">' + top + '<small class="nf-day-n">' + (modeOf(loc, x.getDay()) === 'sched' ? gymOpen(loc, x, now) + ' open' : 'Request') + '</small></button>'; }).join('');
+        : '<button type="button" class="nf-day" aria-pressed="' + (i === day) + '" data-i="' + i + '">' + top + '<small class="nf-day-n">' + (modeOf(loc, x.getDay()) === 'sched' ? gymOpen(loc, x, now) + ' available' : 'By request') + '</small></button>'; }).join('');
     days.dataset.n = 7;
   };
 
@@ -88,7 +88,7 @@ function mountCalendar(form) {
     if (!d) { slots.innerHTML = '<li class="nf-fine" style="grid-column:1/-1">No set hours in the next weeks. <a href="/fitness/book?loc=' + G(loc).slug + '">Send a request</a> and I promptly reach out with my availability.</li>'; return; }
     if (mode() === 'parts') {
       // No set hours this day: the visitor asks for a part of the day and Jay replies with a time.
-      slots.innerHTML = PARTS.map(([k, t]) => '<li class="nf-slot-p"><button type="button" class="nf-slot" data-part="' + k + '" aria-pressed="' + (k === hour) + '"><span><b>' + k + '</b>' + t + '</span><em>Request</em></button></li>').join('');
+      slots.innerHTML = PARTS.map(([k, t]) => '<li class="nf-slot-p"><button type="button" class="nf-slot" data-part="' + k + '" aria-pressed="' + (k === hour) + '"><span><b>' + k + '</b>' + t + '</span><em>By Request</em></button></li>').join('');
       return;
     }
     const p = daySched(loc, d.getDay());
@@ -96,15 +96,15 @@ function mountCalendar(form) {
     const inside = (h) => starts.some((s0) => h > s0 && h < s0 + p.blocks[s0][2]);
     slots.innerHTML = p.hours.filter((h) => !inside(h)).map((h) => {
       const blk = p.blocks[h];
-      if (blk) return '<li' + (blk[2] > 1 ? ' class="nf-slot-w"' : '') + '><button type="button" class="nf-slot is-class" disabled>' + (blk[2] > 1 ? fmtHour(h).replace(':00', '') + ' to ' + fmtHour(h + blk[2]).replace(':00', '') : fmtHour(h)) + '<em>Class</em></button></li>';
+      if (blk) return '<li' + (blk[2] > 1 ? ' class="nf-slot-w"' : '') + '><button type="button" class="nf-slot is-class" disabled>' + (blk[2] > 1 ? fmtHour(h).replace(':00', '') + ' to ' + fmtHour(h + blk[2]).replace(':00', '') : fmtHour(h)) + '<em>Group Class</em></button></li>';
       const booked = p.booked.has(h), past = isPast(d, h, now), off = booked || past || !p.open.has(h);
-      return '<li><button type="button" class="nf-slot" data-h="' + h + '" aria-pressed="' + (h === hour) + '"' + (off ? ' disabled' : '') + '>' + fmtHour(h) + '<em>' + (booked ? 'Booked' : past ? 'Past' : off ? 'Held' : 'Open') + '</em></button></li>';
+      return '<li><button type="button" class="nf-slot" data-h="' + h + '" aria-pressed="' + (h === hour) + '"' + (off ? ' disabled' : '') + '>' + fmtHour(h) + '<em>' + (booked ? 'Reserved' : past ? 'Past' : off ? 'Held' : 'Available') + '</em></button></li>';
     }).join('');
   };
   const render = () => {
     const base = '/fitness/book?loc=' + G(loc).slug;
     if (hour === null) {
-      pick.innerHTML = '<b>' + (mode() === 'parts' ? 'Pick a part of the day' : 'Pick an open time') + '</b>Times are Pacific.';
+      pick.innerHTML = '<b>' + (mode() === 'parts' ? 'Select Your Preferred Time Window' : 'Select an available time') + '</b>Times are Pacific.';
       go.setAttribute('href', form ? '#book' : base);
       return;
     }
@@ -113,7 +113,7 @@ function mountCalendar(form) {
     const href = form ? '#book' : base + (part ? '&day=' + iso(d) + '&part=' + hour.toLowerCase() : '&slot=' + slotValue(iso(d), hour)) + '#book';
     pick.innerHTML = '<b>' + when + '</b>' + G(loc).region.split(' · ')[0] + ' · ' + (part ? 'I reach out with my availability' : slotMinutes(loc) + ' minutes');
     go.setAttribute('href', href);
-    if (bar) { bar.innerHTML = '<b>' + when + '</b>' + (form ? 'Finish your request below' : 'Tap Start to book it'); barGo.setAttribute('href', href); }
+    if (bar) { bar.innerHTML = '<b>' + when + '</b>' + (form ? 'Finish your request below' : 'Tap Start to request it'); barGo.setAttribute('href', href); }
     if (form && loc === 'brea' && !part) setSlot(form, slotValue(iso(d), hour), when);
   };
   const setLoc = (next) => {
@@ -234,7 +234,7 @@ function mountFocus() {
     ids.forEach((id) => ($('.nf-fbtn[data-focus="' + id + '"]', list).dataset.p || '').split(' ').forEach((p, i) => p && (i ? part : full).add(p)));
     dots.forEach((d) => { d.classList.toggle('on', full.has(d.dataset.pl)); d.classList.toggle('half', !full.has(d.dataset.pl) && part.has(d.dataset.pl)); });
     if (!dots.length || !full.size) return '';
-    const label = (p) => dots.find((d) => d.dataset.pl === p).dataset.name;
+    const label = (p) => (p === 'engine' ? 'Conditioning' : dots.find((d) => d.dataset.pl === p).dataset.name);
     const open = NEXT.find((p) => !full.has(p) && !part.has(p));
     return 'Builds ' + [...full].map(label).join(' and ').toLowerCase() + '.' + (open ? ' Add ' + label(open).toLowerCase() + ' later to round it out.' : '');
   };
@@ -243,10 +243,10 @@ function mountFocus() {
     const href = '/fitness/book?pack=12' + (picked.length ? '&focus=' + picked.join(',') : '');
     go.setAttribute('href', href);
     if (fbar) fbar.dataset.n = picked.length;
-    if (!picked.length) { wheel(picked); sum.innerHTML = '<b><em class="nf-fn">0/2</em>Pick your two</b>The two goals that matter most to you. Twelve weeks, full focus.'; return; }
+    if (!picked.length) { wheel(picked); sum.innerHTML = '<b><em class="nf-fn">0/2</em>Your Training Priorities</b>Select the two areas you would most like to develop.'; return; }
     const text = picked.map(name).join(' + ');
-    sum.innerHTML = '<b><em class="nf-fn">' + picked.length + '/2</em>' + text + '</b>' + (wheel(picked) || 'Your 12-pack is built around ' + (picked.length === 1 ? 'this' : 'these') + '.');
-    if (bar) { bar.innerHTML = '<b>' + text + '</b>Your 12-pack focus'; barGo.setAttribute('href', href); }
+    sum.innerHTML = '<b><em class="nf-fn">' + picked.length + '/2</em>' + text + '</b>' + (wheel(picked) || 'Your program is built around ' + (picked.length === 1 ? 'this' : 'these') + '.');
+    if (bar) { bar.innerHTML = '<b>' + text + '</b>Your training priorities'; barGo.setAttribute('href', href); }
   };
   // Three goals lead; the bar opens the other six under itself. A picked goal stays in view when the rest fold away.
   const more = $('[data-nf-fmore]', list);
@@ -1097,18 +1097,20 @@ export function mountFitness() {
   };
   const BOOK2 = ['/fitness/book?pack=12&pace=2', 'Add this session'];
   const MAP = (k) => ['/fitness/guides/near-me?show=' + k, 'Studios near me'];
-  // Everyday goals lead (Jay, 2026-12-28), then the training ones. Each statement stays under about 28 characters so the heading keeps one line
-  // and the card never changes height when it rolls. The plans are an example week: no health claims in them.
+  // The owner's copy (2026-12-28, second pass): professional coaching language. Everyday goals still lead. The heading keeps room for two
+  // lines, so the card does not change height when it rolls. Example weeks only: no health claims in them.
+  const YOGA = ['#B9A7F5', 'yoga', 'Yoga', 'Develop mobility, balance, and body awareness.', MAP('yoga')], PIL = ['#7FD3C8', 'pilates', 'Reformer Pilates', 'Develop trunk control and stability through controlled resistance.', MAP('pilates')];
+  const CORE = ['#FF8A6B', 'me', 'Core Strength Training', 'Practice bracing, loaded carries, and rotational stability.', BOOK2], INT = (why) => ['#FFC857', 'interval', 'Interval Training', why, MAP('run')], LIFT = (why) => ['#D9B99B', 'lift', 'Independent Strength Training', why, null];
   const SEE = [
-    ['The weight came back', 'lift', [['#D9B99B', 'lift', 'A lift I write for you', 'Strength work you can keep doing for years.', null], ['#FFC857', 'interval', 'Interval class', 'A second hard day, so the week adds up.', MAP('run')]]],
-    ['Belly fat will not budge', 'me', [['#FF8A6B', 'me', 'A full body circuit with me', 'Big lifts, back to back.', BOOK2], ['#FFC857', 'interval', 'Interval class', 'Hard efforts with short rests.', MAP('run')]]],
-    ['Stiff from sitting all day', 'yoga', [['#B9A7F5', 'yoga', 'Yoga class', 'Hips and upper back opened up.', MAP('yoga')], ['#7FD3C8', 'pilates', 'Reformer Pilates', 'Core control for the hours you sit.', MAP('pilates')]]],
-    ['Not sure where to start', 'me', [['#FF8A6B', 'me', 'A second session with me', 'We repeat the basics until they are yours.', BOOK2], ['#D9B99B', 'lift', 'A simple lift I write for you', 'Three moves, on the membership in your pack.', null]]],
-    ['Your strength has stalled', 'lift', [['#D9B99B', 'lift', 'A lift I write for you', 'Progressive overload, on the membership in your pack.', null], ['#FF8A6B', 'me', 'A heavy day with me', 'Top sets spotted, form held to standard.', BOOK2]]],
-    ['Hips and shoulders are tight', 'yoga', [['#B9A7F5', 'yoga', 'Yoga class', 'End range for the hips and shoulders I flagged.', MAP('yoga')], ['#D9B99B', 'club', 'Steel clubs with me', 'Loaded rotation so the new range holds.', BOOK2]]],
-    ['Your core gives out first', 'pilates', [['#7FD3C8', 'pilates', 'Reformer Pilates', 'Core control under spring load.', MAP('pilates')], ['#FF8A6B', 'me', 'Carries and anti-rotation with me', 'Bracing under load, cued rep by rep.', BOOK2]]],
-    ['You fade late in the round', 'interval', [['#FFC857', 'interval', 'Interval class', 'Threshold work to raise your work capacity.', MAP('run')], ['#FF8A6B', 'strike', 'My conditioning class', 'Rounds at fight pace, coached by me.', ['/fitness#packs', 'Where I teach']]]],
-    ['Your footwork breaks down', 'strike', [['#FF8A6B', 'strike', 'My striking class', 'More rounds on the footwork we drilled.', ['/fitness#packs', 'Where I teach']], ['#FFC857', 'me', 'Pad rounds with me', 'Angles and exits at speed, one on one.', BOOK2]]],
+    ['Weight regained after a previous loss', 'lift', [LIFT('A strength program you can sustain on your own.'), INT('A second conditioning day to support consistency.')]],
+    ['Body composition progress has slowed', 'me', [['#FF8A6B', 'me', 'Full-Body Strength Training', 'Compound lifts performed in sequence.', BOOK2], INT('Short, demanding efforts with planned rest.')]],
+    ['Limited mobility after prolonged sitting', 'yoga', [YOGA, PIL]],
+    ['New to structured training', 'me', [['#FF8A6B', 'me', 'A Second Private Session', 'Practice the fundamentals until they feel familiar.', BOOK2], LIFT('A short program of three foundational movements.')]],
+    ['Strength progress has plateaued', 'lift', [LIFT('Progressive overload with planned increases.'), ['#FF8A6B', 'me', 'Heavy Strength Session', 'Supervised top sets with attention to execution.', BOOK2]]],
+    ['Restricted hip and shoulder mobility', 'yoga', [YOGA, ['#D9B99B', 'club', 'Steel Club Training', 'Loaded rotation to build control in new range.', BOOK2]]],
+    ['Core stability limits your performance', 'pilates', [PIL, CORE]],
+    ['Endurance declines in later rounds', 'interval', [INT('Threshold work to raise your work capacity.'), ['#FF8A6B', 'strike', 'Group Conditioning Class', 'Timed rounds that I coach.', ['/fitness#train-h', 'Where I teach']]]],
+    ['Footwork loses structure under fatigue', 'strike', [['#FF8A6B', 'strike', 'Group Striking Class', 'Additional rounds on the footwork we practice.', ['/fitness#train-h', 'Where I teach']], ['#FFC857', 'me', 'Private Padwork', 'Angles and exits at a controlled pace.', BOOK2]]],
   ];
   const DAYS = ['Thursday', 'Saturday'];
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1123,7 +1125,7 @@ export function mountFitness() {
       if (roll && !calm) { now.className = 'rx-out'; setTimeout(() => { now.textContent = text; now.className = 'rx-in'; }, 240); } else now.textContent = text;
       menu.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-selected', String(i === cur)));
       slots.forEach((el, i) => { el.removeAttribute('data-rx-on'); el.style.setProperty('--rx-c', rows[i][0]); void el.offsetWidth; el.setAttribute('data-rx-on', ''); });
-      list.innerHTML = '<li style="--rx-c:#FF8A6B">' + ic('me', '#FF8A6B') + '<span><span class="rx-d">Tuesday · one on one</span><b>Your session with me</b><small>Movement check, then work past your sticking point.</small></span></li>' +
+      list.innerHTML = '<li style="--rx-c:#FF8A6B">' + ic('me', '#FF8A6B') + '<span><span class="rx-d">Tuesday · one on one</span><b>Private Coaching With Nathan</b><small>Movement assessment, individual instruction, and progressive training based on your priorities.</small></span></li>' +
         rows.map(([c, k, name, why, link], i) => '<li style="--rx-c:' + c + '">' + ic(k, c) + '<span><span class="rx-d">' + DAYS[i] + '</span><b>' + name + '</b><small>' + why + '</small></span>' + (link ? '<a href="' + link[0] + '">' + link[1] + '</a>' : '') + '</li>').join('');
     };
     const tick = () => { clearTimeout(clock); timer.classList.remove('rx-go'); if (!auto || !seen || held || !menu.hidden) return; void timer.offsetWidth; timer.classList.add('rx-go'); clock = setTimeout(() => { cur = (cur + 1) % SEE.length; draw(true); tick(); }, 5000); };
@@ -1180,7 +1182,7 @@ export function mountFitness() {
     const i = links.findIndex((a) => a.hasAttribute('aria-current'));
     const n = links[i + 1];
     const book = !n;
-    const label = book ? 'Book a time' : n.textContent.trim();
+    const label = book ? 'Book a Session' : n.textContent.trim();
     if (t.textContent !== label) t.textContent = label;
     k.textContent = book ? 'Ready?' : (i < 0 ? 'Start' : 'Next');
     next.setAttribute('href', book ? '/fitness/book?pack=12' : n.getAttribute('href'));
@@ -1244,6 +1246,8 @@ export function mountFitness() {
 (() => { const cw = document.querySelector('[data-cw]'); if (!cw) return; const d = cw.querySelector('[data-cw-d="' + new Date().getDay() + '"]'); if (!d) return; d.classList.add('cw-today'); const n = d.querySelector('.cw-now'); if (n) n.hidden = false; })();
 // The member question above the 12-pack: two panes in one grid cell, so the answer never moves the page.
 (() => { const box = document.querySelector('[data-pkm]'); if (!box) return; box.classList.add('pkm-js'); const set = (v) => { box.dataset.pkmOn = v; box.querySelectorAll('[data-pkm-set]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pkmSet === v))); box.querySelectorAll('[data-pkm-pane]').forEach((p) => { const on = p.dataset.pkmPane === v; p.classList.toggle('pkm-off', !on); p.inert = !on; }); };
+  // "Explore Member Pricing" in the hero opens the member side, then the link's own jump goes there.
+  document.querySelectorAll('[data-pkm-open]').forEach((a) => a.addEventListener('click', () => set('yes')));
   box.addEventListener('click', (e) => { const b = e.target.closest('[data-pkm-set]'); if (b) set(b.dataset.pkmSet); }); set('no');
   // Friend and returning client ticks travel as flags on the link (never a name), and booker.js writes them into the request.
   const m = box.querySelector('[data-pkm-m]'); if (!m) return; const stage = m.querySelector('.pk-stage'), btn = m.querySelector('[data-pkm-btn]'), flags = () => [...m.querySelectorAll('[data-pkm-flag]:checked')].map((i) => '&' + i.dataset.pkmFlag + '=1').join('');

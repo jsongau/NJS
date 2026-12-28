@@ -27,7 +27,7 @@ export function mountQuick() {
     see.style.visibility = wh.see ? '' : 'hidden'; if (wh.see) see.href = '#' + wh.see;
     // Member pricing only makes sense at one of the three gyms.
     const gym = ['brea', 'rancho-santa-margarita', 'corona'].includes(wh.v); memL.classList.toggle('off', !gym); memB.disabled = !gym; if (!gym) memB.checked = false;
-    send.firstChild.textContent = memB.checked ? 'Ask for member pricing' : 'Send my request'; };
+    send.firstChild.textContent = memB.checked ? 'Inquire About Member Pricing' : 'Send my request'; };
   let invite = false;
   const memL = $('[data-qk-mem]'), memB = memL.querySelector('input'); memB.addEventListener('change', () => { haptic('tick'); sync(); });
   const open = (href) => { const u = new URL(href, location.href), fs = (u.searchParams.get('focus') || '').split(',').map((x) => FOCUS[x]).filter(Boolean).slice(0, 2), lc = u.searchParams.get('loc'); invite = u.searchParams.get('invite') === '1'; form.hidden = false; pass.hidden = true; err.textContent = '';

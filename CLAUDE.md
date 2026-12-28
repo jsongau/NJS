@@ -27,6 +27,16 @@ The Studio and Fitness pages are **generated**. Never edit `index.html`, `plans/
 
 ## How to edit the info
 
+**The fitness home's copy was replaced on 2026-12-28 from the owner's written brief.** It is exact wording: change it only when Jay asks. The
+section-by-section log, and what is still waiting on him, is in `docs/session-2026-12-28-fitness-copy.md`. Where a row below quotes older
+fitness-home wording ("The 12-pack", "Two goals", "I coach the session", "My coach's special", "Ask Nathan", "My map", "Pick your place"), that
+log wins. Rules that changed: goal names and lines come from `GOAL_COPY` in `tools/build-pages.mjs` (ids are the same); the fitness questions
+floater is a plain list (`faq: true` in `ASK`, no guided talk, no typing dots) and must never look like a live conversation; every arena move has
+one coaching cue (`CUE` in `assets/studio/arena.js`) that must match the move shown; the roster section (`renderHomeRoster`) shows published rows
+only and leaves empty fields out; social networks without an address are not shown in the footer. Words not to use on the fitness side: unlock your
+potential, elevate your fitness journey, unleash, crush your goals, best version of yourself, hamster on a wheel, past where you stop, adds
+engine, full focus, transform your life, no excuses, elite mindset, next-level. No em dashes, no three-part slogans, do not call him elite.
+
 | To change… | Edit this | Then |
 |---|---|---|
 | Any Studio or Fitness copy (headlines, sections) | the section file in `partials/studio/` or `partials/fitness/` | rebuild pages |

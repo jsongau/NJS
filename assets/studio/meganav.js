@@ -205,7 +205,7 @@ const SCENE = {
 const jewel = (ic) => (ic.startsWith('kx-') ? '<span class="mn-ico mn-kx">' + kindJewel(ic.slice(3)) + '</span>' : '<span class="mn-ico gic">' + icon(ic) + '</span>');
 const fitCols = (id) => FIT[id].map(([h, items]) => '<div class="mn-col"><p class="mn-hd">' + esc(h) + '</p><ul>' + items.map((x) => link(...x)).join('') + '</ul></div>').join('');
 // The 12-pack card that closes the training panel: once a week is the pack, twice a week is the push.
-const packCard = '<aside class="mn-feat mn-pack"><p class="mn-kick">The 12-pack</p><p class="mn-pack-n">12<small>private sessions</small></p>' +
+const packCard = '<aside class="mn-feat mn-pack"><p class="mn-kick">Private Coaching</p><p class="mn-pack-n">12<small>private sessions</small></p>' +
   '<p class="mn-p">Private sessions, one a week, built around the focus you pick. <b>Train with me at a gym</b> and your membership comes with the pack.</p>' +
   '<a class="btn btn-lime mn-go" href="/fitness/book?pack=12">Book your first session</a></aside>';
 
@@ -248,7 +248,7 @@ const FIT_FILL = {
     '<a class="mn-sub" href="/fitness/coach">Read my story' + arrow + '</a></aside>' +
     mini('/fitness/book', 'cal', 'Start', 'Book your first session', 'Private, one on one') + '</div></div>',
 };
-const FIT_GROUPS = [['f-about', 'Meet Nathan', '/fitness/coach'], ['f-pt', 'Train with me', '/fitness/personal-training'], ['f-teach', 'What I teach', '/fitness#focus'], ['f-ath', 'Athletes', '/fitness/athletes'], ['f-guide', 'Studio guide', '/fitness/guides'], ['f-free', 'Practice free', '/fitness/notes']];
+const FIT_GROUPS = [['f-about', 'The Coach', '/fitness/coach'], ['f-pt', 'Personal Training', '/fitness/personal-training'], ['f-teach', 'Disciplines', '/fitness#focus'], ['f-ath', 'The Roster', '/fitness/athletes'], ['f-guide', 'Studio Guide', '/fitness/guides'], ['f-free', "Coach's Notes", '/fitness/notes']];
 
 // The interactive panels. A pick swaps its pane and its scene; a lab card plays while it is hovered or focused.
 // Scenes move only while their panel is open, and not at all for visitors who ask for reduced motion.

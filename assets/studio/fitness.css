@@ -4010,3 +4010,47 @@ svg.nf-fa.nf-ti * { transform-box: view-box; transform-origin: 0 0; }
 
 /* The member door's button keeps one line (2026-12-28). */
 .pkm-mem .pk-btn.pkm-go { white-space: nowrap; }
+
+/* ===== The owner's copy pass (2026-12-28): longer, plainer words, so these parts get the room they need. ===== */
+.hs-all { margin: 12px 0 0; font-size: 14px; color: var(--ink-3); }
+.hcp a { grid-template-columns: 1fr; align-items: start; align-content: start; gap: 10px; padding: 14px; } .hcp svg { width: 44px; height: 44px; border-radius: 13px; } .hcp small { font-size: 13px; line-height: 1.4; color: var(--ink-2); }
+@media (max-width: 1023px) { .hcp a { grid-template-columns: 44px 1fr; align-items: center; } }
+.hs { padding-top: 212px; } .hs-t1 { top: 172px; }
+.hs-pack.hs-val { height: auto; padding: 16px 124px 6px 20px; grid-template-rows: auto auto auto; row-gap: 0; animation: none; }
+.hs-pack.hs-val b { grid-row: 1; } .hs-pack.hs-val .hs-s { grid-row: 1; font-size: 17px; font-weight: 700; } .hs-more { grid-column: 1 / 3; margin-top: 10px; font-size: 13px; line-height: 1.4; color: #D5D1C9; }
+.hs-cover { position: absolute; inset: 0; border-radius: inherit; z-index: 1; } .hs-cover:focus-visible { outline: 3px solid #FF8A6B; outline-offset: 3px; }
+.hs-memb { grid-column: 1 / 3; position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-content: center; column-gap: 5px; min-height: 44px; font: 600 12.500px/1.3 var(--sans); color: #C9CDD3; text-decoration: none; } .hs-memb u { color: #FF9E82; text-underline-offset: 3px; } .hs-memb:focus-visible { outline: 2px solid #FF8A6B; border-radius: 8px; }
+@media (max-width: 1023px) { .hs { padding-top: 196px; } .hs-t1 { top: 160px; } .hs-pack.hs-val { width: min(100%, 340px); height: auto; padding: 14px 92px 4px 16px; } .hs-pack.hs-val .hs-s { font-size: 15px; } .hs-more { font-size: 12.500px; } }
+/* The coaching cue under the arena: two lines are always reserved, so a change of move never moves the page. */
+.ar-cue { display: grid; align-content: start; gap: 3px; min-height: 62px; margin: 0; padding: 10px 14px; border-radius: 14px; background: #fff; border: 1px solid var(--line); font-size: 14px; line-height: 1.35; color: var(--ink-2); } .ar-cue b { font: 700 14px/1.2 var(--sans); color: var(--ink); }
+.ar-mini .ar-ui { display: grid; } .ar-mini .ar-cue { margin-top: 12px; } .hs-pass { bottom: 212px; } @media (max-width: 1023px) { .hs-pass { bottom: 228px; } } @media (max-width: 560px) { .ar-cue { min-height: 82px; } .hs-pass { bottom: 236px; } }
+.ar .ar-combo { display: none; }
+.pk3-in { margin: 16px 0 0; max-width: 60ch; font-size: 16px; line-height: 1.55; color: var(--ink-2); }
+.pk-h9 { margin-top: 56px; }
+.pk-cd { grid-column: 1 / -1; margin: 0; font-size: 14px; line-height: 1.4; color: var(--ink-2); } .pk-pane .pk-p + .pk-p { margin-top: 8px; }
+@media (max-width: 1023px) { .pk-card .pk-cp { display: block; margin: 0; font-size: 12.500px; line-height: 1.35; color: var(--hgd); font-weight: 600; } .pk-cd { font-size: 13px; } }
+.rx-roll, .rx-roll b { height: 66px; } .rx-roll b { font-size: clamp(20px, 1.9vw, 25px); line-height: 1.15; }
+.nf-once-end { margin-top: 16px; max-width: 58ch; font-size: 14.500px; line-height: 1.5; color: var(--ink-2); }
+.cx-l p { margin: 0; } .cx-l p + p { margin-top: 10px; }
+.fin2-copy > p + p { margin-top: 10px; } .fin2 .fin-sign { margin-top: 18px; font-size: 15px; color: var(--ink-2); } .fin-sign b { display: block; margin-top: 2px; font: 700 17px/1.3 var(--sans); color: var(--ink); }
+/* The roster on the home: words left, the people right. */
+.rs .wrap { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px 64px; align-items: center; } .rs-t > p:not(.nf-k) { margin: 14px 0 0; max-width: 56ch; font-size: 16.500px; line-height: 1.55; color: var(--ink-2); } .rs-t h2 span { display: block; } .rs-go { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.rs-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; } .rs-l a { display: grid; grid-template-columns: 96px 1fr; gap: 18px; align-items: center; padding: 16px; border-radius: 24px; border: 1px solid var(--line); background: #fff; color: var(--ink); text-decoration: none; transition: border-color .2s, box-shadow .2s; } .rs-l a:hover { border-color: #FF8A6B; box-shadow: 0 16px 30px -22px rgba(18, 20, 22, .5); } .rs-l a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.rs-face { display: block; width: 96px; height: 96px; border-radius: 20px; overflow: hidden; } .rs-face > * { display: block; width: 100%; height: 100%; } .rs-face .ath-av { background: var(--ath-avbg); } .rs-face svg { display: block; width: 100%; height: 100%; } .rs-face img { object-fit: cover; }
+.rs-c { display: grid; gap: 4px; font-size: 14.500px; line-height: 1.45; color: var(--ink-2); } .rs-c b { font: 700 22px/1.1 var(--sans); letter-spacing: -.02em; color: var(--ink); } .rs-c q { font-style: italic; }
+@media (max-width: 859px) { .rs .wrap { grid-template-columns: 1fr; } }
+.hcp a { height: 100%; } .pk3-t { align-items: center; } .pk3-t > i { grid-row: 1; } .pk3-t > b { grid-row: 1; align-self: center; }
+.rs-t h2 { margin: 0; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.04; letter-spacing: -.04em; font-weight: 700; text-wrap: balance; }
+#cal-h { font-size: clamp(30px, 2.75vw, 42px); } @media (min-width: 1024px) { #cal-h span { white-space: nowrap; } }
+@media (min-width: 1024px) { .cx { grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); } .cx-l p { font-size: 15.500px; line-height: 1.5; } }
+.hs-pill i { flex: none; } @media (max-width: 480px) { .hs-pill { padding: 7px 14px; line-height: 1.45; letter-spacing: .08em; } }
+@media (max-width: 560px) { .pk3-t { grid-template-columns: 1fr; justify-items: center; gap: 8px; min-width: 0; } .pk3-t > i { grid-row: 1; } .pk3-t > b { grid-row: 2; } }
+/* The simulator keeps one height whichever assessment it shows. */
+.rx-list small { min-height: 2.7em; } @media (max-width: 480px) { .rx-list small { min-height: 0; } }
+/* Phones and tablets: the member side is much longer, so the hidden side gives up its room (the switch sits above, so nothing under the finger moves). */
+@media (max-width: 1023px) { .pkm-js .pkm-cell > .pkm-off { display: none; } }
+@media (max-width: 480px) { .nf-fbar p b { white-space: normal; overflow: visible; } }
+@media (max-width: 359px) { #packs-h { font-size: 27px; } }
+.cx-l, .cx-l p { max-width: none; } @media (min-width: 1024px) { .cx-l { text-wrap: pretty; } }
+.cx-terms > div { align-content: start; }
+@media (max-width: 480px) { .nf-fbar { flex-wrap: wrap; } .nf-fbar p { flex: 1 1 100%; } .nf-fbar .nf-btn { width: 100%; justify-content: center; } .nf-cal-f { flex-direction: column; align-items: stretch; display: flex; gap: 12px; } .nf-cal-f .nf-btn { justify-content: center; } }

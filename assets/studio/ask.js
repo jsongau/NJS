@@ -23,6 +23,8 @@ export function mountAsk() {
   const box = document.querySelector('[data-ask]'); if (!box) return;
   const card = box.querySelector('.ask-card'), log = box.querySelector('[data-ask-log]'), qs = box.querySelector('[data-ask-qs]');
   pop(box, box.querySelector('[data-ask-btn]'), card, () => { if (box.dataset.ask === 'fit') track('fit_tab', { detail: 'ask_open' }); });
+  // Fitness shows plain questions and answers (details), so there is no talk to run.
+  if (!log) { card.querySelectorAll('details').forEach((d) => d.addEventListener('toggle', () => { if (d.open) { haptic('tick'); d.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); } })); return; }
   const say = (cls, text) => { const p = document.createElement('p'); p.className = 'ask-m ' + cls; p.textContent = text; log.appendChild(p); log.scrollTop = log.scrollHeight; return p; };
   const pause = (ms) => new Promise((r) => setTimeout(r, calm ? 0 : ms));
   const typed = async (text) => { const w = say('ask-a ask-wait', ''); w.innerHTML = '<i></i><i></i><i></i>'; await pause(Math.min(1100, 380 + text.length * 9)); w.className = 'ask-m ask-a'; w.textContent = text; log.scrollTop = log.scrollHeight; };

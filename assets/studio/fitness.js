@@ -248,6 +248,12 @@ function mountFocus() {
     sum.innerHTML = '<b><em class="nf-fn">' + picked.length + '/2</em>' + text + '</b>' + (wheel(picked) || 'Your 12-pack is built around ' + (picked.length === 1 ? 'this' : 'these') + '.');
     if (bar) { bar.innerHTML = '<b>' + text + '</b>Your 12-pack focus'; barGo.setAttribute('href', href); }
   };
+  // Three goals lead; the bar opens the other six under itself. A picked goal stays in view when the rest fold away.
+  const more = $('[data-nf-fmore]', list);
+  if (more) {
+    more.closest('li').hidden = false; list.dataset.more = '0';
+    more.addEventListener('click', () => { const open = list.dataset.more !== '1'; list.dataset.more = open ? '1' : '0'; more.setAttribute('aria-expanded', String(open)); haptic('tap'); });
+  }
   list.addEventListener('click', (e) => {
     const b = e.target.closest('.nf-fbtn');
     if (!b) return;

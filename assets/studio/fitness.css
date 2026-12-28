@@ -3746,6 +3746,7 @@ html:has(.gd-toc) { scroll-padding-top: 150px; }
 .nf-fbtn:hover .fa-bend, .nf-fbtn[aria-pressed="true"] .fa-bend { transform-origin: 50% 100%; animation: fa-bend 2.400s ease-in-out infinite; } @keyframes fa-bend { 50% { rotate: -6deg; } }
 .nf-fbtn:hover .fa-club, .nf-fbtn[aria-pressed="true"] .fa-club { transform-origin: 0% 100%; animation: fa-club 1.800s ease-in-out infinite; } @keyframes fa-club { 50% { rotate: -12deg; } }
 .nf-fbtn:hover .fa-mace, .nf-fbtn[aria-pressed="true"] .fa-mace { transform-origin: 100% 100%; animation: fa-mace 1.800s ease-in-out infinite; } @keyframes fa-mace { 50% { rotate: 9deg; } }
+.nf-fbtn:hover .fa-abs, .nf-fbtn[aria-pressed="true"] .fa-abs { animation: fa-brace 1.400s ease-in-out infinite; } @keyframes fa-brace { 50% { scale: 1.060 .965; } }
 .fa-glow { animation: fa-glow 2.400s ease-in-out infinite; } .fa-glow2 { animation: fa-glow 2.400s ease-in-out infinite -.600s; } @keyframes fa-glow { 50% { scale: 1.250; opacity: .15; } }
 .qk-goal .qk-art { width: 34px; height: 34px; border-radius: 11px; background: var(--tint, #F3EDE7); } .qk-goal .qk-art .nf-fa { width: 28px; height: 28px; } .qk-goal .nf-fa * { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { .nf-fa * { animation: none !important; } }
@@ -3984,3 +3985,22 @@ html:has(.gd-toc) { scroll-padding-top: 150px; }
 svg.nf-fa.nf-ti { overflow: hidden; } .nf-fic.nf-fic-a svg.nf-ti, .qk-goal .qk-art svg.nf-ti { width: 100%; height: 100%; border-radius: inherit; padding: 4px; box-sizing: border-box; }
 svg.nf-ti-boxing { --tc: #FF8A6B; } svg.nf-ti-kickboxing { --tc: #2FB3A3; } svg.nf-ti-yoga { --tc: #7A5BD0; }
 svg.nf-fa.nf-ti * { transform-box: view-box; transform-origin: 0 0; }
+
+/* ===== The "more goals" bar in the focus picker (2026-12-27): three goals lead, six open under the bar. ===== */
+.nf-focus > .nf-fmore-li { grid-column: 1 / -1; list-style: none; } .nf-focus > .nf-fmore-li[hidden] { display: none; }
+.nf-focus[data-more="0"] > .nf-fx:not(:has(.nf-fbtn[aria-pressed="true"])) { display: none; }
+.nf-focus[data-more="1"] > .nf-fx { animation: nf-fxin .42s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc((var(--i, 3) - 3) * 55ms); } @keyframes nf-fxin { from { opacity: 0; translate: 0 14px; scale: .98; } }
+.nf-fmore { position: relative; width: 100%; min-height: 68px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; padding: 10px 14px 10px 16px; border: 1.5px dashed color-mix(in oklab, var(--ink, #121416) 26%, transparent); border-radius: 22px; background: linear-gradient(100deg, #fff, color-mix(in oklab, var(--signal, #FF8A6B) 7%, #fff)); color: var(--ink, #121416); font: inherit; text-align: left; cursor: pointer; overflow: hidden; transition: border-color .2s, box-shadow .2s, translate .2s; }
+.nf-fmore::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, .85) 50%, transparent 60%); translate: -100% 0; animation: nf-fmsheen 5.5s ease-in-out infinite; pointer-events: none; } @keyframes nf-fmsheen { 0%, 70% { translate: -100% 0; } 100% { translate: 100% 0; } }
+.nf-fmore:hover { border-color: var(--signal, #FF8A6B); border-style: solid; box-shadow: 0 10px 26px -14px rgba(18, 20, 22, .35); translate: 0 -1px; }
+.nf-fmore:focus-visible { outline: 3px solid var(--signal, #FF8A6B); outline-offset: 3px; }
+.nf-fmore-st { display: flex; padding-left: 10px; } .nf-fmore-st i { width: 44px; height: 44px; margin-left: -10px; border-radius: 14px; background: var(--tint, #F3EEE7); border: 2px solid #fff; box-shadow: 0 2px 6px -3px rgba(18, 20, 22, .4); display: grid; place-items: center; overflow: hidden; rotate: calc((var(--k) - 2.5) * 3deg); transition: margin .28s cubic-bezier(.2, .7, .2, 1), rotate .28s, translate .28s; z-index: calc(6 - var(--k)); position: relative; }
+.nf-fmore-st svg.nf-fa { width: 34px; height: 34px; } .nf-fmore-st svg.nf-fa * { animation: none !important; }
+.nf-fmore:hover .nf-fmore-st i { margin-left: -4px; rotate: 0deg; translate: 0 calc(sin(var(--k) * 1.1rad) * -2px); }
+.nf-fmore-t { min-width: 0; display: grid; gap: 2px; } .nf-fmore-t b { font-size: 1.06rem; letter-spacing: -.01em; } .nf-fmore-t small { font-size: .84rem; opacity: .66; } @media (max-width: 899px) { .nf-fmore-t small { display: none; } }
+.nf-fmore-b, .nf-fmore[aria-expanded="true"] .nf-fmore-a { display: none; } .nf-fmore[aria-expanded="true"] .nf-fmore-b { display: inline; }
+.nf-fmore-x { width: 44px; height: 44px; border-radius: 50%; background: var(--ink, #121416); display: grid; place-items: center; transition: rotate .32s cubic-bezier(.2, .7, .2, 1), background .2s; } .nf-fmore-x svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; }
+.nf-fmore:hover .nf-fmore-x { background: var(--signal, #FF8A6B); } .nf-fmore:hover .nf-fmore-x svg { stroke: var(--ink, #121416); } .nf-fmore[aria-expanded="true"] .nf-fmore-x { rotate: 135deg; }
+.nf-fmore[aria-expanded="true"] { border-style: solid; border-color: color-mix(in oklab, var(--ink, #121416) 14%, transparent); background: #fff; } .nf-fmore[aria-expanded="true"]::after { display: none; }
+@media (max-width: 620px) { .nf-fmore { gap: 10px; padding: 8px 10px 8px 12px; } .nf-fmore-st i { width: 36px; height: 36px; margin-left: -16px; border-radius: 12px; } .nf-fmore-st { padding-left: 16px; } .nf-fmore-st svg.nf-fa { width: 28px; height: 28px; } .nf-fmore-st i:nth-child(n+5) { display: none; } }
+@media (prefers-reduced-motion: reduce) { .nf-fmore::after, .nf-focus[data-more="1"] > .nf-fx { animation: none; } .nf-fmore-st i, .nf-fmore-x { transition: none; } }

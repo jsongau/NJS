@@ -3,6 +3,7 @@
 One line per working day. Detail lives in `docs/session-YYYY-MM-DD-*.md`.
 
 ## 2026-12-27
+- New Mobility drawing (a crescent lunge that opens back).
 - Focus picker: three goals lead and six open from a "more goals" bar; new Core strength and Fat loss drawings.
 - Goal drawings back to the full-colour set (Jay chose it side by side); boxing, kickboxing and yoga use the hero plate drawings; Yoga replaces Shoulder strength in the picker; black steel club and mace.
 - The nine goal drawings redrawn (graphite, steel, ivory, coral) with a five-state interaction system; friends special star medal.

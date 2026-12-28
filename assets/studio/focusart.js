@@ -45,10 +45,17 @@ export const FOCUS_ART = {
     '<path class="fa-beat" d="M32 54S9 41 9 25A12 12 0 0 1 32 19.500 12 12 0 0 1 55 25c0 16-23 29-23 29z" fill="#FF8A6B" ' + S + '/><path d="M15 24.500a6.500 6.500 0 0 1 5.500-6" fill="none" stroke="#fff" stroke-width="2.400" stroke-linecap="round" opacity=".9"/>' +
     '<path d="M12 34h7l4-9 6 18 5.500-13 3 4H52" fill="none" stroke="' + K + '" stroke-width="5.600" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 34h7l4-9 6 18 5.500-13 3 4H52" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" opacity=".45"/><path class="fa-pulse" d="M12 34h7l4-9 6 18 5.500-13 3 4H52" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/>' +
     '<circle cx="50" cy="11" r="6.500" fill="#fff" ' + S + '/><path d="M50 7.500V11l2.300 1.600" fill="none" stroke="' + K + '" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 3h4" stroke="' + K + '" stroke-width="2.400" stroke-linecap="round"/>'],
-  mobility: ['#ECE6FB', '<rect x="8" y="53" width="48" height="6" rx="3" fill="#C9B8F5" ' + S + '/><path d="M13 56h10" stroke="#fff" stroke-width="1.800" stroke-linecap="round" opacity=".8"/>' +
-    '<path class="fa-orbit" d="M11 34A24 24 0 0 1 20 13" fill="none" stroke="#8E6FE0" stroke-width="2.600" stroke-linecap="round" stroke-dasharray="1 5.500"/>' +
-    '<g class="fa-bend">' + limb('M31 40L20 52', 5.400, '#8E6FE0') + limb('M31 40L45 52', 5.400, '#8E6FE0') + limb('M31 40C31 34 32.500 28 35.500 23', 6.400, '#8E6FE0') + limb('M35.500 23C30 25 25 30 21 35', 4.400, '#FFB9A3') + limb('M35.500 23C41 20 46 14 48 7.500', 4.400, '#FFB9A3') +
-    '<circle cx="31" cy="14.500" r="5.600" fill="#FFB9A3" ' + S + '/><path d="M27.500 11.500c1-2 3-3 5.200-2.800" fill="none" stroke="' + K + '" stroke-width="3.200" stroke-linecap="round"/></g>' + spark(52, 30, 3.500, '#F2B544')],
+  // Mobility (redrawn 2026-12-27, Jay: make it look a lot better): a deep crescent lunge, back leg long, chest lifted and both arms reaching up and back.
+  // The trunk, arms and head (.fa-open, hinged at the hip) open back along the dotted arc on hover and when the goal is picked.
+  mobility: ['#ECE6FB', '<rect x="3" y="53" width="58" height="6" rx="3" fill="#C9B8F5" ' + S + '/><path d="M8 56h12" stroke="#fff" stroke-width="1.800" stroke-linecap="round" opacity=".8"/>' +
+    '<path class="fa-orbit" d="M21 8.500A36 36 0 0 0 7.500 25" fill="none" stroke="#8E6FE0" stroke-width="2.400" stroke-linecap="round" stroke-dasharray="1 5.500"/>' +
+    limb('M10.500 49.800L7 51.500', 3.400, '#FFB9A3') + limb('M33.500 40.500L21 46.800L10.500 49.800', 5.800, '#6A4FCB') +
+    limb('M50.500 50.500L56.500 51', 3.600, '#FFB9A3') + limb('M33.500 40.500L48.500 39.500L50.500 49.500', 6, '#6A4FCB') +
+    '<g class="fa-open">' + limb('M35 23.500C35.500 17.500 34.500 11 31.500 5.500', 4, '#FFB9A3') + limb('M33.500 40C35.500 34.500 36.200 29 35 23.500', 7.600, '#8E6FE0') +
+    '<path d="M37 36c.9-3.300 1.200-6.500.8-9.700" fill="none" stroke="#fff" stroke-width="1.700" stroke-linecap="round" opacity=".55"/>' +
+    '<circle cx="41.500" cy="17" r="5.500" fill="#FFB9A3" ' + S + '/><path d="M37.800 19c-1.200-3 .2-6.500 3.200-7.600 2.100-.8 4.400-.3 6 1.100" fill="none" stroke="' + K + '" stroke-width="3.200" stroke-linecap="round"/><circle cx="36.500" cy="20.600" r="2.200" fill="' + K + '"/>' +
+    limb('M35 23.500C32.500 18.500 29.500 12.500 25 7.500', 4, '#FFB9A3') + '</g>' +
+    spark(54, 14, 3.600, '#F2B544') + spark(52, 30, 2.200, '#8E6FE0')],
   yoga: ['#EAE3FB', HERO.yoga],
   // Black steel, the way Jay's own club and mace are (2026-12-27).
   clubs: ['#FBEFD0', shadow(32, 20) +

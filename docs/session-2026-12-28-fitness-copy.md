@@ -55,3 +55,5 @@ Jay asked for links to the page with the embedded videos, or one video embedded 
 
 - Third pass (Jay: merge the film and the roster so someone who shows promise can be followed, met and sponsored): one section, `renderHomeRoster`. Video left, athletes and a Watch, Meet, Sponsor rail right. Each athlete card has Follow and Sponsor. Claude wrote the rail's three lines and "Sponsoring starts as a request. Nothing is charged on this site."; the heading and paragraphs are the brief's.
 - Not built, needs a plan and the database: a visitor following an athlete with updates sent to them, and a sponsor's own portal (backers, rewards that unlock). Today "Follow" opens the athlete's page.
+
+- Fourth pass (Jay: "don't make it so much about sponsoring but showcase the training and subtly hint at the sponsor at the end"): the rail and the per-card Sponsor button are gone. Bigger video, athlete cards, two buttons, one quiet sponsor line last. Lesson: on the home page the roster sells the coaching; sponsoring leads only on the athletes pages.

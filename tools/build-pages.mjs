@@ -1063,31 +1063,26 @@ const SOCIAL_IC = {
   facebook: '<circle cx="12" cy="12" r="8.500"/><path d="M13.6 20v-6.200h2.200M13.600 13.800v-3a1.800 1.800 0 0 1 1.800-1.800h.8M10.800 13.800h2.800"/>',
 };
 // The roster on the fitness home (2026-12-28): published rows of athletes.json only. A field with nothing in it is left out, never filled in.
-// The roster on the home, merged with the film strip (Jay, 2026-12-28: one section that goes from seeing people train to
-// following them to sponsoring them). Left: one video playing in the page. Right: the published athletes, each with a way
-// to follow and a way to sponsor, then the three steps as one connected rail. Published rows only, empty fields left out.
-// Sponsoring is a request, never a charge (docs/njs-athletes.md rule 11), and the wording is sponsorship, never charity.
-// With nobody published it falls back to the plain film strip.
+// The roster on the home, merged with the film (Jay, 2026-12-28). It showcases the training: one video playing in the
+// page, large, beside the published athletes. Sponsoring is one quiet line at the very end (Jay rejected a version with a
+// Sponsor button on each card and a Watch, Meet, Sponsor rail the same day: "don't make it so much about sponsoring").
+// Published rows only, empty fields left out. With nobody published it falls back to the plain film strip.
 const renderHomeRoster = () => { const live = ATH.athletes.filter((a) => a.published && a.role !== 'instructor'); if (!live.length) return renderHomeWatch();
   const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-  const sp = !!ATH.sponsor;
-  const step = (n, href, name, line, go) => '<li><a href="' + href + '"><i aria-hidden="true">' + n + '</i><span><b>' + name + '</b><small>' + line + '</small></span><em>' + go + arrow + '</em></a></li>';
   return ['<section class="nf-sec tight rs rs2" id="roster" aria-labelledby="rs-h">', '  <div class="wrap">',
     '    <div class="rs-t"><div><p class="nf-k">The Roster</p><h2 id="rs-h"><span>Good Coaching Is Reflected</span><span>in the People You Train.</span></h2></div>',
     '      <div class="rs-tp"><p>I\'m proud of the people I work with. Each client brings a different background, personality, and ambition to the training floor.</p><p>Follow their development, see what we\'re practicing together, and discover the work behind their progress.</p></div></div>',
     '    <div class="rs-stage" id="watch">',
     '      ' + homeFilm('rs-film'),
     '      <div class="rs-side">',
-    '        <ul class="rs-l">' + live.slice(0, 2).map((a) => { const mile = (a.milestones || []).slice(-1)[0];
-      return '<li class="rs-card"><span class="rs-face">' + athFace(a) + '</span><span class="rs-c"><b>' + esc(a.name) + '</b>' +
+    '        <p class="rs-k">On the roster</p>',
+    '        <ul class="rs-l">' + live.slice(0, 3).map((a) => { const mile = (a.milestones || []).slice(-1)[0];
+      return '<li><a class="rs-card" href="/fitness/athletes/' + a.slug + '"><span class="rs-face">' + athFace(a) + '</span><span class="rs-c"><b>' + esc(a.name) + '</b>' +
         (a.disciplines.length ? '<small>' + a.disciplines.map(esc).join(' · ') + '</small>' : '') + (a.goal ? '<span>Working on: ' + esc(a.goal) + '</span>' : '') + (mile ? '<span>' + esc(mile.title || mile[1] || '') + '</span>' : '') +
         (a.coach_note ? '<q>' + esc(a.coach_note) + '</q>' : '') + (!a.disciplines.length && !a.goal && !a.coach_note ? '<span>First training notes coming soon.</span>' : '') + '</span>' +
-        '<span class="rs-act"><a class="rs-follow" href="/fitness/athletes/' + a.slug + '">Follow ' + esc(a.first || a.name) + '</a>' + (sp ? '<a class="rs-sp" href="/fitness/athletes/' + a.slug + '#sponsor">Sponsor ' + esc(a.first || a.name) + '</a>' : '') + '</span></li>'; }).join('') + '</ul>',
-    '        <ol class="rs-path" aria-label="From watching to sponsoring">' +
-      step(1, '/fitness/watch', 'Watch', 'Sessions, pad rounds and drills on film.', 'See All Videos') +
-      step(2, '/fitness/athletes', 'Meet', 'Each athlete has a page. Follow what we are practicing.', 'Meet My Athletes') +
-      (sp ? step(3, '/fitness/athletes#sponsor', 'Sponsor', 'See promise in someone? Put your name behind their training.', 'Sponsor an Athlete') : '') + '</ol>',
-    '        <p class="rs-foot">' + (sp ? '<span>Sponsoring starts as a request. Nothing is charged on this site.</span>' : '') + '<a href="/fitness/book?pack=12">Train With Nathan' + arrow + '</a></p>',
+        '<em>Follow ' + esc(a.first || a.name) + arrow + '</em></a></li>'; }).join('') + '</ul>',
+    '        <div class="rs-go"><a class="nf-btn nf-coral" href="/fitness/watch">See All Videos</a><a class="nf-btn" href="/fitness/athletes">Meet My Athletes</a></div>',
+    ATH.sponsor ? '        <p class="rs-foot">See promise in someone on my roster? <a href="/fitness/athletes#sponsor">You can sponsor their training.</a></p>' : '',
     '      </div>', '    </div>', '  </div>', '</section>'].join('\n'); };
 function renderSocial() {
   return '        <ul class="ft-soc" aria-label="Follow my training">' + SOCIAL.filter((x) => x[3]).map(([id, name, handle, url]) => {

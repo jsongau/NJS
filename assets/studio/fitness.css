@@ -3747,7 +3747,9 @@ html:has(.gd-toc) { scroll-padding-top: 150px; }
 .nf-fbtn:hover .fa-bend, .nf-fbtn[aria-pressed="true"] .fa-bend { transform-origin: 50% 100%; animation: fa-bend 2.400s ease-in-out infinite; } @keyframes fa-bend { 50% { rotate: -6deg; } }
 .nf-fbtn:hover .fa-club, .nf-fbtn[aria-pressed="true"] .fa-club { transform-origin: 0% 100%; animation: fa-club 1.800s ease-in-out infinite; } @keyframes fa-club { 50% { rotate: -12deg; } }
 .nf-fbtn:hover .fa-mace, .nf-fbtn[aria-pressed="true"] .fa-mace { transform-origin: 100% 100%; animation: fa-mace 1.800s ease-in-out infinite; } @keyframes fa-mace { 50% { rotate: 9deg; } }
-.nf-fbtn:hover .fa-abs, .nf-fbtn[aria-pressed="true"] .fa-abs { animation: fa-brace 1.400s ease-in-out infinite; } @keyframes fa-brace { 50% { scale: 1.060 .965; } }
+.fa-ab { animation: fa-flex 2.600s cubic-bezier(.3, 0, .3, 1) infinite; } .fa-ab2 { animation-delay: .2s; } .fa-ab3 { animation-delay: .4s; } @keyframes fa-flex { 0%, 55%, 100% { scale: 1; filter: none; } 22% { scale: 1.090 1.060; filter: brightness(1.130) saturate(1.250); } }
+.nf-fbtn:hover .fa-ab, .nf-fbtn[aria-pressed="true"] .fa-ab, .st-on .fa-ab { animation-duration: 1.300s; }
+.nf-fbtn:hover .fa-abs, .nf-fbtn[aria-pressed="true"] .fa-abs { animation: fa-brace 1.300s ease-in-out infinite; } @keyframes fa-brace { 50% { scale: 1.070 .960; } }
 .fa-glow { animation: fa-glow 2.400s ease-in-out infinite; } .fa-glow2 { animation: fa-glow 2.400s ease-in-out infinite -.600s; } @keyframes fa-glow { 50% { scale: 1.250; opacity: .15; } }
 .qk-goal .qk-art { width: 34px; height: 34px; border-radius: 11px; background: var(--tint, #F3EDE7); } .qk-goal .qk-art .nf-fa { width: 28px; height: 28px; } .qk-goal .nf-fa * { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { .nf-fa * { animation: none !important; } }

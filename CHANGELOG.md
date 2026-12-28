@@ -2,6 +2,9 @@
 
 One line per working day. Detail lives in `docs/session-YYYY-MM-DD-*.md`.
 
+## 2026-12-28
+- Core strength drawing: hip contour and abdominals that flex in sequence.
+
 ## 2026-12-27
 - New Mobility drawing (a crescent lunge that opens back).
 - Focus picker: three goals lead and six open from a "more goals" bar; new Core strength and Fat loss drawings.

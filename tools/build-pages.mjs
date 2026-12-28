@@ -584,26 +584,27 @@ function watchBody() {
       '    <div class="wt-grid">' + vids.map((v) => '<figure data-wt-item data-plat="' + v.plat + '" data-topic="' + esc(v.topic) + '">' + frame(v.src, v.title || 'A video from Nathan J. Song', v.plat === 'youtube' ? 'wt-yt' : 'wt-post') + '<figcaption>' + (v.topic ? '<small>' + esc(v.topic) + '</small>' : '') + esc(v.title) + '</figcaption></figure>').join('') + '</div>',
       '    <p class="wt-none" data-wt-none hidden>Nothing under that filter yet.</p>', '  </div>', '</section>'].join('\n') : ''].join('\n');
 }
-// The fitness home's film strip: one poster that plays a video in a dialog (nothing from Instagram or YouTube loads until
-// it is pressed), then the way to the Watch page. It plays the first pinned video in instagram.json, or the one marked
-// "home": true; with none pinned it shows the latest posts from the profile. Without script the poster is a link to Watch.
-function renderHomeWatch() {
+// The fitness home's film strip: one video playing in the page, then the way to the Watch page. Jay, 2026-12-28: it plays
+// here, with its real preview showing (a drawn poster that opened a pop-up was tried first and replaced the same day). The
+// frame is lazy, so Instagram or YouTube load only when the strip is near, and its height is fixed, so nothing shifts.
+// It shows the first pinned video in instagram.json, or the one marked "home": true; with none, the profile's latest posts.
+function homeFilm(cls) {
   const prof = 'https://www.instagram.com/' + IG.handle + '/';
   const pick = IG.posts.find((x) => x.home) || IG.posts[0];
   const ytid = pick && (/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{6,})/.exec(pick.url) || [])[1];
   const src = !pick ? prof + 'embed/' : ytid ? 'https://www.youtube-nocookie.com/embed/' + ytid : pick.url.replace(/\/?$/, '/') + 'embed/';
-  const title = pick && pick.title ? pick.title : 'The latest from my Instagram';
+  const title = pick && pick.title ? pick.title : 'The latest posts from @' + IG.handle + ' on Instagram';
   const kind = ytid ? 'yt' : pick ? 'post' : 'prof';
+  return '<figure class="hw-fig ' + cls + ' hw-k-' + kind + '"><div class="hw-frame hw-' + kind + '"><iframe src="' + esc(src) + '" title="' + esc(title) + '" loading="lazy" allowtransparency="true" allowfullscreen scrolling="no" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' +
+    '<figcaption><b>On film</b><a href="' + prof + '" target="_blank" rel="noopener">Follow @' + esc(IG.handle) + '<span class="sr"> on Instagram (opens in a new tab)</span></a></figcaption></figure>';
+}
+function renderHomeWatch() {
   const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   return ['<section class="nf-sec tight hw-sec" id="watch" aria-labelledby="hw-h">', '  <div class="wrap">', '    <div class="hw">',
-    '      <a class="hw-play" href="/fitness/watch" data-hw-open data-hw-src="' + esc(src) + '" data-hw-kind="' + kind + '" data-hw-title="' + esc(title) + '">' +
-      '<svg class="hw-art" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="hw-g" x2="1" y2="1"><stop stop-color="#FF8A6B"/><stop offset="1" stop-color="#F0553A"/></linearGradient></defs><rect width="320" height="200" fill="url(#hw-g)"/><g fill="#fff" fill-opacity=".13"><circle cx="262" cy="34" r="74"/><circle cx="40" cy="186" r="58"/></g><g fill="#121416" fill-opacity=".16"><rect x="0" y="0" width="320" height="16"/><rect x="0" y="184" width="320" height="16"/></g><g fill="#fff" fill-opacity=".8">' + Array.from({ length: 11 }, (_, k) => '<rect x="' + (10 + k * 29) + '" y="4" width="14" height="8" rx="2"/><rect x="' + (10 + k * 29) + '" y="188" width="14" height="8" rx="2"/>').join('') + '</g></svg>' +
-      '<span class="hw-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 5.500v13l11-6.500z" fill="currentColor"/></svg></span><span class="hw-cap"><b>Play</b>' + esc(title) + '</span></a>',
+    '      ' + homeFilm('hw-solo'),
     '      <div class="hw-t"><p class="nf-k">On film</p><h2 id="hw-h">Watch Me Coach</h2><p>Combinations, pad rounds and drills from my sessions. Watch how I coach, then come and feel it in person.</p>',
-    '        <p class="hw-go"><a class="hw-more" href="/fitness/watch">See All Videos' + arrow + '</a><a class="hw-ig" href="' + prof + '" target="_blank" rel="noopener">Follow @' + esc(IG.handle) + '<span class="sr"> on Instagram (opens in a new tab)</span></a></p></div>',
-    '    </div>', '  </div>',
-    '  <dialog class="hw-dlg" data-hw-dlg aria-labelledby="hw-dh"><div class="hw-dbar"><b id="hw-dh">' + esc(title) + '</b><button type="button" class="hw-x" data-hw-x aria-label="Close the video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="hw-frame hw-' + kind + '" data-hw-frame></div><p class="hw-dft"><a href="/fitness/watch">See All Videos' + arrow + '</a><a href="/fitness/book">Book a Session</a></p></dialog>',
-    '</section>'].join('\n');
+    '        <p class="hw-go"><a class="hw-more" href="/fitness/watch">See All Videos' + arrow + '</a></p></div>',
+    '    </div>', '  </div>', '</section>'].join('\n');
 }
 const ATH_GLOVE = '<svg viewBox="0 0 96 96" aria-hidden="true"><path d="M30 22c0-8 8-12 18-12h10c12 0 20 8 20 20v16c0 12-8 20-20 20H42c-10 0-16-6-16-14V40c-6 0-10-4-10-10s6-10 14-8z" fill="var(--ath-c)" stroke="#121416" stroke-width="4" stroke-linejoin="round"/><path d="M30 22v24" stroke="#121416" stroke-width="4" stroke-linecap="round"/><rect x="34" y="66" width="36" height="20" rx="6" fill="#fff" stroke="#121416" stroke-width="4"/><path d="M34 76h36" stroke="#121416" stroke-width="3"/></svg>';
 // A face is the athlete's approved photo, else the animal they picked in the portal (the same twelve, drawn by
@@ -1062,14 +1063,32 @@ const SOCIAL_IC = {
   facebook: '<circle cx="12" cy="12" r="8.500"/><path d="M13.6 20v-6.200h2.200M13.600 13.800v-3a1.800 1.800 0 0 1 1.800-1.800h.8M10.800 13.800h2.800"/>',
 };
 // The roster on the fitness home (2026-12-28): published rows of athletes.json only. A field with nothing in it is left out, never filled in.
-const renderHomeRoster = () => { const live = ATH.athletes.filter((a) => a.published && a.role !== 'instructor'); if (!live.length) return '';
-  return ['<section class="nf-sec tight rs" id="roster" aria-labelledby="rs-h">', '  <div class="wrap">',
-    '    <div class="rs-t"><p class="nf-k">The Roster</p><h2 id="rs-h"><span>Good Coaching Is Reflected</span><span>in the People You Train.</span></h2><p>I\'m proud of the people I work with. Each client brings a different background, personality, and ambition to the training floor.</p><p>Follow their development, see what we\'re practicing together, and discover the work behind their progress.</p>',
-    '      <div class="rs-go"><a class="nf-btn nf-coral" href="/fitness/athletes">Meet My Athletes</a><a class="nf-btn" href="/fitness/book?pack=12">Train With Nathan</a></div></div>',
-    '    <ul class="rs-l">' + live.slice(0, 3).map((a) => { const mile = (a.milestones || []).slice(-1)[0];
-      return '<li><a href="/fitness/athletes/' + a.slug + '"><span class="rs-face">' + athFace(a) + '</span><span class="rs-c"><b>' + esc(a.name) + '</b>' +
+// The roster on the home, merged with the film strip (Jay, 2026-12-28: one section that goes from seeing people train to
+// following them to sponsoring them). Left: one video playing in the page. Right: the published athletes, each with a way
+// to follow and a way to sponsor, then the three steps as one connected rail. Published rows only, empty fields left out.
+// Sponsoring is a request, never a charge (docs/njs-athletes.md rule 11), and the wording is sponsorship, never charity.
+// With nobody published it falls back to the plain film strip.
+const renderHomeRoster = () => { const live = ATH.athletes.filter((a) => a.published && a.role !== 'instructor'); if (!live.length) return renderHomeWatch();
+  const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  const sp = !!ATH.sponsor;
+  const step = (n, href, name, line, go) => '<li><a href="' + href + '"><i aria-hidden="true">' + n + '</i><span><b>' + name + '</b><small>' + line + '</small></span><em>' + go + arrow + '</em></a></li>';
+  return ['<section class="nf-sec tight rs rs2" id="roster" aria-labelledby="rs-h">', '  <div class="wrap">',
+    '    <div class="rs-t"><div><p class="nf-k">The Roster</p><h2 id="rs-h"><span>Good Coaching Is Reflected</span><span>in the People You Train.</span></h2></div>',
+    '      <div class="rs-tp"><p>I\'m proud of the people I work with. Each client brings a different background, personality, and ambition to the training floor.</p><p>Follow their development, see what we\'re practicing together, and discover the work behind their progress.</p></div></div>',
+    '    <div class="rs-stage" id="watch">',
+    '      ' + homeFilm('rs-film'),
+    '      <div class="rs-side">',
+    '        <ul class="rs-l">' + live.slice(0, 2).map((a) => { const mile = (a.milestones || []).slice(-1)[0];
+      return '<li class="rs-card"><span class="rs-face">' + athFace(a) + '</span><span class="rs-c"><b>' + esc(a.name) + '</b>' +
         (a.disciplines.length ? '<small>' + a.disciplines.map(esc).join(' · ') + '</small>' : '') + (a.goal ? '<span>Working on: ' + esc(a.goal) + '</span>' : '') + (mile ? '<span>' + esc(mile.title || mile[1] || '') + '</span>' : '') +
-        (a.coach_note ? '<q>' + esc(a.coach_note) + '</q>' : '') + (!a.disciplines.length && !a.goal && !a.coach_note ? '<span>First training notes coming soon.</span>' : '') + '</span></a></li>'; }).join('') + '</ul>', '  </div>', '</section>'].join('\n'); };
+        (a.coach_note ? '<q>' + esc(a.coach_note) + '</q>' : '') + (!a.disciplines.length && !a.goal && !a.coach_note ? '<span>First training notes coming soon.</span>' : '') + '</span>' +
+        '<span class="rs-act"><a class="rs-follow" href="/fitness/athletes/' + a.slug + '">Follow ' + esc(a.first || a.name) + '</a>' + (sp ? '<a class="rs-sp" href="/fitness/athletes/' + a.slug + '#sponsor">Sponsor ' + esc(a.first || a.name) + '</a>' : '') + '</span></li>'; }).join('') + '</ul>',
+    '        <ol class="rs-path" aria-label="From watching to sponsoring">' +
+      step(1, '/fitness/watch', 'Watch', 'Sessions, pad rounds and drills on film.', 'See All Videos') +
+      step(2, '/fitness/athletes', 'Meet', 'Each athlete has a page. Follow what we are practicing.', 'Meet My Athletes') +
+      (sp ? step(3, '/fitness/athletes#sponsor', 'Sponsor', 'See promise in someone? Put your name behind their training.', 'Sponsor an Athlete') : '') + '</ol>',
+    '        <p class="rs-foot">' + (sp ? '<span>Sponsoring starts as a request. Nothing is charged on this site.</span>' : '') + '<a href="/fitness/book?pack=12">Train With Nathan' + arrow + '</a></p>',
+    '      </div>', '    </div>', '  </div>', '</section>'].join('\n'); };
 function renderSocial() {
   return '        <ul class="ft-soc" aria-label="Follow my training">' + SOCIAL.filter((x) => x[3]).map(([id, name, handle, url]) => {
     const ic = '<svg viewBox="0 0 24 24" aria-hidden="true">' + (SOCIAL_IC[id] || '') + '</svg>';
@@ -1493,7 +1512,6 @@ function expand(text, seen = []) {
     if (m[1] === 'nf-coach-proof') return renderCoachProof();
     if (m[1] === 'nf-pack-stage') return renderPackStage();
     if (m[1] === 'nf-home-roster') return renderHomeRoster();
-    if (m[1] === 'nf-home-watch') return renderHomeWatch();
     if (m[1] === 'nf-near-art') return artNear();
     if (m[1].startsWith('nf-gx-')) return packGx(m[1].slice(6), 'bk');
     if (m[1].startsWith('nf-gw-')) return packGx(m[1].slice(6), 'wh');

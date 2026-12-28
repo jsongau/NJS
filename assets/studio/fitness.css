@@ -4055,31 +4055,48 @@ svg.nf-fa.nf-ti * { transform-box: view-box; transform-origin: 0 0; }
 .cx-terms > div { align-content: start; }
 @media (max-width: 480px) { .nf-fbar { flex-wrap: wrap; } .nf-fbar p { flex: 1 1 100%; } .nf-fbar .nf-btn { width: 100%; justify-content: center; } .nf-cal-f { flex-direction: column; align-items: stretch; display: flex; gap: 12px; } .nf-cal-f .nf-btn { justify-content: center; } }
 
-/* The film strip on the fitness home (2026-12-28): a poster that plays one video in a dialog, then the way to the Watch page.
-   No box around it: a hairline, a poster and three lines. Nothing loads from Instagram or YouTube until the poster is pressed. */
-.hw { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: clamp(20px, 4vw, 56px); align-items: center; padding-top: clamp(24px, 3vw, 40px); border-top: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); }
-.hw-play { position: relative; display: block; aspect-ratio: 16 / 10; border-radius: 22px; overflow: hidden; color: #fff; text-decoration: none; box-shadow: 0 18px 40px -22px rgba(18, 20, 22, .55); transition: translate .25s ease, box-shadow .25s ease; }
-.hw-play:hover { translate: 0 -3px; box-shadow: 0 26px 48px -22px rgba(18, 20, 22, .6); }
-.hw-art { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hw-btn { position: absolute; left: 50%; top: 46%; translate: -50% -50%; width: 72px; height: 72px; border-radius: 50%; background: #fff; color: #121416; display: grid; place-items: center; box-shadow: 0 10px 24px -8px rgba(18, 20, 22, .5); }
-.hw-btn svg { width: 34px; height: 34px; margin-left: 4px; }
-.hw-btn::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .7); animation: hw-ring 2.4s ease-out infinite; }
-@keyframes hw-ring { from { scale: .9; opacity: .9; } to { scale: 1.35; opacity: 0; } }
-.hw-cap { position: absolute; left: 16px; right: 16px; bottom: 24px; font-weight: 700; font-size: .95rem; line-height: 1.25; color: #121416; }
-.hw-cap b { display: block; font: 700 .68rem/1 var(--mono, ui-monospace, monospace); letter-spacing: .14em; text-transform: uppercase; margin-bottom: 5px; }
+/* The film strip (2026-12-28): one video playing in the page. Its height is fixed per kind, so nothing moves while it loads.
+   On the home it sits inside the roster section; .hw is the stand-alone strip used only when nobody is published. */
+.hw { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: clamp(20px, 4vw, 56px); align-items: center; padding-top: clamp(24px, 3vw, 40px); border-top: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); }
+.hw-fig { margin: 0; min-width: 0; }
+.hw-frame { border-radius: 22px; overflow: hidden; background: #fff; box-shadow: 0 18px 40px -22px rgba(18, 20, 22, .55), 0 0 0 1px color-mix(in srgb, var(--ink) 10%, transparent); }
+.hw-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+.hw-prof { height: 480px; } .hw-post { height: 620px; } .hw-yt { aspect-ratio: 16 / 9; }
+.hw-fig figcaption { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; }
+.hw-fig figcaption b { font: 700 11px/1 var(--mono, ui-monospace, monospace); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2); }
+.hw-fig figcaption a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 14.500px; color: var(--ink); text-underline-offset: 4px; }
 .hw-t h2 { margin: 6px 0 10px; font-size: clamp(1.7rem, 3.2vw, 2.5rem); line-height: 1.05; }
-.hw-t > p:not(.nf-k):not(.hw-go) { max-width: 46ch; margin: 0; color: color-mix(in srgb, var(--ink) 74%, transparent); }
-.hw-go { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin: 18px 0 0; }
+.hw-t > p:not(.nf-k):not(.hw-go) { max-width: 46ch; margin: 0; color: var(--ink-2); }
+.hw-go { margin: 18px 0 0; }
 .hw-more { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 700; text-decoration: none; }
-.hw-more svg, .hw-dft svg { width: 18px; height: 18px; transition: translate .2s ease; } .hw-more:hover svg, .hw-dft a:hover svg { translate: 3px 0; }
-.hw-ig { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--ink); text-underline-offset: 4px; }
-.hw-dlg { width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 24px; background: #fff; color: #121416; overflow: auto; box-shadow: 0 40px 90px -30px rgba(18, 20, 22, .7); }
-.hw-dlg::backdrop { background: rgba(18, 20, 22, .55); backdrop-filter: blur(3px); }
-.hw-dbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 10px 10px 20px; }
-.hw-x { width: 44px; height: 44px; flex: none; border: 0; border-radius: 50%; background: #F1EEE9; color: #121416; display: grid; place-items: center; cursor: pointer; } .hw-x svg { width: 20px; height: 20px; }
-.hw-frame { background: #F1EEE9; } .hw-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
-.hw-prof, .hw-post { height: min(620px, calc(100dvh - 170px)); } .hw-yt { aspect-ratio: 16 / 9; }
-.hw-dft { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 18px; margin: 0; padding: 6px 20px 10px; }
-.hw-dft a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; color: #121416; text-underline-offset: 4px; }
-@media (max-width: 760px) { .hw { grid-template-columns: 1fr; gap: 18px; } .hw-play { aspect-ratio: 16 / 8; } .hw-more { flex: 1 1 100%; justify-content: center; } }
-@media (prefers-reduced-motion: reduce) { .hw-btn::after { animation: none; opacity: 0; } .hw-play, .hw-more svg { transition: none; } .hw-play:hover { translate: none; } }
+.hw-more svg { width: 18px; height: 18px; }
+@media (max-width: 760px) { .hw { grid-template-columns: 1fr; gap: 18px; } .hw-t { order: -1; } }
+/* The roster and the film as one section (2026-12-28): words on top, then the video beside the people and one rail that
+   runs watch, meet, sponsor. No boxes on the rail: numbered dots on one line, a hairline between rows. */
+.rs2 .wrap { display: block; }
+.rs2 .rs-t { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px 64px; align-items: end; }
+.rs2 .rs-tp p { margin: 0 0 10px; max-width: 56ch; font-size: 16.500px; line-height: 1.55; color: var(--ink-2); } .rs2 .rs-tp p:last-child { margin: 0; }
+.rs-stage { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; margin-top: clamp(24px, 3vw, 40px); padding-top: clamp(24px, 3vw, 40px); border-top: 1px solid var(--line); scroll-margin-top: 150px; }
+.rs-stage:has(.hw-k-yt) { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+.rs-side { display: grid; gap: 22px; align-content: start; min-width: 0; }
+.rs2 .rs-card { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 14px 16px 14px 14px; border-radius: 24px; border: 1px solid var(--line); background: #fff; }
+.rs2 .rs-face { width: 76px; height: 76px; border-radius: 18px; }
+.rs-act { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.rs2 .rs-act a { display: inline-flex; grid-template-columns: none; gap: 0; align-items: center; min-height: 44px; padding: 0 18px; border: 0; background: none; box-shadow: none; border-radius: 999px; font-weight: 700; font-size: 14.500px; text-decoration: none; white-space: nowrap; transition: translate .2s ease, box-shadow .2s ease; }
+.rs2 .rs-act .rs-follow { border: 1.5px solid var(--ink); color: var(--ink); } .rs2 .rs-act .rs-sp { background: #FF8A6B; color: #121416; }
+.rs2 .rs-act a:hover { translate: 0 -2px; box-shadow: 0 10px 18px -12px rgba(18, 20, 22, .6); } .rs-act a:focus-visible, .rs-path a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.rs-path { list-style: none; margin: 0; padding: 0; position: relative; }
+.rs-path::before { content: ""; position: absolute; left: 21px; top: 34px; bottom: 34px; width: 2px; background: linear-gradient(#121416, #FF8A6B); opacity: .28; }
+.rs-path a { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 16px; align-items: center; min-height: 68px; padding: 10px 4px 10px 0; color: var(--ink); text-decoration: none; }
+.rs-path li + li a { border-top: 1px solid var(--line); }
+.rs-path i { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 1.5px solid var(--ink); font: 700 15px/1 var(--mono, ui-monospace, monospace); font-style: normal; color: var(--ink); transition: background .2s, color .2s; }
+.rs-path li:last-child:nth-child(3) i { background: #FF8A6B; }
+.rs-path a:hover i { background: var(--ink); color: #fff; }
+.rs-path span { display: grid; gap: 2px; } .rs-path b { font-size: 18px; letter-spacing: -.01em; } .rs-path small { font-size: 14.500px; line-height: 1.4; color: var(--ink-2); }
+.rs-path em { display: inline-flex; align-items: center; gap: 8px; font-style: normal; font-weight: 700; font-size: 14.500px; white-space: nowrap; } .rs-path em svg, .rs-foot svg { width: 18px; height: 18px; transition: translate .2s ease; } .rs-path a:hover em svg, .rs-foot a:hover svg { translate: 3px 0; }
+.rs-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 20px; margin: 0; font-size: 14px; color: var(--ink-2); }
+.rs-foot a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; color: var(--ink); text-underline-offset: 4px; }
+@media (max-width: 1100px) { .rs2 .rs-card { grid-template-columns: 76px minmax(0, 1fr); } .rs-act { grid-column: 1 / -1; justify-content: flex-start; } }
+@media (max-width: 859px) { .rs2 .rs-t, .rs-stage, .rs-stage:has(.hw-k-yt) { grid-template-columns: 1fr; } .hw-prof { height: 420px; } }
+@media (max-width: 520px) { .rs-path a { grid-template-columns: 44px minmax(0, 1fr); } .rs-path em { grid-column: 2; } .rs-act a { flex: 1 1 0; justify-content: center; } }
+@media (prefers-reduced-motion: reduce) { .rs-act a, .rs-path i, .rs-path em svg, .rs-foot svg { transition: none; } .rs-act a:hover { translate: none; } }

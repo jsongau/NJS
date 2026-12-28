@@ -50,3 +50,8 @@ Jay asked for links to the page with the embedded videos, or one video embedded 
 - With no pinned video it plays the latest posts from the profile. To feature one reel, add it to `posts` in `partials/fitness/instagram.json`.
 - Wording is Claude's, reused from the Watch page ("Watch Me Coach", the Watch page's lede). Waiting on Jay.
 - Not checked: the real Instagram frame (the host is blocked in the workspace; the preview used a stand-in).
+
+- Second pass (Jay: "can it just play within the site? with showing preview"): the pop-up and drawn poster are gone. The video frame sits in the page and plays there. Lesson: when he says "embed", he means visible and playing in place.
+
+- Third pass (Jay: merge the film and the roster so someone who shows promise can be followed, met and sponsored): one section, `renderHomeRoster`. Video left, athletes and a Watch, Meet, Sponsor rail right. Each athlete card has Follow and Sponsor. Claude wrote the rail's three lines and "Sponsoring starts as a request. Nothing is charged on this site."; the heading and paragraphs are the brief's.
+- Not built, needs a plan and the database: a visitor following an athlete with updates sent to them, and a sponsor's own portal (backers, rewards that unlock). Today "Follow" opens the athlete's page.

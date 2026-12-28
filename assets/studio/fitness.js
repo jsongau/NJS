@@ -1264,9 +1264,3 @@ export function mountFitness() {
     bar.querySelectorAll('[data-wt-plat]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.wtPlat === st.plat))); bar.querySelectorAll('[data-wt-topic]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.wtTopic === st.topic))); };
   bar.addEventListener('click', (e) => { const p = e.target.closest('[data-wt-plat]'), t = e.target.closest('[data-wt-topic]'); if (p && !p.disabled) st.plat = p.dataset.wtPlat; else if (t) st.topic = t.dataset.wtTopic; else return; paint(); }); })();
 
-// The film strip on the fitness home: the poster opens a dialog and only then loads the video, so nothing comes from
-// Instagram or YouTube until it is asked for. Closing empties the frame, which stops the sound.
-(() => { const open = document.querySelector('[data-hw-open]'), dlg = document.querySelector('[data-hw-dlg]'); if (!open || !dlg || !dlg.showModal) return; const box = dlg.querySelector('[data-hw-frame]');
-  open.addEventListener('click', (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); const f = document.createElement('iframe'); f.src = open.dataset.hwSrc; f.title = open.dataset.hwTitle; f.allowFullscreen = true; f.setAttribute('scrolling', 'no'); f.referrerPolicy = 'strict-origin-when-cross-origin'; box.replaceChildren(f); dlg.showModal(); });
-  dlg.addEventListener('close', () => box.replaceChildren());
-  dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.closest('[data-hw-x]')) dlg.close(); }); })();

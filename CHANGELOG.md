@@ -3,7 +3,7 @@
 One line per working day. Detail lives in `docs/session-YYYY-MM-DD-*.md`.
 
 ## 2026-12-28
-- Fitness home: a film strip between the coach and the roster. One poster plays a video in a dialog, then links to the Watch page.
+- Fitness home: the roster and the film are one section. A video plays in the page beside the athletes, with one rail from watching to meeting to sponsoring.
 - Fitness home copy replaced from the owner's brief: hero, goals, method, simulator, packages, member offer, in-home, coach, roster (new), calendar, questions, closing, footer, SEO.
 - Weekly widget: everyday goals added, a different opening statement each visit. Member door: "My inner circle" and "my coach's special".
 - Core strength drawing: hip contour and abdominals that flex in sequence.
